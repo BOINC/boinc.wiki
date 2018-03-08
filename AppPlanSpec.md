@@ -139,7 +139,7 @@ Optional:
  <opencl/>:: include this for OpenCL applications
  <min_opencl_version>MMmm</min_opencl_version>:: minimum OpenCL version
  <max_opencl_version>MMmm</max_opencl_version>:: maximum OpenCL version
- <double_precision_fp>:: reject plan class if the device doesn't support double precision floating point math
+ <double_precision_fp/>:: reject plan class if the device doesn't support double precision floating point math
 
 ## Fields for OpenCL apps for AMD
  <min_opencl_driver_revision>MMmmrr</min_opencl_driver_revision>:: minimum OpenCL driver revision
