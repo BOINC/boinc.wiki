@@ -9,6 +9,7 @@
 * [Validation](ValidationSummary)
 * [Security issues](SecurityIssues)
 * [Tutorial #2: Project creation cookbook](CreateProjectCookbook)
+* [Tutorial #3: Create a BOINC project in 1 hour or less](https://github.com/marius311/boinc-server-docker/blob/master/docs/cookbook.md)
 
 # Distributed computation with BOINC
 * Computing model
