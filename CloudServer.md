@@ -1,212 +1,177 @@
-## What is Cloud Computing?
+**This is a contributed tutorial on how to get a BOINC server going using Amazon Web Services. This is just a snapshot and not always up to date (you need to update on your own!). See it as a tutorial on how to start. Please don't copy and paste commands you don't understand!**
 
-Cloud Computing is a form of computation and storage that
-hides the complexity of hardware and software management
-from a user.  Typically, cloud computing services allow you
-to rent computing or storage services.  These services
-charge on a pay-per-use basis (roughly, about 0.10 per CPU
-hour or per GB/month).  Cloud computing services such as
-Amazon's [Compute Cloud (EC2)](Elastic)(http://aws.amazon.com/ec2/) also allow one to
-tailor a computing environment through the use of virtual
-machines.  In addition, Amazon offers a [Storage Service (S3)](Simple)(http://aws.amazon.com/s3/) 
-for enabling remote storage.
+# Why use a Cloud?
 
-## Why use a Cloud? #why
-
-Hosting a BOINC server on a cloud is useful for the following reasons:
-* It's cheaper for small to medium projects to rent time on a cloud versus paying for hardware, bandwidth, and electric power on one's own.
-* It's easier and faster to use an existing OS image with the BOINC server already installed than to compile and configure it on one's own.
+Hosting a BOINC server on a cloud has two advantages:
+ * It's cheaper for small projects to rent time on a cloud versus paying for hardware, bandwidth, and electric power.
+ * It's easier and faster to use an existing OS image with the BOINC server already installed than to compile and configure it.
 
 For an in-depth cost-benefit analysis, please read:
-[Analysis of Cloud Computing versus Desktop Grids](Cost-Benefit)(http://mescal.imag.fr/membres/derrick.kondo/pubs/kondo_hcw09.pdf).  Derrick Kondo, Bahman Javadi, Paul Malecot, Franck Cappello and David Anderson.  To appear in 18th International Heterogeneity in Computing Workshop, May 25 2009, Rome. 
-
-To calculate the cost-benefits for your own application, you can use this
-[spreadsheet](Excel)(http://mescal.imag.fr/membres/derrick.kondo/cloud_calc.xls).
-
-## How to use a Cloud for a BOINC server?
-
-We have created a custom virtual machine with a BOINC server
-installed and configured.  This includes all server software
-prerequisites and the correct permissions and accounts
-already setup.  All you need to do is to deploy this virtual
-machine image on the cloud and your server should be up and
-running.  This guide describes how to deploy this Amazon
-Machine Image (AMI) over Amazon's EC2 cloud. This can be
-done in minutes.  Testing this image deployement will cost you less then 0.50 USD so give it a try.
-
-## Prerequisites
-
-[and setup an account with Amazon's EC2.](Create)(http://paulstamatiou.com/2008/04/05/how-to-getting-started-with-amazon-ec2) 
-
-## Deploying the BOINC Server Image
-
-Start the instance (ami-2290774b) with the BOINC server
-(stable 6.3.14 JAN 28 2009) installed on Debian Etch:
-
-	
-	ec2-run-instances ami-2290774b -k [key-pair]
-	
-
-Show the instance deployment status:
-
-	
-	ec2-describe-instances 
-	 
-
-After the instance status goes from pending to running
-(takes a few minutes), you
-should see the hostname of the form
-ec2-XXX-XXX-XXX-XXX.z-2.compute-1.amazonaws.com.
-
-If you haven't already, open ports 22 and 80:
-
-	
-	ec2-authorize default -p 22 
-	ec2-authorize default -p 80
-	
+[Cost-Benefit Analysis of Cloud Computing versus Desktop Grids](http://mescal.imag.fr/membres/derrick.kondo/pubs/kondo_hcw09.pdf).  Derrick Kondo, Bahman Javadi, Paul Malecot, Franck Cappello and David Anderson.  8th International Heterogeneity in Computing Workshop, May 25 2009, Rome. 
 
 
-At this point, you should be able to access the web server
-at the URL:
-`http://ec2-XXX-XXX-XXX-XXX.z-2.compute-1.amazonaws.com/`
-
-Then login to the instance:
-
-	
-	ssh -i [corresponding to key-pair](private_key)  root@ec2-XXX-XXX-XXX-XXX.z-2.compute-1.amazonaws.com
-	
-
-As root,
-
-	
-	su boincadm
-	cd
-	
-
-In the home directory is a README.txt file with important
-information.
-
-## Setting Up a Test Project
-
-Here we describe how to create a test project using the
-uppercase application.
-
-Create a test project uppercase:
-
-	
-	cd ~/boinc/tools
-	./make_project --url_base http://ec2-XXX-XXX-XXX-XXX.z-2.compute-1.amazonaws.com --db_passwd boincadmpw --test_app cplan
-	
-
-Answer yes to all questions.
-
-	
-	cd ~/projects/cplan
-	./bin/xadd
-	./bin/update_versions
-	./bin/start
-	
-
-To check that all daemons are running:
-
-	
-	./bin/status
-	
-
-Now any [client](BOINC)(http://boinc.berkeley.edu/download.php) should be able to attach to the project and download
-workunits. For example, go to the project page (http://ec2-XXX-XXX-XXX-XXX.z-2.compute-1.amazonaws.com/cplan) and create a user account.
-
-Then with a Linux command-line client in ~boincadm/BOINC, run 
-	
-	cd ~/BOINC
-	./boinc_client  -no_gui_rpc -attach_project http://ec2-XXX-XXX-XXX-XXX.z-2.compute-1.amazonaws.com/cplan [account_key]
-	 
-
-At this point, the client should attached to the project and begin downloading work.
-
-## Technical Notes
-
-Below is not required reading, but we describe how and why
-the image was built.
-
-### BOINC Configuration
-
-You'll find in the ~boincadm directory :
-
-* BOINC: directory with client for testing purposes
-* projects:  directory where BOINC projects are installed
-* boinc_server_stable_r16906_6.3.14: directory with server source code
+You can set up a free BOINC server in a few minutes using a preconfigured server for Amazon's Elastic Compute Cloud.
 
 
+# Deploying the BOINC Server Image
 
-### Why Xen?
+ 
 
+Navigate to to aws.amazon.com and create an account if needed (requires a credit card, but it will not be charged for 12 months). Click "EC2: Virtual Servers in the Cloud" and "Launch Instance". Click "Community AMIs" (left sidebar), search for "BOINCServerTemplate", and click on the blue Launch Button. Choose type "t2.micro: Free tier eligible" and "Review and Launch". Click "Edit security groups", "Add Rule" and select type "HTTP". Click "Review and Launch" and then "Launch". If you do not have a key pair, choose "Create a new key pair" and give it a name like BOINCKeypair, click on "Download Key Pair", and save BOINCKeypair.pem in a safe place. Click on "Launch instance" and  "View Instances". Wait until your instance changes from Instance State "Pending" to "running" with a green circle.
 
-The general approach was to build a Debian EC2 AMI from a
-Xen image.  (The alternative approach was to use an existing
-Debian AMI.)  However, we chose the Xen approach primarily
-to be able to install and test things without having to
-worry about EC2 hourly costs. As a side-effect, one can use
-the Xen image either as a standalone server or over EC2 (as
-it's Xen based).
+Paste the Public IP nnn.nnn.nnn.nnn (once it appears) into a web browser, and it should say "Apache2 Ubuntu Default Page". You can assign a static IP address by choosing Elastic IP in the left side bar, allocate IP, and associate the IP with your instance. You can then buy a domain name and point to that static IP.
 
-These links describe the setup involved:
-[from Xen Images](Debian)(http://jimmyg.org/2007/09/01/custom-debian-ec2-amis-from-xen-images/), 
-[Debian AMI using Ubuntu](Bundle)(http://www.linuxconfig.org/Howto_CREATE_BUNDLE_UPLOAD_and_ACCESS_custom_Debian_AMI_using_ubuntu)
+ 
 
+Then, connect to Public IP nnn.nnn.nnn.nnn by ssh. For instance, download PuTTY, use PuTTYgen to import the .pem file and save a .ppk file, and choose public ip address nnn.nnn.nnn.nnn, port 22, connection type SSH, choose Connection, SSH, Auth, and browse to find the .ppk file, click Open, click Yes at the "PuTTY Security Alert". At the "login:" prompt, enter "ubuntu".
 
-If you would like to use the Xen image directly, you can
-download the Xen image
-[(1.5GB)](disk.img.tgz)(http://mescal.imag.fr/membres/derrick.kondo/ec2/disk.img.tgz) and 
-[(.5MB)](swap.img.tgz)(http://mescal.imag.fr/membres/derrick.kondo/ec2/swap.img.tgz), 
-and config file 
-[boinc_debian_etch.cfg](http://mescal.imag.fr/membres/derrick.kondo/ec2/boinc_debian_etch.cfg)
- and go from there.
+ 
 
-The Xen image above was configured to use a bridged Ethernet connection and DHCP.
+```
 
-### Hostname Configuration
+$su boincadm
 
-The hostname can change each time an instance is started.
-As such, the start-up script `/etc/rc.local` was modified to query
-Amazon for the hostname and to set it at each boot.
+password: boincadm
 
+$cd /home/boincadm/boinc/tools
 
-### IP Address
+$hostname
 
-The IP address could change each time the instance is
-created.  To associate a fixed address (regardless of the
-instance), one should use
-[ Amazon's Elastic IP Addresses](http://aws.amazon.com/ec2/).
+ip-nnn-nnn-nnn-nnn  (note: this is the internal IP address, with dashes, different from the public IP)
 
-In addition, one can configure the image to use dynamic DNS
-to associate a domain name with the instance. See the following links.
-[DNS with ZoneEdit](Dynamic)(http://www.ioncannon.net/system-administration/120/dynamic-dns-with-ec2-and-zoneedit/)
-[DNS Setup](Dynamic)(http://blog.spaceprogram.com/2008/03/how-to-set-up-dynamic-dns-for-your.html)
+$./make_project --url_base http://nnn.nnn.nnn.nnn/ --project_host ip-nnn-nnn-nnn-nnn --test_app uppercase
 
-### SSH
+...
 
-SSH server host keys are (re)generated each time the instance is booted in `/etc/rc.local`.  This is to help prevent man-in-the-middle-attacks.
+[Y/n] (hit enter)
 
-`rc.local` is configured to randomly change the root
-password at each boot, and to download your ssh public key
-and cat it to the authorized_keys file to allow remote passwordless access.
+$cd /home/boincadm/projects/uppercase/
 
-To verify the identity of the host before logging in, you can run `ec2-get-console-output` to get the key fingerprint written to the console during the bootup process.  The key fingerprints will look something like:
-	
-	Restarting OpenBSD Secure Shell server: sshd.
-	------- KEY FINGERPRINTS -------
-	2048 28:f1:0c:51:95:82:c6:a1:a2:58:a3:37:7f:39:ef:f9 /etc/ssh/ssh_host_rsa_key.pub
-	1024 90:f2:98:4b:e6:c5:c7:7a:23:6e:ef:67:d0:be:72:a9 /etc/ssh/ssh_host_dsa_key.pub
-	--------------------------------
-	
-during bootup.
-Then you can compare this key fingerprint with the one reported by ssh when you log in to verify the host identity.
+$sudo -- sh -c 'cat /home/boincadm/projects/uppercase/uppercase.httpd.conf >> /etc/apache2/httpd.conf'
 
-## To do
+ 
 
-* Consider setting up dynamic DNS by default in the bundle
+```
 
-## Questions or comments?
+ 
 
-Email [Kondo](Derrick)(http://mescal.imag.fr/membres/derrick.kondo) (derrick.kondo :: inria fr)
+Check in a web browser that the page "http://nnn.nnn.nnn.nnn/uppercase" works and has the title "REPLACE WITH PROJECT NAME"
+
+```
+
+$bin/xadd
+
+$bin/update_versions
+
+```
+
+Choose "y" repeatedly
+
+```
+
+$bin/start
+
+```
+
+In a web browser, using the Public IP, navigate to "http://nnn.nnn.nnn.nnn/uppercase/server_status.php". Status should be "Running" green now for all Programs on the left.
+
+ 
+
+Using a BOINC client, add the project "nnn.nnn.nnn.nnn/uppercase" and the client should start downloading and doing work. Congratulations you have a working BOINC project!
+
+ 
+
+To protect your administrator page:
+
+```
+
+$cd /home/boincadm/projects/uppercase/html/ops
+
+$htpasswd -c .htpasswd boincadm
+
+password: boincadm (choose your own password)
+
+```
+
+In the web browser, navigate to your project administrator web interface at "http://nnn.nnn.nnn.nnn/uppercase_ops". Click on "Summary" to see work already done.
+
+ 
+
+# Creating Your Own Application
+
+ 
+
+To create your application, you need a work generator, a client program in Windows/unix, and an assimilator to combine the work that comes back. To modify the work generator and sample assimilator:
+
+```
+
+$cd /home/boincadm/boinc/sched/
+
+$emacs sample_work_generator.cpp
+
+$emacs sample_assimilator.cpp
+
+$make
+
+$cp sample_work_generator /home/boinc/projects/uppercase/bin
+
+$cp sample_assimilator /home/boinc/projects/uppercase/bin
+
+$cd /home/boincadm/projects/uppercase
+
+$bin/stop
+
+$bin/start
+
+```
+
+ 
+
+To modify the Unix client program in Unix,
+
+```
+
+$emacs /home/boincadm/boinc/samples/example_app/uc2.cpp
+
+$make
+
+$cd /home/boincadm/apps/example_app
+
+$cp -r 22489 30000 (to create the directories for the new versions)
+
+$cd 30000/x86_64-pc-linux-gnu
+
+$cp /home/boinc/boinc/samples/example_app/uc2 /home/boinc/projects/apps/example_app/30000/x86_64-pc-linux-gnu/example_app_30000_x86_64-pc-linux-gnu
+
+```
+
+and delete the other files in that directory. To create updated client program for Windows, download Microsoft C++ Express Version 10, download the boinc source, Build All, in project "example_app" of the "boinc" solution, edit "uc2.cpp", Build All, run the compiled program win_build\Build\Win32\Release with input file "in", and review the output file "out" and the "stderr.txt". When the program is ready, use FileZilla to transfer the file example_app.exe to http://nnn.nnn.nnn.nnn/, SFTP, username "ubuntu", select the private .ppk key under Settings, SFTP, and click on the example_app.exe file in the left hand tree. Connect to your server, and look for the file in "/home/ubuntu". Then
+
+```
+
+$cp /home/ubuntu/example_app.exe /home/boincadm/projects/uppercase/apps/example_app/30000/windows_intelx86/example_app_30000_windows_intelx86.exe
+
+```
+
+and delete the older versions in that directory". Delete other architectures for which you do not have clients in the 30000 directory. Navigate in the browser to "http://nnn.nnn.nnn.nnn/uppercase_ops/", choose Manage application versions" and deprecated the old versions.
+
+ 
+
+To fix the appearance of the page "http://nnn.nnn.nnn.nnn/uppercase", edit /home/boincadm/projects/uppercase/html/project.in especially to enter the project name in place of "REPLACE WITH PROJECT NAME".the "COPYRIGHT_HOLDER", the "SYS_ADMIN_EMAIL", and the smtp settings. To limit SPAM users, add akismet and recaptcha keys to config.xml.
+
+ 
+
+# Notes
+
+ 
+
+Change the following default passwords: for the Unix user boincadm password boincadm, and for the mysql root user password boincadm. The mysql user boincadm has not password; add one and update config.xml. Edit /etc/apache2/apache2.config and /etc/apache2/httpd.config to use the "Require" directory in both places.
+
+ 
+
+# Questions?
+
+ 
+
+Email: daniel-monroe :: verizon net.
+
