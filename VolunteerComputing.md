@@ -26,7 +26,7 @@ Several aspects of the project/volunteer relationship are worth noting:
 
 The first volunteer computing project was [GIMPS](http://www.mersenne.org/) (Great Internet Mersenne Prime Search), which started in 1995.
 Other early projects include [distributed.net](http://www.distributed.net/),
-[SETI@home](http://setiathome.berkeley.edu/), and [Folding@home](http://folding.stanford.edu/).
+[SETI@home](http://setiathome.berkeley.edu/), and [Folding@home](https://foldingathome.org/).
 Today there are over 30 active projects.
 
 # Why is volunteer computing important?
