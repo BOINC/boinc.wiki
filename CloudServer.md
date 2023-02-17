@@ -5,8 +5,8 @@
 # Why use a Cloud?
 
 Hosting a BOINC server on a cloud has two advantages:
- * It's cheaper for small projects to rent time on a cloud versus paying for hardware, bandwidth, and electric power.
- * It's easier and faster to use an existing OS image with the BOINC server already installed than to compile and configure it.
+* It's cheaper for small projects to rent time on a cloud versus paying for hardware, bandwidth, and electric power.
+* It's easier and faster to use an existing OS image with the BOINC server already installed than to compile and configure it.
 
 For an in-depth cost-benefit analysis, please read:
 [Cost-Benefit Analysis of Cloud Computing versus Desktop Grids](http://mescal.imag.fr/membres/derrick.kondo/pubs/kondo_hcw09.pdf).  Derrick Kondo, Bahman Javadi, Paul Malecot, Franck Cappello and David Anderson.  8th International Heterogeneity in Computing Workshop, May 25 2009, Rome.

@@ -1,10 +1,10 @@
 # Increasing server capacity
 
 The BOINC server software is designed so that a project with tens of thousands of volunteers can run on a single server computer. However, the capacity of this computer may eventually be exceeded. Symptoms of server overload include:
- * dropped connections
- * slow web site access
- * daemons fall behind
- * database queries take minutes or hours to complete
+* dropped connections
+* slow web site access
+* daemons fall behind
+* database queries take minutes or hours to complete
 
 If you experience these problems, try the following (in order).
 
@@ -13,10 +13,10 @@ If you experience these problems, try the following (in order).
 for each request.
 This eliminates the overhead of creating processes and connecting to the database.
 To use Fast CGI:
- * Build (or yum or apt-get) an Apache server with mod_fcgid (or mod_fastcgi - an older compatible version of mod_fcgid)
- * compile the Fast CGI version of the scheduler (`fcgi`) and file upload handler (`fcgi_file_upload_handler`). To do that run ./configure with --enable-fcgi parameter.
- * Copy these to your project's cgi-bin directory, with the names 'cgi' and 'file_upload_handler'.
- * Edit the following line in your fcgid.conf (usually in /etc/httpd/conf.d/fcgid.conf):
+* Build (or yum or apt-get) an Apache server with mod_fcgid (or mod_fastcgi - an older compatible version of mod_fcgid)
+* compile the Fast CGI version of the scheduler (`fcgi`) and file upload handler (`fcgi_file_upload_handler`). To do that run ./configure with --enable-fcgi parameter.
+* Copy these to your project's cgi-bin directory, with the names 'cgi' and 'file_upload_handler'.
+* Edit the following line in your fcgid.conf (usually in /etc/httpd/conf.d/fcgid.conf):
 ```
 AddHandler fcgid-script fcg fcgi fpl
 ```
@@ -24,7 +24,7 @@ AddHandler fcgid-script fcg fcgi fpl
 ```
 AddHandler fcgid-script fcg fcgi fpl cgi
 ```
- * Add the following directive to your httpd.conf (usually in /etc/httpd/conf):
+* Add the following directive to your httpd.conf (usually in /etc/httpd/conf):
 ```
 <Location /cgi-bin>
  SetHandler fcgid-script
@@ -37,7 +37,7 @@ AddHandler fcgid-script fcg fcgi fpl cgi
 ScriptAlias /boinc_cgi /home/boinc/projects/cgi-bin
 ```
  So make the Location line: <Location /boinc_cgi>
- * restart Apache.
+* restart Apache.
 
 # Upgrade your hardware
 Use a host with good CPU capacity (dual Xeon or Opteron), at least 2 GB of RAM, and at least 40 GB of free disk space. Do whatever you can to make it highly reliable (UPS power supply, RAID disk configuration, hot-swappable spares, temperature-controlled machine room, etc.). For a high-traffic project, use a machine with 8 GB of RAM or more, and 64-bit processors.
@@ -57,17 +57,17 @@ If you need more server capacity, you can move some of the server [daemons](Proj
 
 When you move daemons and tasks to other hosts, those hosts must satisfy the following rules:
 
- * The [project admin account](ServerIntro#permissions) must exist on all hosts, and a user must be able to use 'ssh' to run commands on any other host without typing a password.
- * The hosts must share a common network file system, and path to the project directory relative to the project admin's home directory (typically `~/projects/PROJECT_NAME`) must be the same on all hosts.
- * One host is designated as the project's **main host** in config.xml. **The 'start', 'stop', and 'status' scripts should normally be run on the main host** (if you run them on a different host X, they'll affect only daemons and tasks on host X).
- * The project admin account on all hosts must be able to access the project's MySQL database. (Exception: data servers and file upload handlers don't need DB access).
+* The [project admin account](ServerIntro#permissions) must exist on all hosts, and a user must be able to use 'ssh' to run commands on any other host without typing a password.
+* The hosts must share a common network file system, and path to the project directory relative to the project admin's home directory (typically `~/projects/PROJECT_NAME`) must be the same on all hosts.
+* One host is designated as the project's **main host** in config.xml. **The 'start', 'stop', and 'status' scripts should normally be run on the main host** (if you run them on a different host X, they'll affect only daemons and tasks on host X).
+* The project admin account on all hosts must be able to access the project's MySQL database. (Exception: data servers and file upload handlers don't need DB access).
 
 Host locations are specified as follows:
- * Scheduling servers are listed in the project's [master page](ServerComponents#ThemasterURL).
- * The hosts on which tasks and daemons are run are specified in the [config.xml](ProjectConfigFile) file.
- * Data servers are listed in [template files](WorkGeneration).
- * File upload handlers are listed in [result template files](WorkGeneration).
- * Your web server runs on the host to which your project URL is mapped.
+* Scheduling servers are listed in the project's [master page](ServerComponents#ThemasterURL).
+* The hosts on which tasks and daemons are run are specified in the [config.xml](ProjectConfigFile) file.
+* Data servers are listed in [template files](WorkGeneration).
+* File upload handlers are listed in [result template files](WorkGeneration).
+* Your web server runs on the host to which your project URL is mapped.
 
 
 # Parallelize schedulers and daemons

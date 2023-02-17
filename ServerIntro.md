@@ -3,21 +3,21 @@ You can set up a BOINC server in a commercial cloud, such as [Amazon](CloudServe
 
 If you choose to use your own hardware, there are several software options:
 
- * Use [a set of Docker containers](https://github.com/marius311/boinc-server-docker) developed by Marius Millea.
+* Use [a set of Docker containers](https://github.com/marius311/boinc-server-docker) developed by Marius Millea.
 
- * Debian and Ubuntu offer a "boinc-server-maker" package to create BOINC projects more easily on local or remote machines. This ongoing effort is described [here](http://wiki.debian.org/BOINC/ServerGuide).
+* Debian and Ubuntu offer a "boinc-server-maker" package to create BOINC projects more easily on local or remote machines. This ongoing effort is described [here](http://wiki.debian.org/BOINC/ServerGuide).
 
- * Build BOINC from source on your own system. You can use any Unix system as a BOINC server; we recommend using a recent Linux release. Disable SELinux. General instructions are given below, followed by a [cookbook for setting up a BOINC server on a Debian system](ServerIntro#cookbook-for-debian).
+* Build BOINC from source on your own system. You can use any Unix system as a BOINC server; we recommend using a recent Linux release. Disable SELinux. General instructions are given below, followed by a [cookbook for setting up a BOINC server on a Debian system](ServerIntro#CookbookforDebian).
 
 # Hardware
 For experimentation and debugging, you can use almost any computer as a BOINC server. Before deploying a project more widely, make sure that your server has adequate performance, availability, and security. Some factors:
 
- * Your server must have a static IP address.
- * Your Internet connection should have adequate performance and reliability.
- * Your server should have 64-bit processors, at least 8 GB of RAM, and at least 40 GB of free disk space.
- * Do whatever you can to make it highly reliable (UPS power supply, RAID disk configuration, hot-swappable spares, temperature-controlled machine room, etc.).
- * Put it behind a firewall; allow access via port 80 (HTTP) and optionally 443 (HTTPS).
- * Make it secure; turn off any unneeded network services, especially those that use plaintext passwords (like FTP or Telnet).
+* Your server must have a static IP address.
+* Your Internet connection should have adequate performance and reliability.
+* Your server should have 64-bit processors, at least 8 GB of RAM, and at least 40 GB of free disk space.
+* Do whatever you can to make it highly reliable (UPS power supply, RAID disk configuration, hot-swappable spares, temperature-controlled machine room, etc.).
+* Put it behind a firewall; allow access via port 80 (HTTP) and optionally 443 (HTTPS).
+* Make it secure; turn off any unneeded network services, especially those that use plaintext passwords (like FTP or Telnet).
 
 Info on increasing capacity and reliability is [here](MultiHost).
 
@@ -25,9 +25,9 @@ Info on increasing capacity and reliability is [here](MultiHost).
 # Groups and permissions
 BOINC server programs run as two different users:
 
- * The scheduler, file upload handler, and web software run under the web server account (on Fedora this is user '`apache`'; on Debian it's '`www-data`').
+* The scheduler, file upload handler, and web software run under the web server account (on Fedora this is user '`apache`'; on Debian it's '`www-data`').
 
- * Other programs run under a normal user account, called the "project owner".
+* Other programs run under a normal user account, called the "project owner".
 
 The project owner may be your existing account, or you can create a new account for this purpose with **useradd**. In the following we'll assume that the project owner is **boincadm**, with primary group **boincadm**.
 
@@ -78,9 +78,9 @@ You may also need to change the ownership of these directories and all their sub
 When serving your project files from Apache, note that all directories up to and including the `html` directory must have execute permissions. For example, if you use `make_project` to create the project template in your home directory, your home directory must have 711 permissions as opposed to the default of 700. If this is not corrected, you will receive a **403 Forbidden** error when attempted to browse to your project page. See [more information on dealing with Apache permissions problems](http://httpd.apache.org/docs/1.3/misc/FAQ.html#forbidden).
 
 # Installing BOINC software
- * Download and install the needed [software prerequisites](SoftwarePrereqsUnix).
- * [Download](SourceCodeGit) the BOINC software.
- * [Configure and build](BuildSystem) the BOINC software.
+* Download and install the needed [software prerequisites](SoftwarePrereqsUnix).
+* [Download](SourceCodeGit) the BOINC software.
+* [Configure and build](BuildSystem) the BOINC software.
 
 # Make Project
 After installation the BOINC software, you should run the [make_project](MakeProject) script to create the project.
@@ -104,15 +104,15 @@ This gives boincadm access to all MySQL databases on the host; if you use MySQL 
 
 Other notes:
 
- * Set boincadm's `PATH` environment variable to include MySQL programs (typically `/usr/local/mysql` and `/usr/local/mysql/bin`).
- * You'll want to back up your database periodically. Generally this requires stopping the project, making a copy or snapshot, and restarting. An example is [here](https://boinc.berkeley.edu/mysql_backup.txt).
- * BOINC gets MySQL compiler and linker flags from a program called `mysql_config` which comes with your MySQL distribution. This sometimes references libraries that are not part of your base system installation, such as `-lnsl` or `-lnss_files`. You may need to install additional packages (often you can use something called 'mysql-dev' or 'mysql-devel') or fiddle with Makefiles.
- * MySQL can be the bottleneck in a BOINC server. To optimize its performance, read about [configuring MySQL for BOINC](MysqlConfig).
- * [Notes on running MySQL on a cluster](https://boinc.berkeley.edu/mysql_cluster.txt).
+* Set boincadm's `PATH` environment variable to include MySQL programs (typically `/usr/local/mysql` and `/usr/local/mysql/bin`).
+* You'll want to back up your database periodically. Generally this requires stopping the project, making a copy or snapshot, and restarting. An example is [here](https://boinc.berkeley.edu/mysql_backup.txt).
+* BOINC gets MySQL compiler and linker flags from a program called `mysql_config` which comes with your MySQL distribution. This sometimes references libraries that are not part of your base system installation, such as `-lnsl` or `-lnss_files`. You may need to install additional packages (often you can use something called 'mysql-dev' or 'mysql-devel') or fiddle with Makefiles.
+* MySQL can be the bottleneck in a BOINC server. To optimize its performance, read about [configuring MySQL for BOINC](MysqlConfig).
+* [Notes on running MySQL on a cluster](https://boinc.berkeley.edu/mysql_cluster.txt).
 
 # MySQLclient notes
- * Configure mysql with the `--enable-thread-safe-client` switch.
- * Set your `LD_LIBRARY_PATH` to refer to the correct library.
+* Configure mysql with the `--enable-thread-safe-client` switch.
+* Set your `LD_LIBRARY_PATH` to refer to the correct library.
 
 # Apache notes
 In `httpd.conf` or `apache2.conf` on Ubuntu, set the default MIME type as follows (otherwise you'll get file upload signature verification errors):
@@ -158,8 +158,8 @@ configure --with-jpeg-dir --with-png-dir --with-mysqli --with-curl --with-gd --w
 # PHPMailer
 By default, BOINC uses PHP's `mail` function to send email to participants. This uses sendmail. If this doesn't work, you can use [PHPMailer](https://github.com/PHPMailer/PHPMailer), is a very flexible mail-sending mechanism, instead. To do this:
 
- * Download PHPMailer and put it under PROJECT/html/inc/PHPMailer (i.e. the files src/PHPMailer.php and src/SMTP.php should be in that directory).
- * Edit your html/project/project.inc to add a function like
+* Download PHPMailer and put it under PROJECT/html/inc/PHPMailer (i.e. the files src/PHPMailer.php and src/SMTP.php should be in that directory).
+* Edit your html/project/project.inc to add a function like
 ```
 function make_php_mailer() {
     $mail = new PHPMailer();
@@ -221,7 +221,7 @@ git
 vim
 ```
 packages needed for BOINC server:
- * Installed via apt
+* Installed via apt
 ```
 libapache2-mod-php
 default-mysql-server
@@ -239,7 +239,7 @@ libssl-dev
 libcurl4-openssl-dev
 ```
 
- * Installed via pip
+* Installed via pip
 ```
 mysqlclient
 ```
