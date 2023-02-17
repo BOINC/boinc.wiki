@@ -1,3 +1,5 @@
+# Grid computing with BOINC
+
 # Grid versus volunteer computing
 **Grid computing** is a form of distributed computing in which an organization (business, university, etc.)
 uses its existing computers (desktop and/or cluster nodes) to handle its own long-running computational tasks.

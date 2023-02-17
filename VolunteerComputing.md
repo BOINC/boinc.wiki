@@ -1,3 +1,5 @@
+# Volunteer computing
+
 # What is volunteer computing?
 **Volunteer computing** is an arrangement in which people (**volunteers**) provide computing resources to **projects**,
 which use the resources to do distributed computing and/or storage.

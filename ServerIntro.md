@@ -1,3 +1,4 @@
+# Setting up a BOINC server
 You can set up a BOINC server in a commercial cloud, such as [Amazon](CloudServer) or Google. The hardware and most of the software issues are taken care of for you. You'll have to pay, but it may be cheaper than using your own hardware.
 
 If you choose to use your own hardware, there are several software options:
@@ -6,7 +7,7 @@ If you choose to use your own hardware, there are several software options:
 
  * Debian and Ubuntu offer a "boinc-server-maker" package to create BOINC projects more easily on local or remote machines. This ongoing effort is described [here](http://wiki.debian.org/BOINC/ServerGuide).
 
- * Build BOINC from source on your own system. You can use any Unix system as a BOINC server; we recommend using a recent Linux release. Disable SELinux. General instructions are given below, followed by a [cookbook for setting up a BOINC server on a Debian system](ServerIntro#CookbookforDebian).
+ * Build BOINC from source on your own system. You can use any Unix system as a BOINC server; we recommend using a recent Linux release. Disable SELinux. General instructions are given below, followed by a [cookbook for setting up a BOINC server on a Debian system](ServerIntro#cookbook-for-debian).
 
 # Hardware
 For experimentation and debugging, you can use almost any computer as a BOINC server. Before deploying a project more widely, make sure that your server has adequate performance, availability, and security. Some factors:
@@ -72,7 +73,7 @@ chmod 02770 html/languages
 chmod 02770 html/languages/compiled
 chmod 02770 html/user_profile
 ```
-You may also need to change the ownership of these directories and all their subdirectories to `boincadm/boinc`. If you're running several projects on the same server and want to isolate them from each other, you can create a different user and group for each project, and add `apache` or `www-data` to all of the groups.
+You may also need to change the ownership of these directories and all their subdirectories to `boincadm/boinc`. If you're running several projects on the same server and want to isolate them from each other, you can create a different user and group for each project, and add `apache` or `www-data` to all of the groups.
 
 When serving your project files from Apache, note that all directories up to and including the `html` directory must have execute permissions. For example, if you use `make_project` to create the project template in your home directory, your home directory must have 711 permissions as opposed to the default of 700. If this is not corrected, you will receive a **403 Forbidden** error when attempted to browse to your project page. See [more information on dealing with Apache permissions problems](http://httpd.apache.org/docs/1.3/misc/FAQ.html#forbidden).
 
@@ -189,7 +190,7 @@ The link /usr/bin/gcc that points to the currently used compiler could be missin
 $ ln -s /usr/bin/gcc-4.11 /usr/bin/gcc
 $ ln -s /usr/bin/g++-4.11 /usr/bin/g++
 ```
-At newer linux distributions you can’t login as user root. Instead there is a user notroot with whom you can login, but you won’t have root privileges. If an application or script needs root privileges, you are forced to enter the password you entered during the installation. In the console window you can get root privileges with the su (Debian) or sudo (Ubuntu, Fedora) command also. Note the single quotes around the command when using su -c !
+At newer linux distributions you can't login as user root. Instead there is a user notroot with whom you can login, but you won't have root privileges. If an application or script needs root privileges, you are forced to enter the password you entered during the installation. In the console window you can get root privileges with the su (Debian) or sudo (Ubuntu, Fedora) command also. Note the single quotes around the command when using su -c !
 
 ```
 $ su -c {'command'}
@@ -290,7 +291,7 @@ Create a new MySQL database user account.
 ```
 $ mysql -h localhost -u root -p
 > GRANT ALL ON *.* TO 'boincadm'@'localhost';
-> SET PASSWORD FOR 'boincadm'@'localhost'=''; 
+> SET PASSWORD FOR 'boincadm'@'localhost'='';
 ```
 The permissions can be limited to project database only, later; Defining an empty password simplifies the installation, can be changed later.
 
