@@ -1,3 +1,5 @@
+# What is a project?
+
 A BOINC project consists of the following components:
 
 * A [MySQL database](DataBase)
