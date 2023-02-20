@@ -134,24 +134,24 @@ This uses a separate config file, **config_aux.xml**. The syntax is:
 <?xml version="1.0" ?>
 <config>
 <max_jobs_in_progress>
-<project>
-<total_limit>
-<jobs>N</jobs>
-</total_limit>
-[ <gpu_limit> ]
-<jobs>N</jobs>
-[ <per_proc/> ]
-if set, limit is per processor
-[ <cpu_limit> ]
-...
-</project>
-<app>
-<app_name>name</app_name>
-[ <total_limit> ... ]
-[ <cpu_limit> ... ]
-[ <gpu_limit> ... ]
-</app>
-...
+	<project>
+		<total_limit>
+			<jobs>N</jobs>
+		</total_limit>
+		[ <gpu_limit> ]
+			<jobs>N</jobs>
+			[ <per_proc/> ]
+				if set, limit is per processor
+		[ <cpu_limit> ]
+		...
+	</project>
+	<app>
+		<app_name>name</app_name>
+		[ <total_limit> ... ]
+		[ <cpu_limit> ... ]
+		[ <gpu_limit> ... ]
+	</app>
+	...
 </max_jobs_in_progress>
 </config>
 ```

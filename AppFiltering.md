@@ -31,10 +31,10 @@ For new users you can do this by adding some lines to your
 **html/project/project_specific_prefs.inc**:
 ```
 function project_specific_prefs_default() {
-... existing code
-$x .= "<app_id>ID1</app_id>\n";
-...
-$x .= "<app_id>IDn</app_id>\n";
+	... existing code
+	$x .= "<app_id>ID1</app_id>\n";
+	...
+	$x .= "<app_id>IDn</app_id>\n";
 ```
 where ID1 ... IDn are the database IDs of the apps to enable by default.
 
