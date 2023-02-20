@@ -6,13 +6,13 @@ The format of config.xml file is:
 ```
 <boinc>
   <config>
-    [configuration options ]()
+    [ configuration options ]
   </config>
   <daemons>
-    [list of daemons ]()
+    [ list of daemons ]
   </daemons>
   <tasks>
-    [list of periodic tasks ]()
+    [ list of periodic tasks ]
   </tasks>
 
 </boinc>

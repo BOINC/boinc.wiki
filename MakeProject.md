@@ -50,7 +50,7 @@ The script prints instructions for these steps.
 
 The command-line syntax is as follows:
 ```
-make_project [options] project_name ['Project Long Name ' ]()
+make_project [options] project_name [ 'Project Long Name ' ]
 ```
 Options are as follows (normally you don't need to include any of them):
 
