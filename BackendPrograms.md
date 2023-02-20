@@ -20,7 +20,7 @@ Handle only workunits for which mod(id, n) = i. This lets you run the feeder on 
 ### --random_order
 Enumerate work items in order of increasing result.random
 ### --random_order_db
-Use ''rand(sysdate())'' to order work items from the DB (only available in MySQL 5+)
+Use *rand(sysdate())* to order work items from the DB (only available in MySQL 5+)
 ### --priority_order
 Enumerate work items in order of decreasing priority.
 ### --priority_order_create_time
@@ -55,10 +55,14 @@ It generates initial results for workunits,
 and generates more results when timeouts or errors occur.
 Options:
 
- --sleep_interval N:: sleep N seconds if nothing to do (default 5)
- --one_pass:: do one pass, then exit
- -d N:: debug level N (1 .. 4 = most verbose)
- --mod n i:: process only workunits with (id mod n) == i
+### --sleep_interval N
+sleep N seconds if nothing to do (default 5)
+### --one_pass
+do one pass, then exit
+### -d N
+debug level N (1 .. 4 = most verbose)
+### --mod n i
+process only workunits with (id mod n) == i
 
 The transitioner works asynchronously from work generators and schedulers,
 and in high-load situations it can fall behind

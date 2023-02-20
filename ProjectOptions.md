@@ -518,7 +518,7 @@ If set, banishments require a majority vote among moderators.
 
 # Miscellaneous
 ### <project_user_name> X </project_user_name>
-Only this user is allowed to execute the start script. Use this to prevent ''root'' to start a project which will lead to bad file permissions.
+Only this user is allowed to execute the start script. Use this to prevent *root* to start a project which will lead to bad file permissions.
 
 ### <min_core_client_version> N </min_core_client_version>
 If the scheduler gets a request from a client with a version number less than this,
@@ -573,7 +573,8 @@ access to the replica increases the apparent consistency between main and replic
 ### [ <replica_db_user>database_user_name</replica_db_user> ]
 ### [ <replica_db_host>hostname</replica_db_host> ]
 ### [ <replica_db_passwd>database_password</replica_db_passwd> ]
-[ <replica_fallback_mode>N</replica_fallback_mode> ]:: N=
+### [ <replica_fallback_mode>N</replica_fallback_mode> ]
+N=
 * 0 = default, use db_user if no replica_db_user is specified, first try replica_db_host (if specified) then db_host
 * 1=only use replica_db_user, first try replica_db_host then db_host
 * 2=only use replica_db_user, only try replica_db_host
