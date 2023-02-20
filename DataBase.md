@@ -2,7 +2,7 @@
 
 BOINC stores information in a MySQL database. The main tables are:
 
-### platform 
+### platform
 Compilation targets of the core client and/or applications.
 ### app
 Applications. The core client is treated as an application; its name is 'core_client'.

@@ -14,35 +14,35 @@ This is also affected by the parameters you pass to the [feeder](BackendPrograms
 
 # General
 
-### <ban_cpu>regexp</ban_cpu> 
-  Any host for which p_vendor<tab>p_model matches the given regular expression will not be sent jobs.
-  This is a POSIX extended regular expression.
-  For example, to exclude clients with AMD K6 processors, use
+### <ban_cpu>regexp</ban_cpu>
+Any host for which p_vendor<tab>p_model matches the given regular expression will not be sent jobs.
+This is a POSIX extended regular expression.
+For example, to exclude clients with AMD K6 processors, use
 
 ```
 <ban_cpu>.*AMD.*\t.*Family 5 Model 8 Stepping 0.*</ban_cpu>
 ```
 
-### <ban_os>regexp</ban_os> 
+### <ban_os>regexp</ban_os>
 Any host for which os_name<tab>os_version matches the given regular expression will not be sent jobs.
 This is a POSIX extended regular expression.
 
-### <distinct_beta_apps>0|1</distinct_beta_apps> 
-   If set, [user application selection](AppFiltering) applies to [BetaTest beta test applications] as well as others.
+### <distinct_beta_apps>0|1</distinct_beta_apps>
+If set, [user application selection](AppFiltering) applies to [BetaTest beta test applications] as well as others.
 
-### <ignore_delay_bound/> 
+### <ignore_delay_bound/>
 By default, results are not sent to hosts too slow to complete them within delay bound.
 If this flag is set, this rule is not enforced.
 
 ### <maintenance_delay>nseconds</maintenance_delay>
-        If the project is down, tell clients to delay their next request
-        for at least the given number of seconds.
+If the project is down, tell clients to delay their next request
+for at least the given number of seconds.
 
 ### <max_results_accepted>N</max_results_accepted>
-        Ignore reported results beyond the first N.
-        This limits the scheduler's memory usage, which can prevent crashes.
-        Note: this doesn't cause results to get lost;
-        the client will report the rest of the results in the next RPC.
+Ignore reported results beyond the first N.
+This limits the scheduler's memory usage, which can prevent crashes.
+Note: this doesn't cause results to get lost;
+the client will report the rest of the results in the next RPC.
 
 ### <multiple_clients_per_host>0|1</multiple_clients_per_host>
 Set this if some of your hosts run multiple BOINC clients simultaneously
@@ -54,8 +54,8 @@ If the scheduler has no work, it replies to RPCs without doing any database acce
 This reduces DB load, but it fails to update preferences when users click on Update. Use it if your server DB is overloaded.
 
 ### <project_id>x</project_id>
-        This is used to assign the project id for the auto-attach mechanism.  Project ids are found on here: https://boinc.berkeley.edu/project_list.php.
-        In order to enable the auto-attach mechanism, the ops script get_versions.php needs to be run as well.
+This is used to assign the project id for the auto-attach mechanism.  Project ids are found on here: https://boinc.berkeley.edu/project_list.php.
+In order to enable the auto-attach mechanism, the ops script get_versions.php needs to be run as well.
 
 ### <report_grace_period>x</report_grace_period>
 ### <grace_period_hours>x</grace_period_hours>
@@ -170,9 +170,9 @@ The size of the job cache.  Default is 100 jobs.
 The size of the feeder's enumeration query.  Default is 200.
 
 ### <sched_old>0|1</sched_old>
-    Use an old mechanism in which the scheduler scans the cache multiple times,
-    looking for jobs according to different criteria.
-    The current mechanism makes a single pass through the cache.
+Use an old mechanism in which the scheduler scans the cache multiple times,
+looking for jobs according to different criteria.
+The current mechanism makes a single pass through the cache.
 
 ### <job_size_matching>0|1</job_size_matching>
 If set, enabled [multi-size applications](MultiSize); favor sending large jobs to fast hosts.
@@ -195,9 +195,9 @@ Use this if your job cache
 [is getting clogged with jobs committed to a particular HR class](HomogeneousRedundancy#Schedulingconsiderations).
 
 ### <hr_class_static>0|1</hr_class_static>
-   Suppress a mechanism that clears the HR class of jobs that have
-   error instances and no in-progress or completed instances.
-   Use this if you assign HR classes to jobs.
+Suppress a mechanism that clears the HR class of jobs that have
+error instances and no in-progress or completed instances.
+Use this if you assign HR classes to jobs.
 
 # Accelerating retries
 The goal of this mechanism
@@ -218,8 +218,8 @@ Results with priority at least **reliable_on_priority** are treated as "need-rel
 They'll be sent preferentially to reliable hosts.
 
 ### <reliable_max_avg_turnaround>secs</reliable_max_avg_turnaround>
-        Hosts whose average turnaround is at most reliable_max_avg_turnaround
-        and that have at least 10 consecutive valid results e are considered 'reliable'.
+Hosts whose average turnaround is at most reliable_max_avg_turnaround
+and that have at least 10 consecutive valid results e are considered 'reliable'.
 Make sure you set this low enough that a significant fraction (e.g. 25%) of your hosts qualify.
 
 ### <reliable_reduced_delay_bound>X</reliable_reduced_delay_bound>
@@ -295,7 +295,7 @@ The contents of the log files is controlled by the following:
 Explain the sending of [assigned work](AssignedWork).
 
 ### <debug_credit/>
-        Show credit details in validator logs.
+Show credit details in validator logs.
 
 ### <debug_edf_sim_detail/>
 Show the details of EDF simulation
@@ -322,22 +322,22 @@ Show details of request message.
 Show HTTP request headers.
 
 ### <debug_resend/>
-        Show resending of lost jobs.
+Show resending of lost jobs.
 
 ### <debug_send/>
 High-level job dispatch info, e.g. work request parameters and jobs actually sent.
 
 ### <debug_send_scan/>
-        Job dispatch: info about scans through the shared-memory job cache.
+Job dispatch: info about scans through the shared-memory job cache.
 
 ### <debug_send_job/>
-        Job dispatch: info at the level of individual jobs (e.g. why they weren't sent).
+Job dispatch: info at the level of individual jobs (e.g. why they weren't sent).
 
 ### <debug_user_messages/>
 Show messages we're sending to the user.
 
 ### <debug_vda/>
-        Show details for volunteer data archival.
+Show details for volunteer data archival.
 
 ### <debug_version_select/>
 Explain app version selection.
@@ -351,21 +351,21 @@ If you set this option to N, only messages of level N or less will be written.
 
 # Scheduler debugging
 ### <scheduler_log_buffer>N</scheduler_log_buffer>
-    Set the output buffer of the scheduler log to N bytes.
-    Set it to zero to see all msgs before a crash.
+Set the output buffer of the scheduler log to N bytes.
+Set it to zero to see all msgs before a crash.
 
 ### <debug_req_reply_dir>path</debug_req_reply_dir>
-   If specified, each scheduler instance will write three
-        files in there: PID_C_sched.log, PID_C_sched_request.xml and (if all
-        goes well) PID_C_sched_reply.xml. PID is the process id of this
-        scheduler instance, C is an internal counter within the process if
-        FCGI is used. The sched.log will contain nothing else than the
-        pid and the IP address of the client. This should allow for
-        identifying the scheduler instance responsible for a given
-        apache error log message ("premature end of script headers") when
-        a scheduler crashed. sched_request.xml (obviously) is the scheduler
-        request, and if the scheduler doesn't crash in between, there will
-        also be the reply to the client kept in sched_reply.xml
+If specified, each scheduler instance will write three
+files in there: PID_C_sched.log, PID_C_sched_request.xml and (if all
+goes well) PID_C_sched_reply.xml. PID is the process id of this
+scheduler instance, C is an internal counter within the process if
+FCGI is used. The sched.log will contain nothing else than the
+pid and the IP address of the client. This should allow for
+identifying the scheduler instance responsible for a given
+apache error log message ("premature end of script headers") when
+a scheduler crashed. sched_request.xml (obviously) is the scheduler
+request, and if the scheduler doesn't crash in between, there will
+also be the reply to the client kept in sched_reply.xml
 
 # Client control
 ### <next_rpc_delay>x</next_rpc_delay>
@@ -473,7 +473,7 @@ Enable web site features that show results (per user, host, etc.).
 Do not hide incomplete results when using adaptive replication.
 
 ### <enable_delete_account>x</enable_delete_account>
-        Controls enabling/disabling the ability for users to delete their account feature. The default is false (0), which disables this feature.  The value of this field will determine how a user is deleted. See the `inc/delete_account.inc` for all on what is deleted.
+Controls enabling/disabling the ability for users to delete their account feature. The default is false (0), which disables this feature.  The value of this field will determine how a user is deleted. See the `inc/delete_account.inc` for all on what is deleted.
 
 # option =|=  description
 
@@ -484,7 +484,7 @@ Do not hide incomplete results when using adaptive replication.
         | 3 | DELETE_ACCOUNT_METHOD_PROJECT_DEFINED |
 
 ### <enable_privacy_by_default/>
-        If enabled, set "Show Hosts" field to false when new user accounts are created.  In the future other privacy settings will be based on this value as well.
+If enabled, set "Show Hosts" field to false when new user accounts are created.  In the future other privacy settings will be based on this value as well.
 
 ### <no_forum_rating/>
 Disable forum post rating.
@@ -517,8 +517,8 @@ If set, team message boards are visible only to team members.
 If set, banishments require a majority vote among moderators.
 
 # Miscellaneous
-### <project_user_name> X </project_user_name> 
-        Only this user is allowed to execute the start script. Use this to prevent ''root'' to start a project which will lead to bad file permissions.
+### <project_user_name> X </project_user_name>
+Only this user is allowed to execute the start script. Use this to prevent ''root'' to start a project which will lead to bad file permissions.
 
 ### <min_core_client_version> N </min_core_client_version>
 If the scheduler gets a request from a client with a version number less than this,
@@ -540,7 +540,7 @@ If present, disallow account creation via Web RPCs.
 If present, requires account creation via Web RPCs to use the new API (explicit consent to terms of use).
 
 ### <disable_team_creation/>
-    If present, disallow team creation via Web and RPC.
+If present, disallow team creation via Web and RPC.
 
 ### <min_passwd_length> N </min_passwd_length>
 Minimum length of user passwords. Default is 6.
@@ -573,7 +573,7 @@ access to the replica increases the apparent consistency between main and replic
 ### [ <replica_db_user>database_user_name</replica_db_user> ]
 ### [ <replica_db_host>hostname</replica_db_host> ]
 ### [ <replica_db_passwd>database_password</replica_db_passwd> ]
- [ <replica_fallback_mode>N</replica_fallback_mode> ]:: N=
+[ <replica_fallback_mode>N</replica_fallback_mode> ]:: N=
 * 0 = default, use db_user if no replica_db_user is specified, first try replica_db_host (if specified) then db_host
 * 1=only use replica_db_user, first try replica_db_host then db_host
 * 2=only use replica_db_user, only try replica_db_host
