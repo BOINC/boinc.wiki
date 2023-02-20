@@ -1,4 +1,5 @@
-[[PageOutline]]
+# Using volunteers to test applications
+
 Testing new apps and app versions has two phases
 
 * making sure they doesn't crash;
@@ -24,9 +25,9 @@ warning them in advance that these versions are more likely to crash.
 These "beta-test users" will get a mixture of regular and test results, and they'll get credit for both.
 
 To use these mechanisms, include the line
-	
-	$project_has_beta = true;
-	
+```
+$project_has_beta = true;
+```
 in your html/project/project_specific_prefs.inc file.
 This will add a 'Run test applications?' option to the project-specific preferences page.
 
