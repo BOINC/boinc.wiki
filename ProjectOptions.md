@@ -15,7 +15,7 @@ This is also affected by the parameters you pass to the [feeder](BackendPrograms
 # General
 
 ### <ban_cpu>regexp</ban_cpu>
-Any host for which p_vendor<tab>p_model matches the given regular expression will not be sent jobs.
+Any host for which p_vendor\<tab>p_model matches the given regular expression will not be sent jobs.
 This is a POSIX extended regular expression.
 For example, to exclude clients with AMD K6 processors, use
 
@@ -24,7 +24,7 @@ For example, to exclude clients with AMD K6 processors, use
 ```
 
 ### <ban_os>regexp</ban_os>
-Any host for which os_name<tab>os_version matches the given regular expression will not be sent jobs.
+Any host for which os_name\<tab>os_version matches the given regular expression will not be sent jobs.
 This is a POSIX extended regular expression.
 
 ### <distinct_beta_apps>0|1</distinct_beta_apps>
@@ -117,7 +117,7 @@ You can use this to limit the impact of faulty hosts. Default is 10.
 An upper bound on NCPUS (default: 64)
 
 ### <daily_result_quota> N </daily_result_quota>
-Each host has a field MRD in the interval [.. daily_result_quota](1);
+Each host has a field MRD in the interval [1 .. daily_result_quota];
 it's initially daily_result_quota, and is adjusted as the host sends good or bad results.
 The maximum number of jobs sent to a given host in a 24-hour period is **MRD*(NCPUS + GM*NGPUS)**.
 You can use this to limit the impact of faulty hosts.
@@ -475,13 +475,13 @@ Do not hide incomplete results when using adaptive replication.
 ### <enable_delete_account>x</enable_delete_account>
 Controls enabling/disabling the ability for users to delete their account feature. The default is false (0), which disables this feature.  The value of this field will determine how a user is deleted. See the `inc/delete_account.inc` for all on what is deleted.
 
-# option =|=  description
 
-| <!-- --> | <!-- --> |
+|  option  |   description  |
 | --- | --- |
-        | 1 | DELETE_ACCOUNT_METHOD_OBFUSCATE |
-        | 2 | DELETE_ACCOUNT_METHOD_WIPE |
-        | 3 | DELETE_ACCOUNT_METHOD_PROJECT_DEFINED |
+| 0 | disabled |
+| 1 | DELETE_ACCOUNT_METHOD_OBFUSCATE |
+| 2 | DELETE_ACCOUNT_METHOD_WIPE |
+| 3 | DELETE_ACCOUNT_METHOD_PROJECT_DEFINED |
 
 ### <enable_privacy_by_default/>
 If enabled, set "Show Hosts" field to false when new user accounts are created.  In the future other privacy settings will be based on this value as well.
@@ -526,7 +526,7 @@ it returns an error message and doesn't do any other processing.
 The version number is expressed as an integer with the encoding 10000*major + 100*minor + release.
 You can also specify this separately for each [application](AppVersion).
 
-### <ended>0|1</ended>
+### \<ended>0|1\</ended>
 Project has permanently ended.  Tell clients so user can be notified.
 
 ### <disable_account_creation/>
