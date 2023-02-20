@@ -1,7 +1,9 @@
-In BOINC terminology, an *application* is not a single program;
+# Applications and app versions
+
+In BOINC terminology, an **application** is not a single program;
 it's a set of programs (for different platforms and processor types)
 that compute the same thing.
-These individual programs are called *app versions*.
+These individual programs are called **app versions**.
 
 Jobs are submitted to applications, not app versions.
 BOINC decides what app version to use when sending a job to a host.
@@ -17,13 +19,13 @@ Optional properties:
 * Homogeneous redundancy: this application uses [homogeneous redundancy](HomogeneousRedundancy).
 * Weight: the proportion of workunits of this application to be sent when the [feeder is run with the --allapps option](BackendPrograms#Feeder).
 * Beta: whether jobs should be sent only to [beta-test](BetaTest) users.
-* Minimum version: issue work to clients using the [platform mechanism](anonymous)(http://boinc.berkeley.edu/wiki/Anonymous_platform)
+* Minimum version: issue work to clients using the [anonymous platform mechanism](http://boinc.berkeley.edu/wiki/Anonymous_platform)
   only if their reported application version number is this or greater.
 * Whether the application is [non-CPU-intensive](NonCpuIntensive).
 
 A project can have many applications.
 Applications can be created using the [xadd](XaddTool) utility,
-based on a description in the *project.xml* file.
+based on a description in the **project.xml** file.
 Applications can be created or edited using the Manage Applications page of the
 [administrative web interface](HtmlOps).
 
@@ -46,6 +48,6 @@ and the following optional properties:
   Specified as an integer, encoded as 10000*major + 100*minor + release.
 
 Application versions are created using [update_versions](AppVersionNew).
-Descriptions of application versions are stored in the *app_version* table in the [BOINC DB](DataBase).
+Descriptions of application versions are stored in the **app_version** table in the [BOINC DB](DataBase).
 Application versions can be edited using the Manage Application Versions page of the
 [administrative web interface](HtmlOps).
