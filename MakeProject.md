@@ -58,6 +58,7 @@ Options are as follows (normally you don't need to include any of them):
 
 | <!-- --> | <!-- --> |
 | --- | --- |
+| --srcdir           | The BOINC source directory. Default: . or .. |
 | --project_root     | Project root directory path. Default: `$HOME/projects/PROJECT_NAME` |
 | --key_dir          | Where keys are stored. Default: `PROJECT_ROOT/keys` |
 | --no_query         | Accept all directories without yes/no query |
@@ -66,6 +67,7 @@ Options are as follows (normally you don't need to include any of them):
 
 | <!-- --> | <!-- --> |
 | --- | --- |
+| --url_base      | Used to build the URL defaults, see below. Default: `http://HOSTNAME/` |
 | --html_user_url | Master URL (where clients attach, and the main website is). Default: `URL_BASE/PROJECT_NAME/` |
 | --html_ops_url  | Admin URL. Default: `URL_BASE/PROJECT_NAME_ops/` |
 | --cgi_url 	   | CGI URL. Default: `URL_BASE/PROJECT_cgi/` |
@@ -73,6 +75,7 @@ Options are as follows (normally you don't need to include any of them):
 
 | <!-- --> | <!-- --> |
 | --- | --- |
+| --db_host       | Database host. Default: localhost |
 | --db_name       | Database name. Default: `PROJECT_NAME` |
 | --db_user       | Database user. Default: `USER_NAME` |
 | --db_passwd     | Database password. Default: None |
@@ -81,6 +84,7 @@ Options are as follows (normally you don't need to include any of them):
 
 | <!-- --> | <!-- --> |
 | --- | --- |
+| --test_app      | install test application |
 | --web_only      | Install only web features (for [Bossa](BossaIntro), [Bolt](BoltIntro)) |
 | --user_name     | Install project as this user (used as DB_USER). Default: current user |
 | -h or --help    | Show options |
@@ -99,6 +103,7 @@ Running this script after making a project may help in identifying some of the c
 
 | <!-- --> | <!-- --> |
 | --- | --- |
+| -p or --project_dir | project installation directory |
 | -a or --apache_user | (optional) the apache user name, script will attempt to auto-detect this if this option is left blank. |
 | -h or --help    | Show options |
 

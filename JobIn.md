@@ -112,6 +112,7 @@ A result has a **server_state** whose values include:
 
 | <!-- --> | <!-- --> |
 | --- | --- |
+| |Inactive (not ready to dispatch)|
 | |Unsent (ready to send to a client, but not sent)|
 | |In progress (sent, not done)|
 | |Done successfully|
@@ -124,6 +125,7 @@ Additional attributes are defined after the result is completed:
 
 | <!-- --> | <!-- --> |
 | --- | --- |
+|**host** |The host that executed the computation.|
 |**exit status**|The exit status (0 if success).|
 |**CPU time **|The CPU time that was used.|
 |**output file info **|The sizes and checksums of its output files.|
