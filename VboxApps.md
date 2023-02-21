@@ -189,7 +189,7 @@ If present, create a directory that is shared
    Must be set if your application has input or output files.
 ### **enable_graphics_support**
 If present, creates and updates a [graphics status](BasicApi#GraphicsStatus) file.
-   This is used by [HTMLGfx](https://boinc.berkeley.edu/trac/wiki/HTMLGfx). (v26155+)
+   This is used by [HTMLGfx](HTMLGfx). (v26155+)
 ### **boot_iso**
 if both a disk and an ISO are specified to be attached to the VM, by default the VM will
    first attempt to boot from the disk. with **boot_iso** given, it will instead first boot from the ISO.
