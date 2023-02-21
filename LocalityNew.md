@@ -1,7 +1,8 @@
-[[PageOutline]]
+# Locality scheduling redesign
+
 # Assumptions
 
-* A *batch* consists of a sequence of files F1 ... Fn
+* A **batch** consists of a sequence of files F1 ... Fn
   and a set of jobs J1 ... Jm operating on these files.
 * Each job uses a contiguous set of files.
 * A given file may be used by many jobs.
@@ -25,7 +26,7 @@ This would potentially send each file only to a single host.
 However, it's impractical for various reasons:
 replication, unreliability of hosts, and unpredictability of their speed.
 
-Instead, we use a policy in which the set of hosts is divided into *teams*,
+Instead, we use a policy in which the set of hosts is divided into **teams**,
 and each team works on a different area of the job space.
 Teams should have these properties:
 
@@ -41,7 +42,7 @@ e.g. a team may be empty for a period.
 
 # Design
 
-A *cursor* consists of
+A **cursor** consists of
 * a team of hosts
 * a range of jobs
 * status information (see below)
@@ -51,41 +52,41 @@ allowing cursors to move from one job range to another,
 and allowing job ranges to be subdivided.
 I think this is needlessly complex.
 
-## Database
+# Database
 
 New tables:
 
-	
-	batch
-	    // this table already exists; we may need to add fields to it
-	
-	batch_host              // batch/host association table
-	    host_id integer
-	    batch_id integer
-	    cursor_id integer
-	
-	locality_cursor
-	    batch_id integer
-	    first_job_num integer
-	    last_job_num integer
-	        // range of jobs to be done
-	    expavg_credit double
-	        // sum of expavg_credit of hosts in the team
-	    remaining_credit double
-	        // estimated credit of unfinished jobs
-	        // zero means all jobs finished
-	    first_unfinished_job_num integer
-	        // all jobs before this have been completed
-	    first_ungenerated_job_num integer
-	        // we've generated workunit records for all jobs before this
-	
-	workunit (new fields)
-	    cursor_id integer
-	    job_num integer
-	
-	
+```
+batch
+    // this table already exists; we may need to add fields to it
 
-## Creating a batch
+batch_host              // batch/host association table
+    host_id integer
+    batch_id integer
+    cursor_id integer
+
+locality_cursor
+    batch_id integer
+    first_job_num integer
+    last_job_num integer
+        // range of jobs to be done
+    expavg_credit double
+        // sum of expavg_credit of hosts in the team
+    remaining_credit double
+        // estimated credit of unfinished jobs
+        // zero means all jobs finished
+    first_unfinished_job_num integer
+        // all jobs before this have been completed
+    first_ungenerated_job_num integer
+        // we've generated workunit records for all jobs before this
+
+workunit (new fields)
+    cursor_id integer
+    job_num integer
+
+```
+
+# Creating a batch
 
 To create a batch:
 
@@ -93,14 +94,14 @@ To create a batch:
 * based on # of hosts, # of jobs, and job density,
    create locality_cursor records
 
-## Scheduler
+# Scheduler
 
-### Assign host to cursors
+# Assign host to cursors
 
 Define
-	
-	est_time_left(cursor) = cursor.remaining_credit/cursor.expavg_credit
-	
+```
+est_time_left(cursor) = cursor.remaining_credit/cursor.expavg_credit
+```
 This is an estimate of the time needed to complete the cursor's jobs,
 given its current team.
 
@@ -118,7 +119,7 @@ If est_time_left(C) < .5*est_time_left(D),
 then move this host to D.
 (This policy may need to be refined a bit to reduce moving hosts between cursors).
 
-### Assigning jobs
+# Assigning jobs
 
 For each batch:
 
@@ -133,30 +134,30 @@ Some type of synchronization is needed; maybe
 * explicitly lock the locality_cursor record (is this possible?)
 * use a semaphore per cursor
 
-### Deleting files
+# Deleting files
 
 If the host has a sticky file that's not used by an unfinished job in its cursor,
 tell client to delete that file.
 
 Note: names of sticky files should encode the batch and file number.
 
-## Work generator
+# Work generator
 
 Loop over batches and cursors.
 Try to maintain a cushion of N unsent jobs per cursor.
 Start generating jobs at cursor.first_ungenerated_job_num.
 
-## Transitioner
+# Transitioner
 
 When a workunit is completed (successfully or not):
 
-	
-	while cursor.first_unfinished_job_num is finished
-	    cursor.first_unfinished_job_num++
-	    update cursor.remaining_credit
-	
+```
+while cursor.first_unfinished_job_num is finished
+    cursor.first_unfinished_job_num++
+    update cursor.remaining_credit
+```
 
-## locality_daemon
+# locality_daemon
 
 This runs periodically (every hour or day) and recomputes
 locality_cursor.expavg_credit.
