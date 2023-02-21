@@ -2,7 +2,7 @@
 
 # Introduction
 
-BOINC supports "VM apps" - applications that run in !VirtualBox virtual machines.
+BOINC supports "VM apps" - applications that run in VirtualBox virtual machines.
 This provides several benefits:
 * You don't need to build app versions for different platforms.
    You can develop your app in your environment of choice (say, Debian Linux),
@@ -20,13 +20,13 @@ This provides several benefits:
 VM apps have the following limitations:
 
 * Only a fraction of volunteer computers have VirtualBox installed.
-* !VirtualBox runs only on Intel-compatible processors.
+* VirtualBox runs only on Intel-compatible processors.
   If you want to support other processors (such as ARM, SPARC, etc.),
   you'll need to use non-VM app versions.
-* Currently you can't run GPU applications in !VirtualBox VMs.
+* Currently you can't run GPU applications in VirtualBox VMs.
 
 VM apps use a program called "vboxwrapper" that connects
-the BOINC client to !VirtualBox.
+the BOINC client to VirtualBox.
 
 # Packaging options
 
@@ -54,7 +54,7 @@ By default this will assign 2 threads (virtual cores) per VM task.
 
 For single-purpose apps, an app version includes the following files:
 
-* The VM image, in !VirtualBox format.  See "Multiattach mode" below.  If you don't use this mode, the image:
+* The VM image, in VirtualBox format.  See "Multiattach mode" below.  If you don't use this mode, the image:
  * Must have logical name "vm_image.vdi".
  * Must have the **copy_file** attribute.
  * Should have the **gzip** attribute for faster download to 7.0+ clients.
@@ -70,7 +70,7 @@ For multi-purpose apps, any of these files except **vboxwrapper** may
 be included in the workunit instead of the app version.
 
 Include **<dont_throttle/>** in the [version.xml file](AppVersionNew#Theversiondescriptionfile);
-!VirtualBox does its own CPU throttling.
+VirtualBox does its own CPU throttling.
 
 Typically you can use the same VM image for multiple applications.
 This reduces network traffic and client disk usage.
@@ -80,14 +80,14 @@ This reduces network traffic and client disk usage.
 As of version 26204, **vboxwrapper** can deal with multiattach-mode/differencing disk images as described in the [VirtualBox manual](https://www.virtualbox.org/manual/ch05.html#diffimages).
 This avoids the need to copy a large "vm_image.vdi" file to the worker slot each time a task starts.
 Instead the vdi image remains in the project directory, is opened read-only and used for all tasks referring to it.
-!VirtualBox transparently ensures that all disk **writes** go to a separate vdi file within the slot directory of a task.
+VirtualBox transparently ensures that all disk **writes** go to a separate vdi file within the slot directory of a task.
 That "differencing image" is usually much smaller than the parent vdi image.
 
 To enable this mode add **<multiattach_vdi_file>filename_version.vdi</multiattach_vdi_file>** to vbox_job.xml
 with filename_version.vdi being the name of the parent vdi image in the project directory.
 Compared to the setup above the app version needs to be configured slightly different:
 
-* The VM image, in !VirtualBox format.
+* The VM image, in VirtualBox format.
  * The logical name "vm_image.vdi" should not be set.
  * The copy_file attribute should **not** be set to avoid copying the vdi file to the slot directory.
  * Should have the sticky attribute set.
@@ -139,9 +139,9 @@ Required elements:
 ### **memory_size_mb**
 The amount of physical memory allocated to the VM, in megabytes.
 ### **os_name**
-The name of the guest OS as defined by !VirtualBox,
+The name of the guest OS as defined by VirtualBox,
    e.g. "Linux26", "Linux26_64", "Linux24", etc.
-   To see a list of all available OS names, install !VirtualBox on a system,
+   To see a list of all available OS names, install VirtualBox on a system,
    and type "vboxmanage list ostypes".
 
 Optional elements:
@@ -291,7 +291,7 @@ In most cases, you can use these VM images with no modifications.
 If your application uses libraries not on the VM images,
 you can add them as follows:
 
-* Run !VirtualBox, and open the VM image
+* Run VirtualBox, and open the VM image
 * Hit CTRL-C when see "BOINC VM starting" in the console window
 * Install whatever you want (can use **apt-get install** to
    install Debian packages).
@@ -402,7 +402,7 @@ The VM, when booted, must do the following:
 mount -t vboxsf shared /root/shared
 ```
  where `/root/shared` is the path where the shared directory is to be mounted.
- In this case the VM must contain the !VirtualBox "guest additions".
+ In this case the VM must contain the VirtualBox "guest additions".
  Guest additions are required for shared folders to work.
 
 * Run the application.
@@ -523,7 +523,7 @@ on your server and on volunteer hosts, and the disk usage on volunteer hosts.
 
 The easiest way to make a "small" Linux VM is to install the network install of Debian within the VM.
 You can find the netinst images [here](http://www.debian.org/distrib/netinst).
-Such VMs have !VirtualBox and guest additions installed by default.
+Such VMs have VirtualBox and guest additions installed by default.
 They have the runtime libraries needed to run C and C++ applications.
 
 # Role Selection

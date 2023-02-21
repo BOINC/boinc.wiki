@@ -158,7 +158,7 @@ The minimum amount of GPU RAM.
 require this much available GPU RAM
 ### <gpu_peak_flops_scale>x</gpu_peak_flops_scale>
 scale GPU peak speed by this in calculating projected FLOPS (default 1).
-### <ngpus>x</ngpus>
+### \<ngpus>x\</ngpus>
 how many GPUs will be used (possibly fractional); default 1.
    If negative, calculate the number as the the RAM usage (gpu_ram_used_mb) divided by the GPU RAM size.
 ### <min_driver_version>x</min_driver_version>
@@ -167,9 +167,9 @@ minimum display driver version.
   NVIDIA driver versions are represented as MMMmm.
 ### <max_driver_version>x</max_driver_version>
 maximum display driver version
-### <cuda/>
+### \<cuda/>
 CUDA application (NVIDIA)
-### <cal/>
+### \<cal/>
 CAL application (AMD)
 ### <gpu_utilization_tag>x</gpu_utilization_tag>
 you can use a project-specific preferences to let users
@@ -237,7 +237,7 @@ maximum CUDA version
 
 # OpenCL apps (CPU or GPU)
 
-### <opencl/>
+### \<opencl/>
 include this for OpenCL applications
 ### <min_opencl_version>MMmm</min_opencl_version>
 minimum OpenCL version
@@ -252,22 +252,22 @@ minimum OpenCL driver revision
 ### <max_opencl_driver_revision>MMmmrr</max_opencl_driver_revision>
 maximum OpenCL driver revision
 
-# !VirtualBox apps
+# VirtualBox apps
 
 ### <virtualbox/>
-!VirtualBox application; send only to hosts with !VirtualBox installed
+VirtualBox application; send only to hosts with VirtualBox installed
 ### <min_vbox_version>MMmmrr</min_vbox_version>
-minimum !VirtualBox version
+minimum VirtualBox version
 ### <max_vbox_version>MMmmrr</max_vbox_version>
-maximum !VirtualBox version
+maximum VirtualBox version
 ### <exclude_vbox_version>MMmmrr</exclude_vbox_version>
-exclude a particular !VirtualBox version (can have > 1 of these)
+exclude a particular VirtualBox version (can have > 1 of these)
 ### <is64bit/>
 64-bit application.
 ### <vm_accel_required/>
 send only to hosts with enabled VM hardware acceleration.
 
-Note: !VirtualBox apps can be multicore (set <min_ncpus> and <max_threads>).
+Note: VirtualBox apps can be multicore (set <min_ncpus> and <max_threads>).
 However, when sent to hosts without enabled VM hardware acceleration,
 they'll be run single-core.
 
