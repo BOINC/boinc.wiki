@@ -189,7 +189,7 @@ The elements include:
 
 ### **<file_info>**
 describes an output file.
-### **<name>**
+### **\<name>**
 the physical file name.
   Typically use <OUTFILE_0>, <OUTFILE_1> etc.;
   BOINC will replace this with a generated name based on the job name.

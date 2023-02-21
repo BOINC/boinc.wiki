@@ -21,12 +21,12 @@ This file specifies the [predefined plan classes](AppPlan#Predefinedplanclasses)
 # Specification format
 
 The specification of a plan class has the following format.
-All elements except **<name>** are optional.
+All elements except **\<name>** are optional.
 In version numbers, M is major, m is minor, R is release.
 
 # General
 
-### <name>X</name>
+### \<name>X\</name>
 the name of the plan class; must obey the [rules for names](AppPlan#Planclassnames).
 ### <disabled/>
 if plan class is disabled
