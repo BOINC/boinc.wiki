@@ -1,7 +1,9 @@
-_Locality scheduling_ is intended for applications for which
+# Locality scheduling
+
+*Locality scheduling* is intended for applications for which
 
 * Jobs have large input files.
-* Each input file is used by many jobs. 
+* Each input file is used by many jobs.
 
 The goal of locality scheduling is to minimize the amount of data transfer to hosts
 by preferentially sending jobs to hosts that
@@ -13,9 +15,9 @@ and [no_delete](JobTemplates) (so they're not deleted on the server).
 
 There are two variants of locality scheduling:
 
-* *Limited*: use when the total number of input files at any point is
+* **Limited**: use when the total number of input files at any point is
   fairly small (of order 100).
-* *Standard*: use in other cases.
+* **Standard**: use in other cases.
   A highly project-specific version of this is used by Einstein@home.
   A more general version has been [designed](LocalityNew)
  but is not yet implemented.
@@ -35,7 +37,7 @@ It can be be set to 1000 or so on machines with large RAM.
 Thus LLS works best with applications that have no more than a few hundred active input files.
 
 To use LLS with a particular application,
-set the *locality_scheduling* field of its database record to 1
+set the **locality_scheduling** field of its database record to 1
 (currently this must be done by editing the database).
 
 When using LLS, you should generate jobs in an order that cycles among the input files.
