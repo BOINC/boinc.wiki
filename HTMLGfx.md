@@ -1,5 +1,3 @@
-[[TOC]]
-
 # Introduction
 HTML and JavaScript have become the predominate rendering technologies on the web.  Used for everything from web browsing to mobile phone applications.  HTMLGfx attempts to bring HTML rendering technologies into the BOINC graphics and screensaver environment.
 
