@@ -439,7 +439,7 @@ if [ -f /root/shared/boinc_app ]; then
 else
 ```
 This way you can still reuse the VM for other applications but have to make sure
-that your **boinc_app** control script is copying the output files of the application to ´/root/shared/´ before exiting.
+that your **boinc_app** control script is copying the output files of the application to Â´/root/shared/Â´ before exiting.
 This may take some time, so you should do something like:
 ```
 cp outfile1.zip /root/shared/out1.zip.tmp
