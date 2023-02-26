@@ -21,16 +21,26 @@ Known security related issues:
 
 Known browser utilization issues (on Windows):
 * [Internet Explorer Browser Feature Emulation](http://msdn.microsoft.com/en-us/library/ie/ee330730(v=vs.85).aspx#browser_emulation)
+
+
    NOTE: Unless the registry is set-up, your application will act as Internet Explorer 7.0
 
 Differences when compared to current wxWidgets wxWebView implementation (on Windows):
 * Prevent new browser windows from being spawned by javascript.
+
+
    NOTE: Implements [DWebBrowserEvents2](http://msdn.microsoft.com/en-us/library/aa768283(v=vs.85).aspx)
 * Prevent JavaScript errors from displaying in a dialog.
+
+
    NOTE: Implements [IOleCommandTarget](http://msdn.microsoft.com/en-us/library/windows/desktop/ms683797(v=vs.85).aspx)
 * Prevent ShowHelp/ShowMessage UI elements from being displayed.
+
+
    NOTE: Implements [IDocHostShowUI](http://msdn.microsoft.com/en-us/library/aa770041(v=vs.85).aspx)
 * Writes all HTML/JavaScript errors to standard log file.
+
+
    NOTE: Implements [IDeveloperConsoleMessageReceiver](http://msdn.microsoft.com/en-us/library/jj126732(v=vs.85).aspx)
 
 # Goals and Guidelines
