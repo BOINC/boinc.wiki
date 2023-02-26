@@ -61,7 +61,7 @@ send only to hosts with host.serialnum field that matches the given regular expr
 ### <cpu_vendor_regex>regex</cpu_vendor_regex>
 send only to hosts whose CPU vendor matches the regular expression.
   If the regular expression starts with '!', negate its sense.
-  Example CPU vendors are "!GenuineIntel" and "AuthenticAMD",
+  Example CPU vendors are "GenuineIntel" and "AuthenticAMD",
   so to match Intel CPUs you could use
 ```
 <cpu_vendor_regext>.*Intel</cpu_vendor_regexp>

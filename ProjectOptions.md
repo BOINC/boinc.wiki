@@ -279,9 +279,9 @@ descriptions with the download URL closest to the host's timezone.
 The project must provide a two-column file called 'download_servers' in the project root directory.
 This is a list of all download servers that will be inserted when work is sent to hosts.
 The first column is an integer listing the server's offset in seconds from UTC.
-The second column is the server URL in the format such as !http://einstein.phys.uwm.edu.
+The second column is the server URL in the format such as http://einstein.phys.uwm.edu.
 The download servers must have identical file hierarchies and contents,
-and the path to file and executables must start with '/download/...' as in '!http://X/download/123/some_file_name'.
+and the path to file and executables must start with '/download/...' as in 'http://X/download/123/some_file_name'.
 
 ### <cache_md5_info> 0|1 </cache_md5_info>
 When creating work, keep a record (in files called foo.md5) of the file length and md5 sum of data files and executables.

@@ -28,7 +28,7 @@ Differences when compared to current wxWidgets wxWebView implementation (on Wind
    NOTE: Implements [DWebBrowserEvents2](http://msdn.microsoft.com/en-us/library/aa768283(v=vs.85).aspx)
 * Prevent JavaScript errors from displaying in a dialog.
    NOTE: Implements [IOleCommandTarget](http://msdn.microsoft.com/en-us/library/windows/desktop/ms683797(v=vs.85).aspx)
-* Prevent !ShowHelp/!ShowMessage UI elements from being displayed.
+* Prevent ShowHelp/ShowMessage UI elements from being displayed.
    NOTE: Implements [IDocHostShowUI](http://msdn.microsoft.com/en-us/library/aa770041(v=vs.85).aspx)
 * Writes all HTML/JavaScript errors to standard log file.
    NOTE: Implements [IDeveloperConsoleMessageReceiver](http://msdn.microsoft.com/en-us/library/jj126732(v=vs.85).aspx)

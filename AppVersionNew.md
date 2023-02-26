@@ -40,7 +40,7 @@ They may be either single integers,
 or have the form MAJOR.MINOR, with MINOR < 100.
 
 The directories within a version correspond to application versions.
-Their names have the form PLATFORM or PLATFORM!__PLANCLASS
+Their names have the form PLATFORM or PLATFORM__PLANCLASS
 (note that two underscores separate PLATFORM and PLAN_CLASS).
 See BoincPlatforms for standardized platform names.
 The contents of a particular directory are:

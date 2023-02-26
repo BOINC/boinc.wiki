@@ -295,7 +295,7 @@ $ mysql -h localhost -u root -p
 ```
 The permissions can be limited to project database only, later; Defining an empty password simplifies the installation, can be changed later.
 
-You can also set this using the phpmyadmin interface available through !http://{server-IP}/phpmyadmin
+You can also set this using the phpmyadmin interface available through http://{server-IP}/phpmyadmin
 
 # Download the BOINC source code
 The latest development version can be obtained with:

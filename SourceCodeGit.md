@@ -9,7 +9,7 @@ https://github.com/BOINC/boinc
 
 # Installing Git
 
-* On Windows, get a Git client like 'Git for Windows' (console) or !TortoiseGit (GUI)
+* On Windows, get a Git client like 'Git for Windows' (console) or TortoiseGit (GUI)
    (see this [guide for Windows](SourceCodeGit/Windows)).
 * On Linux, Git is usually provided by your distribution.
    If it is not already installed, check your distribution's package manager and look for package "git" or "git-core".
@@ -37,7 +37,7 @@ To clone the repository into a local directory called (for example) 'boinc', run
 git clone https://github.com/BOINC/boinc boinc
 ```
 
-On Windows using !TortoiseGit, right-click on the parent directory, select 'Git Clone...', and fill in the dialog with one of the above URLs.
+On Windows using TortoiseGit, right-click on the parent directory, select 'Git Clone...', and fill in the dialog with one of the above URLs.
 Don't forget to remove both 'git clone' and 'boinc' from the commands above.
 
 The 'clone' operation pulls down ~150 MiB of source and gives you a copy that you can modify and compile locally.
