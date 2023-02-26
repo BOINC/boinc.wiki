@@ -10,7 +10,7 @@ https://github.com/BOINC/boinc
 # Installing Git
 
 * On Windows, get a Git client like 'Git for Windows' (console) or TortoiseGit (GUI)
-   (see this [guide for Windows](SourceCodeGit/Windows)).
+   (see this [guide for Windows](_SourceCodeGit/Windows)).
 * On Linux, Git is usually provided by your distribution.
    If it is not already installed, check your distribution's package manager and look for package "git" or "git-core".
 * On Mac OS X, GIT is installed as part of the Xcode command-line tools when you install and run Xcode. You can also use [MacPorts](http://www.macports.org) (to keep Git up to date) or a manual [installation package](https://code.google.com/p/git-osx-installer).
