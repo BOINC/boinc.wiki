@@ -1,50 +1,67 @@
-# Microsoft Visual Studio #vs
+# Building BOINC applications on Windows
 
-There is a free version, [C++ 2008 Express Edition](Visual)(http://msdn2.microsoft.com/en-us/express/aa975050.aspx),
+# Microsoft Visual Studio
+
+There is a free version, [Visual C++ 2008 Express Edition](https://download.microsoft.com/download/8/B/5/8B5804AD-4990-40D0-A6AA-CE894CBBB3DC/VS2008ExpressENUX1397868.iso),
 which works with the BOINC project file (after it is converted).
-You'll also need the [Platform SDK](Microsoft)(http://www.microsoft.com/downloads/details.aspx?FamilyId=A55B6B43-E24F-4EA3-A93E-40C0EC4F68E5&displaylang=en)
-and some [to your Visual Studio Express](changes)(http://msdn.microsoft.com/en-us/vstudio/aa700755.aspx)
+You'll also need the [Microsoft Platform SDK](http://www.microsoft.com/downloads/details.aspx?FamilyId=A55B6B43-E24F-4EA3-A93E-40C0EC4F68E5&displaylang=en)
+and some [changes to your Visual Studio Express](http://msdn.microsoft.com/en-us/vstudio/aa700755.aspx)
 installation to include the SDK.
 Warning: you cannot use more recent versions of the SDK (which do not include glaux).
 
 If you use your own project file:
 
 * If your application uses graphics, go to Properties -> Linker -> Input. In Delay Loaded DLLs add
-	
-	GDI32.DLL;OPENGL32.DLL;GLU32.DLL
-	
+```
+GDI32.DLL;OPENGL32.DLL;GLU32.DLL
+```
  and in Additional Dependencies add
-	
-	delayimp.lib
-	
+```
+delayimp.lib
+```
 * Configure your project to use ANSI strings rather than Unicode.
-* Set '!Create/Use Precompiled Header' to 'Automatically Generate' (`/YX`) in C/C++ Precompiled Header project properties.
-* Change 'Compile As' to 'Compile as C++ Code (`/TP`)' in C/C++ 'Compile As' project properties.
+* Set 'Create/Use Precompiled Header' to 'Automatically Generate' (```/YX```) in C/C++ Precompiled Header project properties.
+* Change 'Compile As' to 'Compile as C++ Code (```/TP```)' in C/C++ 'Compile As' project properties.
 
-## Microsoft Specific Changes
+# Microsoft Specific Changes
 
 Recent versions of Visual Studio include changes to the C Runtime Library which throw up this error when an invalid parameter is passed to various functions:
 
-[[Image(runtimerror.png)]]
+![Image](runtimerror.png)
 
 To prevent this dialog from being displayed and presenting a bad user experience on the BOINC platform, please add this to your applications initialization:
-	
-	#if defined(_MSC_VER) && (_MSC_VER >= 1400)
-		_set_invalid_parameter_handler(AppInvalidParameterHandler);
-	#endif
-	
+```
+#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+	_set_invalid_parameter_handler(AppInvalidParameterHandler);
+#endif
+```
 
 Where AppInvalidParameterHandler() is defined as:
-	
-	#if defined(_MSC_VER) && (_MSC_VER >= 1400)
-	void AppInvalidParameterHandler(const wchar_t* expression, const wchar_t* function, const wchar_t* file, unsigned int line, uintptr_t pReserved ) {
-		DebugBreak();
-	}
-	#endif
-	
+```
+#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+void AppInvalidParameterHandler(const wchar_t* expression, const wchar_t* function, const wchar_t* file, unsigned int line, uintptr_t pReserved ) {
+	DebugBreak();
+}
+#endif
+```
 
+# Optimizing apps in Visual Studio
 
-# MinGW and Dev-C++ #devcpp
+You may be able to significantly (e.g. 2X) optimize your app
+by setting the following options in the project config:
+
+General
+- Platform Toolset
+- Whole Program Optimization
+
+Optimization
+- Inline Function Expansion
+- Enable Intrinsic Functions
+- Favor Size Or Speed
+- Omit Frame Pointers
+- Whole Program Optimization
+
+# MinGW and Dev-C++
 
 If you can't or don't want to use Visual Studio to build applications,
 the easiest alternative is
@@ -55,22 +72,24 @@ SETI@home uses Dev-C++ for its Windows build;
 you can get the project file
 [here](https://setisvn.ssl.berkeley.edu/trac/browser/seti_boinc/client/win_build/seti_boinc.dev).
 
-# MinGW command-line #mingw-cli
+# MinGW command-line
 
 To build the BOINC library and API for Windows using [MinGW](http://www.mingw.org/) (on MSYS, Cygwin or cross-platform) compile with "make -f Makefile.mingw" while in the "lib" folder.
 
-Per default the targets _libboinc_api.a''  ''libboinc.a'' and ''libboinc_graphics2.a_ are built.
-Optional targets are _libboinc_zip.a_ (requires the boinc_zip tree),
-and the usual _clean'', ''install'' and ''uninstall_ targets.
+Per default the targets *libboinc_api.a*, *libboinc.a*, *libboinc_graphics2.a* and *libboinc_opencl.a* are built.
+Optional targets are *libboinc_zip.a* (requires the boinc_zip tree), *wrapper*
+and the usual *clean*, *install* and *uninstall* targets.
 
 The following environment variables influence the build:
-* CC and CXX : set to MinGW C and C++ compiler
-* AR and RANLIB : set to _ar'' and ''ranlib'' of the ''target_ system when cross-compiling
+* MINGW : prefix to be used for build tools (gcc, g++, ar, ranlib) when cross-compiling (e.g. MINGW=x86_64-w64-mingw32 sets CC=x86_64-w64-mingw32-gcc automatically)
+* alternatively you can also use CC, CXX, AR and RANLIB directly
 * BOINC_SRC : set to the root of the boinc source tree, defaults to .. (i.e. 'make -f Makefile.mingw' should work within lib/)
-* BOINC_PREFIX : set to destination if you want to use _install'' and ''uninstall_ targets; defaults to /usr/local/boinc
+* BOINC_PREFIX : set to destination if you want to use *install* and *uninstall* targets; defaults to `/usr/local/boinc`
 * NOCYGWIN : set to '-mno-cygwin' if you are building on Cygwin but for use on plain Windows (i.e. w/o cygwin.dll)
+* LIBTOOL : specify which libtool script to use when building for target *all-la* (default: `$BOINC_SRC/libtool`)
+* ZIP_MINGW64_FIX: set to !* (empty) if the fix for 64bit boinc_zip should not be applied (default: `zip/__p___mb_cur_max.o`)
 
-# Cygwin #cygwin
+# Cygwin
 
 [Cygwin](http://www.cygwin.com/) may be another alternative for building Windows apps.
 There are several issues:
@@ -90,10 +109,10 @@ There are several issues:
  or you will have to buy a commercial license from Red Hat.
 
 However, it can be done.
-Check the [from CERN](cookbook)(https://twiki.cern.ch/twiki/bin/view/LHCAtHome/BoincPort)
+Check the [cookbook from CERN](https://twiki.cern.ch/twiki/bin/view/LHCAtHome/BoincPort)
 (search for "Instructions to Port the application to Windows").
 
-# Symbol Stores #symbol-stores
+# Symbol Stores
 
 To obtain useful stack traces in the event of an application crash, symbols are needed.
 Normally symbols are "stripped" from executables.
@@ -114,8 +133,8 @@ When a crash event occurs the runtime framework will download the symbol
 file from the symbol store and then proceed to dump as much diagnostic information
 as possible to help projects diagnose the failure.
 
-## Requirements
-You'll need the latest stable release of the  [Tools for Windows. ](Debugging)(http://www.microsoft.com/whdc/devtools/debugging/default.mspx)
+# Requirements
+You'll need the latest stable release of the  [Debugging Tools for Windows. ](http://www.microsoft.com/whdc/devtools/debugging/default.mspx)
 
 Verify that your executable is setup to generate PDB debugging symbols for a release build.
 
@@ -123,36 +142,36 @@ Verify that the advance linker option to generate a checksum is enabled for a re
 
 You'll need to explicitly name both your EXE and PDB before compilation since the debugger bases the name of the PDB file off of information that is stored in the executable header.
 
-### Project Symbol Store
+# Project Symbol Store
 
 Add a symstore element to your config.xml file for the project:
 
-	
-	<boinc>
-	    <config>
-	        <symstore>http://sample.example.com/symstore</symstore>
-	    </config>
-	</boinc>
-	
+```
+<boinc>
+    <config>
+        <symstore>http://sample.example.com/symstore</symstore>
+    </config>
+</boinc>
+```
 
-## Adding symbols to the symbol store
+# Adding symbols to the symbol store
  [Symstore](http://msdn.microsoft.com/en-us/library/cc266480.aspx) is a utility to manage symbol stores.  You'll want to create a local symbol store on your Windows build machine in which you'll initially add new symbol files with each revision of your application.
 
 Symstore will compress the symbol file and then copy it into your local symbol store.
 
 Below is an example command which you can run from the Windows command line or cygwin command line.
 
-	
-	symstore.exe add /l /f c:\SampleSrc\*.pdb /s c:\symstore /compress /t "Sample" /v "5.02" /o /c "Application Release"
-	
+```
+symstore.exe add /l /f c:\SampleSrc\*.pdb /s c:\symstore /compress /t "Sample" /v "5.02" /o /c "Application Release"
+```
 
-## Uploading symbols to the symbol store
+# Uploading symbols to the symbol store
 
 Most projects tend to use scp to copy files between Windows machines and their project server.
 
 The example below copies the entire symstore to the target location.  After the copy operation you can delete all the subdirectories except '000Admin' to save time uploading for future application symbols.
 
-	
-	pscp.exe -r -C -batch c:\symstore sample@project.example.com:projects/sample/html/user/symstore
-	
+```
+pscp.exe -r -C -batch c:\symstore sample@project.example.com:projects/sample/html/user/symstore
+```
 
