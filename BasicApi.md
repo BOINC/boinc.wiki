@@ -245,8 +245,7 @@ double boinc_elapsed_time();
 ```
 returns the elapsed runtime (i.e. wall-clock time during which the job
 was not suspended) since the start of the current episode.
-### The elapsed time from earlier episodes is in APP_INIT_DATA
-starting_elapsed_time
+The elapsed time from earlier episodes is in APP_INIT_DATA::starting_elapsed_time
 (only from 6.10+ clients).
 
 # Standalone mode
