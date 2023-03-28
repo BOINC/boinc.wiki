@@ -10,7 +10,7 @@ See [the LHC@Home Twiki](https://twiki.cern.ch/twiki/bin/view/LHCAtHome/LinksAnd
 
 * Information on VirtualBox from David Garcia Quintas.
 
-* Ben Segal's early implementation suggestion is [attached]([Wrapper_VM_Ben.rtf)](Wrapper_VM_Ben.rtf)) to this page (code embedded in that file directly available [here]([wrapperWeir.cpp)).](wrapperWeir.cpp)).)
+* Ben Segal's early implementation suggestion is [attached](Wrapper_VM_Ben.rtf) to this page (code embedded in that file directly available [here](wrapperWeir.cpp)).
 
 * David Weir's proposal was:
 
