@@ -10,7 +10,7 @@ See [the LHC@Home Twiki](https://twiki.cern.ch/twiki/bin/view/LHCAtHome/LinksAnd
 
 * Information on VirtualBox from David Garcia Quintas.
 
-* Ben Segal's early implementation suggestion is [attached](Wrapper_VM_Ben.rtf) to this page (code embedded in that file directly available [here](wrapperWeir.cpp)).
+* Ben Segal's early implementation suggestion is [attached]([Wrapper_VM_Ben.rtf)](Wrapper_VM_Ben.rtf)) to this page (code embedded in that file directly available [here]([wrapperWeir.cpp)).](wrapperWeir.cpp)).)
 
 * David Weir's proposal was:
 
@@ -32,7 +32,7 @@ See [the LHC@Home Twiki](https://twiki.cern.ch/twiki/bin/view/LHCAtHome/LinksAnd
 
 * Daniel's proposal?
 
-* Kevin's Project - Overview: Use VMWare Server 2.0 and the VIX API to control the operations of a virtual machine including inserting files and applications into an instance of a virtual machine running Linux.  attachment:boinc_vmware.pdf some implementation details are available here: http://home.comcast.net/~kevin_reed/
+* Kevin's Project - Overview: Use VMWare Server 2.0 and the VIX API to control the operations of a virtual machine including inserting files and applications into an instance of a virtual machine running Linux.  [boinc_vmware.pdf](boinc_vmware.pdf) some implementation details are available here: http://home.comcast.net/~kevin_reed/
 
 
 * A. Marosi, P Kacsuk, G Fedak, O. Lodygensky, "Using Virtual Machines in Desktop Grid Clients for Application Sandboxing," CoreGRID TR-140. August 31, 2008.   http://www.coregrid.net/mambo/images/stories/TechnicalReports/tr-0140.pdf
