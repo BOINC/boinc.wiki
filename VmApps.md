@@ -8,7 +8,7 @@ See [the LHC@Home Twiki](https://twiki.cern.ch/twiki/bin/view/LHCAtHome/LinksAnd
 
 ## Proposals
 
-* Information on VirtualBox from David Garcia Quintas.
+* Information on [VirtualBox](VirtualBox) from David Garcia Quintas.
 
 * Ben Segal's early implementation suggestion is [attached](Wrapper_VM_Ben.rtf) to this page (code embedded in that file directly available [here](wrapperWeir.cpp)).
 
@@ -292,7 +292,7 @@ The VMwrapper.py starts the VM called "CernVM", copies input files and the appli
 
 ## TO DO:
 
-* Test other hypervisors than VirtualBox (VMware, kQEMU, etc.)
+* Test other hypervisors than [VirtualBox](VirtualBox) (VMware, kQEMU, etc.)
 
 * Test other host OS's than Linux (Ubuntu 9.04)
 

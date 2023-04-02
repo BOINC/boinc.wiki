@@ -1,6 +1,6 @@
 # Releasing application versions
 
-DEPRECATED: see AppVersionNew
+DEPRECATED: see [AppVersionNew](AppVersionNew)
 
 The `update_versions` script releases new application versions. It creates database entries and copies files to the download directory.
 

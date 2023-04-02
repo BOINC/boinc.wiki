@@ -5,7 +5,7 @@ If you build an application on a recent Linux distribution, it won't run on olde
 Our recommended approach is not to build directly on a Linux host, but rather:
 
 * Download the [Compatibility](VmCompatibility) virtual machine module. This is a Scientific Linux system with the appropriate (old) version of GCC.
-* Run this system under VirtualBox.
+* Run this system under [VirtualBox](VirtualBox).
 * Install the [latest BOINC code](SourceCodeGit) on the virtual host.
 * Build the BOINC libraries by going to the 'boinc' directory and typing:
 ```

@@ -294,6 +294,6 @@ If **is_notice** is true, it's shown as a notice
 
 Examples:
 * A GPU application fails to allocate GPU RAM because non-BOINC programs have GPU RAM allocated.
-* The Vboxwrapper sees that an incompatible version of VirtualBox is installed.
+* The Vboxwrapper sees that an incompatible version of [VirtualBox](VirtualBox) is installed.
    In this case "is_notice" would be true,
-   because the user can update VirtualBox.
+   because the user can update [VirtualBox](VirtualBox).

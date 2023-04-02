@@ -95,7 +95,7 @@ BOINC supports the display of text using TrueType fonts.
   and [FTGL](http://sourceforge.net/projects/ftgl/files/FTGL%20Source/) libraries.
   Depending on how you build the FreeType2 library, FreeType2 may require the libz and libbz2 libraries.
   For Windows, prebuilt libraries are available; see https://boinc.berkeley.edu/boinc_depends/.
-  To build these libraries on the Mac, please see MacBuild.
+  To build these libraries on the Mac, please see [MacBuild](MacBuild).
 * Include the desired TrueType fonts in your [ app versions](AppVersionNew).
   The set of free [Liberation fonts](https://fedorahosted.org/liberation-fonts) in included the `api/ttf/` directory.
   If you wish to use other TrueType fonts,

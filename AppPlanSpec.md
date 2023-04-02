@@ -267,7 +267,7 @@ exclude a particular VirtualBox version (can have > 1 of these)
 ### <vm_accel_required/>
 send only to hosts with enabled VM hardware acceleration.
 
-Note: VirtualBox apps can be multicore (set <min_ncpus> and <max_threads>).
+Note: [VirtualBox](VirtualBox) apps can be multicore (set <min_ncpus> and <max_threads>).
 However, when sent to hosts without enabled VM hardware acceleration,
 they'll be run single-core.
 

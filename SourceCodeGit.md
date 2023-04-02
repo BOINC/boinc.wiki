@@ -264,7 +264,7 @@ not in **version order**! If you want to sort them by version number:
 git tag | perl version_path_sorter.pl
 ```
 
-Where the source for the sorter function is here: VersionPathSorter
+Where the source for the sorter function is here: [VersionPathSorter](VersionPathSorter)
 
 Run
 ```

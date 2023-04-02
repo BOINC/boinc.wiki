@@ -29,7 +29,7 @@ Plan class names encode information as follows:
 * The name includes "ati" or "amd" if and only if the app uses an ATI/AMD GPU.
 * The name includes "cuda" or "nvidia" if and only if the app uses an NVIDIA GPU
 * The name includes "intel_gpu" if and only if the app uses an Intel GPU.
-* The name includes "vbox" if and only if the app is a VM app and requires VirtualBox.
+* The name includes "vbox" if and only if the app is a VM app and requires [VirtualBox](VirtualBox).
 * The name includes "wsl" if and only if the app uses Windows Subsystem for Linux.
 
 This is a bit ugly, but plan class names are interpreted according to these rules
