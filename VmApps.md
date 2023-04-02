@@ -129,7 +129,7 @@ any other tasks. They are used to unpack a packed file to the slot-directory. **
 
 Notes:
 
-* Files opened directly by an application must have the <copy_file/> tag or one can use **unzip_task** to unpack needed files to the slot-directory.
+* Files opened directly by an application must have the \<copy_file/> tag or one can use **unzip_task** to unpack needed files to the slot-directory.
 * Worker programs must exit with zero status; nonzero values are interpreted as errors by the VM wrapper.
 * Commands in a VM are run in the same directory where VMMain.py is run. CopyFilesToVM and CopyFilesFromVM use the home directory of the user who started VMMain.py as their base directory.
 * boinc_init_options was modified in our version with Python bindings: start_worker_signals was removed because time.sleep() functions didn't work properly otherwise. Does this do any harm??

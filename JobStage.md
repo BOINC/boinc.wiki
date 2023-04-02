@@ -10,7 +10,7 @@ bin/stage_file [--gzip] [--copy] [--verbose] path
 ```
 ### --gzip
 send the file in compressed form to 7.0+ clients.
-  Note: you must also include the **<gzip/>** attribute for this file in the job's [input template](JobTemplates).
+  Note: you must also include the **\<gzip/>** attribute for this file in the job's [input template](JobTemplates).
 ### --copy
 copy the file from its current location to the BOINC download directory.
   The default is to move it.

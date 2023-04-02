@@ -93,7 +93,7 @@ i.e. on the client, the project directory will contain the file with the physica
 and the slot directory will contain a [link file](BoincFiles)
 of the form
 
-<soft_link>../../projects/PROJECT_URL/jf_MD5</soft_link>
+<soft_link>../../projects/PROJECT_URL/jf_MD5\</soft_link>
 
 ### Creating multiple jobs
 

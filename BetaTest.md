@@ -54,7 +54,7 @@ To do this:
 
 Note: for beta applications,
 the scheduler ignores which apps a user has allowed to run in their project specific preferences
-(the <app_id> element in the XML).
+(the \<app_id> element in the XML).
 If a project has several beta applications, a user can only either run all or none.
 
 ## Beta-test app versions
@@ -70,6 +70,6 @@ usually the other replicas will be processed using non-beta app versions;
 you can examine these workunits and check whether they validated.
 
 When you create a new app version you can mark it as beta
-by including <beta/> in its [version.xml file](AppVersionNew).
+by including \<beta/> in its [version.xml file](AppVersionNew).
 You can toggle the beta flag for existing app versions using the
 [admin web interface](HtmlOps).

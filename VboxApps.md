@@ -69,7 +69,7 @@ For single-purpose apps, an app version includes the following files:
 For multi-purpose apps, any of these files except **vboxwrapper** may
 be included in the workunit instead of the app version.
 
-Include **<dont_throttle/>** in the [version.xml file](AppVersionNew#Theversiondescriptionfile);
+Include **\<dont_throttle/>** in the [version.xml file](AppVersionNew#Theversiondescriptionfile);
 VirtualBox does its own CPU throttling.
 
 Typically you can use the same VM image for multiple applications.
@@ -83,7 +83,7 @@ Instead the vdi image remains in the project directory, is opened read-only and 
 VirtualBox transparently ensures that all disk **writes** go to a separate vdi file within the slot directory of a task.
 That "differencing image" is usually much smaller than the parent vdi image.
 
-To enable this mode add **<multiattach_vdi_file>filename_version.vdi</multiattach_vdi_file>** to vbox_job.xml
+To enable this mode add **\<multiattach_vdi_file>filename_version.vdi</multiattach_vdi_file>** to vbox_job.xml
 with filename_version.vdi being the name of the parent vdi image in the project directory.
 Compared to the setup above the app version needs to be configured slightly different:
 
@@ -231,9 +231,9 @@ Provides a mechanism for the VM to send trickle-up messages.
    vboxwrapper sends a [trickle-up message](TrickleApi) whose variety is the filename
    and whose contents is the contents of the file, then deletes the file.
 ### **vm_disk_controller_model**
-Which disk controller model to emulate. As of version 26204 vboxwrapper uses <vm_disk_controller_model>IntelAHCI</vm_disk_controller_model> together with <vm_disk_controller_type>sata</vm_disk_controller_type> as default setting.
+Which disk controller model to emulate. As of version 26204 vboxwrapper uses \<vm_disk_controller_model>IntelAHCI</vm_disk_controller_model> together with \<vm_disk_controller_type>sata</vm_disk_controller_type> as default setting.
 ### **vm_disk_controller_type**
-Which disk controller type to emulate. As of version 26204 vboxwrapper uses <vm_disk_controller_model>IntelAHCI</vm_disk_controller_model> together with <vm_disk_controller_type>sata</vm_disk_controller_type> as default setting.
+Which disk controller type to emulate. As of version 26204 vboxwrapper uses \<vm_disk_controller_model>IntelAHCI</vm_disk_controller_model> together with \<vm_disk_controller_type>sata</vm_disk_controller_type> as default setting.
 ### **vm_graphics_controller_type**
 Which graphics controller type to emulate. For details see [VirtualBox manual](https://www.virtualbox.org/manual/ch03.html#settings-display). Vboxwrapper as of version 26204 uses VBoxVGA as default.
 ### **vram_size_mb**

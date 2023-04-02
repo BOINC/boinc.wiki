@@ -22,9 +22,9 @@ The command used to start the daemon. Must be a program in the project's `bin/` 
 ### **host**
 Specifies the host on which the daemon should run. The default is the project's main host, as specified in config.xml.
 ### **disabled**
-If set to 1, ignore this daemon. Note: <disabled/> won't work; you must specify a number.
+If set to 1, ignore this daemon. Note: \<disabled/> won't work; you must specify a number.
 ### **silent_start**
-If set to 1, don't print a message at project startup about this daemon. Note: <silent_start/> won't work; you must specify a number.
+If set to 1, don't print a message at project startup about this daemon. Note: \<silent_start/> won't work; you must specify a number.
 ### **output**
 Name of output file (in the `log_HOSTNAME` directory). Defaults to the program name followed by '.log'. If you're running multiple instances of a daemon on one host, you must specify this.
 ### **pid_file**

@@ -80,7 +80,7 @@ command-line arguments to be passed to the worker program.
 * *$GPU_DEVICE_NUM* is replaced with the device number of the GPU allocated to this job.
 * *$PROJECT_DIR* is replaced with the absolute path of the project directory.
 * *$PWD* is replaced with the absolute path of the current working directory.
-* *boinc_resolve(foo)* is replaced with the return value of *boinc_resolve_filename(foo)* which eliminates the need to use the *<copy_file/>* attribute for foo. **Note:** This substitution happens right before the execution of this task on the whole commandline especially with the parts added via *<append_cmdline_args/>*. This is different to the other substitutions which happen when the wrapper reads job.xml at startup.
+* *boinc_resolve(foo)* is replaced with the return value of *boinc_resolve_filename(foo)* which eliminates the need to use the *\<copy_file/>* attribute for foo. **Note:** This substitution happens right before the execution of this task on the whole commandline especially with the parts added via *\<append_cmdline_args/>*. This is different to the other substitutions which happen when the wrapper reads job.xml at startup.
 ### **weight**
 the contribution of each task to the overall fraction done
   is proportional to its weight (floating-point, default 1).
@@ -102,7 +102,7 @@ Include this if the application creates multiple processes.
    **Note: each parent process must wait for its children to exit.**
 ### **setenv**
 Environment variable needed by the applications.
-   You can have more than one <setenv> entry.
+   You can have more than one \<setenv> entry.
    Use the VARNAME=VAR_VALUE form, e.g. LD_LIBRARY_PATH=$PROJECT_DIR:$LD_LIBRARY_PATH.
    You can also use the $NTHREADS or $GPU_DEVICE_NUM macro.
 ### **daemon**
@@ -112,7 +112,7 @@ this task is a 'daemon' process that should run in the background asynchronously
 ### **append_cmdline_args**
 if set, the wrapper's command-line arguments
    (specified in the [input template](JobTemplates#Inputtemplates))
-    are passed to the worker program, after those in <command_line>.
+    are passed to the worker program, after those in \<command_line>.
 ### **time_limit**
 if given, kill the task after the given amount of elapsed (running) time.
     Note: on Windows, tasks are killed using TerminateProcess(),
@@ -146,7 +146,7 @@ after all tasks are completed,
 
 The wrapper can optionally rename output files:
 ### **rename_output**
-for this to work, a result file with <open_name>foo.link</open_name> has to be specified in the result template.
+for this to work, a result file with \<open_name>foo.link</open_name> has to be specified in the result template.
     After all tasks are completed, a file "foo" created by the application will be moved to become the result file, without using additional disk space or copy time.
     Note: The link name to be specified in the result template is hardcoded right now but this may change in a future version.
 
@@ -155,7 +155,7 @@ Notes:
 * Normally the job file is part of the application version (it's the same between workunits).
   Alternatively, it can be part of the workunit (e.g. if its command line elements differ between workunits).
   This requires that you use the same worker program logical names for all platforms.
-* Files opened directly by a worker program must have the <copy_file/> tag.
+* Files opened directly by a worker program must have the \<copy_file/> tag.
   This requires version 5.5 or higher of the BOINC core client (you can specify this limit at either the
   [application](AppVersion) or [project](ProjectOptions#Clientcontrol) level.
 * Worker programs must exit with zero status; nonzero values are interpreted as errors by the wrapper.

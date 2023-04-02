@@ -20,7 +20,7 @@ The default file deletion policy is:
    that are reported after assimilation;
    hence its files are deleted only when all results are over,
    and all successful results have been validated.
-* If <delete_delay_hours> is specific in config.xml,
+* If \<delete_delay_hours> is specific in config.xml,
    the deletion of file is delayed by that interval.
 
 Command-line options:
@@ -62,7 +62,7 @@ only process workunits where xml_doc LIKE 'L'
 In some cases you may not want files to be deleted. There are three ways to accomplish this:
 
 * Use the --preserve_wu_files and/or the --preserve_result_files command-line options.
-* Include <no_delete/> in the [<file_info>](BoincFiles)
+* Include \<no_delete/> in the [\<file_info>](BoincFiles)
  element for a file in a [workunit or result template](WorkGeneration). This lets you suppress deletion on a file-by-file basis.
 * Include nodelete in the workunit name.
 

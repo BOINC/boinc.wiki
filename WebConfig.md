@@ -50,7 +50,7 @@ Name of stylesheet file (such as `white.css`)
 ### **STYLESHEET2**
 Name of an optional project supplied stylesheet.
 ### **HEAD_EXTRA**
-Put this text at the start of the <head> element on each web page.
+Put this text at the start of the \<head> element on each web page.
 Use this e.g. for the scripts used by Web analytics engines.
 ### **SHORTCUT_ICON**
 Path (relative to html/user) of icon file shown in web browser tabs.

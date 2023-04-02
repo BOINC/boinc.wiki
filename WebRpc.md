@@ -216,7 +216,7 @@ http://lhcathome.cern.ch/lhcathome/server_status.php?xml=1
  and has the same password, it returns the authenticator.
  Otherwise the project creates an account and returns the authenticator.
 
- If <opaque_auth> is included in the reply,
+ If \<opaque_auth> is included in the reply,
  all subsequent RPCs that reference the account
  must supply the given string as well as the authenticator.
 
@@ -891,7 +891,7 @@ https://boinc.berkeley.edu/download.php
 This info is used to create buttons for downloading
 auto-attach versions of the BOINC installer.
 I.e. when the user downloads and installs, they'll be attached to the given account.
-The <boinc_vbox> element is present if there's a combined BOINC/[VirtualBox](VirtualBox) installer for the platform.
+The \<boinc_vbox> element is present if there's a combined BOINC/[VirtualBox](VirtualBox) installer for the platform.
 
 See web_rpc_api.inc for example usage in PHP; this shows how to make
 Download buttons based on the info returned by the RPC.

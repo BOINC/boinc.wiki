@@ -92,9 +92,9 @@ File attributes include:
   at least while **update_versions** is run.  This should be URL to the exact files, not a folder/directory structure such as used in your boinc server to store the applications.  You do not need to include any .sig signature files generated when the executable is signed.
 
 If a file doesn't require any of the above attributes,
-you don't need to include a **<file>** element for it.
+you don't need to include a **\<file>** element for it.
 
-If you use **<gzip/>** together with **<url>**,
+If you use **\<gzip/>** together with **\<url>**,
 you must create a gzipped version of the file (physical_name.gz)
 and place it alongside each copy of the file.
 

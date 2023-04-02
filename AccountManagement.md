@@ -76,7 +76,7 @@ The AM mechanism takes care of registering new clients centrally.
 ## Account manager RPCs
 
 An account manager must provide a [get_project_config.php](WebRpc#get_project_config) file
-containing its name and minimum password length, and containing a <account_manager/> tag.
+containing its name and minimum password length, and containing a \<account_manager/> tag.
 
 In addition, an account manager must provide the following RPC, which uses an HTTP POST request.
 
@@ -137,7 +137,7 @@ BASE_URL/rpc.php, where BASE_URL is the URL of the AM.
 ```
 Two sets of global preferences are included.
 The one enclosed in
-**<working_global_preferences>**
+**\<working_global_preferences>**
 is the one currently in effect on the client;
 it includes local modifications (overrides) to the web-based preferences.
 ### output
@@ -234,7 +234,7 @@ Returns a list of the accounts associated with this meta-account. The arguments 
 * **run mode**:
  The current mode (always/auto/never).
 * **gui_rpc_port, gui_rpc_password**:
- GUI RPC information. Included only if the <send_gui_rpc_info> element is included in the AM URL file (see above).
+ GUI RPC information. Included only if the \<send_gui_rpc_info> element is included in the AM URL file (see above).
 * **global_preferences**:
  The current global preferences.
 * **host_info**:
@@ -310,8 +310,8 @@ The return values are:
   Send these to 6.12.8+ client.
   For 7.0+ clients, these elements are deprecated,
   and have been replaced by
-* **<no_rsc>RSC_NAME</no_rsc>**: RSC_NAME is CPU, NVIDIA, ATI, or intel_gpu.
+* **\<no_rsc>RSC_NAME</no_rsc>**: RSC_NAME is CPU, NVIDIA, ATI, or intel_gpu.
 * **user_keywords**: lists of keywords for which user preferences are Yes or No.
 
-NOTE: the XML must be as above, with the <url> and <authenticator> elements on a single line,
-and the <account> and </account> tags on separate lines.
+NOTE: the XML must be as above, with the \<url> and \<authenticator> elements on a single line,
+and the \<account> and \</account> tags on separate lines.

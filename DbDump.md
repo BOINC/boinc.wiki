@@ -55,7 +55,7 @@ in your [config.xml](ProjectTasks) file. Make sure the file db_dump_spec.xml is 
     </boinc_db_dump_spec>
 ```
 
-The XML files are written to *<final_output_dir>*, and the old stats/ directory is renamed to stats_DATE. This clutters up your html/ directory; if you don't like this, create a directory html/stats_archive/ and add the following line to your db_dump_spec.xml file:
+The XML files are written to *\<final_output_dir>*, and the old stats/ directory is renamed to stats_DATE. This clutters up your html/ directory; if you don't like this, create a directory html/stats_archive/ and add the following line to your db_dump_spec.xml file:
 ```
 <archive_dir>../html/stats_archive</archive_dir>
 ```

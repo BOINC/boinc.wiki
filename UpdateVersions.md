@@ -28,7 +28,7 @@ apps/astropulse/astropulse_7.17_windows_intelx86.exe
 
 Application versions can consist of multiple files, one of which is the main program. To create a multiple-file application version, create a directory **with the same name as the main program** (of the form `NAME_VERSION_PLATFORM[__PLAN-CLASS][.ext]`) and put the files in that directory.
 
-If your application includes executable files other than the main file, make sure that their protection flags include the user execute (u+x) bit (`update_versions` will then set the `<executable/>` flag on its [<file_info>](XmlFormat#file_info)).
+If your application includes executable files other than the main file, make sure that their protection flags include the user execute (u+x) bit (`update_versions` will then set the `<executable/>` flag on its [\<file_info>](XmlFormat#file_info)).
 
 Example:
 ```
@@ -59,8 +59,8 @@ If a file of the form
 ```
 FILENAME.file_ref_info
 ```
-is found, its contents will be added to the [<file_ref>](BoincFiles#file_ref)
-element describing the file (you can use this for attributes like [<copy_file>](BoincFiles#file_ref)).
+is found, its contents will be added to the [\<file_ref>](BoincFiles#file_ref)
+element describing the file (you can use this for attributes like [\<copy_file>](BoincFiles#file_ref)).
 
 In the above 2 cases, if the file has a separate logical name,
 then FILENAME is the full LOGICAL_NAME=PHYSICAL_NAME.

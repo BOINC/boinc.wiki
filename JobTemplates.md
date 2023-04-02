@@ -76,74 +76,74 @@ There are also several special types of input files:
 Elements must be in the given order.
 For compatibility with old clients, elements and tags must be on separate lines as shown.
 
-### <file_info> elements
+### \<file_info> elements
 
-Each **<file_info>** describes an [input file](BoincFiles#Fileproperties):
+Each **\<file_info>** describes an [input file](BoincFiles#Fileproperties):
 
-### **<gzip/>**
+### **\<gzip/>**
 transfer the file in gzipped (compressed) format to reduce network usage.
    You must [stage the file with the --gzip option](JobStage).
    Only 7.0+ clients can handle compressed transfers;
    older clients will download the file in uncompressed form.
-### **<gzipped_nbytes>**
-if **<gzip/>** is specified, the size of the gzip file.
-### **<sticky/>**
+### **\<gzipped_nbytes>**
+if **\<gzip/>** is specified, the size of the gzip file.
+### **\<sticky/>**
 if present, the file remains on the client after job is finished.
-### **<no_delete/>**
+### **\<no_delete/>**
 if present, the file is not deleted from the server after job is completed.  Use this if the file is used as input to more than one job.
-### **<report_on_rpc/>**
+### **\<report_on_rpc/>**
 if present, report file in each scheduler request (for sticky files).
    Include this for compatibility with old (pre-7.x) clients; 7.0+ clients report all sticky files.
 
 The following is used only for constant files:
-### **<physical_name>**
+### **\<physical_name>**
 the physical name of the file.
 
 The following are used for remote files specified in the input template:
 
-### **<url>**
+### **\<url>**
 specifies a directory (i.e. it should end with a /) to which the file name will
    be appended to give the URL.
    If the file is replicated, you can supply more than one.
-### **<md5_cksum>**
+### **\<md5_cksum>**
 the file's MD5 checksum
-### **<nbytes>**
+### **\<nbytes>**
 the file size.
 
-### <file_ref> elements
+### \<file_ref> elements
 
-The **<file_ref>** describes [how the file is referenced](BoincFiles#Filereferences)
+The **\<file_ref>** describes [how the file is referenced](BoincFiles#Filereferences)
 by the application running on the client:
 
-### **<open_name>**
+### **\<open_name>**
 the [logical name](BoincFiles) of the file
-### **<copy_file>**
+### **\<copy_file>**
 if present, the file is copied into the job's slot directory
 
-The list of <file_refs> corresponds to the list of <file_info>s.
+The list of \<file_refs> corresponds to the list of \<file_info>s.
 
 ### Job parameters
 
 The job parameters include:
-### **<command_line>**
+### **\<command_line>**
 The command-line arguments to be passed to the main program.
   Note: if you're using the [BOINC wrapper](WrapperApp),
-  use <append_cmdline_args/> in your job.xml file to pass command-line arguments from the wrapper
+  use \<append_cmdline_args/> in your job.xml file to pass command-line arguments from the wrapper
   to the wrapped application.
 
 
-### **<rsc_fpops_est>**
-### **<rsc_fpops_bound>**
-### **<rsc_memory_bound>**
-### **<rsc_disk_bound>**
-### **<rsc_bandwidth_bound>**
+### **\<rsc_fpops_est>**
+### **\<rsc_fpops_bound>**
+### **\<rsc_memory_bound>**
+### **\<rsc_disk_bound>**
+### **\<rsc_bandwidth_bound>**
 [Job attributes](JobIn) such has how much disk space will be used.
 BOINC will supply reasonable defaults for these,
 but you should supply the correct values;
 otherwise, for example, BOINC might try to run the job
 on a host with insufficient disk space.
 
-### **<size_class>**
+### **\<size_class>**
 Specify the job's [size class](MultiSize).
 
 ### Size limits
@@ -187,48 +187,48 @@ It has the form
 Elements and tags must be on separate lines as shown.
 The elements include:
 
-### **<file_info>**
+### **\<file_info>**
 describes an output file.
 ### **\<name>**
 the physical file name.
-  Typically use <OUTFILE_0>, <OUTFILE_1> etc.;
+  Typically use \<OUTFILE_0>, \<OUTFILE_1> etc.;
   BOINC will replace this with a generated name based on the job name.
-### **<upload_when_present/>**
+### **\<upload_when_present/>**
 deprecated, but you need to include this to work with pre-7.0 clients.
-### **<gzip_when_done/>**
+### **\<gzip_when_done/>**
 use this to compress the output file before uploading, see [FileCompression](FileCompression)
 
-### **<file_ref>**
+### **\<file_ref>**
 describes how an output file will be referenced by the application.
-### **<open_name>**
+### **\<open_name>**
 the [logical name](BoincFiles) by which the application will reference the file.
-### **<copy_file/>**
+### **\<copy_file/>**
 if present, the file will be generated in the slot directory,
    and moved to the project directory after the job has finished.
    Use this for [legacy applications](WrapperApp).
    **Important**: If the slot directory and the project directory are on the same filesystem,
    the file is moved instead of copied!
-### **<generated_locally/>**
+### **\<generated_locally/>**
 always include this for output files.
-### **<max_nbytes>**
+### **\<max_nbytes>**
 maximum file size.
   If the actual size exceeds this, the file will not be uploaded,
   and the job will be marked as an error.
-### **<url>**
+### **\<url>**
 the URL of the file upload handler.
-  You may include this explicitly, or use **<UPLOAD_URL/>**
+  You may include this explicitly, or use **\<UPLOAD_URL/>**
   to use the URL in your project's config.xml file.
-### **<optional>**
+### **\<optional>**
 if 0 or absent, your application must create the file,
   otherwise the job will be marked as an error.
-### **<no_validate>**
+### **\<no_validate>**
 if true, don't include this file in the result validation process
   (relevant only if you are using the sample bitwise validator).
-### **<no_delete/>**
+### **\<no_delete/>**
 if present, the file will not be deleted on the server
   even after the job is finished.
 
-### **<report_immediately/>**
+### **\<report_immediately/>**
 if present, clients will report this job
   immediately after the output files are uploaded.
   Otherwise they may wait up to a day.

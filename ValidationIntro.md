@@ -2,7 +2,7 @@
 
 A **validator** is a program that decides whether completed jobs are "valid".
 You must specify a validator for each application in your project,
-and include it in the <daemons> section of your [project configuration file](ProjectConfigFile).
+and include it in the \<daemons> section of your [project configuration file](ProjectConfigFile).
 
 Validating a completed job has 2 parts:
 * **Syntax check**: verify that its output files are present on the server

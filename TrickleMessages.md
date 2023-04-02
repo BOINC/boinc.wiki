@@ -31,7 +31,7 @@ Add an entry in your [config.xml](ProjectConfigFile) to run this program as a da
 
 **Trickle-down** messages go from server to application.
 Each one is addressed to a particular host,
-and must include an element <result_name> identifying the result to which the message is addressed.
+and must include an element \<result_name> identifying the result to which the message is addressed.
 If that result is still running on the host, it is delivered to it. Example uses:
 * The server sends a message telling the application to abort.
 * The server sends a message containing the user's current total credit.
