@@ -17,6 +17,7 @@ BOINC provides a flexible architecture for distributing statistics data, with th
 
 ----
 ![nolink](stats.png)
+
 **The BOINC statistics data architecture**
 ----
 
