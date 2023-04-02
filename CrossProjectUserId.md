@@ -1,3 +1,5 @@
+# Cross-project user identification
+
 Accounts on different projects are considered equivalent
 if they have the same email address
 (we have considered other concepts, but they all lead to extreme complexity).

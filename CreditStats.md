@@ -36,7 +36,7 @@ For example, a Web RPCs to get a particular participant's data should made at mo
 
 ## Aggregate data
 A **data aggregator** is a service that collects XML files from several projects,
-and computes the totals for participants and hosts (based on [cross-project IDs](CrossProjectId)) across these projects.
+and computes the totals for participants and hosts (based on [cross-project IDs](CrossProjectUserId)) across these projects.
 This aggregate data is then exported in two ways:
 
 * As [a set of downloadable files](StatsXml) (in a compressed XML format).
