@@ -118,7 +118,7 @@ may have different actual FLOPS for the app version.
 Use this if you have GPU apps, and are unable to estimate FLOPs even after job completion.
 This method maintains performance statistics on a (host, app version) level,
 and uses these to normalize credit between CPU and GPU versions.
-See [CreditNew].
+See [CreditNew](CreditNew).
 
 To use: this is the default.
 

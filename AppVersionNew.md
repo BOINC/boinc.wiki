@@ -46,7 +46,7 @@ See BoincPlatforms for standardized platform names.
 The contents of a particular directory are:
 
 * Application files
-* Signature files (FILENAME.sig) (see [CodeSigning])
+* Signature files (FILENAME.sig) (see [CodeSigning](CodeSigning))
 * A "version description file", **version.xml**
 
 # The version description file
