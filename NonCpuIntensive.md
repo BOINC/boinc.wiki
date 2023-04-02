@@ -1,3 +1,5 @@
+# Non-CPU-intensive applications
+
 A 'non-CPU-intensive' application is one that uses little CPU time.
 Examples include:
 
