@@ -1,4 +1,4 @@
-# Running apps in VirtualBox virtual machines 
+# Running apps in [VirtualBox](VirtualBox) virtual machines 
 
 ## Introduction
 
@@ -139,7 +139,7 @@ Required elements:
 ### **memory_size_mb**
 The amount of physical memory allocated to the VM, in megabytes.
 ### **os_name**
-The name of the guest OS as defined by VirtualBox,
+The name of the guest OS as defined by [VirtualBox](VirtualBox),
    e.g. "Linux26", "Linux26_64", "Linux24", etc.
    To see a list of all available OS names, install [VirtualBox](VirtualBox) on a system,
    and type "vboxmanage list ostypes".
@@ -181,7 +181,7 @@ Create a floppy disk image in the VM,
 ### **enable_network**
 If present, allow the VM to do network access.
 ### **enable_remotedesktop**
-If the Oracle VirtualBox Extension are installed, it'll enable
+If the Oracle [VirtualBox](VirtualBox) Extension are installed, it'll enable
   the use of a remote desktop client to view the console of the VM.
 ### **enable_shared_directory**
 If present, create a directory that is shared
@@ -237,7 +237,7 @@ Which disk controller type to emulate. As of version 26204 vboxwrapper uses <vm_
 ### **vm_graphics_controller_type**
 Which graphics controller type to emulate. For details see [VirtualBox manual](https://www.virtualbox.org/manual/ch03.html#settings-display). Vboxwrapper as of version 26204 uses VBoxVGA as default.
 ### **vram_size_mb**
-The amount of video memory allocated by the virtual graphics controller, in megabytes. VirtualBox allows it to be between 8 and 128 MB. For Linux VMs using VBoxVGA 16 MB is the recommended minimum. This value is used by default.
+The amount of video memory allocated by the virtual graphics controller, in megabytes. [VirtualBox](VirtualBox) allows it to be between 8 and 128 MB. For Linux VMs using VBoxVGA 16 MB is the recommended minimum. This value is used by default.
 
 ## Vboxwrapper command-line options
 

@@ -252,16 +252,16 @@ minimum OpenCL driver revision
 ### <max_opencl_driver_revision>MMmmrr</max_opencl_driver_revision>
 maximum OpenCL driver revision
 
-### VirtualBox apps
+### [VirtualBox](VirtualBox) apps
 
 ### <virtualbox/>
-VirtualBox application; send only to hosts with VirtualBox installed
+[VirtualBox](VirtualBox) application; send only to hosts with [VirtualBox](VirtualBox) installed
 ### <min_vbox_version>MMmmrr</min_vbox_version>
-minimum VirtualBox version
+minimum [VirtualBox](VirtualBox) version
 ### <max_vbox_version>MMmmrr</max_vbox_version>
-maximum VirtualBox version
+maximum [VirtualBox](VirtualBox) version
 ### <exclude_vbox_version>MMmmrr</exclude_vbox_version>
-exclude a particular VirtualBox version (can have > 1 of these)
+exclude a particular [VirtualBox](VirtualBox) version (can have > 1 of these)
 ### <is64bit/>
 64-bit application.
 ### <vm_accel_required/>

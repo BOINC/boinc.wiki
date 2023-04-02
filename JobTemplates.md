@@ -196,7 +196,7 @@ the physical file name.
 ### **<upload_when_present/>**
 deprecated, but you need to include this to work with pre-7.0 clients.
 ### **<gzip_when_done/>**
-use this to compress the output file before uploading, see FileCompression
+use this to compress the output file before uploading, see [FileCompression](FileCompression)
 
 ### **<file_ref>**
 describes how an output file will be referenced by the application.

@@ -48,9 +48,9 @@ A non-CPU-intensive application that uses 1% of a CPU
 ### **sse3**
 A CPU app that requires the SSE3 CPU feature.
 ### **vbox32**
-An app that runs in a 32-bit VirtualBox VM
+An app that runs in a 32-bit [VirtualBox](VirtualBox) VM
 ### **vbox64**
-An app that runs in a 64-bit VirtualBox VM
+An app that runs in a 64-bit [VirtualBox](VirtualBox) VM
 
 ### GPU plan classes
 
