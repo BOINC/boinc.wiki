@@ -330,7 +330,7 @@ Once on the guest VM you must execute setuid on it so that it runs with root per
 
 Usage:
 ```
-[vboxmonitor](root@localhost)# echo this is a test | ./vboxmonitor
+[root@localhost vboxmonitor]# echo this is a test | ./vboxmonitor
 this is a test
 ```
 
@@ -341,7 +341,7 @@ Log Output:
 
 Usage:
 ```
-[vboxmonitor](root@localhost)# ls -la ../vboxwrapper | ./vboxmonitor
+[root@localhost vboxmonitor]# ls -la ../vboxwrapper | ./vboxmonitor
 total 37052
 drwxrwxr-x  5 boincadm boincadm    4096 Jun  2 12:36 .
 drwxrwxr-x 18 boincadm boincadm    4096 Oct  3  2013 ..

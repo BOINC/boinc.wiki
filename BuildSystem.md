@@ -21,7 +21,7 @@ Then, in the source code directory, type
 
 ```
 ./_autosetup
-./configure [options below](see)
+./configure [see options below]
 make
 ```
 

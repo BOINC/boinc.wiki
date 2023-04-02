@@ -779,9 +779,9 @@ http://setiathome.berkeley.edu/forum_get_data.php?method=user_threads&userid=182
         <post>
         <id>4157</id>
         <threadid>76</threadid>
-        <threadtitle><![thread title](CDATA[Example)]></threadtitle>
+        <threadtitle><![CDATA[Example thread title]]></threadtitle>
         <timestamp>1162847905</timestamp>
-        <content><![post content](CDATA[Example)]></content>
+        <content><![CDATA[Example post content]]></content>
         </post>
         [ ... ]
     </posts>
@@ -800,7 +800,7 @@ or
             <replies>11</replies>
             <views>612</views>
             <timestamp>1159062318</timestamp>
-            <title><![forum thread title](CDATA[Example)]></title>
+            <title><![CDATA[Example forum thread title]]></title>
         </thread>
         [...]
     </threads>

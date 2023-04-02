@@ -95,6 +95,6 @@ On Centos 7.0 to build the client and manager do the following:
 
 
 For Debian and Ubuntu one may inspect the build dependencies for the .deb packages, which comprise both the client and the server:
-* [wiki.debian.org/BOINC]([http://wiki.debian.org/BOINC#Installationfromsource)] Instructions to build Debian or Ubuntu packages for BOINC
-* [debian/control from repository]([http://git.debian.org/?p=pkg-boinc/boinc.git;a=blob;f=debian/control;hb=HEAD)] Direct link to "debian/control" file with the "Build-Depends:" line.
-* [overview on Versions of BOINC in Debian]([http://packages.qa.debian.org/b/boinc.html)] The Debian Package Tracking System on BOINC
+* [wiki.debian.org/BOINC](http://wiki.debian.org/BOINC#Installationfromsource) Instructions to build Debian or Ubuntu packages for BOINC
+* [debian/control from repository](http://git.debian.org/?p=pkg-boinc/boinc.git;a=blob;f=debian/control;hb=HEAD) Direct link to "debian/control" file with the "Build-Depends:" line.
+* [overview on Versions of BOINC in Debian](http://packages.qa.debian.org/b/boinc.html) The Debian Package Tracking System on BOINC

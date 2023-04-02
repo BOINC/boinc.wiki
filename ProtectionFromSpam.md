@@ -107,7 +107,7 @@ The script **html/ops/delete_spammers.php** can be used to clean up existing spa
 It deletes selected user accounts, including their profile and forum posts.
 The usage is
 ```
-delete_spammers.php [N](--min_days) [N](--max_days) [--test] command
+delete_spammers.php [--min_days N] [--max_days N] [--test] command
 ```
 **--min_days N**: Only delete items created at least N days ago.
 
