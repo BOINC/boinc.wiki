@@ -19,12 +19,12 @@ VirtualBox looks certainly promising.
 The interaction with the VM is possible even from the command line, in
 particular from the single command `VBoxManage` (extensive doc available in
 [the manual](http://www.virtualbox.org/manual/UserManual.html)). The following VBoxManager arguments are particularly interesting :
-    - startvm
-    - controlvm  pause|resume|reset|poweroff|savestate ...
-    - snapshot
-    - vmstatistics
-    - createvm
-    - registervm
+- startvm
+- controlvm  pause|resume|reset|poweroff|savestate ...
+- snapshot
+- vmstatistics
+- createvm
+- registervm
 
 All the functionality exposed by this command is also available through
 a C++ COM/XPCOM based API, Python bindings and SOAP based web services.
