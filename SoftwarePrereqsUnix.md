@@ -28,7 +28,7 @@ The list depends on which parts of BOINC you need.
 | **jpeglib, X11** libraries and include files                     |   |   | X |   | X |
 | **libstdc++.a** (needed for portable executables; on Fedora, the yum package is libstdc++-static-4.5.1-4.fc14.i686) | | | | X | X |
 
-# Examples for setups in various distributions
+## Examples for setups in various distributions
 
 Packages needed for server and non-graphic library for Fedora Core 17 (Beefy Miracle) are:
 

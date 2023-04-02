@@ -1,6 +1,6 @@
 # A new system for runtime estimation and credit
 
-# Terminology
+## Terminology
 
 * The **runtime** (or **elapsed time**) of a job is the
    amount of time it runs.
@@ -28,7 +28,7 @@ Notes:
 * BOINC's estimate of the peak FLOPS of a device may be wrong,
    e.g. because the manufacturer's formula is incomplete or wrong.
 
-# The first credit system
+## The first credit system
 
 In the first iteration of BOINC's credit system,
 "claimed credit" C of job J on host H was defined as
@@ -52,7 +52,7 @@ series of identical jobs could vary widely,
 depending on the host it was paired with by replication.
 This seemed arbitrary and unfair to users.
 
-# The second credit system
+## The second credit system
 
 We then switched to the philosophy that
 credit should be proportional to the FLOPs actually performed
@@ -76,7 +76,7 @@ This system has several problems:
 * Project that can't count FLOPs still have device neutrality problems.
 * It doesn't prevent credit cheating when single replication is used.
 
-# Goals of the new (third) credit system
+## Goals of the new (third) credit system
 
 * Completely automated - projects don't have to change code, settings, etc.
 * Device neutrality
@@ -88,7 +88,7 @@ This system has several problems:
    grant more credit than projects with inefficient apps.  That's OK).
 * Cheat-resistance.
 
-# *A priori* job size estimates and bounds
+## *A priori* job size estimates and bounds
 
 For each job, the project supplies
 * an estimate of the FLOPs used by a job (wu.fpops_est)
@@ -110,7 +110,7 @@ Notes:
   e.g., an iteration count reported by the app.
   They aren't cheat-proof, and we don't use them.
 
-# Peak FLOP Count
+## Peak FLOP Count
 
 This system uses the Peak-FLOPS-based approach,
 but addresses its problems in a new way.
@@ -147,7 +147,7 @@ Notes:
    These projects must include elapsed time and result ID
    in the trickle message.
 
-# Computing averages
+## Computing averages
 
 The policies described below involve computing averages
 of various quantities.
@@ -172,7 +172,7 @@ This computation must take into account:
    and use an average only if its number of samples
    is above a **sample threshold**.
 
-# Statistics maintained by the server
+## Statistics maintained by the server
 
 The server maintains the following statistics:
 
@@ -183,7 +183,7 @@ for each app version V and host H,
 the average of PFC(J)/wu.fpops_est for all jobs
    completed by the app version.
 
-# Sanity check
+## Sanity check
 
 If PFC(J) is > wu.fpops_bound,
 J is assigned a "default PFC" D and it's not used to update statistics.
@@ -197,7 +197,7 @@ D is determined as follows:
 
    D = wu.fpops_est
 
-# Cross-version normalization
+## Cross-version normalization
 
 A given application may have multiple versions
 (e.g., CPU, multi-thread, and GPU versions).
@@ -255,7 +255,7 @@ Notes:
    This could be eliminated by computing app_version.pfc_avg
    as the sample-median value of host_app_version.pfc_avg
 
-# Host normalization
+## Host normalization
 
 The second normalization is across hosts.
 Assume jobs for a given app are distributed uniformly among hosts.
@@ -286,7 +286,7 @@ Notes:
    and increases the claimed credit of hosts that are more efficient
    than average.
 
-# Anonymous platform
+## Anonymous platform
 
 For jobs done by anonymous platform apps,
 the server knows the devices involved and can estimate PFC.
@@ -324,7 +324,7 @@ Notes:
    representing all anonymous platform apps of a given
    platform and resource type.
 
-# Summary
+## Summary
 
 Given a validated job J, we compute
 
@@ -383,7 +383,7 @@ double claimed_pfc(J, double& f, bool& approx):
 		(host_app_version.turnaround.update(turnaround time))
 ```
 
-# Claimed and granted credit
+## Claimed and granted credit
 
 The claimed credit of a job (in Cobblestones) is
 
@@ -404,7 +404,7 @@ else
 	C = wu.fpops_est * cobblestone_scale
 ```
 
-# Cross-project version normalization
+## Cross-project version normalization
 
 If an application has both CPU and GPU versions,
 the version normalization mechanism figures out
@@ -451,7 +451,7 @@ Notes:
 
 * The "average scaling factor" is weighted by work done.
 
-# Cheat prevention
+## Cheat prevention
 
 Host normalization mostly eliminates the incentive to cheat
 by claiming excessive credit
@@ -465,7 +465,7 @@ in this case, granted credit = claimed credit.
 
 However, two kinds of cheating still have to be dealt with:
 
-# One-time cheats
+### One-time cheats
 
 For example, claiming a PFC of 1e304.
 
@@ -473,7 +473,7 @@ This is handled by the sanity check mechanism,
 which grants a default amount of credit
 and treats the host with suspicion for a while.
 
-# Cherry picking
+### Cherry picking
 
 Suppose an application has a mix of long and short jobs.
 If a client intentionally discards
@@ -516,7 +516,7 @@ In addition, to limit the extent of cheating
 (in case the above mechanism is defeated somehow)
 the host scaling factor will be min'd with a constant (say, 10).
 
-# Error rate, host punishment, and turnaround time estimation
+## Error rate, host punishment, and turnaround time estimation
 
 Unrelated to the credit proposal, but in a similar spirit.
 
@@ -540,7 +540,7 @@ result is received.
 This should also be per-app-version,
 so we'll move "max_results_day" from the host table to host_app_version.
 
-# App plan functions
+## App plan functions
 
 App plan functions no longer have to make a FLOPS estimate.
 They just have to return the peak device FLOPS.
@@ -550,9 +550,9 @@ using the elapsed time statistics,
 to get the app_version.flops_est it sends to the client
 (from which job durations are estimated).
 
-# Implementation
+## Implementation
 
-# Database changes
+### Database changes
 
 New table **host_app_version**:
 ```
@@ -598,7 +598,7 @@ int max_jobs_per_rpc;
 int max_jobs_per_day_init;
 ```
 
-# Scheduler changes
+### Scheduler changes
 
 * When dispatch anonymous app job,
    set result.app_version_id to -2/-3/-4 depending on resource.
@@ -606,7 +606,7 @@ int max_jobs_per_day_init;
    app versions for which jobs are being sent
    and for which scale_probation is set.
 
-# Validator changes
+### Validator changes
 
 * To reduce DB access, validator maintains a vector of app_versions.
    This is appended to by assign_credit_set().
@@ -625,7 +625,7 @@ int max_jobs_per_day_init;
 * don't grant credit in is_valid()
 * compute and grant credit in handle_wu()
 
-# Feeder changes
+### Feeder changes
 
 * If we're the "main feeder" (mod = 0, or mod not used),
    update app_version.pfc_scale and app.min_avg_pfc every 10 minutes.

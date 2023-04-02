@@ -10,7 +10,7 @@ To create a new applications version:
    and creates database records for new app versions.
 * Restart the project.
 
-# Application directory hierarchy
+## Application directory hierarchy
 
 Store application version files in a directory hierarchy
 under **apps/** in the project root directory.
@@ -49,7 +49,7 @@ The contents of a particular directory are:
 * Signature files (FILENAME.sig) (see [CodeSigning](CodeSigning))
 * A "version description file", **version.xml**
 
-# The version description file
+## The version description file
 
 The structure of **version.xml** is:
 

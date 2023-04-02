@@ -1,5 +1,5 @@
 # Submitting jobs locally
-# On the command line
+## On the command line
 
 **create_work** is a command-line tool for submitting jobs.
 Run it from the project root directory.
@@ -76,7 +76,7 @@ default 10
 default 6
 ### --opaque N
 
-# Remote input files
+### Remote input files
 By default, input files are [staged](JobStage) locally on the project server,
 and are identified by their filename.
 
@@ -95,7 +95,7 @@ of the form
 
 <soft_link>../../projects/PROJECT_URL/jf_MD5</soft_link>
 
-# Creating multiple jobs
+### Creating multiple jobs
 
 The **--stdin** option lets you create many jobs with a single invocation of **create_work**,
 increasing the efficiency of creating large batches of jobs.
@@ -133,7 +133,7 @@ and then submit the jobs by typing
 bin/create_work --appname name --stdin < file_list
 ```
 
-# From a C++ program
+## From a C++ program
 
 BOINC's library provides a function for submitting jobs:
 ```

@@ -2,11 +2,11 @@
 
 This page documents efforts and methods to run apps within virtual machines, with a view to removing the dependence on the host operating system.
 
-# Previous attempts
+## Previous attempts
 
 See [the LHC@Home Twiki](https://twiki.cern.ch/twiki/bin/view/LHCAtHome/LinksAndDocs) for previous efforts within the context of LHC@Home.
 
-# Proposals
+## Proposals
 
 * Information on VirtualBox from David Garcia Quintas.
 
@@ -37,13 +37,13 @@ See [the LHC@Home Twiki](https://twiki.cern.ch/twiki/bin/view/LHCAtHome/LinksAnd
 
 * A. Marosi, P Kacsuk, G Fedak, O. Lodygensky, "Using Virtual Machines in Desktop Grid Clients for Application Sandboxing," CoreGRID TR-140. August 31, 2008.   http://www.coregrid.net/mambo/images/stories/TechnicalReports/tr-0140.pdf
 
-# Implementation
+## Implementation
 
 * If we specialise to VMWare Server 1, we do not gain access to all the API calls suggested in "David's proposal" above. The snapshot calls are not available until VMWare Server 2, which unfortunately does not allow anonymous logins to the local machine.
 
 * Much as we would like to use the latest possible release of VMWare server, if we require the user's login details we would not be able to BOINCify the VMWare calls because the user would have to provide the correct username and password for the VMWare server. This would (at least) require interactive input to the wrapper (user provides login to VMWare server), and (most probably) changes to the BOINC infrastructure. The latest [VIX reference](http://www.vmware.com/support/developer/vix-api/vix16_reference/) page for VixHost_Connect() mentions logging in anonymously as the current user on the current host, so it is possible that this is simply an oversight in the current release of VMWare Server.
 
-# Outstanding issues
+## Outstanding issues
 
 * Do we grant credit based on virtualised CPU time, or wrapper CPU time, or something else?
 
@@ -138,7 +138,7 @@ Notes:
 * VM controllers also require: Netifaces (0.5), Stomper (0.2.2) and Twisted (8.2.0), which indirectly requires Zope Interfaces (3.5.1)
 * VMMain.py must be started automatically in a VM (and the user-account which starts VMMain.py must have permissions to run any applications/commands to be run in the VM)
 
-# Example
+## Example
 
 Here's an example that shows how to compute a worker.py program in a VM and get the results back from a VM.
 We assume that you have already [created a project](MakeProject) with root directory PROJECT/, and that in the volunteer's machine there is already a VM created called "CernVM", and when we start the VM then VMMain.py starts to run automatically. The VM should be able to be run under the "boinc" user account.
@@ -290,7 +290,7 @@ To understand how all this works: at the beginning of execution, the file layout
 The VMwrapper.py starts the VM called "CernVM", copies input files and the application file to the VM and then starts worker.py in the VM. After the computation we copy the "out" file from the VM and write stdout to project/worker_nodelete_1 and stderr to project/worker_nodelete_2. After this, VMwrapper kills the VMmanage tasks and exits. The BOINC core client copies slot/out to projects/worker_nodelete_2.
 
 
-# TO DO:
+## TO DO:
 
 * Test other hypervisors than VirtualBox (VMware, kQEMU, etc.)
 

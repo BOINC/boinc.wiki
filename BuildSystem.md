@@ -50,7 +50,7 @@ If you're developing or porting a BOINC application, you need only the API:
 ./configure --disable-server --disable-client --disable-manager
 ```
 
-# Configuration
+## Configuration
 
 Usage:
 
@@ -69,7 +69,7 @@ Example: to compile BOINC with strict compiler warnings, use
 
 Defaults for the options are specified in brackets.
 
-# Configuration
+### Configuration
 
 ### **-h, --help**
 display configuration options and exit
@@ -81,12 +81,12 @@ Override the BOINC [platform](BoincPlatforms) name determined by autoconf. i.e. 
 ### **--with-boinc-alt-platform=NAME**
 Use this option to build an client that supports an alternate platform name.  For example, on a x86_64 linux system that supports both 64 bit and 32 bit executables, you might specify --with-boinc-platform=x86_64-pc-linux-gnu and --with-boinc-alt-platform=i686-pc-linux-gnu.
 
-# Installation directories
+### Installation directories
 
 ### **--prefix=PREFIX**
 install architecture-independent files in PREFIX [`/usr/local`] By default, `make install` will install all the files in `/usr/local/bin`, `/usr/local/lib` etc. You can specify an installation prefix other than `/usr/local` using `--prefix`, for instance `--prefix=`. For better control, use the options below.
 
-# Optional Features
+### Optional Features
 
 ### **--disable-FEATURE**
 do not include FEATURE (same as --enable-FEATURE=no)
@@ -113,7 +113,7 @@ Try building a portable 'release-candidate' (currently implemented for Linux and
   You will probably need gcc-3.0 for this to produce a portable client-binary.
   It is therefore recommended to use CC=gcc-3.0 and CXX=g++-3.0 for this. (Default = no)
 
-# Optional Packages
+### Optional Packages
 
 ### **--with-PACKAGE[=ARG]**
 use PACKAGE [ARG=yes]
@@ -128,7 +128,7 @@ Use installed version of wxWidgets in PATH
 ### **--with-wx-config=CONFIG**
 wx-config script to use (optional)
 
-# Environment variables
+### Environment variables
 
 ### **CC**
 C compiler command
@@ -153,7 +153,7 @@ Fortran 77 compiler flags
 ### **MYSQL_CONFIG**
 mysql_config program
 
-# Adding new directories
+## Adding new directories
 
 The top-level `Makefile.am` contains the `SUBDIRS=` line which sets up directory recursion,
 and the rules for creating source distributions.
@@ -164,7 +164,7 @@ If you create a new directory with another `Makefile.am`, you should
 * make sure the directory is referenced by a `SUBDIRS=` line from its parent `Makefile.am`
 * add it to the AC_CONFIG_FILES directive in `configure.ac`.
 
-# Client version number
+## Client version number
 
 To set the BOINC client version:
 

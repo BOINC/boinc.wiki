@@ -6,7 +6,7 @@ This document applies to BOINC libraries 7.0.32 and later.  It has instructions 
 Contents of this document:
 
 
-# General Considerations
+## General Considerations
 Building applications for Macintosh OS X is complicated by the fact that Mac OS X is actually 3 different platforms:
 
 * **powerpc-apple-darwin**: PowerPC processors running OS 10.3.0 and above
@@ -30,7 +30,7 @@ The libraries supplied with different versions of OS X support different APIs.  
 
 You will also need to build the BOINC libraries on each platform and any other libraries your application needs.  You can use the Makefiles supplied in the BOINC source repository to build the BOINC libraries with this approach, or build them as Universal Binaries using the BOINC XCode project, as described later in this document.
 
-# Cross-Platform Development
+## Cross-Platform Development
 Apple provides the tools necessary to cross-compile for both BOINC Mac platforms on any Mac running OS 10.7.x or OS 10.8.x.  You get these tools, including the GCC compilers and system library header files, by installing the Xcode Tools package.
 
 You can download Xcode 4.3 or Xcode 4.4 from Apple's App Store (it is large: about 2 GB).  If you are a member of Apple's Mac Developer Program, you can also download it from Apple's web site: http://developer.apple.com.  You can also register for free access to Apple developer tools at: https://developer.apple.com/programs/register/.  See the section [Installing and setting up Xcode](#InstallingandsettingupXcode) for further information.
@@ -87,7 +87,7 @@ You can find examples in the following files in the [BOINC sourcecode](https://g
 
 
 
-# Preparing To Build
+## Preparing To Build
 Create a parent directory within which to work.  In this description , we will call it BOINC_dev, but you can name it anything you wish.  This parent directory will contain the BOINC source files, your application project, and any other library projects you will use.
 
 Source files are archived in the [BOINC repository](SourceCodeGit).
@@ -140,13 +140,13 @@ Note: You may find two XCode projects in the BOINC_dev/boinc/mac_build/ director
 
 **Note:** To perform a release build under Xcode 4.3 when not using the BuildMacBOINC.sh script, select "Build for archiving" from Xcode's "Product" menu; do **not** select "Archive."  To generate the development build under Xcode 4.3, choose "Build" from the product menu, or enter command-B on the keyboard.
 
-# Build Any Other Needed Libraries
+## Build Any Other Needed Libraries
 If you are building a third-party library, you will need to take the steps listed above in the section Cross-Platform Development.  See the files listed above for examples of how to accomplish this.
 
-# Build Your Application Using Cross-Development
+## Build Your Application Using Cross-Development
 We will use the example_app to illustrate the 3 methods of cross-compiling.
 
-# Using an XCode Project
+### Using an XCode Project
 Double-click on the project file `boinc/samples/mac_build/UpperCase2.xcodeproj`.  At the top of the main window, select **Build_All** for the *scheme*, then select "Build for Archiving" from the Build menu.)  **Note:** Do **not** select "Archive" from the Build menu.
 
 Use the example XCode project as a guide or a starting point to create an XCode project for your own application.  Pay special attention to the XCode build settings.
@@ -157,7 +157,7 @@ For more information on using XCode, see [Xcode 4 User Guide](http://developer.a
 
 Also note that you can use the program `xcodebuild` to build XCode projects from the command-line (e.g. in a Terminal window or shell script).  There are various flags for building particular builds within a project, and for overriding default variables as well (check `man xcodebuild` in a Terminal window for the options).  You can find an examples of this approach in the files `boinc/mac_build/BuildMacBOINC.sh` and `boinc/mac_build/buildWxMac.sh`
 
-# Using a Generic Makefile With a Custom Shell Script
+### Using a Generic Makefile With a Custom Shell Script
 Type the following in Terminal:
 
 ```
@@ -220,7 +220,7 @@ Specifies the Mac OSX Deployment Target, which is the minimum target OS X versio
 * For 32-bit Intel builds: 10.4
 * For 64-bit Intel builds: 10.5
 
-# Using a Custom Makefile
+### Using a Custom Makefile
 Type the following in Terminal:
 
 ```
@@ -230,12 +230,12 @@ make -f Makefile_mac2 clean all
 **Note:** You must have installed the full command-line tool set from Xcode (as described in the section [Installing and setting up Xcode](#InstallingandsettingupXcode)) to use this method.
 The elements of our custom Makefile correspond to those described in our script, except that no SDK need be specified.  Installing the full command-line tool set from Xcode installs all headers either to their standard locations or to the frameworks at `/System/Library/Frameworks`, and the compilers default to use these headers and the standard libraries.
 
-# Upgrading applications for version 6 graphics
+## Upgrading applications for version 6 graphics
 One of the major changes in BOINC for version 6 was that applications are now expected to generate graphics in a separate executable. The graphics application typically communicates with the worker application using shared memory.
 
 For additional information, please see the [Graphics API](GraphicsApi) page.
 
-# Adding a Finder icon to your graphics application
+## Adding a Finder icon to your graphics application
 There is an optional API `setMacIcon()` in the `libboinc_api.a` library. This allows science graphics applications to display an application icon in the Dock and in the Finder. (The icon does not appear in the Dock until the application displays graphics.) To implement this, do the following:
 
 * Use the `Icon Composer` application to create a xxx.icns file. (Use any name you wish instead of xxx.)  To access this application, control-click on the Xcode icon in Finder and select "Show package contents" from the contextual menu.  Then browse to `Contents/Applications/Icon Composer.app`.
@@ -254,7 +254,7 @@ setMacIcon(argv[0], MacAppIconData, sizeof(MacAppIconData));
 ```
 * The graphics application must link with Carbon.framework to use setMacIcon().
 
-# Installing and setting up Xcode
+## Installing and setting up Xcode
 
 Versions of Xcode prior to Xcode 4.3 have an installer package. After downloading Xcode, mount the disk image file by double-clicking on it, then double-click the installer package.
 
@@ -268,7 +268,7 @@ Once you have done this, you will be able to build applications using Xcode proj
 
 You can find more details [here](http://developer.apple.com/library/mac/#documentation/DeveloperTools/Conceptual/WhatsNewXcode/Articles/xcode_4_3.html#//apple_ref/doc/uid/1006-SW2).
 
-# Additional References
+## Additional References
 http://developer.apple.com/documentation/DeveloperTools/Conceptual/cross_development/ 
 
  http://developer.apple.com/library/mac/#documentation/Porting/Conceptual/PortingUnix/intro/intro.html 

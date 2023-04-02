@@ -7,7 +7,7 @@ https://github.com/BOINC/boinc
 
 # Getting the code using Git
 
-# Installing Git
+## Installing Git
 
 * On Windows, get a Git client like 'Git for Windows' (console) or TortoiseGit (GUI)
    (see this [guide for Windows](SourceCodeGit_Windows)).
@@ -26,7 +26,7 @@ Recommended reading/watching:
 * [Pro Git](http://git-scm.com/book): Great free online book (also commercially available in print!)
 * [All the rest](http://git-scm.com/doc): Cheat sheets, tutorials and more videos
 
-# Cloning the Git repository
+## Cloning the Git repository
 
 The easiest way to download the current GIT master source tree is to go to https://github.com/BOINC/boinc and click on "Clone or download".
 You can also download the source tree for any branch by selecting the desired branch from the pull-down menu on that page.
@@ -55,9 +55,9 @@ $ git clean -f -d -x
 ```
 
 
-# Working with the local Git repository
+## Working with the local Git repository
 
-# Staying Current
+### Staying Current
 
 The local git repository which you created when you cloned the remote repository
 has a complete snapshot of development at the time it was cloned.
@@ -120,7 +120,7 @@ You could also use the "git merge" command,
 which would merge the changes from your local copy of the "origin/master" branch into your local "master" branch.
 The "git pull" command is shorthand for "git fetch" followed immediately by "git merge".
 
-# Tags & Branches
+### Tags & Branches
 
 For all software other than the client (i.e., server, web, and API) use the master branch.
 Don't use a client tag or branch; the server software in it probably isn't stable.
@@ -202,7 +202,7 @@ inside the 'boinc' directory for a quick text-only history dump, which will look
 * 9220ceb - (3 days ago) Admin web: deprecate problem_host.php, which sends a confusing email to user - David Anderson
 ```
 
-# Examples using tags and branches
+### Examples using tags and branches
 
 To revert back to the remote master branch after you have modified some files in a too hasty fashion:
 ```
@@ -246,7 +246,7 @@ Looks like the HEAD is an as-yet-untagged 7.3.0.
 The choice is yours ... what do you want to compile?
 You probably want something more stable.
 
-# Check out a specific tag for compilation
+### Check out a specific tag for compilation
 
 As mentioned above, the code for each client release is 'tagged'.
 For example, the code for version 7.2.9 is tagged with `client_release/7.2/7.2.9`.

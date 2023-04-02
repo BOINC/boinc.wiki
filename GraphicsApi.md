@@ -4,7 +4,7 @@ The [BOINC graphics API](#api) provides cross-platform support for developing gr
 
 A complete example can be found in [boinc/samples/example_app](ExampleApps).
 
-# The BOINC Graphics API
+## The BOINC Graphics API
 
 BOINC supplies a library (libboinc_graphics2.a) with support for graphics apps.
 To use this library, the graphics app must call
@@ -57,7 +57,7 @@ void boinc_app_key_release(
 ```
 
 
-# Support classes
+## Support classes
 
 Several graphics-related classes were developed for SETI@home. They may be of general utility.
 
@@ -76,7 +76,7 @@ Several graphics-related classes were developed for SETI@home. They may be of ge
 
 The file `api/ttfont.cpp` has support functions from drawing nice-looking 3D text.
 
-# Displaying a static image
+## Displaying a static image
 
 An application can display a pre-existing JPEG file as its graphic.
 This is the simplest approach since you don't need to develop any code.
@@ -86,7 +86,7 @@ You can change the image over time,
 but you must change the (physical, not logical) name of the file each time.
 
 
-# Displaying text
+## Displaying text
 
 BOINC supports the display of text using TrueType fonts.
 

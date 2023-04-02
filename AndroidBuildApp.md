@@ -17,7 +17,7 @@ Various build systems can be used for this purpose:
 
 In this document we'll use the GNU tools.
 
-# Cookbook
+## Cookbook
 
 In the following, we'll assume that on your build system:
 
@@ -59,7 +59,7 @@ cd ~/my_app
 Note: this assumes we're building an ARM executable.
 If you want to build MIPS or Intel, substitute "mips" or "intel" in the above commands.
 
-# Building FPU versions
+## Building FPU versions
 
 To build a version for VFP:
 ```
@@ -81,7 +81,7 @@ and use C++ namespaces to separate similar function calls.
 Refer to the boinc/client/Makefile.am and client/whetstone.cpp, and client/cs_benchmark.cpp files
 for an example of how to do this.
 
-# Position-independent executables (PIE)
+## Position-independent executables (PIE)
 Starting with version 4.1, Android supports **position-independent executables** (PIE).
 Starting with version 5.0, PIE is mandatory - Android refuses to run native executables
 that are not PIE. **The minimum Android version supported by BOINC is thus 4.1**.
@@ -111,7 +111,7 @@ For example (using [XML plan class specification](AppPlanSpec)):
 
 If you have both PIE and non-PIE, change the 49999 to 40099.
 
-# Deploying Android app versions
+## Deploying Android app versions
 
 BOINC on Android uses the following BOINC platform identifier:
 "arm-android-linux-gnu"
@@ -121,13 +121,13 @@ BOINC on Android uses the following BOINC platform identifier:
 (how to use plan classes if you have separate FPU versions)
 The client reports CPU architecture and capabilities, i.e. VFP and NEON support, to the project server.
 
-# FORTRAN on Android NDK (optional build)
+## FORTRAN on Android NDK (optional build)
 
 The Android NDK currently does not have a FORTRAN compiler distributed with it.
 But it is possible to build GNU Fortran (gfortran) libraries for ARM/Android using the information at
 [http://danilogiulianelli.blogspot.co.uk/2013/02/how-to-build-gcc-fortran-cross-compiler.html]
 
-# Example
+## Example
 Setup the environment:
 [samples/example_app/build_android.sh](https://github.com/BOINC/boinc/blob/master/samples/example_app/build_android.sh)
 

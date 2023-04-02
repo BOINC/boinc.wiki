@@ -19,7 +19,7 @@ You can get pre-compiled versions here:
 * [wrapper_26014_x86_64-apple-darwin.zip](https://boinc.berkeley.edu/dl/wrapper_26014_x86_64-apple-darwin.zip)
 * [wrapper_linux_arm64_26018.zip](https://boinc.berkeley.edu/dl/wrapper_linux_arm64_26018.zip)
 
-# The job description file
+## The job description file
 
 The wrapper reads a file with [logical name](BoincFiles) 'job.xml'.
 This file has the format:
@@ -165,7 +165,7 @@ Notes:
   due to directory requirements (exec_dir) and environment variables (setenv) required.
   You will therefore want to make and track different versions for each app_version you are supporting.
 
-# Command-line options
+## Command-line options
 
 The wrapper has the following command-line options:
 
@@ -175,7 +175,7 @@ The wrapper has the following command-line options:
    in worker command lines and environment variables.
  **--trickle X**: send a trickle-up message reporting runtime every X seconds.
 
-# Example
+## Example
 
 Assume you have an executable program for a particular platform
 (say "worker_windows_intelx86_0.exe" for Win32).
@@ -265,7 +265,7 @@ bin/create_work --appname worker --wu_name worker_nodelete input
 ```
 to generate a workunit.
 
-# Physical file management
+## Physical file management
 
 You can use the wrapper together with [physical file management](PhysicalFileManagement),
 where you directly access files in your project directory.
@@ -279,11 +279,11 @@ The support for this is:
    that substring is replaced with the project directory, and the name is treated as a physical name.
 * In task command lines, "$PROJECT_DIR" is replaced with the project directory.
 
-# Graphics
+## Graphics
 
 You can include a [graphics app](GraphicsApi) with a wrapper-based application.
 
-# GenWrapper: A more general BOINC wrapper
+## GenWrapper: A more general BOINC wrapper
 
 When the functionality of the BOINC Wrapper is not enough,
 there is a generic solution which uses POSIX-like shell scripting,

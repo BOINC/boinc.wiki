@@ -2,7 +2,7 @@
 
 The interface for [trickle messages](TrickleMessages) includes both client-side and server-side components.
 
-# Client-side API
+## Client-side API
 
 To send a trickle-up message, call
 
@@ -18,9 +18,9 @@ int boinc_receive_trickle_down(char* buf, int len)
 
 This returns true (nonzero) if there was a message.
 
-# Server-side API
+## Server-side API
 
-# Handling trickle-up messages
+### Handling trickle-up messages
 
 To handle trickle-up messages, use a 'trickle_handler' daemon.
 This is a program, based on sched/trickle_handler.cpp, linked with functions
@@ -49,7 +49,7 @@ you can do so by assigning **handled_enum** and **handled_set** in handle_trickl
 For example, by setting these to 1 and 2 respectively you can add a 2nd stage of handling.
 
 
-# Sending trickle-down messages
+### Sending trickle-down messages
 
 To send trickle-down messages (from a trickle handler daemon or other program) you must insert a record in the 'msg_to_host' table.
 From C/C++, this is done as follows:
@@ -78,7 +78,7 @@ To send trickle-down messages, include
 
 in your [configuration](ProjectOptions#Clientcontrol) (config.xml) file.
 
-# Purging trickle messages
+## Purging trickle messages
 
 If you use either type of trickle message, you should include
 ```
@@ -97,7 +97,7 @@ purge_trickles.php msg_from_host 2
 ```
 or whatever the final value of "handled" is.
 
-# Replicated trickle-up messages
+## Replicated trickle-up messages
 
 You can arrange to have trickle-up messages sent not only the the project's scheduler,
 but to other schedulers as well.

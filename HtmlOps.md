@@ -1,6 +1,6 @@
 # Administrative web interfaces
 
-# Server status page
+## Server status page
 
 Each project has a **server status page** (project_url/server_status.php).
 This page, which is visible to the public,
@@ -13,7 +13,7 @@ It shows:
 * The average throughput (FLOPS) of the project.
 * A list of the project's applications, with a summary of job throughput for each.
 
-# Project management page
+## Project management page
 
 Each project also has an **project management** web page,
 not visible to the public, that lets project administrators
@@ -38,7 +38,7 @@ Because the page lets you do things like
 see user email addresses, it's extremely important that it be secure.
 There are two levels of protection:
 
-# Protection by .htaccess
+### Protection by .htaccess
 
 When a project is created, a file **html/ops/.htaccess** is created
 that disallows access to the project management page.
@@ -49,7 +49,7 @@ credentials for yourself:
 htpasswd -c .htpasswd username
 ```
 
-# Project-defined protection policy
+### Project-defined protection policy
 
 The config file **html/project/project.inc**
 can specify a function **auth_ops()** that defines
@@ -63,7 +63,7 @@ Possible policies:
 
 Some examples are given in the function **auth_ops_example()** in the default config file.
 
-# Customizing the project management page
+### Customizing the project management page
 
 You can add your own content to the project management page by defining a function
 **admin_index_extra()** in your html/project/project.inc.

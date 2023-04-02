@@ -11,14 +11,14 @@ For such applications it may be difficult to distinguish between results that ar
 but differ because of numerical discrepancies, and results that are erroneous.
 The 'fuzzy comparison' approach does not work for such applications.
 
-# Eliminating discrepancies
+## Eliminating discrepancies
 
 One approach is to eliminate numerical discrepancies.
 Some notes on how to do this for Fortran programs are given in a paper,
 [Massive Tracking on Heterogeneous Platforms](https://boinc.berkeley.edu/MOM1MP01.pdf) and in an earlier [text document](https://boinc.berkeley.edu/fortran_numerics.txt),
 both courtesy of Eric McIntosh from CERN.
 
-# Homogeneous redundancy
+## Homogeneous redundancy
 
 BOINC provides a feature called **homogeneous redundancy** (HR) to handle divergent applications.
 HR divides hosts into 'numerical equivalence classes':
@@ -71,7 +71,7 @@ identify host types that must go in separate classes.
 You can modify the pre-defined HR types, or add your own, by editing the file
 **sched/hr.cpp**.
 
-# Scheduling considerations
+## Scheduling considerations
 
 When HR is used, once an instance of a job has been sent to a host,
 the job is "committed" to the HR class of that host.
@@ -112,7 +112,7 @@ it will write a summary of shared-memory contents,
 and allocations among HR classes, to its log file.
 This may be useful in debugging problems related to HR.
 
-# Specifying the HR class of jobs
+## Specifying the HR class of jobs
 
 Normally a job's HR class is determined on the fly;
 it's determined by the host that is issued the first instance of the job.
@@ -126,7 +126,7 @@ in your config.xml file.
 This suppresses a mechanism that clears the HR class of a job
 if an instance fails and there are no other instances in progress or finished.
 
-# Changing an app's HR type
+## Changing an app's HR type
 
 Don't change an application's HR type while there are jobs in progress;
 the meaning of HR classes will change,

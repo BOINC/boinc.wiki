@@ -27,15 +27,15 @@ ln -s `g++ -print-file-name=libstdc++.a`
 make
 ```
 
-# Other UNIX systems
+## Other UNIX systems
 
 * [Software prerequisites](SoftwarePrereqsUnix)
 * [configure/build](BuildSystem)
 
-# GLUT notes
+### GLUT notes
 
 Freeglut 2.2, freeglut 2.4 and OpenGL Utility Toolkit (GLUT) libraries are supported.
 
-# X11 notes
+### X11 notes
 
 To get the X11 support, select the relevant options when you're installing Linux, or (Redhat) go to System Settings/Add Software.

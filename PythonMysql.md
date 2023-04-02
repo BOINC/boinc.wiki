@@ -4,7 +4,7 @@ Various BOINC tools depend on a Python extension module called "MySQLdb". You ca
 
 WARNING: currently (2003/08/28) BOINC requires version 0.9.2 of Python-MySQLdb, however this could be backported to 0.9.1 in the future as many Linux distributions seem to have 0.9.1.
 
-# Installation instructions
+## Installation instructions
 
 Lines beginning with "$" indicate example commands to type in bourne shell.
 
@@ -14,7 +14,7 @@ Lines beginning with ">>> " indicate example commands to type in Python.
 
 The 'shared module' options build a shared library for the Python-MySQLdb module that is loaded at Python run-time.  This requires that you have a shared version of the MySQL client library installed, i.e. `libmysqlclient.so`.
 
-# Debian Linux: shared module
+### Debian Linux: shared module
  1. Install
   ```
 # apt-get install python-mysqldb
@@ -26,7 +26,7 @@ or
  # apt-get install python2.3-mysqldb
 ```
 
-# Red Hat Linux: shared module
+### Red Hat Linux: shared module
  1. Download MySQL-python
  ```
 $ wget http://easynews.dl.sourceforge.net/sourceforge/mysql-python/MySQL-python2-0.9.2-1.i386.rpm
@@ -36,7 +36,7 @@ $ wget http://easynews.dl.sourceforge.net/sourceforge/mysql-python/MySQL-python2
 # rpm -i MySQL-python2-0.9.2-1.i386.rpm
 ```
 
-# Other Unix/Linux: shared module
+### Other Unix/Linux: shared module
  1. Download MySQL-python
  ```
 $ wget http://easynews.dl.sourceforge.net/sourceforge/mysql-python/MySQL-python-0.9.2.tar.gz
@@ -55,7 +55,7 @@ $ python setup.py build
 # python setup.py install
 ```
 
-# Unix/Linux: compiled statically into Python
+### Unix/Linux: compiled statically into Python
  1. Download MySQL-python
  ```
 $ wget http://easynews.dl.sourceforge.net/sourceforge/mysql-python/MySQL-python-0.9.2.tar.gz
@@ -106,7 +106,7 @@ $ cd ../Python-2.3/
 # make install
 ```
 
-# Does it work?
+## Does it work?
 You can check if your Python and/or MySQLdb was compiled and installed correctly like this:
 ```
 $ python

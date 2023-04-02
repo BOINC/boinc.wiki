@@ -54,7 +54,7 @@ make_project [options] project_name [ 'Project Long Name ' ]
 ```
 Options are as follows (normally you don't need to include any of them):
 
-# Directory options
+## Directory options
 
 | <!-- --> | <!-- --> |
 | --- | --- |
@@ -63,7 +63,7 @@ Options are as follows (normally you don't need to include any of them):
 | --key_dir          | Where keys are stored. Default: `PROJECT_ROOT/keys` |
 | --no_query         | Accept all directories without yes/no query |
 | --delete_prev_inst | Delete project-root first (from prev installation) |
-# URL options
+## URL options
 
 | <!-- --> | <!-- --> |
 | --- | --- |
@@ -71,7 +71,7 @@ Options are as follows (normally you don't need to include any of them):
 | --html_user_url | Master URL (where clients attach, and the main website is). Default: `URL_BASE/PROJECT_NAME/` |
 | --html_ops_url  | Admin URL. Default: `URL_BASE/PROJECT_NAME_ops/` |
 | --cgi_url 	   | CGI URL. Default: `URL_BASE/PROJECT_cgi/` |
-# Database options
+## Database options
 
 | <!-- --> | <!-- --> |
 | --- | --- |
@@ -80,7 +80,7 @@ Options are as follows (normally you don't need to include any of them):
 | --db_user       | Database user. Default: `USER_NAME` |
 | --db_passwd     | Database password. Default: None |
 | --drop_db_first | Drop database first (from prev installation) |
-# Miscellaneous options
+## Miscellaneous options
 
 | <!-- --> | <!-- --> |
 | --- | --- |
@@ -89,7 +89,7 @@ Options are as follows (normally you don't need to include any of them):
 | --user_name     | Install project as this user (used as DB_USER). Default: current user |
 | -h or --help    | Show options |
 
-# Check project
+## Check project
 
 After making a project. a check_project script is available to help check certain aspects of the system. Specifically it checks for three things.
 
@@ -99,7 +99,7 @@ After making a project. a check_project script is available to help check certai
 
 Running this script after making a project may help in identifying some of the common problems that may occur.
 
-# options
+## options
 
 | <!-- --> | <!-- --> |
 | --- | --- |
@@ -107,7 +107,7 @@ Running this script after making a project may help in identifying some of the c
 | -a or --apache_user | (optional) the apache user name, script will attempt to auto-detect this if this option is left blank. |
 | -h or --help    | Show options |
 
-# Deleting a project
+## Deleting a project
 
 To delete a project, in this example named 'cplan', delete its directory and its database:
 ```

@@ -31,12 +31,12 @@ Multiple instances of the graphics app may run at the same time
 and then the screensaver runs and launches another instance).
 
 
-# Communication between main and graphics apps
+## Communication between main and graphics apps
 
 The graphics app may want to get information from the main app.
 This can be done using either shared memory or a file.
 
-# Shared memory
+### Shared memory
 
 Communicating large amounts of data
 can be done efficiently using shared memory.
@@ -106,7 +106,7 @@ One way to do this is to include a **countdown** field in the shared memory stru
 
 See [the example application](ExampleApps) for an example.
 
-# File
+### File
 
 Alternatively, you can communicate data from main app to graphics app via a file.
 The BOINC library provides two functions for this purpose.
@@ -127,7 +127,7 @@ int boinc_parse_graphics_status(
 ```
 to read and parse this file.
 
-# Creating an icon for graphics applications
+## Creating an icon for graphics applications
 
 For Windows:
 

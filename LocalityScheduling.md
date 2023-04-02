@@ -22,7 +22,7 @@ There are two variants of locality scheduling:
   A more general version has been [designed](LocalityNew)
  but is not yet implemented.
 
-# Limited locality scheduling
+## Limited locality scheduling
 
 Limited locality scheduling (LLS) uses BOINC's standard share-memory job cache scheduling mechanism.
 It assumes that the ratio of the job cache size to the number of data files

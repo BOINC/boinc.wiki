@@ -2,14 +2,14 @@
 
 Sticky files can be deleted in either of two ways.
 
-# Regular expression matching
+## Regular expression matching
 
 You can create a file **file_delete_regex** in your project directory,
 containing a list of regular expressions, one per line.
 If a client has a sticky file whose name matches any of these expressions,
 it will be instructed to delete the file.
 
-# Explicit deletion
+## Explicit deletion
 
 To delete a sticky file from a particular host, use the function
 

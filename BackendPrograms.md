@@ -4,7 +4,7 @@ The job-processing pipeline involves several other daemons
 that are application-independent: i.e., they're part of BOINC,
 and you don't have to modify them.
 
-# Feeder
+## Feeder
 
 This program is supplied by BOINC and is application independent.
 It creates a shared-memory segment used to pass database records to CGI scheduler processes.
@@ -48,7 +48,7 @@ only to the apps you want.
 
 If a user's project preferences include elements of the form `<app_id>N</app_id>` then the scheduler will send the user work only from those applications.
 
-# Transitioner
+## Transitioner
 
 It handles state transitions of workunits and results.
 It generates initial results for workunits,

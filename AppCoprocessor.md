@@ -14,7 +14,7 @@ When it runs a GPU app, it assigns it to a free instance.
 You can develop your application using any programming system,
 e.g. CUDA (for NVIDIA), CAL (for ATI) or OpenCL.
 
-# Dealing with GPU memory allocation failures
+## Dealing with GPU memory allocation failures
 
 GPUs don't have virtual memory.
 GPU memory allocations may fail because other applications are using the GPU.
@@ -28,7 +28,7 @@ This exits the application and tells the BOINC client to restart
 it again in at least 60 seconds,
 at which point memory may be available.
 
-# Device selection
+## Device selection
 
 Some hosts have multiple GPUs.
 The BOINC client tells your application which instance to use.
@@ -53,7 +53,7 @@ OpenCL apps don't need this; instead, use
 the **boinc_get_opencl_ids()** API as described
 [here](OpenclApps).
 
-# Do GPU kernels within critical sections
+## Do GPU kernels within critical sections
 
 The BOINC client may kill your application during execution.
 If a GPU kernel is in progress at this point, a system crash or hang may occur.
@@ -65,7 +65,7 @@ boinc_begin_critical_section();
 boinc_end_critical_section();
 ```
 
-# Plan classes
+## Plan classes
 
 All GPU applications must use a [plan class](AppPlan) to specify their properties.
 You may be able use one of the predefined plan classes;

@@ -2,7 +2,7 @@
 
 You can run OpenCL applications under BOINC.
 
-# Application requirements
+## Application requirements
 
 Your application must call
 ```
@@ -26,7 +26,7 @@ This function is in the library boinc/api/libboinc_opencl.a (on Macs: boinc/mac_
 As an alternative to linking the library, you can add the file boinc/api/libboinc_opencl.cpp to your source files when building your project application.
 
 
-# Scheduler requirements
+## Scheduler requirements
 
 The following plan classes are defined in **sched/sched_customize.cpp**:
 

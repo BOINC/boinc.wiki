@@ -1,6 +1,6 @@
 # Running apps in VirtualBox virtual machines 
 
-# Introduction
+## Introduction
 
 BOINC supports "VM apps" - applications that run in VirtualBox virtual machines.
 This provides several benefits:
@@ -28,7 +28,7 @@ VM apps have the following limitations:
 VM apps use a program called "vboxwrapper" that connects
 the BOINC client to VirtualBox.
 
-# Packaging options
+### Packaging options
 
 There are two ways to package VM apps.
 NOTE: in the following, **application** and **application version**
@@ -42,7 +42,7 @@ have [BOINC-specific meanings](AppVersion);
   In this case, consider making the executable file
   [sticky](JobSubmission); that way, clients will download it only once.
 
-# Creating app versions
+## Creating app versions
 
 You must [create app versions](AppVersionNew) for each platform you want to support;
 the app versions differ in which **vboxwrapper** executable they use.
@@ -75,7 +75,7 @@ VirtualBox does its own CPU throttling.
 Typically you can use the same VM image for multiple applications.
 This reduces network traffic and client disk usage.
 
-# Multiattach mode
+### Multiattach mode
 
 As of version 26204, **vboxwrapper** can deal with multiattach-mode/differencing disk images as described in the [VirtualBox manual](https://www.virtualbox.org/manual/ch05.html#diffimages).
 This avoids the need to copy a large "vm_image.vdi" file to the worker slot each time a task starts.
@@ -93,7 +93,7 @@ Compared to the setup above the app version needs to be configured slightly diff
  * Should have the sticky attribute set.
 * During contextualization/creation of the vdi image, multi-attach mode must not be used.
 
-# The Vbox job description file
+### The Vbox job description file
 
 The VBox job description file has logical name **vbox_job.xml**
 (its physical name should include a version number and other info).
@@ -239,7 +239,7 @@ Which graphics controller type to emulate. For details see [VirtualBox manual](h
 ### **vram_size_mb**
 The amount of video memory allocated by the virtual graphics controller, in megabytes. VirtualBox allows it to be between 8 and 128 MB. For Linux VMs using VBoxVGA 16 MB is the recommended minimum. This value is used by default.
 
-# Vboxwrapper command-line options
+## Vboxwrapper command-line options
 
 ### --trickle X
 Send a trickle message reporting elapsed time every X seconds.
@@ -254,7 +254,7 @@ Use **vm_image_N.vdi** as the VM image, rather than **vm_image.vdi**.
 ### --register_only
 Register the VM but don't run it.  For debugging; see below.
 
-# Creating jobs for VM apps
+## Creating jobs for VM apps
 
 The input and output files of a VM app must
 
@@ -263,7 +263,7 @@ The input and output files of a VM app must
 
 This causes the BOINC client to copy them to and from the **slots/x/shared/** directory.
 
-# Premade vboxwrapper executables
+## Premade vboxwrapper executables
 
 See the [vboxwrapper release notes](https://boinc.berkeley.edu/wiki/Vboxwrapper_release_notes).
 
@@ -279,7 +279,7 @@ Linux:
 
 x64: [vboxwrapper_26206_x86_64-pc-linux-gnu](https://boinc.berkeley.edu/dl/vboxwrapper_26206_x86_64-pc-linux-gnu)
 
-# Premade Linux VM Images
+## Premade Linux VM Images
 
 These VM images were built using the above instructions for creating VM images.
 They contain Debian 4.0, without GCC or any build tools installed.
@@ -303,7 +303,7 @@ shutdown -hP 0
 The VM image now has the additional libraries.
 Rename it to avoid confusion with the original version.
 
-# Debugging VM apps
+## Debugging VM apps
 
 To debug a VM within the BOINC/VboxWrapper framework:
 
@@ -319,7 +319,7 @@ To debug a VM within the BOINC/VboxWrapper framework:
 * Now Launch the VM using the VirtualBox UI.
    You should now be able to interact with your VM.
 
-# Debugging Guest VM scripts
+### Debugging Guest VM scripts
 
 To debug what is going on within the guest VM you can use **vboxmonitor** which writes whatever
 is received in stdin to the VM guest log (VBox.log).
@@ -391,8 +391,8 @@ Log Output:
 ```
 
 
-# Creating your own VM images
-# Requirements of the VM
+## Creating your own VM images
+### Requirements of the VM
 
 The VM, when booted, must do the following:
 
@@ -449,7 +449,7 @@ mv /root/shared/out1.zip.tmp /root/shared/out1.zip
 mv /root/shared/out2.zip.tmp /root/shared/out2.zip
 ```
 
-# Example startup script
+### Example startup script
 
 The example startup script follows.
 You can deploy it by appending to **/root/.bashrc** in the VM image.
@@ -482,7 +482,7 @@ fi
 shutdown -hP 0
 ```
 
-# How it works
+### How it works
 
 Using the example startup script, the steps in running a vboxwrapper app are:
 
@@ -504,12 +504,12 @@ Using the example startup script, the steps in running a vboxwrapper app are:
  1. BOINC client
 * copy output files from `slots/0/shared` to project directory
 
-# Real Time Clock Setting
+### Real Time Clock Setting
 
 On nearly all modern Non-Windows computer systems the CMOS Real Time Clock (RTC) is set to UTC and the OS ensures the correct local time is presented to users and processes. Windows traditionally expects the RTC to be set to local time but can be configured to also accept UTC.
 VirtualBox VMs can either be set to use UTC or local time for their virtual RTC. As of version 26204 vboxwrapper automatically forwards the host setting to the VMs.
 
-# Creating base VM images
+### Creating base VM images
 
 The VM image that you distribute need contain only the
 runtime environment for your applications.
@@ -526,12 +526,12 @@ You can find the netinst images [here](http://www.debian.org/distrib/netinst).
 Such VMs have VirtualBox and guest additions installed by default.
 They have the runtime libraries needed to run C and C++ applications.
 
-# Role Selection
+### Role Selection
 
 During install you'll be asked what role should this Linux machine be configured for.
 Make sure all roles are unselected before continuing.
 
-# Cleaning the Debian VM
+### Cleaning the Debian VM
 
 First step is to remove non-critical packages that are essential ([source](https://wiki.debian.org/ReduceDebian)).
 For Debian Wheezy 7.6 that are:
@@ -555,7 +555,7 @@ Now, we can remove the contents of the following folders:
 5. /var/cache/debconf/ - since that cache is disposable.
 6. /var/lib/apt/lists/ - since those lists are huge and can quickly be recreated with apt-get update.
 
-# Updating Grub
+### Updating Grub
 
 If you want to speed up the boot process,
 change the default timeout for grub by modifying `/etc/default/grub`:
@@ -568,7 +568,7 @@ After saving the update run:
 update-grub
 ```
 
-# Updating Inittab
+### Updating Inittab
 
 To configure Linux for automatic login you'll need to install a different terminal handler.
 mingetty works well for our purposes.
@@ -589,11 +589,11 @@ To:
 1:2345:respawn:/sbin/mingetty --autologin root --noclear tty1
 ```
 
-# Disabling periodic fsck
+### Disabling periodic fsck
 
 This will disable the periodic fsck run that occurs every 30 times the VM is turned on: `tune2fs -c -1 /dev/sda1`.
 
-# Compact the VDI container
+### Compact the VDI container
 
 To get a better compression ratio you may install and run the **zerofree** tool
 to overwrite all empty space on the VDI with zeros.
@@ -611,11 +611,11 @@ Now open a terminal on the host System and compact the VDI file:
 vboxmanage modifyhd FILENAME.vdi --compact
 ```
 
-# Runtime State Information
+## Runtime State Information
 
 TODO - EXPLAIN THE FOLLOWING
 
-# WebAPI state file
+### WebAPI state file
 
 The state file has the name of **vbox_webapi.xml**.
 
@@ -630,7 +630,7 @@ Required elements:
 The port, if configured for it, vboxwrapper has assigned to the task for WebAPI requests.
 (HTTP, XML-RPC, JSON)
 
-# Remote Desktop state file
+### Remote Desktop state file
 
 The state file has the name of **vbox_remote_desktop.xml**.
 

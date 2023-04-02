@@ -4,20 +4,20 @@ We have built sample BOINC-Cuda and BOINC-OpenCL applications as templates for m
 
 Before starting, you must install the appropriate SDK for the GPU you wish to support: [NVIDIA SDK](https://developer.nvidia.com/cuda-downloads), [ATI / AMD SDK](http://developer.amd.com/tools/heterogeneous-computing/amd-accelerated-parallel-processing-app-sdk/downloads/) or [Intel Ivy Bridge](http://software.intel.com/en-us/vcsource/tools/opencl-sdk-2013).  This document assumes version 5 of the NVIDIA SDK or version 2.8 of the AMD SDK.  (Exception: no SDK is required for the OpenCL sample on Mac OS X, which has OpenCL support built in.)
 
-# OpenCL Sample Notes
+## OpenCL Sample Notes
 The openclapp sample calls boinc_get_opencl_ids(), which reads an init_data.xml file to determine which GPU to use.  Actual project applications must also do this.  Please see the `ReadMe.txt` file for more information.
 
 This same sample is designed to run with AMD, NVIDIA and Intel Ivy Bridge GPUs.  It is supplied with 3 minimal init_data.xml files, one for each of these 3 vendors (GPU "types".)  Copy the appropriate init_data.xml file into the directory containing the openclapp executable.
 
-# Windows
+## Windows
 The 32-bit Windows samples compile under Visual Studio.
 
-# NVIDIA Cuda
+### NVIDIA Cuda
 The VS project file, example_app_nvcuda.vcproj, is in `boinc/win_build/`. Note that NVIDIA Cuda SDK 3.0 or older supports device emulation mode. If your machine doesn't have a CUDA-enabled GPU, then you should build the sample application in the device emulation mode. Do so by setting `Build -> Configuration Manager -> Configuration` to either Emudebug or Emurelease.
 
 The executable file can be found at `boinc/win_build/Build/Win32/build_mode/` (build_mode could be release, debug, emurelease or emudebug).
 
-# NVIDIA OpenCL
+### NVIDIA OpenCL
 The project file, example_app_nvopencl.vcproj, is in `boinc/win_build/`.
 
 The executable file can be found at `boinc/win_build/Build/Win32/build_mode/` (build_mode could be release or debug).
@@ -31,20 +31,20 @@ To fix this problem, you will need to install the Cuda Developer Driver for Wind
 
 Please read the [OpenCL Sample Notes](#openclnotes) section above.
 
-# ATI Stream OpenCL
+### ATI Stream OpenCL
 The project file, example_app_atiopencl.vcproj, is in `boinc/win_build/`. It uses the same source files as NVIDIA OpenCL.
 
 Please read the [OpenCL Sample Notes](#openclnotes) section above.
 
-# Intel Ivy Bridge OpenCL
+### Intel Ivy Bridge OpenCL
 *Project file to be added.*  It uses the same source files as NVIDIA OpenCL.
 
 Please read the [OpenCL Sample Notes](#openclnotes) section above.
 
-# Linux
+## Linux
 The OpenCL samples assume 32-bit Ubuntu.  You may need to modify them for other Linux configurations.
 
-# NVIDIA Cuda
+### NVIDIA Cuda
 Before running the Makefile, you will need to install gcc 4.3 and g++ 4.3. This is because the NVIDIA Cuda SDK 3.0 has not yet worked with gcc 4.0 and g++ 4.0. There should be no issue compiling cuda files with gcc 4.3 and g++ 4.3 on newer NVIDIA Cuda SDK versions. For a successful compilation, please follow these steps:
 
 1) Install gcc-4.3 and g++-4.3:
@@ -88,7 +88,7 @@ This will resolve the following error:
 ```
 ./example_app_nvcuda: error while loading shared libraries: libcudart.so.3: cannot open shared object file: No such file or directory
 ```
-# NVIDIA OpenCL
+### NVIDIA OpenCL
 It appears that NVIDIA OpenCL SDK is missing shared library file libOpenCL.so which is needed at compile time. This library file comes with the kernel driver package which can be installed only when your machine has an NVIDIA Cuda-enabled GPU. Thus, any attempt to compile OpenCL sample codes on a non-cuda-enabled GPU machine might result in the following error:
 
 ```
@@ -98,20 +98,20 @@ The Makefile for Linux is made with the assumption that the NVIDIA Cuda SDK is i
 
 Please read the [OpenCL Sample Notes](#openclnotes) section above.
 
-# ATI Stream OpenCL
+### ATI Stream OpenCL
 The Makefile for Linux is made with the assumption that the environment variable `AMDAPPSDKROOT` contains the path to the ATI Stream OpenCL SDK. This environment variable should be set automatically when you install the SDK.
 
 Please read the [OpenCL Sample Notes](#openclnotes) section above.
 
-# Intel Ivy Bridge OpenCL
+### Intel Ivy Bridge OpenCL
 *Project file to be added.*  It uses the same source files as NVIDIA OpenCL.
 
 Please read the [OpenCL Sample Notes](#openclnotes) section above.
 
-# Mac OS X
+## Mac OS X
 The Mac versions are built using gcc/make (not xcode).
 
-# NVIDIA Cuda
+### NVIDIA Cuda
 Unlike Windows and Linux, the 'nvcc' cuda compiler for Mac has some trouble compiling .cu files that contain both BOINC and Cuda code. Any attempt to compile such .cu files might result in errors like these:
 
 ```
@@ -137,7 +137,7 @@ The executable file is created in `/boinc/samples/nvcuda/darwin/build_mode/` (bu
 export PATH=/usr/local/cuda/bin:$PATH
 export DYLD_LIBRARY_PATH=/usr/local/cuda/lib:$DYLD_LIBRARY_PATH
 ```
-# OpenCL
+### OpenCL
 Mac OS X has built in support for OpenCL.  No additional SDK is needed to build and run the OpenCL sample, provided that you have an OpenCL-capable GPU.  Note: at this time, Mac OS X does not yet support OpenCL on Intel Ivy Bridge GPUs.
 
 Use the Terminal application to build the sample application.  In Terminal, `cd` to the `samples/openclapp` directory and type:

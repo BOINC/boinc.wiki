@@ -9,7 +9,7 @@ It's important to test new applications on a wide range of hosts,
 since bugs may appear only with particular OS versions, memory sizes, usage patterns, and so on.
 It's handy to use volunteers to do this testing, since they provide the needed diversity of hosts.
 
-# Beta-test project
+## Beta-test project
 
 One way to implement this is to create a separate test project,
 attach your own hosts to it, and get a limited number of volunteers to attach to it.
@@ -35,7 +35,7 @@ Then publicize this on your web site and wait for some users to set their prefer
 (Note: this flag is stored in XML in the project_prefs field of the user table;
 to find beta-test users, scan for `<allow_beta_work>1</allow_beta_work>`).
 
-# Beta-test applications
+## Beta-test applications
 
 You can designate application as "beta",
 and only beta-test users will be sent jobs for these apps.
@@ -57,7 +57,7 @@ the scheduler ignores which apps a user has allowed to run in their project spec
 (the <app_id> element in the XML).
 If a project has several beta applications, a user can only either run all or none.
 
-# Beta-test app versions
+## Beta-test app versions
 
 You may want to verify that new app versions
 compute the same results as old ones,

@@ -9,7 +9,7 @@ If you choose to use your own hardware, there are several software options:
 
 * Build BOINC from source on your own system. You can use any Unix system as a BOINC server; we recommend using a recent Linux release. Disable SELinux. General instructions are given below, followed by a [cookbook for setting up a BOINC server on a Debian system](ServerIntro#CookbookforDebian).
 
-# Hardware
+## Hardware
 For experimentation and debugging, you can use almost any computer as a BOINC server. Before deploying a project more widely, make sure that your server has adequate performance, availability, and security. Some factors:
 
 * Your server must have a static IP address.
@@ -21,8 +21,8 @@ For experimentation and debugging, you can use almost any computer as a BOINC se
 
 Info on increasing capacity and reliability is [here](MultiHost).
 
-# Installing the BOINC server on Unix
-# Groups and permissions
+## Installing the BOINC server on Unix
+### Groups and permissions
 BOINC server programs run as two different users:
 
 * The scheduler, file upload handler, and web software run under the web server account (on Fedora this is user '`apache`'; on Debian it's '`www-data`').
@@ -77,20 +77,20 @@ You may also need to change the ownership of these directories and all their sub
 
 When serving your project files from Apache, note that all directories up to and including the `html` directory must have execute permissions. For example, if you use `make_project` to create the project template in your home directory, your home directory must have 711 permissions as opposed to the default of 700. If this is not corrected, you will receive a **403 Forbidden** error when attempted to browse to your project page. See [more information on dealing with Apache permissions problems](http://httpd.apache.org/docs/1.3/misc/FAQ.html#forbidden).
 
-# Installing BOINC software
+### Installing BOINC software
 * Download and install the needed [software prerequisites](SoftwarePrereqsUnix).
 * [Download](SourceCodeGit) the BOINC software.
 * [Configure and build](BuildSystem) the BOINC software.
 
-# Make Project
+### Make Project
 After installation the BOINC software, you should run the [make_project](MakeProject) script to create the project.
 
 After creating a project, a check_project script is available to check your installation. The script will try to check the permissions of various directories as well as the installation of specific PHP modules which are needed for project operations.
 
-# Operating system configuration
+### Operating system configuration
 Some parts of the BOINC server (the feeder and scheduling server) use shared memory. Hosts where these run must have shared memory enabled, with a maximum segment size of at least 32 MB. How to do this depends on the operating system; see e.g. https://www.msi.umn.edu/~cpsosa/ChemApps/QuaChem/gaussian_tech/support/download/Linux_shared_mem_seg.html for more information.
 
-# MySQL notes
+### MySQL notes
 Instructions for setting up MySQL are here https://dev.mysql.com/doc/refman/5.6/en/linux-installation-yum-repo.html and here http://www.if-not-true-then-false.com/2010/install-mysql-on-fedora-centos-red-hat-rhel/
 
 After setting up MySQL, create a MySQL account for the project owner. We'll use the name **boincadm**, same as the Unix account. All MySQL accounts should be password protected; we'll use "foobar" (use something different).
@@ -110,11 +110,11 @@ Other notes:
 * MySQL can be the bottleneck in a BOINC server. To optimize its performance, read about [configuring MySQL for BOINC](MysqlConfig).
 * [Notes on running MySQL on a cluster](https://boinc.berkeley.edu/mysql_cluster.txt).
 
-# MySQLclient notes
+### MySQLclient notes
 * Configure mysql with the `--enable-thread-safe-client` switch.
 * Set your `LD_LIBRARY_PATH` to refer to the correct library.
 
-# Apache notes
+### Apache notes
 In `httpd.conf` or `apache2.conf` on Ubuntu, set the default MIME type as follows (otherwise you'll get file upload signature verification errors):
 
 ```
@@ -140,7 +140,7 @@ On Debian and Ubuntu Apache's cgi module is not enabled by default. Use the foll
 ```
 sudo a2enmod cgi
 ```
-# PHP configuration
+### PHP configuration
 You may need to add the GD and XML libraries to your PHP; You can do this with a command like
 
 ```
@@ -155,7 +155,7 @@ If you build PHP from source, use the following:
 ```
 configure --with-jpeg-dir --with-png-dir --with-mysqli --with-curl --with-gd --with-zlib
 ```
-# PHPMailer
+### PHPMailer
 By default, BOINC uses PHP's `mail` function to send email to participants. This uses sendmail. If this doesn't work, you can use [PHPMailer](https://github.com/PHPMailer/PHPMailer), is a very flexible mail-sending mechanism, instead. To do this:
 
 * Download PHPMailer and put it under PROJECT/html/inc/PHPMailer (i.e. the files src/PHPMailer.php and src/SMTP.php should be in that directory).
@@ -177,7 +177,7 @@ function make_php_mailer() {
 ```
    (substitute the values appropriate to your SMTP server).
 
-# Common problems
+### Common problems
 After adding a new user, you have to check if the home directory was created. Sometimes you have to manually create it.
 
 ```
@@ -206,10 +206,10 @@ In this file you have to add another line after the line for notroot. You can us
 ```
 {username} ALL=(ALL) ALL
 ```
-# Cookbook for Debian
+## Cookbook for Debian
 Please follow these recipes only for your basic orientation. The Debian landscape has changed a lot over since Debian 4.0. You can inspect the build and runtime dependencies of the boinc-server-maker package [here](http://anonscm.debian.org/gitweb/?p=pkg-boinc/boinc.git;a=blob_plain;f=debian/control;hb=HEAD) and the latter more graphically also [here](http://packages.debian.org/unstable/net/boinc-server-maker).
 
-# Install software prerequisites
+### Install software prerequisites
 Common packages for building BOINC (based on [Software prerequisites (Unix/Linux)](SoftwarePrereqsUnix)):
 
 ```
@@ -275,7 +275,7 @@ This list contains all necessary packages for the BOINC server and the client co
 
 Hint: You can search packages within aptitude by pressing the '/' key.
 
-# Create a new BOINC user account
+### Create a new BOINC user account
 The best way to create the boinc user is during installation when you are asked for name and password of the main user. Enter 'boincadm', or a name of your choice, as login name. In this cookbook I will refer to this useraccount as 'boincadm'.
 
 When installation is finished please login as the user created during installation. If you have installed a graphical desktop manager please open a text console (Konsole or xterm).
@@ -285,7 +285,7 @@ Next step is to add the 'www-data' user (apache webserver) to the group of the n
 ```
 $ usermod -a -G boincadm www-data
 ```
-# Configuration of the MySQL server
+### Configuration of the MySQL server
 Create a new MySQL database user account.
 
 ```
@@ -297,7 +297,7 @@ The permissions can be limited to project database only, later; Defining an empt
 
 You can also set this using the phpmyadmin interface available through http://{server-IP}/phpmyadmin
 
-# Download the BOINC source code
+### Download the BOINC source code
 The latest development version can be obtained with:
 
 ```
@@ -314,7 +314,7 @@ A stable **client** version can be obtained from [BOINC website](https://boinc.b
 
 NOTE: Tags are only for client software, always checkout the latest version for the server!
 
-# Compiling BOINC source code
+### Compiling BOINC source code
 Enter the following commands into the console window:
 
 ```

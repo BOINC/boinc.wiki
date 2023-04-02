@@ -8,7 +8,7 @@ These individual programs are called **app versions**.
 Jobs are submitted to applications, not app versions.
 BOINC decides what app version to use when sending a job to a host.
 
-# Applications
+## Applications
 
 Applications have the following required properties:
 
@@ -29,7 +29,7 @@ based on a description in the **project.xml** file.
 Applications can be created or edited using the Manage Applications page of the
 [administrative web interface](HtmlOps).
 
-# App versions
+## App versions
 
 An app version can consist of multiple files:
 for example, a controller script, pre- and post-processing programs, and a primary program.

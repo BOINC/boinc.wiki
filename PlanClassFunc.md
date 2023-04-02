@@ -42,7 +42,7 @@ You can define your own set of plan classes,
 and link your own **app_plan()** function with the scheduler.
 The BOINC scheduler comes with a default **app_plan()** (in sched/sched_customize.cpp).
 
-# Example: a plan class for multithread apps
+## Example: a plan class for multithread apps
 
 Here's a plan class function for a multicore app that it achieves a linear speedup on up to 64 processors,
 and no additional speedup beyond that.
@@ -66,7 +66,7 @@ bool app_plan_mt(
 }
 ```
 
-# Defining GPU plan classes
+## Defining GPU plan classes
 
 To define a new NVIDIA/CUDA plan class, add a new clause
 to **app_plan_cuda()** in sched/sched_customize.cpp.

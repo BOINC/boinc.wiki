@@ -30,7 +30,7 @@ But we do not recommend this;
 a hacked computer could be running a hidden program that steals the private key
 and transmits it when the computer is connected again.
 
-# Changing your code-signing key
+## Changing your code-signing key
 
 You can change your project's code-signing key at any point.
 To make this invisible to users, you must do the following steps

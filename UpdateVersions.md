@@ -8,7 +8,7 @@ To use:
 * In your project's apps/ directory, create a subdirectory for each application, with the short name of the application. Put new application files here (see below). `update_versions` scans these directories for new application versions.
 * From the project's root directory, run `./bin/update_versions`.
 
-# Single-file application versions
+## Single-file application versions
 
 File names must be of the form `NAME_VERSION_PLATFORM[__PLAN-CLASS][.ext]`, e.g.:
 ```
@@ -24,7 +24,7 @@ The file in the example above would have the path
 apps/astropulse/astropulse_7.17_windows_intelx86.exe
 ```
 
-# Multiple-file application versions
+## Multiple-file application versions
 
 Application versions can consist of multiple files, one of which is the main program. To create a multiple-file application version, create a directory **with the same name as the main program** (of the form `NAME_VERSION_PLATFORM[__PLAN-CLASS][.ext]`) and put the files in that directory.
 
@@ -38,7 +38,7 @@ apps/astropulse/astropulse_7.17_windows_intelx86.exe/some_required_file.dat
 apps/astropulse/astropulse_7.17_windows_intelx86.exe/graphics_application.exe
 ```
 
-# Passing extra information about files
+## Passing extra information about files
 
 If a filename of the form
 ```
@@ -65,7 +65,7 @@ element describing the file (you can use this for attributes like [<copy_file>](
 In the above 2 cases, if the file has a separate logical name,
 then FILENAME is the full LOGICAL_NAME=PHYSICAL_NAME.
 
-# Options to update_versions
+## Options to update_versions
 
 ### -v or --verbose
 Enable verbose mode

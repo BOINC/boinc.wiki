@@ -2,7 +2,7 @@
 
 **This is a contributed tutorial on how to get a BOINC server going using Amazon Web Services. This is just a snapshot and not always up to date (you need to update on your own!). See it as a tutorial on how to start. Please don't copy and paste commands you don't understand!**
 
-# Why use a Cloud?
+### Why use a Cloud?
 
 Hosting a BOINC server on a cloud has two advantages:
 * It's cheaper for small projects to rent time on a cloud versus paying for hardware, bandwidth, and electric power.
@@ -15,7 +15,7 @@ For an in-depth cost-benefit analysis, please read:
 You can set up a free BOINC server in a few minutes using a preconfigured server for Amazon's Elastic Compute Cloud.
 
 
-# Deploying the BOINC Server Image
+### Deploying the BOINC Server Image
 
 
 
@@ -99,7 +99,7 @@ In the web browser, navigate to your project administrator web interface at "htt
 
 
 
-# Creating Your Own Application
+### Creating Your Own Application
 
 
 
@@ -163,7 +163,7 @@ To fix the appearance of the page "http://nnn.nnn.nnn.nnn/uppercase", edit /home
 
 
 
-# Notes
+### Notes
 
 
 
@@ -171,7 +171,7 @@ Change the following default passwords: for the Unix user boincadm password boin
 
 
 
-# Questions?
+### Questions?
 
 
 

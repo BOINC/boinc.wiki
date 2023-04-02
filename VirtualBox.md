@@ -2,7 +2,7 @@
 
 VirtualBox looks certainly promising.
 
-# "Logistic" advantages
+## "Logistic" advantages
 
  1. One order of magnitude lighter, regarding both its installation package (~70 MB) and
  its installed size (~80 MB). Compare with the 500+ MB of VMWare Server 2.0,
@@ -14,7 +14,7 @@ VirtualBox looks certainly promising.
  1. Faster and "less painful" installation process, partly due to its lighter
  weight. No license number required, hence less hassle for the user.
 
-# Technical points
+## Technical points
 
 The interaction with the VM is possible even from the command line, in
 particular from the single command `VBoxManage` (extensive doc available in
@@ -43,7 +43,7 @@ compare to his analysis based on VMWare Server as follows:
  1. Shutdown the guest Covered by "`controlvm poweroff`"
 
 
-# Bindings
+## Bindings
 Despite `VBoxManage` being an excellent debugging and testing tool, it's not enough for our purposes. We'll need access to some
 deeper structures not made available to such a high level tool.
 
@@ -58,14 +58,14 @@ and provide a unified and portable entry point to the VirtualBox internals (its 
 [the usual place](http://www.virtualbox.org/wiki/Downloads) after registering -annoying but free-).
 This is the mechanism being used to communicate with the VirtualBox hypervisor.
 
-# Interacting with the VM Appliance
+## Interacting with the VM Appliance
 
 Another very nice feature of VirtualBox is the possibility to interact with
 the running appliance through a Remote Desktop connection, which can be
 properly secured both in term of authentication and encrypted traffic (that is
 to say, these features are already supported by VirtualBox).
 
-# Conclusions
+## Conclusions
 
 VirtualBox provides several appealing features, as powerful as those provided
 by VMWare at a lower cost -both in terms of inconveniences for the user and
@@ -78,7 +78,7 @@ with certain additional benefits and no apparent drawbacks.
 
 # Overcoming VirtualBox API Limitations
 
-# Introduction
+## Introduction
 In previous sections, two limitations of the API offered by VirtualBox
 were pointed out. Namely, the inability to directly support the
 execution of command and file copying between the host and the guest.
@@ -100,7 +100,7 @@ Additional features to keep in mind:
     language/hypervisor should be kept to a minimum or avoided altogether.
 
 
-# Proposed Solution
+## Proposed Solution
 A very promising solution based on asynchronous message passing was proposed by Predrag Buncic.
 The lightweight [STOMP protocol](http://stomp.codehaus.org/Protocol) has been considered, in order
 to incur on a small footprint. This protocol is simple enough as to have implementations in a
@@ -115,7 +115,7 @@ Focusing on the problem at hand, we need to tackle the following problems:
 The following diagram depicts a bird's eye view of the system's architecture:
 ![Image](STOMPArchV2.png)
 
-# Network Setup
+### Network Setup
   In the previous diagram, it was implied that both host and guests were
   already connected to a common broker. This is not the case upon startup. Both the
   host and the guests need to share some knowledge about the broker's location, if it's going
@@ -148,7 +148,7 @@ The following diagram depicts a bird's eye view of the system's architecture:
   intranet IP range, but the interface itself is purely virtual.
 
 
-# Command Execution
+### Command Execution
   Requesting the execution of a program contained in the guest fits nicely into an asynchronous
   message passing infrastructure: a tailored message addressed to the guest we want to
   run the command on is published, processed by this guest and eventually answered back
@@ -162,7 +162,7 @@ The following diagram depicts a bird's eye view of the system's architecture:
   to become part of the overall system. This contributes to the *scalability* of the system.
 
 
-# File Transfers
+### File Transfers
   This is a trickier feature: transfers must be bidirectional, yet we want to avoid any kind
   of exposure or (complex) configuration.
 
@@ -179,7 +179,7 @@ The following diagram depicts a bird's eye view of the system's architecture:
   details so that the host can keep track of every single one of them.
 
 
-# The Broker
+### The Broker
   An embedded Python-based broker ([CoilMQ](http://code.google.com/p/coilmq)) is included and started by default
   on and by the host. It'd still be possible to substitute it for another broker, possibly running on a different
   machine, but we find that the default behavior is better fitted to most scenarios.
@@ -188,13 +188,13 @@ The following diagram depicts a bird's eye view of the system's architecture:
   (which, by the way, natively supports STOMP as well).
 
 
-# Implementation
+## Implementation
 [CernVM](http://cernvm.cern.ch/cernvm/) has been taken as the base guest system.
 
 This project has been implemented in Python, resulting in cross-platform code able to take
 advantage of the great wealth of available tools/libraries.
 
-# Overview
+### Overview
   Upon initialization, guests connect to the broker, that's expected to listen on the
   default STOMP port 61613 at the guest's gateway IP.
   Once connected, it "shouts out" he's joined the party, providing a its unique id (see
@@ -208,7 +208,7 @@ advantage of the great wealth of available tools/libraries.
   [the source](http://bitbucket.org/dgquintas/boincvm/src/tip/common/boincvm_common/stomp/protocol/destinations.py)
   for their actual string definition).
 
-# Structure
+### Structure
 ![Image](classDiagram.png)
   In the previous class diagram special attention should be paid to the classes
   of the "words" package: they encompass the logic of the implemented protocol.
@@ -222,7 +222,7 @@ advantage of the great wealth of available tools/libraries.
   implementing `howToSay` and `listenAndAct` methods.
 
 
-# Unique Identification of Guests
+### Unique Identification of Guests
   The preferred way to identify guests is by their name, as assigned by the
   hypervisor. This presents a problem, as they VMs themselves are internally
   unaware of their own name. A "common ground" is needed in order to work
@@ -236,13 +236,13 @@ advantage of the great wealth of available tools/libraries.
       the properties of the virtual network interface), as well as through the
   VirtualBox API, completing the circle.
 
-# VM Aliveness
+### VM Aliveness
   We need to make sure the host agent is aware of all the available VMs and
   that it appropriately discards those which, for one reason or another, are
   no longer available. The way this "VM aliveness" feature has been
   implemented resources to "beacon" messages sent regularly from the VMs
 
-# Tailor-made STOMP Messages
+### Tailor-made STOMP Messages
   The whole custom made protocol syntax is encapsulated in the
   classes of the "words" package. Each of these words correspond
   to this protocol's commands, which are always encoded as
@@ -341,14 +341,14 @@ the above. The rationale behind this word's name follows the
 relatively known phrase "Ain't ain't a word".
 
 
-# API Accesibility
+## API Accesibility
 The host agent functionalities are made accesible through a XML-RPC
 based API. This choice aims to provide a simple yet fully functional,
 standard and multiplatform mechanism of communication between this
 agent and the outside world, namely the BOINC wrapper.
 
 
-# Dependencies
+## Dependencies
 This section enumerates the external packages (ie, not included in the
 standard python distribution) used. The version used during development
 is given in parenthesis.
@@ -362,7 +362,7 @@ is given in parenthesis.
 
   Versions 2.4 and 2.6 of the Python runtime have been tested.
 
-# Work in Progress
+### Work in Progress
   A preliminary installer for the Windows platform automating the installation of all the dependencies
   has been developed and will be released shortly.
   In addition, a more generic (and platform agnostic) way of deploying would be to rely on native
@@ -371,7 +371,7 @@ is given in parenthesis.
   necessarily incompatible in the case of a Windows system: we cannot assume Python will be installed on this platform,
   and thus an installer that -at least- takes care of installing the appropriate Python version would be desirable.
 
-# Miscelaneous Features
+## Miscelaneous Features
 * Multiplatform: it runs wherever a Python runtime is available. All
   the described dependencies are likewise portable.
 * Fully asynchronous. Thanks to the usage of the [http://twistedmatrix.com/
@@ -382,7 +382,7 @@ is given in parenthesis.
   about which details are given
   [here](http://twistedmatrix.com/projects/core/documentation/howto/async.html).
 
-# Configuration
+## Configuration
 Several aspects can be configured, both on the Host and the VM side. Please
 refer to the comments on the actual configuration files for more information:
 
@@ -394,7 +394,7 @@ refer to the comments on the actual configuration files for more information:
   version can be found
   [here](http://bitbucket.org/dgquintas/boincvm/src/tip/config.cfg).
 
-# Download and Usage
+### Download and Usage
 The current source code can be browsed as a
 [mercurial repository](http://bitbucket.org/dgquintas/boincvm/), or downloaded from that same webpage.
 In addition, the packages described in [the dependencies section](#Dependencies) must be installed as well.
@@ -409,7 +409,7 @@ For the VMs (in principle from inside the actual virtual machine, but not necess
 Twisted Daemon ([twistd(1)](http://linux.die.net/man/1/twistd)). Information about it can be found on
 [its official documentation](http://twistedmatrix.com/documents/current/core/howto/application.html).
 
-# Logging
+### Logging
 The prototype uses logging abundantly, by means of the standard Python's
 [logging module](http://docs.python.org/library/logging.html). Despite all this
 sophistication, the configuration of the loggers is hardcoded in the files, as
@@ -418,7 +418,7 @@ configuration can be found [here](http://bitbucket.org/dgquintas/boincvm/src/tip
 for the host agent and [here](http://bitbucket.org/dgquintas/boincvm/src/tip/VMMain.py#cl-8) for the VM.
 
 
-# Known Issues
+### Known Issues
 * The VirtualBox Python API implementation under Linux requires a python environment compiled with
 UCS4/UTF-32 support. How to check it:
 ```
@@ -426,7 +426,7 @@ UCS4/UTF-32 support. How to check it:
 ```
 NB: this is **not** an issue on Mac OS X or Windows.
 
-# Conclusions
+## Conclusions
 The proposed solution not only addresses the shortcomings of the VirtualBox
 API: it also implements a generic -both platform and hypervisor agnostic-
 solution to interact with a set of independent and loosely coupled machines
@@ -442,7 +442,7 @@ of the "words" of the implemented STOMP based protocol, we have ultimate
 access to the VMs, to the extend allowed by the Python runtime.
 
 
-# TO-DO
+## TO-DO
 * Unify the hypervisor of choice's API and the custom made API under a single
     XML-RPC (or equivalent) accessible entry point for the BOINC wrapper to
     completely operate with the wrapped VM-based computations.

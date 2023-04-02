@@ -1,6 +1,6 @@
 # Project control
 
-# Project control scripts
+## Project control scripts
 
 The following Python scripts control a project:
 
@@ -15,7 +15,7 @@ If the project is started, perform all periodic tasks that are past due, and sta
 ### bin/start --cron-tasks
 Like --cron but doesn't start daemons.
 
-# Trigger files
+## Trigger files
 
 The following files (in the project root directory) can be used to turn off various parts of a project.
 

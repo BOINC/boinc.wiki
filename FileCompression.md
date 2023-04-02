@@ -1,6 +1,6 @@
 # File compression
-# BOINC-supplied compression
-# Compression of input files
+## BOINC-supplied compression
+### Compression of input files
 
 The BOINC client can handle compressed downloads
 using both the mod_gzip and mod_deflate mechanisms provided by Apache.
@@ -13,7 +13,7 @@ This will cause the file to be transferred in compressed form to 7.0+ clients.
 If there is demand, we will extend this mechanism to
 work for job input files also.
 
-# Compression of output files
+### Compression of output files
 If you include the `<gzip_when_done>` tag in an [output file description](XmlFormat#Files),
 the file will be gzip-compressed after it has been generated.
 
@@ -48,8 +48,8 @@ int read_gzip_file_string(string file, string* result) {
 This will uncompress the file if it is compressed or will read it without modification
 if it is not compressed.
 
-# Application-level compression
-# Using boinc_zip
+## Application-level compression
+### Using boinc_zip
 You can also do compression in your application.
 To assist this, BOINC provides a library boinc_zip,
 based on the [Info-Zip](http://www.info-zip.org) libraries,
@@ -63,14 +63,14 @@ against to provide basic zip/unzip compression functionality.
 It should only add a few hundred KB to your app
 (basically like distributing `zip` & `unzip` executable binaries for different platforms).
 
-# Limitations
+### Limitations
 The "unzip" functionality is there,
 that is you can unzip a file and it will create all directories & files in the zip file.
 The "zip" functionality has some limitations due to the cross-platform nature:
 mainly it doesn't provide zipping recursively (i.e. subdirectories);
 and wildcard handling is done using the "boinc_filelist" function which will be explained below.
 
-# Building
+### Building
 For Windows, you can just add the project "boinc_zip" to your Visual Studio "Solution" or "Workspace."
 Basically just "Insert Existing Project" from the Visual Studio IDE,
 navigate over to the boinc/zip directory, and it should load the appropriate files.
@@ -87,7 +87,7 @@ Also, please note that boinc_zip relies on some BOINC functions that you will ne
 (and will most likely be in your app already since they are handy) --
 namely `boinc/lib/filesys.cpp` and `boinc/lib/util.cpp`.
 
-# Using
+### Using
 Basically, you will need to `#include "boinc_zip.h"` in your app
 (of course your compiler will need to know where it is, i.e. -I../boinc/zip).
 
@@ -144,7 +144,7 @@ There is a `ziptest` Project for Windows provided to experiment,
 which can also be run (the "ziptest.cpp") on Unix & Mac to experiment
 with how `boinc_zip` work (just g++ with the `boinc/lib/filesys.cpp` & `util.cpp` as described above).
 
-# Using gzip (zlib)
+### Using gzip (zlib)
 These basic routines may be useful if you want to compress/decompress a file using the zlib library
 (usually called "libz.a" and available for most platforms).
 Include the header file below (qcn_gzip.h) in your program,

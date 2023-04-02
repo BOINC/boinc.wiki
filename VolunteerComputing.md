@@ -1,6 +1,6 @@
 # Volunteer computing
 
-# What is volunteer computing?
+## What is volunteer computing?
 **Volunteer computing** is an arrangement in which people (**volunteers**) provide computing resources to **projects**,
 which use the resources to do distributed computing and/or storage.
 
@@ -31,7 +31,7 @@ Other early projects include [distributed.net](http://www.distributed.net/),
 [SETI@home](http://setiathome.berkeley.edu/), and [Folding@home](https://foldingathome.org/).
 Today there are over 30 active projects.
 
-# Why is volunteer computing important?
+## Why is volunteer computing important?
 
 It's important for several reasons:
 
@@ -49,7 +49,7 @@ It's important for several reasons:
 * Volunteer computing encourages public interest in science,
   and provides the public with voice in determining the directions of scientific research.
 
-# How does it compare to 'Grid computing'?
+## How does it compare to 'Grid computing'?
 
 It depends on how you define 'Grid computing'.
 The term generally refers to the sharing of computing resources within and between organizations, with the following properties:
@@ -67,7 +67,7 @@ If your definition of 'Grid computing' encompasses all distributed computing
 (which is silly - there's already a perfectly good term for that)
 then volunteer computing is a type of Grid computing.
 
-# Is it the same as 'peer-to-peer computing'?
+## Is it the same as 'peer-to-peer computing'?
 
 No.
 'Peer-to-peer computing' describes systems such as Napster, Gnutella, and Freenet,

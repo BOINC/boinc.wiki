@@ -13,18 +13,18 @@ You can specify plan classes using an XML configuration file with the format
 Name this file **plan_class_spec.xml** and put it in your project directory.
 This will **replace** the built in plan classes!
 
-# Examples
+## Examples
 
 An example configuration file is [here](https://boinc.berkeley.edu/gitweb/?p=boinc-v2.git;a=blob;f=sched/plan_class_spec.xml.sample).
 This file specifies the [predefined plan classes](AppPlan#Predefinedplanclasses).
 
-# Specification format
+## Specification format
 
 The specification of a plan class has the following format.
 All elements except **\<name>** are optional.
 In version numbers, M is major, m is minor, R is release.
 
-# General
+### General
 
 ### \<name>X\</name>
 the name of the plan class; must obey the [rules for names](AppPlan#Planclassnames).
@@ -91,7 +91,7 @@ minimum required batch #
 ### <max_batch>x</max_batch>
 maximum allowed batch #
 
-# Hyperthreading
+### Hyperthreading
 
 We distinguish between "logical" and "physical" CPUs.
 Processors with hyperthreading have two logical CPUs per physical CPUs.
@@ -116,7 +116,7 @@ If **<physical_cpus>** is set, and the host is hyperthreaded,
 this will be twice the number of threads;
 i.e. for a sequential app it will be 2.
 
-# Multithread apps
+### Multithread apps
 
 By default, apps are assumed to use 1 thread.
 Plan classes for apps that use multiple threads (possibly a variable number, depending on the host)
@@ -139,7 +139,7 @@ if specified, estimated memory usage (in Megabytes) is X + NY,
    where N is the number of CPUs used.
    Pass this to the app with a **--memory_size_mb X** command-line arg.
 
-# GPU apps
+### GPU apps
 
 Required:
 ### <gpu_type>X</gpu_type>
@@ -182,7 +182,7 @@ use only GPUs with peak speed >= X
 ### <max_gpu_peak_speed>X</max_gpu_peak_speed>
 use only GPUs with peak speed <= X
 
-# AMD/ATI GPU apps
+### AMD/ATI GPU apps
 
 ### <need_ati_libs/>
 Require libraries named "ati", not "amd".
@@ -221,21 +221,21 @@ typedef enum CALtargetEnum {
 } CALtarget;
 ```
 
-# NVIDIA GPU apps
+### NVIDIA GPU apps
 
 ### <min_nvidia_compcap>MMmm</min_nvidia_compcap>
 minimum compute capability
 ### <max_nvidia_compcap>MMmm</max_nvidia_compcap>
 maximum compute capability
 
-# CUDA apps
+### CUDA apps
 
 ### <min_cuda_version>MMmmm</min_cuda_version>
 minimum CUDA version
 ### <max_cuda_version>MMmmm</max_cuda_version>
 maximum CUDA version
 
-# OpenCL apps (CPU or GPU)
+### OpenCL apps (CPU or GPU)
 
 ### \<opencl/>
 include this for OpenCL applications
@@ -246,13 +246,13 @@ maximum OpenCL version
 ### <double_precision_fp/>
 reject plan class if the device doesn't support double precision floating point math
 
-# OpenCL apps for AMD
+### OpenCL apps for AMD
 ### <min_opencl_driver_revision>MMmmrr</min_opencl_driver_revision>
 minimum OpenCL driver revision
 ### <max_opencl_driver_revision>MMmmrr</max_opencl_driver_revision>
 maximum OpenCL driver revision
 
-# VirtualBox apps
+### VirtualBox apps
 
 ### <virtualbox/>
 VirtualBox application; send only to hosts with VirtualBox installed
@@ -271,13 +271,13 @@ Note: VirtualBox apps can be multicore (set <min_ncpus> and <max_threads>).
 However, when sent to hosts without enabled VM hardware acceleration,
 they'll be run single-core.
 
-# Android apps
+### Android apps
 ### <min_android_version>MMmmrr>
 minimum Android version (e.g. 4.1.2 = 40102)
 ### <max_android_version>MMmmrr>
 maximum Android version
 
-# Non-compute-intensive apps
+### Non-compute-intensive apps
 ### <avg_ncpus>x</avg_ncpus>
 average # CPUs used.  Use for non-compute-intensive apps;
    for others it's calculated for you.

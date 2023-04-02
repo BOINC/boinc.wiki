@@ -14,7 +14,7 @@ BOINC applications may have an associate graphics program,
 which can act as a screensaver.
 The API for these graphics apps is [here](GraphicsApps).
 
-# Initialization
+## Initialization
 
 Initialization must be done before calling other BOINC functions.
 For sequential (single-threaded) apps, call
@@ -22,7 +22,7 @@ For sequential (single-threaded) apps, call
 boinc_init();
 ```
 
-# Parallel apps
+### Parallel apps
 
 If your uses multiple threads or processes for parallelism, initialize using
 ```
@@ -36,7 +36,7 @@ boinc_init_options(&options);
 ```
 Do this before creating any threads or processes, or storing the PID.
 
-# GPU and coprocessor apps
+### GPU and coprocessor apps
 
 If your app uses GPUs or coprocessors, initialize using
 ```
@@ -48,7 +48,7 @@ boinc_init_options(&options);
 ```
 On Windows, this causes the application to run at normal thread priority,
 so that the GPU will run at full speed even if the CPUs are loaded.
-# Termination
+## Termination
 When the application has completed it must call
 
 ```c++
@@ -69,7 +69,7 @@ boinc_finish_message(int status, const char* msg, bool is_notice);
 If **is_notice** is true, the message will be shown as a notice in the GUI
 (works with 7.5+ clients; for others, no message will be shown).
 
-# Resolving file names
+## Resolving file names
 
 Applications that use named input or output files must call
 
@@ -103,7 +103,7 @@ or for temporary files.
 It must be used for all other input or output files specified in the job templates,
 or files that are part of the application version.
 
-# I/O wrappers
+## I/O wrappers
 
 Applications should replace `fopen()` calls with
 
@@ -117,7 +117,7 @@ On Windows, where security and indexing programs can briefly lock files,
 On Unix, where signals can cause `fopen()` to fail with `EINTR`,
 `boinc_fopen` checks for this and does a few retries; it also sets the 'close-on-exec' flag.
 
-# Checkpointing
+## Checkpointing
 
 Long jobs may want to periodically
 write the current state of the computation to disk.
@@ -176,7 +176,7 @@ srand(x);
 Write x to the checkpoint file,
 and do a srand(x) when restarting from a checkpoint.
 
-# Critical sections
+## Critical sections
 
 ```c++
 void boinc_begin_critical_section();
@@ -191,7 +191,7 @@ but each ```begin``` must have a matching ```end``` call.
 
 **NOTE:** This is done automatically while checkpointing.
 
-# Atomic file update
+## Atomic file update
 
 To facilitate atomic checkpoint,
 an application can write to output and state files using the `MFILE` class.
@@ -213,7 +213,7 @@ MFILE buffers data in memory and writes to disk only on `flush()` or `close()`.
 This lets you write output files and state files more or less atomically.
 
 
-# Reporting progress
+## Reporting progress
 
 The BOINC Manager displays the percent done of tasks in progress.
 To keep this display current, an application should periodically call
@@ -232,7 +232,7 @@ Many applications can supply only an approximate fraction done.
 If your application can supply an accurate fraction done, set the
 "exact fraction done" attribute of the app.
 
-# Timing information
+## Timing information
 
 ```c++
 int boinc_wu_cpu_time(double &cpu_time);
@@ -248,7 +248,7 @@ was not suspended) since the start of the current episode.
 The elapsed time from earlier episodes is in APP_INIT_DATA::starting_elapsed_time
 (only from 6.10+ clients).
 
-# Standalone mode
+## Standalone mode
 
 BOINC applications can be run in "standalone" mode for testing,
 or under the control of the BOINC client.
@@ -265,7 +265,7 @@ int boinc_is_standalone(void);
 This returns non-zero (True) if the application is running standalone,
 and zero (False) if the application is running under the control of the BOINC client.
 
-# Registering a timer handler
+## Registering a timer handler
 
 ```c++
 typedef void (*FUNC_PTR)();
@@ -275,7 +275,7 @@ void boinc_register_timer_callback(FUNC_PTR);
 This registers a timer handler function,
 which will be called once per second.
 
-# Temporary exit
+## Temporary exit
 
 If an application is unable to run because of a transient condition,
 it should call

@@ -33,7 +33,7 @@ The choice (per app) depends on the properties of the app:
 
 * Else use **adaptive credit**.
 
-# Pre-assigned credit
+## Pre-assigned credit
 
 You can use this if the amount of computation done by each job is known in advance,
 e.g. if all jobs do the same computation.
@@ -56,7 +56,7 @@ You must run the app's validator with the **--credit_from_wu** option.
 
 TODO: add to remote job submissions RPCs if anyone wants.
 
-# Post-assigned credit
+## Post-assigned credit
 
 Use this if you can estimate the FLOPs done by a completed job,
 based on the contents of its output files or stderr.
@@ -70,7 +70,7 @@ To use this:
 
 A job's granted credit is the claimed credit of its canonical instance.
 
-# Runtime-based credit
+## Runtime-based credit
 
 Use this if the app has only CPU app versions.
 The "claimed credit" for a job instance is runtime*ncpus*peak_flops,
@@ -85,7 +85,7 @@ because efficiency can vary by orders of magnitude between CPU and GPU versions.
 
 Runtime-based credit is limited by max_granted_credit, but is otherwise not cheat-proof.
 
-# Runtime-based credit via trickle messages
+## Runtime-based credit via trickle messages
 
 If you have very long-running jobs (a week or more) you may want to
 grant credit incrementally.
@@ -113,7 +113,7 @@ hence this approach should be used only for applications with only single-CPU ve
 This approach is not device-neutral because hosts with the same peak FLOPS
 may have different actual FLOPS for the app version.
 
-# Adaptive credit
+## Adaptive credit
 
 Use this if you have GPU apps, and are unable to estimate FLOPs even after job completion.
 This method maintains performance statistics on a (host, app version) level,
@@ -126,7 +126,7 @@ If you use this, the adaptation will happen faster if you provide
 values for workunit fp_ops_est that are correlated with the actual FLOPs.
 Use a constant value if you're not sure.
 
-# Credit averaging
+## Credit averaging
 
 If you use replication, runtime-based and adaptive credit can produce
 different "claimed credit" for each job instance.

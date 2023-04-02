@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 HTML and JavaScript have become the predominate rendering technologies on the web.  Used for everything from web browsing to mobile phone applications.  HTMLGfx attempts to bring HTML rendering technologies into the BOINC graphics and screensaver environment.
 
 By providing precompiled binaries the barrier to entry is greatly reduced allowing projects to deploy customized graphics for their applications. All projects would need to supply is the HTML/CSS/JavaScript required to display something about what is going on with the currently executing job.
@@ -9,12 +9,12 @@ In theory, volunteers could even get in on the act and create graphics for whate
 
 References: [Making graphics applications for BOINC](GraphicsApi)
 
-# System Overview
+## System Overview
 HTMLGfx leverages existing operating system dependent libraries for rendering HTML.  By leveraging the operating systems HTML renderer HTMLGfx will be able to support whatever the latest technologies the operating systems browser supports.
 
-# Design Considerations
+## Design Considerations
 
-# General Constraints
+### General Constraints
 Known security related issues:
 * [Same Origin Policy](http://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy)
 * [HTTP Access Control (CORS)](http://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS)
@@ -43,14 +43,14 @@ Differences when compared to current wxWidgets wxWebView implementation (on Wind
 
    NOTE: Implements [IDeveloperConsoleMessageReceiver](http://msdn.microsoft.com/en-us/library/jj126732(v=vs.85).aspx)
 
-# Goals and Guidelines
+### Goals and Guidelines
 Top level goals are:
 * Projects should only need to create HTML/CSS/JavaScript to have a fully functional graphics application.
 * Projects should be able to use their favorite browser to debug their graphics application.
 
-# Detailed System Design
+## Detailed System Design
 
-# HTML Window
+### HTML Window
 This component is responsible for creating the main frame window used for hosting the web browser
 control as well as creating the web browser control itself.
 
@@ -61,14 +61,14 @@ It supports whatever requirements are described for BOINC graphics applications.
 
 Reference: [Making graphics applications for BOINC](GraphicsApi#Graphicsapps)
 
-# HTTP Server
+### HTTP Server
 This component serves up content from the slot directory running the application.  It should only be
 bound to the loopback adapter and should not provide a default document nor a directory listing
 when queried.  It should only serve up files that are contained within the slot directory structure.
 
-# HTTP Server RPCs
+### HTTP Server RPCs
 
-# Embedded Static Content
+### Embedded Static Content
 The following files are embedded within the executable:
 
 | <!-- --> | <!-- --> |
@@ -78,7 +78,7 @@ The following files are embedded within the executable:
 | /api/static/boinc.png  | [boinc.png](https://boinc.berkeley.edu/gitweb/?p=boinc-v2.git;a=blob;f=samples/gfx_html/templates/boinc.png;hb=master) |
 | /api/static/boinc.js   | [boinc.js](https://boinc.berkeley.edu/gitweb/?p=boinc-v2.git;a=blob;f=samples/gfx_html/templates/boinc.js;hb=master) |
 
-# Retrieve init_data.xml
+### Retrieve init_data.xml
 Returns the contents of the init_data.xml file.
 
 
@@ -88,7 +88,7 @@ Returns the contents of the init_data.xml file.
 | Parameters: | None |
 | Returns:    | XmlDocument |
 
-# Retrieve graphics_status.xml
+### Retrieve graphics_status.xml
 Returns the contents of the graphics_status.xml file and in addition the Vboxwrapper WebAPI and Remote
 Desktop port information.
 
@@ -99,7 +99,7 @@ Desktop port information.
 | Parameters: | None |
 | Returns:    | XmlDocument |
 
-# Reset reread_init_data_file flag
+### Reset reread_init_data_file flag
 Resets the internal flag notifying the HTML application it needs to read the init_data.xml file.  This
 flag is published as part of the /api/getGraphicsStatus API.
 
@@ -110,7 +110,7 @@ flag is published as part of the /api/getGraphicsStatus API.
 | Parameters: | None |
 | Returns:    | XmlDocument |
 
-# Calling RPCs
+### Calling RPCs
 Here is some prototype code for calling the described RPCs:
 ```
 function createRequest {
@@ -147,7 +147,7 @@ var xmlDocument = sendRequest('/api/getInitData');
 
 ```
 
-# State URL Selection Process
+### State URL Selection Process
 URL selection works by the following process:
 ```
     switch_to_url = default_url
@@ -168,7 +168,7 @@ URL selection works by the following process:
         switch_to_url  = "http://localhost:" + webserver_port + "/api/static/index.html";
 ```
 
-# Configuration File
+### Configuration File
 The graphics description file has the logical name of **boinc_graphics.xml**
 (its physical name should include a version number and other info).
 It has following structure:
@@ -194,24 +194,24 @@ document to display while the network is suspended.
 ### **exiting_url**
 document to display before the task exits in 5 seconds or less.
 
-# Graphics Status File
+### Graphics Status File
 It is read once a second and is generally managed via the worker applications via
 the boinc_write_graphics_status() BOINC API.
 
 Reference: [graphics_status.xml](BasicApi#GraphicsStatus)
 
-# Vboxwrapper WebAPI Port
+### Vboxwrapper WebAPI Port
 Reference: [vbox_webapi.xml](VboxApps#WebAPIstatefile)
 
-# Vboxwrapper Remote Desktop Port
+### Vboxwrapper Remote Desktop Port
 Reference: [vbox_remote_desktop.xml](VboxApps#RemoteDesktopstatefile)
 
-# Example HTML Page
+## Example HTML Page
 Here is a link to a working HTML page that is embedded within the HTMLGfx app in case the boinc_graphics.xml file is missing.
 
 Reference: [HTML Source Files](https://boinc.berkeley.edu/gitweb/?p=boinc-v2.git;a=tree;f=samples/gfx_html/templates;hb=master)
 
-# Debugging HTML Web Applications
+## Debugging HTML Web Applications
 Debugging potential graphics applications should be as simple as copying init_data.xml, boinc_graphics.xml, graphics_status.xml,
 and whatever application support files you'll need into a temporary directory and launching HTMLGfx with the '--debug'
 command line parameter.

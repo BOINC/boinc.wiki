@@ -8,7 +8,7 @@ A given app usually has one input and output template.
 However, apps that can have varying numbers of files would need multiple templates,
 one per file "signature".
 
-# Input templates
+## Input templates
 
 An input template file describes the job's input files, resource requirements, and scheduling parameters.
 
@@ -76,7 +76,7 @@ There are also several special types of input files:
 Elements must be in the given order.
 For compatibility with old clients, elements and tags must be on separate lines as shown.
 
-# <file_info> elements
+### <file_info> elements
 
 Each **<file_info>** describes an [input file](BoincFiles#Fileproperties):
 
@@ -110,7 +110,7 @@ the file's MD5 checksum
 ### **<nbytes>**
 the file size.
 
-# <file_ref> elements
+### <file_ref> elements
 
 The **<file_ref>** describes [how the file is referenced](BoincFiles#Filereferences)
 by the application running on the client:
@@ -122,7 +122,7 @@ if present, the file is copied into the job's slot directory
 
 The list of <file_refs> corresponds to the list of <file_info>s.
 
-# Job parameters
+### Job parameters
 
 The job parameters include:
 ### **<command_line>**
@@ -146,7 +146,7 @@ on a host with insufficient disk space.
 ### **<size_class>**
 Specify the job's [size class](MultiSize).
 
-# Size limits
+### Size limits
 
 The input template (substituted with filenames and URLs) is stored in a database field
 with a 64KB limit.
@@ -156,7 +156,7 @@ If this isn't enough, you can use [BOINC file compression](FileCompression)
 to zip several files into a single file reference for download,
 and expanding them prior to running on the client machine.
 
-# Output templates
+## Output templates
 
 An output template file describes a job's output files.
 It has the form
@@ -243,7 +243,7 @@ You can safely remove an input template file after creating your last job with i
 However, output template files must exist until any task that refers to it is completed
 (i.e. no more replicas will be created).
 
-# Size limits
+### Size limits
 
 The output template, substituted with filenames and URLs,
 is stored in a database field with a 64KB limit.

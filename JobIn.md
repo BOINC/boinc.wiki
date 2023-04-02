@@ -10,7 +10,7 @@ These entities are stored in the 'workunit' and 'result' database tables respect
 
 BOINC provides a [utility program and C function](WorkGeneration) for creating jobs.
 
-# Workunit attributes
+## Workunit attributes
 
 A workunit has several attributes.
 These are specified when the workunit is created; they are mandatory except where noted.
@@ -34,7 +34,7 @@ Applications should use file locking to prevent two jobs from generating the fil
 ### **batch**
 (optional) An integer; can be used to operate (cancel, change priority etc.) on groups of workunits.
 
-# Resource estimates and bounds
+### Resource estimates and bounds
 
 It's important that you supply accurate values for these parameters.
 See [estimating job sizes](JobEst) for tips on how to do so.
@@ -55,7 +55,7 @@ A bound on the maximum disk space used by the job, including all input, temporar
 If nonzero, this job will be sent only to hosts with at least this much download bandwidth.
    Use for jobs with very large input files.
 
-# Redundancy and scheduling attributes
+### Redundancy and scheduling attributes
 
 ### **delay_bound**
 An upper bound on the time (in seconds) between sending a result to a client and receiving a reply.
@@ -102,7 +102,7 @@ Too many total results have been sent for this workunit.
 
 If any of these conditions holds, BOINC doesn't dispatch more instances of the workunit.
 
-# Result attributes 
+## Result attributes 
 
 The main attribute of a result is list of the names of the output files,
 and the names by which the application refers to them.

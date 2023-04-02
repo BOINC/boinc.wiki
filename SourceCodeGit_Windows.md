@@ -7,7 +7,7 @@ Some steps may differ slightly on other operating systems.
 In particular, most Vista and Windows 7 machines are 64-bit rather than 32-bit,
 so you will need the 64-bit version of TortoiseGit (linked in the instructions below).
 
-# Git for Windows
+## Git for Windows
 
 Git is the software that talks to the remote repository, tracks your local changes, and so forth.
 
@@ -34,7 +34,7 @@ The default settings should be OK.
 
 Git Installation is complete! Let's move on to TortoiseGit.
 
-# TortoiseGit
+## TortoiseGit
 
 Run **TortoiseGit-1.7.11.3-32bit.msi** (or **TortoiseGit-1.7.11.3-64bit.msi** if you're on a 64-bit system) to begin TortoiseGit installation
 

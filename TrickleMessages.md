@@ -7,7 +7,7 @@ Since they are conveyed in scheduler RPC messages, they may not be delivered imm
 
 See [the APIs for sending and handling trickle messages](TrickleApi).
 
-# Trickle-up messages
+## Trickle-up messages
 
 **Trickle-up** messages go from application to server.
 By default they are sent to the project's scheduler;
@@ -27,7 +27,7 @@ To create a trickle handler daemon, modify the program sched/trickle_handler.cpp
 replacing the function handle_trickle() with your own function.
 Add an entry in your [config.xml](ProjectConfigFile) to run this program as a daemon.
 
-# Trickle-down messages
+## Trickle-down messages
 
 **Trickle-down** messages go from server to application.
 Each one is addressed to a particular host,

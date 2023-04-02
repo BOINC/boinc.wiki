@@ -1,6 +1,6 @@
 # Storage
 
-# Files and data servers
+## Files and data servers
 
 The BOINC storage model is based on **files**.
 Examples of files:
@@ -11,7 +11,7 @@ Examples of files:
 
 The BOINC client transfers files to and from project-operated **data servers** using HTTP.
 
-# File immutability
+## File immutability
 
 The name of a file is called its "physical name".
 A file of a given physical name is **immutable**.
@@ -22,7 +22,7 @@ Note: systems for combining or compressing files, like tar and gzip, may add tim
 so archiving the same set of files can produce differing results.
 With gzip, the --no-name option suppresses this.
 
-# File properties
+## File properties
 
 You can assign various properties to files, including:
 
@@ -34,7 +34,7 @@ You can assign various properties to files, including:
 
 File properties are specified in [job input and output templates](JobTemplates).
 
-# File references
+## File references
 
 The BOINC client uses the following directory structure:
 
@@ -69,7 +69,7 @@ This mechanism is needed for
 [legacy applications](WrapperApp)
 that don't use BOINC's API functions.
 
-# File management
+## File management
 
 BOINC's default behavior is to delete files when they aren't needed any more. Specifically:
 

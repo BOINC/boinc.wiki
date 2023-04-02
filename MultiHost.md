@@ -8,7 +8,7 @@ The BOINC server software is designed so that a project with tens of thousands o
 
 If you experience these problems, try the following (in order).
 
-# Use Fast CGI
+## Use Fast CGI
 [Fast CGI](http://fastcgi.coremail.cn/) uses long-lived processes that handle lots of requests, instead of creating a new process
 for each request.
 This eliminates the overhead of creating processes and connecting to the database.
@@ -39,20 +39,20 @@ ScriptAlias /boinc_cgi /home/boinc/projects/cgi-bin
  So make the Location line: <Location /boinc_cgi>
 * restart Apache.
 
-# Upgrade your hardware
+## Upgrade your hardware
 Use a host with good CPU capacity (dual Xeon or Opteron), at least 2 GB of RAM, and at least 40 GB of free disk space. Do whatever you can to make it highly reliable (UPS power supply, RAID disk configuration, hot-swappable spares, temperature-controlled machine room, etc.). For a high-traffic project, use a machine with 8 GB of RAM or more, and 64-bit processors.
 
-# Run MySQL on a separate host
+## Run MySQL on a separate host
 When you initially create a BOINC project using [make_project](MakeProject), everything runs on a single host: MySQL database server, web server, scheduling server, daemons, tasks, and file upload handler.  Of these tasks, the MySQL server does the most work (typically as much as all the others combined). So, if you need to increase the capacity of your server the first step is to move the MySQL server to a separate host (preferably a fast computer with lots of memory). Specify this host in the [project configuration file](ProjectOptions).
 
-# Create a read-only DB replica
+## Create a read-only DB replica
 
 You can use MySQL's replication mechanism to create a read-only replica.
 If you [add this to your configuration file](ProjectOptions#db),
 some high-traffic web pages and the db_dump program will use the replica,
 reducing the load on your main DB server.
 
-# Run server daemons and tasks on multiple hosts
+## Run server daemons and tasks on multiple hosts
 If you need more server capacity, you can move some of the server [daemons](ProjectDaemons) and [tasks](ProjectTasks) to separate hosts. (Start by moving the one that's doing the most work).
 
 When you move daemons and tasks to other hosts, those hosts must satisfy the following rules:
@@ -70,7 +70,7 @@ Host locations are specified as follows:
 * Your web server runs on the host to which your project URL is mapped.
 
 
-# Parallelize schedulers and daemons
+## Parallelize schedulers and daemons
 If you need even more server capacity, you can parallelize most of the BOINC daemons so that multiple instances run on a single (multiprocessor) host, or on different hosts. For example, the following [config.xml](ProjectDaemons) entries run two instances of the transitioner on the host 'kosh'. Because these instances are on the same host, you must specify different output and PID files.
 ```
 <daemon>
@@ -90,7 +90,7 @@ You can run scheduling servers on multiple hosts by running an instance of the f
 
 Example of projects using multiple hosts are [Leiden Classical](http://boinc.gorlaeus.net/ServerHardware.php) and [SIMAP](http://boinc.bio.wzw.tum.de/boincsimap/server_hardware.php).
 
-# Increasing network performance
+## Increasing network performance
 
 For projects using "fast" links, or even for internal networks, there
 can be some performance gains from tuning system TCP settings.

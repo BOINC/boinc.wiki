@@ -1,6 +1,6 @@
 # Estimating job resource requirements
 
-# Computation
+## Computation
 
 The computational size parameters (**rsc_fpops_est**, **rsc_fpops_bound**)
 are expressed in terms of number of floating-point operations.
@@ -31,7 +31,7 @@ you can supply per-job values for **rsc_fpops_est** and **rsc_fpops_bound**.
 Doing so will give more accurate runtime estimates
 and more consistent credit.
 
-# Memory
+## Memory
 
 To get an initial estimate, run a typical job on your own computer
 and monitor the working set size
@@ -39,7 +39,7 @@ and monitor the working set size
 Note: memory size parameters are not per-platform;
 you should do this all supported platforms and take the maximum.
 
-# Disk
+## Disk
 
 To get an initial estimate, run a typical job on your own computer
 and observe the disk usage (including the input files, temp files, and output files,

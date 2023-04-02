@@ -1,6 +1,6 @@
 # Grid computing with BOINC
 
-# Grid versus volunteer computing
+## Grid versus volunteer computing
 **Grid computing** is a form of distributed computing in which an organization (business, university, etc.)
 uses its existing computers (desktop and/or cluster nodes) to handle its own long-running computational tasks.
 This differs from volunteer computing in several ways:
@@ -10,7 +10,7 @@ This differs from volunteer computing in several ways:
 * Client deployment is typically automated.
 
 
-# Using BOINC as a grid platform
+## Using BOINC as a grid platform
 
 Although it was originally designed for volunteer computing, BOINC works very well for grid computing.
 The steps in creating a BOINC-based grid are:
@@ -24,7 +24,7 @@ The steps in creating a BOINC-based grid are:
 To ensure that outside hosts can't participate in your project or access its files,
 configure your firewall to prevent HTTP access to your BOINC server.
 
-# Some resources
+### Some resources
 
 
 * The [SZTAKI desktop grid](http://desktopgrid.hu/) project has developed software allowing hierarchical organizations to share resources in a way that reflects the hierarchy.

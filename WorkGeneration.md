@@ -1,6 +1,6 @@
 # Work generators
 
-# Submitting one job
+## Submitting one job
 
 Here's a program that submits one job (error-checking is omitted for clarity):
 ```
@@ -54,7 +54,7 @@ int main() {
 ```
 The program must be run in the project directory.
 
-# Making lots of jobs
+## Making lots of jobs
 
 If you're making lots of jobs (e.g. to do the various parts of a parallel computation)
 you'll want the jobs to differ in their input files and/or their command-line arguments.
@@ -106,11 +106,11 @@ You might modify the above program with the following code:
 ```
 Again, you only need one input template file and one output template file.
 
-# Sample work generators
+## Sample work generators
 
 Two work generator programs are supplied with BOINC.
 
-# Sample work generator
+### Sample work generator
 Many projects have an essentially infinite supply of work.
 This can be handled by a 'flow-controlled work generator'
 that tries to maintain a constant number of unsent jobs
@@ -123,7 +123,7 @@ You can easily modify this program to suit your application.
 In order to scan a directory for input files and create jobs therefrom,
 the default sample work generator can be adapted with a patch provided [here](https://boinc.berkeley.edu/trac/ticket/1202).
 
-# make_work
+### make_work
 During the testing phase of a project,
 you may want to copy a given workunit as needed to maintain a constant supply of work.
 The daemon program

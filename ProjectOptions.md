@@ -8,11 +8,11 @@ Booleans default to false, and can be expressed as
 <tag>0</tag>  (false)
 <tag/>        (true)
 ```
-# Scheduler
+## Scheduler
 These options control how jobs are dispatched to clients.
 This is also affected by the parameters you pass to the [feeder](BackendPrograms).
 
-# General
+### General
 
 ### <ban_cpu>regexp</ban_cpu>
 Any host for which p_vendor\<tab>p_model matches the given regular expression will not be sent jobs.
@@ -70,7 +70,7 @@ If batch is nonzero, only send the job to the user with that ID.
 ### <workload_sim>0|1</workload_sim>
 Use a more expensive, but more accurate, method to decide whether hosts can complete jobs within their delay bound.
 
-# App version selection
+### App version selection
 
 ### <prefer_primary_platform> 0|1 </prefer_primary_platform>
 Send hosts app versions for their primary platform if one exists; e.g. if a host is 64-bit,
@@ -82,7 +82,7 @@ In predicting which app version will be faster for a given host,
 multiply the projected FLOPS by a uniform random variable
 with mean 1 and this standard deviation (default 0.1).
 
-# Job limits
+### Job limits
 ### <one_result_per_user_per_wu/>
 If set, send at most one instance of a given job to a given user.
 This increases the effectiveness of replication-based validation by making
@@ -122,7 +122,7 @@ it's initially daily_result_quota, and is adjusted as the host sends good or bad
 The maximum number of jobs sent to a given host in a 24-hour period is **MRD*(NCPUS + GM*NGPUS)**.
 You can use this to limit the impact of faulty hosts.
 
-# Job limits (advanced)
+### Job limits (advanced)
 The following is a more adaptable way of expressing limits on the number of jobs in progress on a host.
 You can specify limits for specific apps, and for your projects as a whole.
 Within each of these, you can specify limits for CPU jobs, GPU jobs, or total.
@@ -158,7 +158,7 @@ This uses a separate config file, **config_aux.xml**. The syntax is:
 
 These limits are enforced only for 6.12+ clients.
 
-# Job scheduling
+### Job scheduling
 The default job scheduling mechanism is that the feeder (a daemon program)
 maintains a cache of jobs in shared memory.
 Scheduler instances get jobs from this cache, reducing their database access overhead.
@@ -183,7 +183,7 @@ To use this, you must run the **size_census.php** program as a periodic task to 
     Use this if the runtime distribution is not unimodal,
     e.g. for universal apps that lump together a lot of actual applications.
 
-# Homogeneous redundancy
+### Homogeneous redundancy
 ### <homogeneous_redundancy>N</homogeneous_redundancy>
 If zero (default) don't use the [homogeneous redundancy](HomogeneousRedundancy) mechanism.
 Otherwise, specifies the granularity of host classification (1=fine, 2=coarse).
@@ -199,7 +199,7 @@ Suppress a mechanism that clears the HR class of jobs that have
 error instances and no in-progress or completed instances.
 Use this if you assign HR classes to jobs.
 
-# Accelerating retries
+### Accelerating retries
 The goal of this mechanism
 is to send timeout-generated retries to hosts that are likely to finish them fast.
 Here's how it works:
@@ -236,7 +236,7 @@ increase the priority of duplicates caused by timeout (not error) by that amount
 NOTE: this mechanism can be used to preferentially send ANY job, not just retries, to fast/reliable hosts.
 To do so, set the workunit's priority to **reliable_on_priority** or greater.
 
-# Locality scheduling
+### Locality scheduling
 ### <locality_scheduling/>
 When possible, send work that uses the same files that the host already has.
 This is intended for projects which have large data files, where many different workunits use the same data file.
@@ -251,7 +251,7 @@ The period is the number of seconds which the scheduler will wait to see if the 
 Together with project-specific daemons or scripts this can be used for 'just-in-time' workunit creation.
 See [Locality Scheduling](LocalityScheduling).
 
-# Job retransmission
+### Job retransmission
 ### <resend_lost_results> 0|1 </resend_lost_results>
 If set, and a <other_results> list is present in scheduler request, resend any in-progress results not in the list.
 This is recommended; it may increase the efficiency of your project.
@@ -271,7 +271,7 @@ If client is processing a result for a WU that has been assimilated or is overdu
 (i.e. there's a chance of not getting credit) tell the client to abort the result if it hasn't started yet.
 Note: this will increase the load on your DB server.
 
-# Data distribution
+### Data distribution
 ### <replace_download_url_by_timezone>URL</replace_download_url_by_timezone>
 OUTDATED: BERND, PLEASE UPDATE.
 When the scheduler sends work to hosts, it replaces the download URL appearing in the data and executable file
@@ -288,7 +288,7 @@ When creating work, keep a record (in files called foo.md5) of the file length a
 This can greatly reduce the time needed to create work,
 if (1) these files are re-used, and (2) there are many of these files, and (3) reading the files from disk is time-consuming.
 
-# Logging
+### Logging
 The contents of the log files is controlled by the following:
 
 ### <debug_assignment/>
@@ -349,7 +349,7 @@ Log messages have a "level": 1=minimal, 2=normal, 3=debug.
 The messages enabled by the above flags have level=2.
 If you set this option to N, only messages of level N or less will be written.
 
-# Scheduler debugging
+### Scheduler debugging
 ### <scheduler_log_buffer>N</scheduler_log_buffer>
 Set the output buffer of the scheduler log to N bytes.
 Set it to zero to see all msgs before a crash.
@@ -367,7 +367,7 @@ a scheduler crashed. sched_request.xml (obviously) is the scheduler
 request, and if the scheduler doesn't crash in between, there will
 also be the reply to the client kept in sched_reply.xml
 
-# Client control
+### Client control
 ### <next_rpc_delay>x</next_rpc_delay>
 In each scheduler reply, tell the clients to do another scheduler RPC after at most X seconds,
 regardless of whether they need work.
@@ -401,7 +401,7 @@ If this flag is present, the project will be treated specially by the client:
 
 This is intended for [applications that use little CPU time](NonCpuIntensive), e.g. that do network or host measurements.
 
-# Upload certificates
+## Upload certificates
 ### <dont_generate_upload_certificates/>
 Don't put upload certificates in results.
 This makes result generation a lot faster, since no encryption is done,
@@ -410,7 +410,7 @@ but you lose protection against DoS attacks on your upload servers.
 ### <ignore_upload_certificates/>
 If upload certificates are not generated, this option must be enabled to force the file upload handler to accept files.
 
-# Default preferences
+## Default preferences
 ### <default_disk_max_used_gb> X </default_disk_max_used_gb>
 Sets the default value for the `disk_max_used_gb` preference so it's consistent between the scheduler and web pages.
 The scheduler uses it when a request for work doesn't include preferences, or the preference is set to zero.
@@ -434,7 +434,7 @@ it enforces a 'minimum free disk space' to keep from filling up the drive.
 Recommend setting this no smaller than .001 (1MB or 1,000,000 bytes).
 Default is .001.
 
-# File deletion policy
+## File deletion policy
 ### <delete_delay_hours>X</delete_delay_hours>
 Wait X hours before deleting files.
 This provides a 'grace period' during which late results will still get credit.
@@ -443,7 +443,7 @@ This provides a 'grace period' during which late results will still get credit.
 The user name under which the web server runs.
 As a safeguard, the file deleter skips files not owned by this user.
 
-# Server status page options
+## Server status page options
 ### <www_host>hostname</www_host>
 Host name of web server.
 
@@ -462,7 +462,7 @@ path to `ssh` (default: `/usr/bin/ssh`).
 ### <ps_exe>path</ps_exe>
 path to `ps` (which supports "w" flag) (default: `/bin/ps`).
 
-# Web site features
+## Web site features
 ### <profile_screening/>
 If present, don't show profile pictures until they've been screened and approved by project admins.
 
@@ -516,7 +516,7 @@ If set, team message boards are visible only to team members.
 ### <moderators_vote_to_ban>0|1</moderators_vote_to_ban>
 If set, banishments require a majority vote among moderators.
 
-# Miscellaneous
+## Miscellaneous
 ### <project_user_name> X </project_user_name>
 Only this user is allowed to execute the start script. Use this to prevent *root* to start a project which will lead to bad file permissions.
 
@@ -556,7 +556,7 @@ Verbosity level for file upload handler log output. 1=minimal, 2=normal (default
 If present, don't store the stderr log in the database for successful workunits.
 May be useful to save on database size. Available since r18528.
 
-# Database info
+## Database info
 ### <db_name>name</db_name>
 ### <db_user>database_user_name</db_user>
 ### [ <db_host>hostname</db_host> ]
@@ -564,7 +564,7 @@ May be useful to save on database size. Available since r18528.
 Database name, user name, hostname (default "localhost") and password (default none).
 The hostname can be of the form hostname:port.
 
-# Replica Database info
+## Replica Database info
 A replica database server, which is used for read-only queries (optional).
 NOTE: according to Bernd Machenschalk, using a separate user account with read-only
 access to the replica increases the apparent consistency between main and replica.
@@ -579,7 +579,7 @@ N=
 * 1=only use replica_db_user, first try replica_db_host then db_host
 * 2=only use replica_db_user, only try replica_db_host
 
-# Hosts, directories, and URLs
+## Hosts, directories, and URLs
 (These are created by [make_project](MakeProject); normally you don't need to change them.)
 
 ### <master_url>URL</master_url>

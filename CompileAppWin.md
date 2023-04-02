@@ -1,6 +1,6 @@
 # Building BOINC applications on Windows
 
-# Microsoft Visual Studio
+## Microsoft Visual Studio
 
 There is a free version, [Visual C++ 2008 Express Edition](https://download.microsoft.com/download/8/B/5/8B5804AD-4990-40D0-A6AA-CE894CBBB3DC/VS2008ExpressENUX1397868.iso),
 which works with the BOINC project file (after it is converted).
@@ -23,7 +23,7 @@ delayimp.lib
 * Set 'Create/Use Precompiled Header' to 'Automatically Generate' (```/YX```) in C/C++ Precompiled Header project properties.
 * Change 'Compile As' to 'Compile as C++ Code (```/TP```)' in C/C++ 'Compile As' project properties.
 
-# Microsoft Specific Changes
+### Microsoft Specific Changes
 
 Recent versions of Visual Studio include changes to the C Runtime Library which throw up this error when an invalid parameter is passed to various functions:
 
@@ -45,7 +45,7 @@ void AppInvalidParameterHandler(const wchar_t* expression, const wchar_t* functi
 #endif
 ```
 
-# Optimizing apps in Visual Studio
+### Optimizing apps in Visual Studio
 
 You may be able to significantly (e.g. 2X) optimize your app
 by setting the following options in the project config:
@@ -61,7 +61,7 @@ Optimization
 - Omit Frame Pointers
 - Whole Program Optimization
 
-# MinGW and Dev-C++
+## MinGW and Dev-C++
 
 If you can't or don't want to use Visual Studio to build applications,
 the easiest alternative is
@@ -72,7 +72,7 @@ SETI@home uses Dev-C++ for its Windows build;
 you can get the project file
 [here](https://setisvn.ssl.berkeley.edu/trac/browser/seti_boinc/client/win_build/seti_boinc.dev).
 
-# MinGW command-line
+## MinGW command-line
 
 To build the BOINC library and API for Windows using [MinGW](http://www.mingw.org/) (on MSYS, Cygwin or cross-platform) compile with "make -f Makefile.mingw" while in the "lib" folder.
 
@@ -89,7 +89,7 @@ The following environment variables influence the build:
 * LIBTOOL : specify which libtool script to use when building for target *all-la* (default: `$BOINC_SRC/libtool`)
 * ZIP_MINGW64_FIX: set to !* (empty) if the fix for 64bit boinc_zip should not be applied (default: `zip/__p___mb_cur_max.o`)
 
-# Cygwin
+## Cygwin
 
 [Cygwin](http://www.cygwin.com/) may be another alternative for building Windows apps.
 There are several issues:
@@ -112,7 +112,7 @@ However, it can be done.
 Check the [cookbook from CERN](https://twiki.cern.ch/twiki/bin/view/LHCAtHome/BoincPort)
 (search for "Instructions to Port the application to Windows").
 
-# Symbol Stores
+## Symbol Stores
 
 To obtain useful stack traces in the event of an application crash, symbols are needed.
 Normally symbols are "stripped" from executables.
@@ -133,7 +133,7 @@ When a crash event occurs the runtime framework will download the symbol
 file from the symbol store and then proceed to dump as much diagnostic information
 as possible to help projects diagnose the failure.
 
-# Requirements
+### Requirements
 You'll need the latest stable release of the  [Debugging Tools for Windows. ](http://www.microsoft.com/whdc/devtools/debugging/default.mspx)
 
 Verify that your executable is setup to generate PDB debugging symbols for a release build.
@@ -142,7 +142,7 @@ Verify that the advance linker option to generate a checksum is enabled for a re
 
 You'll need to explicitly name both your EXE and PDB before compilation since the debugger bases the name of the PDB file off of information that is stored in the executable header.
 
-# Project Symbol Store
+### Project Symbol Store
 
 Add a symstore element to your config.xml file for the project:
 
@@ -154,7 +154,7 @@ Add a symstore element to your config.xml file for the project:
 </boinc>
 ```
 
-# Adding symbols to the symbol store
+### Adding symbols to the symbol store
  [Symstore](http://msdn.microsoft.com/en-us/library/cc266480.aspx) is a utility to manage symbol stores.  You'll want to create a local symbol store on your Windows build machine in which you'll initially add new symbol files with each revision of your application.
 
 Symstore will compress the symbol file and then copy it into your local symbol store.
@@ -165,7 +165,7 @@ Below is an example command which you can run from the Windows command line or c
 symstore.exe add /l /f c:\SampleSrc\*.pdb /s c:\symstore /compress /t "Sample" /v "5.02" /o /c "Application Release"
 ```
 
-# Uploading symbols to the symbol store
+### Uploading symbols to the symbol store
 
 Most projects tend to use scp to copy files between Windows machines and their project server.
 

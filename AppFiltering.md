@@ -24,7 +24,7 @@ When you first enable app filtering, no apps are selected.
 Hence all users can get all apps.
 Post a news item to notify users that app filtering is available.
 
-# Defining default app selection
+## Defining default app selection
 
 Suppose you want to define a default other than enabling all apps.
 For new users you can do this by adding some lines to your
@@ -41,7 +41,7 @@ where ID1 ... IDn are the database IDs of the apps to enable by default.
 This specifies default prefs for new users, but it doesn't affect existing users.
 Setting prefs for existing users, *en masse*, will require some new code; ask David Anderson.
 
-# Adding a new app
+## Adding a new app
 
 When you add a new app, it won't be sent to any users who have selected apps.
 You can change this (i.e. add the new app to the prefs of users who have selected apps)
@@ -54,7 +54,7 @@ We recommend that you test this script for a few individual users
 before running it on your whole database;
 see the bottom of the script for details on how to do this.
 
-# Disabling app filtering
+## Disabling app filtering
 
 Currently there's no way to disable app filtering;
 if you undefine APP_SELECT_PREFS, the GUI will go away
@@ -62,7 +62,7 @@ but existing prefs will continue to be enforced.
 To fix this we'll need to add a scheduler flag to disable app filtering;
 if you need this, ask me (David Anderson).
 
-# Implementation
+## Implementation
 
 Each user's list of selected apps is stored in the user.project_specific_prefs database field.
 Each 'allowed' application is represented by an element ```<app_id>N</app_id>```,

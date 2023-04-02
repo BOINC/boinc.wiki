@@ -19,7 +19,7 @@ In addition, you can define your own plan classes in two ways:
 * using an [XML configuration file](AppPlanSpec)
 * by [expressing the policy in C++ code](PlanClassFunc).
 
-# Plan class names
+## Plan class names
 
 Plan class names encode information as follows:
 
@@ -35,7 +35,7 @@ Plan class names encode information as follows:
 This is a bit ugly, but plan class names are interpreted according to these rules
 in both the client and the PHP code, so we can't change this for now.
 
-# Predefined plan classes
+## Predefined plan classes
 
 The following plan classes are predefined:
 
@@ -52,7 +52,7 @@ An app that runs in a 32-bit VirtualBox VM
 ### **vbox64**
 An app that runs in a 64-bit VirtualBox VM
 
-# GPU plan classes
+### GPU plan classes
 
 The following plan classes for NVIDIA are pre-defined:
 
