@@ -1,14 +1,15 @@
-[[PageOutline]]
+# Server-side file deletion
+
 Files are deleted from the data server's upload and download directories by two
 programs:
-* The *file_deleter* daemon deletes input and output files
-   as jobs are completed.
-* The *antique file deleter* deletes files that were missed by the file_deleter
+* **file_deleter** deletes input and output files as jobs are completed.
+* The **antique file deleter** deletes files that were missed by the file_deleter
    and "fell through the cracks".
 
 == The File Deleter
 
-Typically you don't need to customize this.
+**file_deleter** is a daemon.
+Typically you don't need to customize it.
 The default file deletion policy is:
 
 * A workunit's input files are deleted when all results are 'over'
@@ -24,40 +25,54 @@ The default file deletion policy is:
 
 Command-line options:
 
- -d N:: set debug output level (1/2/3/4)
- --mod M R:: handle only WUs with ID mod M == R
- --one_pass:: exit after one pass through DB
- --dry_run:: don't update DB (for debugging only)
- --download_dir D:: override download_dir from project config with D
- --sleep_interval N:: sleep for N seconds between scans (default 5)
- --appid N:: only process workunits with appid=N
- --app S:: only process workunits of app with name S
- --dont_retry_errors:: don't retry file deletions that failed previously
- --preserve_wu_files:: 	update the DB, but don't delete input files
- --preserve_result_files:: update the DB, but don't delete output files
- --dont_delete_batches:: don't delete anything with positive batch number
- --input_files_only:: don't delete output files
+### -d N
+set debug output level (1/2/3/4)
+### --mod M R
+handle only WUs with ID mod M == R
+### --one_pass
+exit after one pass through DB
+### --dry_run
+don't update DB (for debugging only)
+### --download_dir D
+override download_dir from project config with D
+### --sleep_interval N
+sleep for N seconds between scans (default 5)
+### --appid N
+only process workunits with appid=N
+### --app S
+only process workunits of app with name S
+### --dont_retry_errors
+don't retry file deletions that failed previously
+### --preserve_wu_files
+update the DB, but don't delete input files
+### --preserve_result_files
+update the DB, but don't delete output files
+### --dont_delete_batches
+don't delete anything with positive batch number
+### --input_files_only
+don't delete output files
   If you store input and output files on different servers,
   you can improve performance by running separate file deleters,
   each one on the machine where the corresponding files are stored.
- --output_files_only:: don't delete input files
- --xml_doc_like L:: only process workunits where xml_doc LIKE 'L'
+### --output_files_only
+don't delete input files
+### --xml_doc_like L
+only process workunits where xml_doc LIKE 'L'
 
 In some cases you may not want files to be deleted. There are three ways to accomplish this:
 
 * Use the --preserve_wu_files and/or the --preserve_result_files command-line options.
 * Include <no_delete/> in the [<file_info>](BoincFiles)
  element for a file in a [workunit or result template](WorkGeneration). This lets you suppress deletion on a file-by-file basis.
-* Include nodelete in the workunit name. 
+* Include nodelete in the workunit name.
 
-# The Antique File Deleter
+## The Antique File Deleter
 
-Runs as a periodic task.
-Removes 'antiques': output files that are older
-than the oldest WU in the database
+**antique_file_deleter** should be run as a periodic task.
+It removes output files that are older than the oldest WU in the database
 (not including "no_delete" WUs).
 These files are created when BOINC clients
-return after the corresponding WU has been deleted from the database.
+return results after the corresponding WU has been deleted from the database.
 
 The antique files are deleted by using a Unix 'find' command to locate files
 that are older than the oldest workunit.
@@ -66,12 +81,15 @@ and will ignore .nfs stale file markers.
 The output of find is limited by a 'head' to 50000 files by default.
 
 If the web-server account on your system is not 'apache',
-add a `<httpd_user>` element to your [config.xml](ProjectOptions#file-deletion) file.
+add a ```<httpd_user>``` element to your [config.xml](ProjectOptions#file-deletion) file.
 Otherwise antique deletion won't work.
 
 Command-line options:
 
- -d N:: set debug output level (1/2/3/4)
- --dry_run:: don't delete any files, just log what would be deleted
- --usleep N:: sleep this number of usecs after each examined file (Throttles I/O if there are many files.)
+### -d N
+set debug output level (1/2/3/4)
+### --dry_run
+don't delete any files, just log what would be deleted
+### --usleep N
+sleep this number of usecs after each examined file (Throttles I/O if there are many files.)
 
