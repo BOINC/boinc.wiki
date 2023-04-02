@@ -125,7 +125,7 @@ The client reports CPU architecture and capabilities, i.e. VFP and NEON support,
 
 The Android NDK currently does not have a FORTRAN compiler distributed with it.
 But it is possible to build GNU Fortran (gfortran) libraries for ARM/Android using the information at
-[http://danilogiulianelli.blogspot.co.uk/2013/02/how-to-build-gcc-fortran-cross-compiler.html]
+[http://danilogiulianelli.blogspot.co.uk/2013/02/how-to-build-gcc-fortran-cross-compiler.html](http://danilogiulianelli.blogspot.co.uk/2013/02/how-to-build-gcc-fortran-cross-compiler.html)
 
 ## Example
 Setup the environment:

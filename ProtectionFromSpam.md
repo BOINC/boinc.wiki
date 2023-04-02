@@ -32,7 +32,7 @@ To prevent spam profile creation, [reCAPTCHA](http://recaptcha.net/) system can 
 For every profile modification it displays an image containing text,
 which is recognizable to humans but not computers.
 
-In order to use reCAPTCHA, to register your web site on [http://www.google.com/recaptcha] and get a pair of keys.
+In order to use reCAPTCHA, to register your web site on [http://www.google.com/recaptcha](http://www.google.com/recaptcha) and get a pair of keys.
 Add these keys to config.xml:
 ```
 <recaptcha_public_key>Site key</recaptcha_public_key>
