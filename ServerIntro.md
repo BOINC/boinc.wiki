@@ -33,7 +33,7 @@ The project owner may be your existing account, or you can create a new account 
 
 **Do not use root as the project owner**.
 
-By default, the directories created by the apache web server user (on Fedora this is user '`apache`'; on Ubuntu or Debian it's '`www-data`') are not world-writable. This causes problems: for example, when the file upload handler creates a directory in the [upload hierarchy](DirHierarchy), on Fedora it's owned by (`apache`, `apache`), and the [FileDeleter file deleter] (which runs as `boincadm`) won't be able to delete the files there.
+By default, the directories created by the apache web server user (on Fedora this is user '`apache`'; on Ubuntu or Debian it's '`www-data`') are not world-writable. This causes problems: for example, when the file upload handler creates a directory in the [upload hierarchy](DirHierarchy), on Fedora it's owned by (`apache`, `apache`), and the [file deleter](FileDeleter) (which runs as `boincadm`) won't be able to delete the files there.
 
 To solve this problem on Fedora, add `apache` to the to group `boincadm` using
 

@@ -82,7 +82,7 @@ Grant credit proportional to (runtime * CPU FLOPS).
    e.g. if they exit after a fixed amount of time.
 * [Details](CreditAlt).
 ### [ --credit_from_wu ]
-Grant credits written in WU template. See [CreditAlt](CreditAlt) and [JobSubmission](JobSubmission).
+Grant credits written in WU template. See CreditAlt and JobSubmission.
 ### [ --check_punitive]
 This will run the validator for failed tasks (Compute error) so the validator can check for known host issues and set the max number of jobs per day to one to avoid that host getting more tasks.
 

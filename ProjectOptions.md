@@ -28,7 +28,7 @@ Any host for which os_name\<tab>os_version matches the given regular expression 
 This is a POSIX extended regular expression.
 
 ### <distinct_beta_apps>0|1</distinct_beta_apps>
-If set, [user application selection](AppFiltering) applies to [BetaTest beta test applications] as well as others.
+If set, [user application selection](AppFiltering) applies to [beta test applications](BetaTest) as well as others.
 
 ### <ignore_delay_bound/>
 By default, results are not sent to hosts too slow to complete them within delay bound.
