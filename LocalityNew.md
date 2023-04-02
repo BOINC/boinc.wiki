@@ -96,7 +96,7 @@ To create a batch:
 
 ### Scheduler
 
-### Assign host to cursors
+#### Assign host to cursors
 
 Define
 ```
@@ -119,7 +119,7 @@ If est_time_left(C) < .5*est_time_left(D),
 then move this host to D.
 (This policy may need to be refined a bit to reduce moving hosts between cursors).
 
-### Assigning jobs
+#### Assigning jobs
 
 For each batch:
 
@@ -134,7 +134,7 @@ Some type of synchronization is needed; maybe
 * explicitly lock the locality_cursor record (is this possible?)
 * use a semaphore per cursor
 
-### Deleting files
+#### Deleting files
 
 If the host has a sticky file that's not used by an unfinished job in its cursor,
 tell client to delete that file.

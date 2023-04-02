@@ -142,7 +142,7 @@ Verify that the advance linker option to generate a checksum is enabled for a re
 
 You'll need to explicitly name both your EXE and PDB before compilation since the debugger bases the name of the PDB file off of information that is stored in the executable header.
 
-### Project Symbol Store
+#### Project Symbol Store
 
 Add a symstore element to your config.xml file for the project:
 

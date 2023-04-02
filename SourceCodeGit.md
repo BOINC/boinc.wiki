@@ -202,7 +202,7 @@ inside the 'boinc' directory for a quick text-only history dump, which will look
 * 9220ceb - (3 days ago) Admin web: deprecate problem_host.php, which sends a confusing email to user - David Anderson
 ```
 
-### Examples using tags and branches
+#### Examples using tags and branches
 
 To revert back to the remote master branch after you have modified some files in a too hasty fashion:
 ```
@@ -246,7 +246,7 @@ Looks like the HEAD is an as-yet-untagged 7.3.0.
 The choice is yours ... what do you want to compile?
 You probably want something more stable.
 
-### Check out a specific tag for compilation
+#### Check out a specific tag for compilation
 
 As mentioned above, the code for each client release is 'tagged'.
 For example, the code for version 7.2.9 is tagged with `client_release/7.2/7.2.9`.

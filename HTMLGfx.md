@@ -68,7 +68,7 @@ when queried.  It should only serve up files that are contained within the slot 
 
 ### HTTP Server RPCs
 
-### Embedded Static Content
+#### Embedded Static Content
 The following files are embedded within the executable:
 
 | <!-- --> | <!-- --> |
@@ -78,7 +78,7 @@ The following files are embedded within the executable:
 | /api/static/boinc.png  | [boinc.png](https://boinc.berkeley.edu/gitweb/?p=boinc-v2.git;a=blob;f=samples/gfx_html/templates/boinc.png;hb=master) |
 | /api/static/boinc.js   | [boinc.js](https://boinc.berkeley.edu/gitweb/?p=boinc-v2.git;a=blob;f=samples/gfx_html/templates/boinc.js;hb=master) |
 
-### Retrieve init_data.xml
+#### Retrieve init_data.xml
 Returns the contents of the init_data.xml file.
 
 
@@ -88,7 +88,7 @@ Returns the contents of the init_data.xml file.
 | Parameters: | None |
 | Returns:    | XmlDocument |
 
-### Retrieve graphics_status.xml
+#### Retrieve graphics_status.xml
 Returns the contents of the graphics_status.xml file and in addition the Vboxwrapper WebAPI and Remote
 Desktop port information.
 
@@ -99,7 +99,7 @@ Desktop port information.
 | Parameters: | None |
 | Returns:    | XmlDocument |
 
-### Reset reread_init_data_file flag
+#### Reset reread_init_data_file flag
 Resets the internal flag notifying the HTML application it needs to read the init_data.xml file.  This
 flag is published as part of the /api/getGraphicsStatus API.
 
@@ -110,7 +110,7 @@ flag is published as part of the /api/getGraphicsStatus API.
 | Parameters: | None |
 | Returns:    | XmlDocument |
 
-### Calling RPCs
+#### Calling RPCs
 Here is some prototype code for calling the described RPCs:
 ```
 function createRequest {

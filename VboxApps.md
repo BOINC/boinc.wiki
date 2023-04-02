@@ -504,7 +504,7 @@ Using the example startup script, the steps in running a vboxwrapper app are:
  1. BOINC client
 * copy output files from `slots/0/shared` to project directory
 
-### Real Time Clock Setting
+#### Real Time Clock Setting
 
 On nearly all modern Non-Windows computer systems the CMOS Real Time Clock (RTC) is set to UTC and the OS ensures the correct local time is presented to users and processes. Windows traditionally expects the RTC to be set to local time but can be configured to also accept UTC.
 VirtualBox VMs can either be set to use UTC or local time for their virtual RTC. As of version 26204 vboxwrapper automatically forwards the host setting to the VMs.
@@ -526,12 +526,12 @@ You can find the netinst images [here](http://www.debian.org/distrib/netinst).
 Such VMs have VirtualBox and guest additions installed by default.
 They have the runtime libraries needed to run C and C++ applications.
 
-### Role Selection
+#### Role Selection
 
 During install you'll be asked what role should this Linux machine be configured for.
 Make sure all roles are unselected before continuing.
 
-### Cleaning the Debian VM
+#### Cleaning the Debian VM
 
 First step is to remove non-critical packages that are essential ([source](https://wiki.debian.org/ReduceDebian)).
 For Debian Wheezy 7.6 that are:
@@ -555,7 +555,7 @@ Now, we can remove the contents of the following folders:
 5. /var/cache/debconf/ - since that cache is disposable.
 6. /var/lib/apt/lists/ - since those lists are huge and can quickly be recreated with apt-get update.
 
-### Updating Grub
+#### Updating Grub
 
 If you want to speed up the boot process,
 change the default timeout for grub by modifying `/etc/default/grub`:
@@ -568,7 +568,7 @@ After saving the update run:
 update-grub
 ```
 
-### Updating Inittab
+#### Updating Inittab
 
 To configure Linux for automatic login you'll need to install a different terminal handler.
 mingetty works well for our purposes.
@@ -589,11 +589,11 @@ To:
 1:2345:respawn:/sbin/mingetty --autologin root --noclear tty1
 ```
 
-### Disabling periodic fsck
+#### Disabling periodic fsck
 
 This will disable the periodic fsck run that occurs every 30 times the VM is turned on: `tune2fs -c -1 /dev/sda1`.
 
-### Compact the VDI container
+#### Compact the VDI container
 
 To get a better compression ratio you may install and run the **zerofree** tool
 to overwrite all empty space on the VDI with zeros.
