@@ -1,11 +1,13 @@
+# A new system for runtime estimation and credit
+
 # Terminology
 
-* The *runtime_' (or '_elapsed time*) of a job is the
+* The **runtime** (or **elapsed time**) of a job is the
    amount of time it runs.
-* *FLOPs* (lower case s) means number of floating-point operations.
-* *FLOPS* (upper case S) means FLOPs per second.
+* **FLOPs** (lower case s) means number of floating-point operations.
+* **FLOPS** (upper case S) means FLOPs per second.
 
-BOINC estimates the *peak FLOPS* of each processor.
+BOINC estimates the **peak FLOPS** of each processor.
 For CPUs, this is the Whetstone benchmark score.
 For GPUs, it's given by a manufacturer-supplied formula.
 
@@ -13,7 +15,7 @@ Application performance depends on other factors as well,
 such as the speed of the host's memory system.
 So a given job might take the same amount of CPU time
 on 1 GFLOPS and 10 GFLOPS hosts.
-The *efficiency* of an application running on a given host
+The **efficiency** of an application running on a given host
 is the ratio of actual FLOPS to peak FLOPS.
 
 GPUs typically have a higher (10-100X) peak FLOPS than CPUs.
@@ -86,7 +88,7 @@ This system has several problems:
    grant more credit than projects with inefficient apps.  That's OK).
 * Cheat-resistance.
 
-# _A priori_ job size estimates and bounds
+# *A priori* job size estimates and bounds
 
 For each job, the project supplies
 * an estimate of the FLOPs used by a job (wu.fpops_est)
@@ -104,7 +106,7 @@ these averages will converge more quickly.
 
 Notes:
 
-* _A posteriori_ estimates of job size may exist also,
+* *A posteriori* estimates of job size may exist also,
   e.g., an iteration count reported by the app.
   They aren't cheat-proof, and we don't use them.
 
@@ -168,15 +170,17 @@ This computation must take into account:
    maybe 10 for hosts, 100 for app versions.
 * We keep track of the number of samples,
    and use an average only if its number of samples
-   is above a *sample threshold*.
+   is above a **sample threshold**.
 
 # Statistics maintained by the server
 
 The server maintains the following statistics:
 
- host_app_version.pfc_avg:: for each app version V and host H,
+### host_app_version.pfc_avg
+for each app version V and host H,
    the average of PFC(J)/wu.fpops_est for jobs completed by H using A.
- app_version.pfc_avg:: the average of PFC(J)/wu.fpops_est for all jobs
+### app_version.pfc_avg
+the average of PFC(J)/wu.fpops_est for all jobs
    completed by the app version.
 
 # Sanity check
@@ -330,54 +334,54 @@ Given a validated job J, we compute
 
 The algorithm:
 
-	
-	double claimed_pfc(J, double& f, bool& approx):
-		pfc = peak FLOP count(J)
-		approx = true;
-		if no app version info (relic of old scheduler)
+```
+double claimed_pfc(J, double& f, bool& approx):
+	pfc = peak FLOP count(J)
+	approx = true;
+	if no app version info (relic of old scheduler)
+		F = wu.fpops_est
+		return
+	if pfc > wu.fpops_bound
+		host_app_version.scale_probation = true
+		host_app_version.error_rate = initial value	// replicate for a while
+		if app.min_avg_pfc is defined
+			F = app.min_avg_pfc * wu.fpops_est
+		else
 			F = wu.fpops_est
-			return
-		if pfc > wu.fpops_bound
-			host_app_version.scale_probation = true
-			host_app_version.error_rate = initial value	// replicate for a while
+	else
+		if job is anonymous platform
 			if app.min_avg_pfc is defined
-				F = app.min_avg_pfc * wu.fpops_est
+				if host_app_version.pfc_avg is above sample threshold
+						 and not host_app_version.scale_probation
+					F *= app.min_avg_pfc / host_app_version.pfc_avg
+					approx = false
+				else
+					F = app.min_avg_pfc * wu.fpops_est
 			else
 				F = wu.fpops_est
 		else
-			if job is anonymous platform
-				if app.min_avg_pfc is defined
-					if host_app_version.pfc_avg is above sample threshold
-							 and not host_app_version.scale_probation
-						F *= app.min_avg_pfc / host_app_version.pfc_avg
-						approx = false
-					else
-						F = app.min_avg_pfc * wu.fpops_est
-				else
-					F = wu.fpops_est
+			F = pfc;
+			host_scale = 0
+			if host_app_version.pfc_avg is above sample threshold
+					and app_version.pfc is above sample threshold
+					and not host_app_version.scale_probation
+					and host_app_version.pfc_avg <> 0
+				host_scale = app_version.pfc_avg / host_app_version.pfc_avg
+				if (host_scale) > 10
+					host_scale = 10
+			if app_version.pfc_scale is defined
+				F *= app_version.pfc_scale
+				if host_scale
+					F *= host_scale
+					approx = false
 			else
-				F = pfc;
-				host_scale = 0
-				if host_app_version.pfc_avg is above sample threshold
-						and app_version.pfc is above sample threshold
-						and not host_app_version.scale_probation
-						and host_app_version.pfc_avg <> 0
-					host_scale = app_version.pfc_avg / host_app_version.pfc_avg
-					if (host_scale) > 10
-						host_scale = 10
-				if app_version.pfc_scale is defined
-					F *= app_version.pfc_scale
-					if host_scale
-						F *= host_scale
-						approx = false
-				else
-					if host_scale
-						F *= host_scale
-				app_version.pfc_avg.update(pfc)
-			host_app_version.pfc_avg.update(pfc)
-			(host_app_version.et.update(elapsed time))
-			(host_app_version.turnaround.update(turnaround time))
-	
+				if host_scale
+					F *= host_scale
+			app_version.pfc_avg.update(pfc)
+		host_app_version.pfc_avg.update(pfc)
+		(host_app_version.et.update(elapsed time))
+		(host_app_version.turnaround.update(turnaround time))
+```
 
 # Claimed and granted credit
 
@@ -393,12 +397,12 @@ we take the set of instances for which approx is false.
 If this set is nonempty, we grant the average of their claimed credit.
 Otherwise:
 
-	
-	if app.min_avg_pfc is defined
-		C = app.min_avg_pfc*wu.fpops_est*cobblestone_scale
-	else
-		C = wu.fpops_est * cobblestone_scale
-	
+```
+if app.min_avg_pfc is defined
+	C = app.min_avg_pfc*wu.fpops_est*cobblestone_scale
+else
+	C = wu.fpops_est * cobblestone_scale
+```
 
 # Cross-project version normalization
 
@@ -422,22 +426,22 @@ V's jobs are then scaled by S(V) as above.
 
 Projects will export the following data:
 
-	
-	for each app version
-	   app name
-	   platform name
-	   recent average granted credit
-	   plan class
-	   scale factor
-	
+```
+for each app version
+   app name
+   platform name
+   recent average granted credit
+   plan class
+   scale factor
+```
 
 The BOINC server will collect these from several projects
 and will export the following:
 
-	
-	for each plan class
-	   average scale factor (weighted by RAC)
-	
+```
+for each plan class
+   average scale factor (weighted by RAC)
+```
 
 We'll provide a script that identifies app versions
 for GPUs with no corresponding CPU app version,
@@ -461,7 +465,7 @@ in this case, granted credit = claimed credit.
 
 However, two kinds of cheating still have to be dealt with:
 
-## One-time cheats
+# One-time cheats
 
 For example, claiming a PFC of 1e304.
 
@@ -469,7 +473,7 @@ This is handled by the sanity check mechanism,
 which grants a default amount of credit
 and treats the host with suspicion for a while.
 
-## Cherry picking
+# Cherry picking
 
 Suppose an application has a mix of long and short jobs.
 If a client intentionally discards
@@ -525,7 +529,7 @@ So we'll move the "error_rate" and "turnaround_time"
 fields from the host table to host_app_version.
 
 The host punishment mechanism is designed to deal with malfunctioning hosts.
-For each host the server maintains *max_results_day*.
+For each host the server maintains **max_results_day**.
 This is initialized to a project-specified value (e.g. 200)
 and scaled by the number of CPUs and/or GPUs.
 It's decremented if the client reports a crash
@@ -548,21 +552,21 @@ to get the app_version.flops_est it sends to the client
 
 # Implementation
 
-## Database changes
+# Database changes
 
-New table *host_app_version*:
-	
-	int    host_id;
-	int    app_version_id;        // generalized for anon platform
-	AVERAGE pfc;
-	AVERAGE_VAR et;                // elapsed time / wu.fpops_est
-	double host_scale_time;
-	bool scale_probation;
-	double error_rate;
-	int max_jobs_per_day;
-	int n_jobs_today;
-	AVERAGE_VAR turnaround;
-	
+New table **host_app_version**:
+```
+int    host_id;
+int    app_version_id;        // generalized for anon platform
+AVERAGE pfc;
+AVERAGE_VAR et;                // elapsed time / wu.fpops_est
+double host_scale_time;
+bool scale_probation;
+double error_rate;
+int max_jobs_per_day;
+int n_jobs_today;
+AVERAGE_VAR turnaround;
+```
 
 Inserted and updated (host_scale_time) by the scheduler.
 
@@ -570,13 +574,13 @@ Updated (pfc, et, turnaround) by the validator, within get_pfc().
 This is short enough that we won't worry about atomic update
 (only an issue if multiple validators anyway).
 
-New fields in *app_version*:
-	
-	AVERAGE pfc;
-	double pfc_scale;
-	double expavg_credit;
-	double expavg_time;
-	
+New fields in **app_version**:
+```
+AVERAGE pfc;
+double pfc_scale;
+double expavg_credit;
+double expavg_time;
+```
 
 Updated (pfc, expavg) by the validator at the end of each scan.
 We need to worry about atomic update.
@@ -584,17 +588,17 @@ So we keep a vector of new samples, and do careful update.
 
 Updated (pfc_scale) by the main feeder.
 
-New fields in *app*:
-	
-	double min_avg_pfc;
-	bool host_scale_check;        // whether to do scale probation
-	int max_jobs_in_progress;
-	int max_gpu_jobs_in_progress;
-	int max_jobs_per_rpc;
-	int max_jobs_per_day_init;
-	
+New fields in **app**:
+```
+double min_avg_pfc;
+bool host_scale_check;        // whether to do scale probation
+int max_jobs_in_progress;
+int max_gpu_jobs_in_progress;
+int max_jobs_per_rpc;
+int max_jobs_per_day_init;
+```
 
-## Scheduler changes
+# Scheduler changes
 
 * When dispatch anonymous app job,
    set result.app_version_id to -2/-3/-4 depending on resource.
@@ -602,7 +606,7 @@ New fields in *app*:
    app versions for which jobs are being sent
    and for which scale_probation is set.
 
-## Validator changes
+# Validator changes
 
 * To reduce DB access, validator maintains a vector of app_versions.
    This is appended to by assign_credit_set().
@@ -621,7 +625,7 @@ New fields in *app*:
 * don't grant credit in is_valid()
 * compute and grant credit in handle_wu()
 
-## Feeder changes
+# Feeder changes
 
 * If we're the "main feeder" (mod = 0, or mod not used),
    update app_version.pfc_scale and app.min_avg_pfc every 10 minutes.
