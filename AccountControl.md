@@ -1,30 +1,49 @@
-Under normal circumstances BOINC projects are open for participation by anybody who wants to contribute their computer to the project. There may be times, however, when a project needs to limit the creation of new accounts. BOINC offers two alternatives.
+# Controlling account creation
 
-# Disabling account creation #disabling-account-creation
+BOINC has two mechanisms for creating accounts:
 
-To disable all account creation, edit the project configuration file [config.xml](ProjectOptions) and add to it the element:
-	
-	<disable_account_creation>1</disable_account_creation>
-	
+* RPC-based: The [create_account](WebRpc#create_account) RPC. This is used by BOINC Manager and by account managers.
 
-Note: 1 False
+* Web-based: the user fills out a web form (join.php or create_account_form.php). This has the advantages that you can use ReCaptcha (to prevent mass account creation by spammers) and you can customize it however you want.
 
-This disables account creation via any mechanism (the client, the web, or [account managers](AccountManagers)). You can momentarily remove this element while you create accounts.
+By default both mechanisms are enabled.
 
-# Restricting account creation via 'invitation codes' #invite-codes
+## Disabling account creation
 
-It is also possible to restrict account creation to only those who present a secret 'invitation code'. In this case an account can only be created via the web pages, not via the client or the [account managers](AccountManagers).
+To disable all account creation, edit [config.xml](ProjectOptions) and add
+```
+<disable_account_creation>1</disable_account_creation>
+```
 
-To use this mechanism you need to add to the file `html/project/project.inc` a definition for a PHP constant `INVITE_CODES` containing the allowed invitation codes. A simple example is:
+Note: 1 = True, 0 = False.
 
-	
-	define('INVITE_CODES', '/xyzzy/');
-	
+To disable RPC-based account creation, add
+```
+<disable_account_creation_rpc>1</disable_account_creation_rpc>
+```
 
-This allows account creation only if the user enters the invitation code 'xyzzy' (without any quotes). The pattern in INVITE_CODES is compared to the user's input as a [Regular Expression (PCRE)](Perl-Compatible)(http://php.net/reference.pcre.pattern.syntax), so don't forget the enclosing slashes. A more complicated example is:
+To disable web-based account creation, add
+```
+<no_web_account_creation>1</no_web_account_creation>
+```
 
-	
-	define('INVITE_CODES', '/yohoho|blunderbuss|!grog4U/');
-	
 
-In a PCRE vertical bars separate alternatives, so this pattern just allows someone to create an account if they enter any of the words 'yohoho', 'blunderbuss', or '!grog4U'. More complex pattern matching is possible, though not required.  The security of this mechanism depends on how you distribute the invitation codes. If you write the code on the whiteboard in your lab then only someone with access to that room can use it. If you send it out to a mailing list then only members of that list can use it (until someone shares it with someone else who is not on the list). The goal here is not strict security so much as a way for a new project to limit account creation to a restricted set of users while the project is getting started.
+## Restricting account creation via 'invitation codes'
+
+You can restrict account creation to those who present an 'invitation code'.
+
+To do so, add to the file **html/project/project.inc** a definition for a PHP constant **INVITE_CODES**
+as a [Perl-Compatible Regular Expression (PCRE)](http://php.net/reference.pcre.pattern.syntax)
+for the set of invitation codes.
+For example:
+```
+define('INVITE_CODES', '/yohoho|blunderbuss|!grog4U/');
+```
+This allows someone to create an account if they enter any of the words 'yohoho', 'blunderbuss', or 'grog4U'.
+
+**INVITE_CODES** applies to both web and RPC-based account creation.
+To restrict only RPC-based account creation, use
+
+```
+define('INVITE_CODES_RPC', '/yohoho|blunderbuss|!grog4U/');
+```
