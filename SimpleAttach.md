@@ -1,208 +1,125 @@
-[[PageOutline]]
-This document proposes changes to the process by which volunteers
-download BOINC and attach to projects.
+# Auto-attach: simplified registration/download process
 
-# Current attach process
+This document describes a streamlined process by which volunteers
+on Windows and Mac computers
+download BOINC and attach to projects or account managers.
 
-Suppose a first-time volunteer wants to participate in a BOINC project
-that uses the standard PHP code for its front page.
-The steps are:
+The current download/attach process has two problems:
 
-1. Visit the project web site (say, via a link in a news story).
-1. Click on "Download" on the project site, taking you to the BOINC download page.
-1. Click on "Download BOINC" or "Download BOINC + VBox".
-1. When the download is done, click on the installer.
-1. Click on "defaults" in the installer.
-1. The Manager runs and brings up the Attach wizard.  Click on Add Project.
-1. Find the project in the project list (hopefully you still remember its name).
-   Note: if the project is new and is not in the list,
-   you need to go back to its web site, find the URL,
-   and copy/paste it into the wizard.
-   New volunteers are unlikely to figure this out.
-1. Click on New User.
-1. Enter email address and password.
+* Too many clicks.
+* Much of the GUI is in the Manager.
 
-For existing volunteers (i.e. already running BOINC on this computer) the steps are:
+The new process reduces clicks and shifts most of the GUI to the web.
+This lets us use things like OpenAuth and Recaptcha,
+and provides a more unified experience.
 
-1. Visit project web site; figure out what to do next
-   (the standard front page doesn't say).
-1. Open the BOINC Manager.
-1. Open Attach wizard.
-1. Click on Add Project.
-1. Find project in list or enter URL.
-1. Click on Existing User.
-1. Enter password (email should be pre-populated from previous attach).
+Note: this process only works for "vetted" projects and AMs,
+i.e. those that appear on the BOINC web site.
+Making it work for arbitrary projects would decrease security.
+It works only on Win and Mac.
 
-Problems with this design:
+## New download/attach process
 
-* In each case there are many steps, and we lose a fraction of volunteers at each step.
-* For non-listed projects, users have to type or copy/paste a URL.  Bad.
-* If the project requires VirtualBox, the user should be required to download BOINC+VBox.
-* The scheme applies to non-Android computers.
-  For Android users the process is similar,
-  except that BOINC must be downloaded from the Google or Amazon app store.
-  The standard project front page says nothing about Android.
+### Front page
 
-This document describes a new scheme that addresses these problems.
+If no user is logged in, the project or AM front page has a button linked to a "Join" page (signup.php).
 
-# Proposed attach process
+### Join page
 
-## Front page
+The page has a create account form.
+Submission of the form goes to the Download page (download_software.php).
 
-The project front page has a "Join" button, linked to a "registration" page.
+### Download page
 
-## Registration page
+This page says something like:
 
-The registration page shows two forms side by side:
-* Create account (for users new to this project)
-* Log in (for existing users)
-Submission of either form goes to the Download page (below).
+* To participate in X, your computer must have BOINC (and possibly VBox) installed.
+* If these are already installed,
+   a link to a page with instructions for adding project via the Manager.
+* Possibly instructions for installing VBox
+* Buttons to download BOINC and possibly BOINC+VBox.
+   These show the download size, platform name, and version,
+   like the download page on the BOINC web site.
 
-If the user is already logged in on this project,
-the page redirects to Download page.
 
-## Download page
+### Manager
 
-This page tells the user what software they need to install,
-and lets them either download it or confirm that it's already installed.
+When the manager is first run,
+it "auto-attaches" to the account on the project or account manager.
+No user interaction with the Manager is needed.
 
-### Android case
-
-Show:
-* *[BOINC](Download)* (link to Google or Amazon app store)
-* *Open BOINC, select Add Project, and choose (project name)*
-
-Note: we can improve this, but it will take changes to the Android GUI.
-
-### Non-Android case
-
-A project's config file can specify whether it needs VBox,
-and whether it has a min client version.
-The Download page says something like:
-
-* To participate in X, your computer must have BOINC (and VBox) installed.
-* If these are already installed, [here](click)
-* [BOINC (and VBox)](Download).
-
-The "click here" link goes to a page that:
-
-* Sends some cookies (see below)
-* Tells the user to open the Manager and choose Add Project.
-
-The Download link does to a page that
-* Sends some cookies (see below)
-* Initiates a download
-* Tells the user to double-click on the installer when download is done
-
-## User experience
+### User experience
 
 In summary, the new-user process is:
 
-1. Visit project web site, click on '''Join".
-1. Enter email/passwd, click OK
-1. Click Download
-1. Click on installer, choose defaults
-1. Manager runs, brings up confirmation/welcome dialog
+ 1. Visit project or account manager web site, click on **Join".
+ 1. Enter email/passwd, click OK
+ 1. Click Download
+ 1. Click on installer, choose defaults
 
-Note the following improvements:
-1. User doesn't leave the project web site (e.g. doesn't land on BOINC web site)
-1. User doesn't see list of all projects
+Improvements:
+ 1. User doesn't leave the project web site (e.g. doesn't land on BOINC web site)
+ 1. User doesn't see the list of all projects.
 
-## What projects must do
+### What projects must do to use this feature
 
-Add to config.xml:
-* <project_desc>: a few-sentence description of the project.
-* <project_inst>: the host institution (optional).
+* Have your project vetted if not already.
+* Run the script **html/ops/get_versions.php** to get the current client version list.
+   **You must re-run this script after new client releases; I'll email to boinc_projects about this.**
+* Add to config.xml:
+```
+<project_id>N</project_id>
+```
+   where N is the project's ID, as shown in https://boinc.berkeley.edu/project_list.php.
+If your project requires [VirtualBox](VirtualBox), add
+```
+<need_vbox/>
+```
 
-Add to config.xml if needed:
-* <min_core_client_version>
-* <need_vbox>
+If your project can use [VirtualBox](VirtualBox) but doesn't require it, use
+```
+<recommend_vbox/>
+```
 
-In the home page:
+If neither of these is present, VBox-related info won't be shown.
 
-* put a button linking to register.php
+* Add a button linking to signup.php on your home page (index.php).
 
-# Implementation
+## Implementation
 
-Register page: use existing code for forms
+When a user is shown the Download page,
+the server code creates a "login token" - a random string.
+It stores the token and the current time in the user DB record.
 
-Download page: extract from config.xml:
-* the master URL
-* the project name
-* the project description
-* the project institution
-* software requirements
+The client installer is downloaded indirectly via
+a script on the BOINC web server (concierge.php).
+This is passed the project ID, the login token, and the installer filename.
+It downloads the file, appending the project ID and login token to the filename.
 
-These first 4 items are passed as URL args to a script on the BOINC web server (concierge.php).
-Also passed:
-* the user name
-* the user authenticator
-* whether a download is required
-* whether VBox is needed
+When the BOINC installer is launched, it writes the installer filename to
+a file "login_token.txt" in the BOINC data directory.
 
-## The concierte.php script
+When the client startup it, it looks for this file.
+If found, does a "lookup account token" RPC to the project,
+obtaining the user name and a weak authenticator.
+It attaches to the project using this authenticator.
 
-The concierge.php script looks at the master URL to see if the project is in BOINC's list.
+## Auto-attach from another web site
 
-It sends the following cookies (from the boinc.berkeley.edu domain):
+Suppose you want to make a web site that acts as a "front end"
+to a BOINC project or account manager.
+Users create accounts on the front-end site,
+and they end up computing for the back-end projector AM.
+But you want their interaction to be entirely with the front-end site.
 
-*attach_known*:: 1 if the project is known to BOINC
-*attach_master_url*:: the master URL
-*attach_project_name*:: the project name
-*attach_project_desc*:: the project description
-*attach_project_inst*:: the project institution
-*attach_user_name*:: the user name
-*attach_auth*:: the user authenticator
+Here's how to do this:
 
-These cookies are sent with a 24-hour expiration time.
+* The front-end system must obtain an "RPC key" from the back-end system.
+* When a user creates an account on the front-end site, it uses the [create_account RPC](WebRpc#create_account) to create a corresponding account on the back-end site, and it records the authenticator of this account.
+* The front-end site has a Download page.  This page uses the [download_software()](WebRpc#download) RPC to get info from the back-end system that is used to create Download buttons which auto-attach the user to the back-end system.
 
-If the "download" arg is set,
-the script looks at the user agent string to find the computer's platform,
-and gets the URL of the current BOINC installer for that platform.
-(If VBox is needed, it uses the BOINC+Vbox installer).
-It then redirects to the URL of the installer file.
-On current browsers this doesn't change the web page
-(which is still the project's main page);
-it starts a download of the BOINC installer,
-which is displayed in the status bar or elsewhere.
+To see how this works, look at the example code in
+[web_rpc_api.inc](https://github.com/BOINC/boinc/blob/dpa_download_info/html/inc/web_rpc_api.inc).
+The download_software() RPC is described [here](WebRpc#download).
 
-If there is no installer for the computer's platform,
-it goes to the BOINC "Download all" page.
-
-## Manager
-
-When the manager starts up, or the Add Project command is given,
-it looks for the *attach_master_url* cookie from
-the boinc.berkeley.edu domain.
-If this is present, it puts up the Attach Wizard,
-at a confirmation page that shows
-* the project name, description, and institution
-* the user name
-* whether the project is known to BOINC
-
-# Anonymous registration
-
-The join process can be further simplified if we eliminate the
-email address and password associated with accounts.
-This might be selected by the project (using a config flag)
-or by the volunteer (by an "anonymous" checkbox in the Register page).
-
-In each case, the Register page would create an account
-with random strings for email address and password.
-
-We may want to add the following features:
-* Let volunteers with anonymous accounts log in to the project web site
-   via links in the Manager.
-* Let anonymous accounts be made non-anonymous (i.e. given an
-   email address, name, and password).
-
-# Unsupported platforms
-
-One issue not addressed by this proposal:
-what if the computer is of a type for which the project has no apps?
-The user should learn this immediately.
-E.g. viewed from an Android device,
-the front page could say something like:
-
-'''This project is not able to use Android devices.
-Please visit this site from a Windows, Mac, or Linux computer.'''
+Note: this is currently deployed only on the Science United account manager.
