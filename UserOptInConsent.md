@@ -18,11 +18,11 @@ For existing accounts: A project may decide that existing accounts should also a
 
 As of April 2018, BOINC already contains a ['terms of use' mechanism](TermsOfUse) for the BOINC client when creating a new account. If the file 'terms_of_use.txt' (filename is hardcod-ed) is in the root of the project directory, the contents of the file will be presented to the user when s/he creates an account. However, there is no persistent 'storing' of the datetime the user consented to the terms of use.
 
-For Web registration, the code does not use the [wiki:TermsOfUse] text. But it can be modified to do so.
+For Web registration, the code does not use the [TermsOfUse](TermsOfUse) text. But it can be modified to do so.
 
 Additionally, it is not known whether account managers, such as BAM!, use this terms-of-use mechanism.
 
-`boinccmd` command-line client does not use the [wiki:TermsOfUse] mechanism. Thus when a user creates an account, s/he does not see any terms of use, even if it exists.
+`boinccmd` command-line client does not use the [TermsOfUse](TermsOfUse) mechanism. Thus when a user creates an account, s/he does not see any terms of use, even if it exists.
 
 Lastly, the terms of use text file must be text. HTML should be supported, although this may be added later.
 
@@ -122,7 +122,7 @@ The RPC is attempting to set the consent information for a `consent_name` of ENR
 
 ### Web site
 
-The Web site account registration page will have a new panel that includes the terms of use text. This will be the same text file as [wiki:TermsOfUse]. The text file is processed with PHP's `nl2br()` function in order to format the plain text into text that is readable in HTML. Admins should **not** put HTML tags into the plain text [wiki:TermsOfUse] file. (In the future, we hope to make this HTML compatible.)
+The Web site account registration page will have a new panel that includes the terms of use text. This will be the same text file as [TermsOfUse](TermsOfUse). The text file is processed with PHP's `nl2br()` function in order to format the plain text into text that is readable in HTML. Admins should **not** put HTML tags into the plain text [TermsOfUse](TermsOfUse) file. (In the future, we hope to make this HTML compatible.)
 
 The registration page will have an additional checkbox that requires a user agree to the terms of use. If this is not checked, the account will not be created, and an error shown to the user. Only when the checkbox is checked, will an account be created. A new record will be inserted into the `consent` table, in the same manner as the create_account RPC.
 
