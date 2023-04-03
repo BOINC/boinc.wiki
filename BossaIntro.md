@@ -1,9 +1,11 @@
-Bossa is an open-source software framework for *distributed thinking* -
+# Bossa
+
+Bossa is an open-source software framework for **distributed thinking** -
 the use of volunteers on the Internet to perform tasks
 that use human cognition, knowledge, or intelligence.
 
 Bossa minimizes the effort of creating and operating a distributed thinking project.
-It provides a *project web site*, hosted on your Linux server,
+It provides a **project web site**, hosted on your Linux server,
 where volunteers go to perform tasks and to interact with other volunteers.
 All you need to supply are PHP scripts to generate, show, and handle tasks.
 
@@ -16,8 +18,8 @@ Typically you'll want train volunteers;
 this can be done using [Bolt](BoltIntro),
 a framework for web-based training that integrates with Bossa.
 
-For more information, contact [Anderson](David)(http://boinc.berkeley.edu/anderson/).  
-                                                                                  
+For more information, contact [David Anderson](https://boinc.berkeley.edu/anderson/).
+
 * [Overview](BossaOverview)
 * [Creating a Bossa project](BossaSetup)
 * [Example 1: The basics](BossaExampleOne)
@@ -26,4 +28,4 @@ For more information, contact [Anderson](David)(http://boinc.berkeley.edu/anders
 * [Example 4: A more complex application](BossaExampleFour)
 * [Reference manual](BossaReference)
 * [Implementation notes](BossaImplementation)
-* [Proposed features](BossaExtensions) 
+* [Proposed features](BossaExtensions)
