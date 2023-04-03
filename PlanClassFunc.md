@@ -11,9 +11,9 @@ bool app_plan(SCHEDULER_REQUEST &sreq, char* plan_class, HOST_USAGE&);
 The **sreq** argument describes the host.
 It contains:
 * in **sreq.host** field, a description of the host's hardware, including:
- * In p_vendor and p_model, the processor type
- * In p_features, the processor features (e.g., fpu tsc pae nx sse sse2 mmx)
- * In m_nbytes, the amount of RAM
+  * In p_vendor and p_model, the processor type
+  * In p_features, the processor features (e.g., fpu tsc pae nx sse sse2 mmx)
+  * In m_nbytes, the amount of RAM
 * in **sreq.coprocs**, a list of the hosts's coprocessors.
 * in **core_client_version**, the client's version number in MMmmRR form.
 

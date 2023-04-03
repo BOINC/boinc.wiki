@@ -23,8 +23,8 @@ The adaptive replication policy is as follows.
 
 * Each job is initially marked as unreplicated.
 * When sending a job using app version V, the scheduler decides whether to trust the host as follows:
- * If CV(H, V) < 10, don't trust the host.
- * Otherwise, trust the host randomly with probability 1 - 1/CV(H, V).
+  * If CV(H, V) < 10, don't trust the host.
+  * Otherwise, trust the host randomly with probability 1 - 1/CV(H, V).
 * If we decide to trust the host, preferentially send it unreplicated jobs.
 * Otherwise, preferentially send it replicated jobs.
    If we have to send it an unreplicated job, mark it as replicated and create new instances accordingly.

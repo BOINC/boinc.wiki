@@ -19,7 +19,7 @@ Several aspects of the project/volunteer relationship are worth noting:
    If a volunteer misbehaves in some way (for example, by intentionally returning
    incorrect computational results) the project cannot prosecute or discipline the volunteer.
 * Volunteers must **trust** projects in several ways:
- * The volunteer trusts the project to provide applications
+  * The volunteer trusts the project to provide applications
     that don't damage their computer or invade their privacy.
 * The volunteer trusts that the project is truthful about what work is being done by its applications,
     and how the resulting intellectual property will be used.

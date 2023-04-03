@@ -113,7 +113,7 @@ Other options:
 * **beta**: the app version should be sent only to users who
    have agreed (in their project preferences) to accept test app versions.
 * **api_version**: The version number of the BOINC API used by the app.  Notes:
- * Normally this is obtained automatically by looking for the string API_VERSION in the main-program executable.
+  * Normally this is obtained automatically by looking for the string API_VERSION in the main-program executable.
     Use this option if you are compressing or otherwise mangling the executable.
 * The API version number is in your BOINC source tree in version.h (Win) or config.h (Unix).
 

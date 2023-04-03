@@ -55,12 +55,12 @@ By default this will assign 2 threads (virtual cores) per VM task.
 For single-purpose apps, an app version includes the following files:
 
 * The VM image, in [VirtualBox](VirtualBox) format.  See "Multiattach mode" below.  If you don't use this mode, the image:
- * Must have logical name "vm_image.vdi".
- * Must have the **copy_file** attribute.
- * Should have the **gzip** attribute for faster download to 7.0+ clients.
+  * Must have logical name "vm_image.vdi".
+  * Must have the **copy_file** attribute.
+  * Should have the **gzip** attribute for faster download to 7.0+ clients.
 * The application executable to be run in the VM image.
- * This may be a shell script or a binary program.
- * The logical name must be **shared/boinc_app**.
+  * This may be a shell script or a binary program.
+  * The logical name must be **shared/boinc_app**.
 * Other files needed by the application, all with logical names starting with **shared/**.
 * An XML **Vbox job description file** with logical name **vbox_job.xml** (see below)
 * **vboxwrapper**, compiled for the platform (executables are available below).
@@ -88,9 +88,9 @@ with filename_version.vdi being the name of the parent vdi image in the project 
 Compared to the setup above the app version needs to be configured slightly different:
 
 * The VM image, in [VirtualBox](VirtualBox) format.
- * The logical name "vm_image.vdi" should not be set.
- * The copy_file attribute should **not** be set to avoid copying the vdi file to the slot directory.
- * Should have the sticky attribute set.
+  * The logical name "vm_image.vdi" should not be set.
+  * The copy_file attribute should **not** be set to avoid copying the vdi file to the slot directory.
+  * Should have the sticky attribute set.
 * During contextualization/creation of the vdi image, multi-attach mode must not be used.
 
 ### The Vbox job description file
@@ -494,10 +494,10 @@ Using the example startup script, the steps in running a vboxwrapper app are:
 * Create and run virtual machine
  1. Virtual machine
 * Startup script
- * mounts **shared** directory
- * cd into shared directory
- * execute boinc_app
- * when boinc_app exits, shut down virtual machine
+  * mounts **shared** directory
+  * cd into shared directory
+  * execute boinc_app
+  * when boinc_app exits, shut down virtual machine
  1. vboxwrapper
 * delete virtual machine
 * call boinc_finish()

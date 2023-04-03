@@ -7,8 +7,8 @@ which links to pages where users can log in, edit preferences, create profiles, 
 
 Before your project goes public, you'll want to change this web site as follows:
 * Add and alter content:
- * Edit the main page (`index.php`).
- * Add new pages, linked to from the main page.
+  * Edit the main page (`index.php`).
+  * Add new pages, linked to from the main page.
      These might describe your project's research, its leadership team, etc.
      Typically these are .php files of the form
 ```
