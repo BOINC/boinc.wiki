@@ -1,3 +1,5 @@
+# Design goals of Bolt
+
 Bolt is designed to meet the needs of:
 
 * Distributed thinking projects, in which volunteers must be trained to perform various tasks.
@@ -10,12 +12,12 @@ These areas have the following properties:
 * Wide age distribution;
 * Motivation: most volunteers have a pre-existing interest in the topic, and are motivated by recognition (e.g. being marked as an "expert" on the project web site).
 
-# What Bolt does
+## What Bolt does
 
 Using Bolt, you can
 
 * Create exercises of various types: multiple-choice, fill-in-the-blank, graphical, etc.
-* Specify a _course_ as a sequence of lessons and exercises.
+* Specify a *course* as a sequence of lessons and exercises.
 
 Given such a course, Bolt does the following:
 
@@ -23,7 +25,7 @@ Given such a course, Bolt does the following:
 * If the student fails an exercise, they repeat one or more lessons and retry the exercise(Bolt courses are designed to be "fail-proof");
 * Each student's progress is recorded in a database, and when they return to the course later they resume at that point.
 * Bolt maintain an estimate of each student's mastery of the course material.
- 
+
 In addition, Bolt lets you create better courses; specifically, you can
 * make statistically valid comparisons of alternative lessons;
 * make "adaptive" courses in which different lessons are used for different groups of students
@@ -35,14 +37,14 @@ This is done as follows:
 * Course documents can have various types of "control structures".  For example, they can specify that a lesson should be chosen randomly from a given set, or should be chosen based on student demographics.
 * Bolt offers analytic tools that let you evaluate the effectiveness of your lessons, and that help you make your course  adapt itself to different types of students.
 
-# Other features of Bolt
+## Other features of Bolt
 
 By default, every Bolt page includes an "ask a question" link.
 These questions are delivered as private messages to the course developer.
 
 
 
-# The bigger picture
+## The bigger picture
 
 Bolt's primary goal is to serve the needs of volunteer computing and skill aggregation projects.
 However, we believe that it can also become a tool for research in education and cognitive science,
