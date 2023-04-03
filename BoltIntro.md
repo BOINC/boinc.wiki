@@ -1,3 +1,5 @@
+# Bolt
+
 Bolt is a toolkit for web-based training and education.
 Bolt makes it easy to create online courses -
 sequences of lessons and exercises.
@@ -6,11 +8,11 @@ Students create accounts, log in, and take the course.
 Bolt adds navigation links, tracks students' positions in the course,
 and computes and records their exercise scores.
 
-Bolt supports *evolutionary adaptive courses*.
+Bolt supports **evolutionary adaptive courses**.
 Such a course evolves over time
-and may be made *adaptive* so that different materials
+and may be made **adaptive** so that different materials
 are shown to different types of students.
-At any point, the course may contain any number of *teaching experiments*
+At any point, the course may contain any number of **teaching experiments**
 comparing the effectiveness of alternative lessons or course segments.
 On the basis of experimental results,
 materials may be changed, added, or discarded,
