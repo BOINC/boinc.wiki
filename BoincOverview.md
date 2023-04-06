@@ -60,7 +60,7 @@ In terms of hardware, you'll need a mid-range server computer and a fast connect
 
 To compute using BOINC, you'll need to set up a BOINC server
 and configure your applications to run under BOINC.
-Technical documentation is [here](ProjectMain).
+Technical documentation is [here](Home).
 
 If you're doing in-house computing,
 install the BOINC client on your worker nodes, and you're done.
