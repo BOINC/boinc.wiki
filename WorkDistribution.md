@@ -1,14 +1,16 @@
+# Work distribution
+
 A host asks a project for work by including a
-	
-	<work_req_seconds>X</work_req_seconds>
-	
+```
+<work_req_seconds>X</work_req_seconds>
+```
 element in a scheduler RPC request message.
 This asks the scheduler to return enough work to keep all the host's processors busy for X seconds,
 given the host's typical usage (i.e. the fraction of time it's turned off or BOINC is suspended,
 and the other processes that it executes).
 
 BOINC's work distribution policy addresses the (sometimes conflicting) goals of keeping hosts as busy as possible,
-while minimizing the impact of 
+while minimizing the impact of
 
 * Hosts that repeatedly return results with error outcomes, due to a host-specific problem.
 * Malicious participants who attempt to obtain multiple results of the same workunit, in an attempt to obtain unearned credit or have erroneous results accepted as correct.
