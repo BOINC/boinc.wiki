@@ -1,3 +1,5 @@
+# Python applications
+
 Running Python applications under BOINC has two issues:
 
 * Windows systems do not have Python installed by default.
@@ -15,7 +17,7 @@ in either of two ways:
 * Using PyBOINC, which lets you bundles a Python interpreter with your program,
    and does not require the BOINC wrapper (see below).
 
-# Py2Exe
+## Py2Exe
 
 [py2exe](http://www.py2exe.org/) allows you to make a
 standalone executable that envelops both the Python executable, and
@@ -31,7 +33,7 @@ Python otherwise on it, with no path or whatever adjustments.
 A Python binding of the BOINC API is described
 [here](http://twiki.cern.ch/twiki/pub/LHCAtHome/LinksAndDocs/pyboinc-0.1.tar.gz).
 
-# PyBOINC
+## PyBOINC
 
 PyBOINC is a wrapper and a set of predefined libraries that lets you
 package a Python program as a BOINC application.
