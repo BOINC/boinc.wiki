@@ -171,6 +171,7 @@ Get information about project credit history (the `PROJECT::statistics` field is
 If `enabled` is `true`, the client should try to get an application to provide screensaver graphics.
 Blank screen after `blank_time` seconds.
 
+
 ----
 
 The following operations require authentication for both local and remote clients:

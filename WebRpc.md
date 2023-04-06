@@ -62,6 +62,7 @@ common errors are:
 
  **-209**: Attach failed. Perhaps due to invalid invitation code.
 
+
 ----
 ## Project configuration
 ### action
@@ -151,6 +152,7 @@ prefix to use for web RPCs and [statistics file downloads](XmlStats).  Usually t
 Nonzero if the project's database is down, which means the data-driven web pages are turned off.
 
 
+
 ----
 ## Server status
 ### action
@@ -204,6 +206,7 @@ http://lhcathome.cern.ch/lhcathome/server_status.php?xml=1
 </server_status>
 ```
 
+
 ----
 ## Create account
 
@@ -252,6 +255,7 @@ http://ralph.bakerlab.org/create_account.php?email_addr=user@example.com&passwd_
     <authenticator>XXX</authenticator>
 </account_out>
 ```
+
 ----
 ## Look up account
 ### action
@@ -287,6 +291,7 @@ http://ralph.bakerlab.org/lookup_account.php?email_addr=user@example.com&passwd_
     [ <success/> ]
 </account_out>
 ```
+
 
 ----
 ## Get account info
@@ -327,6 +332,7 @@ opaque authenticator, if present.
     <venue>X</venue>
 </am_get_info_reply>
 ```
+
 
 ----
 ## Set account info
@@ -382,6 +388,7 @@ it's also available as a HTTP POST transaction, with the same arguments.
 
 For more information on the four consent related parameters, see [UserOptInConsent#RPC|UserOptInConsent](UserOptInConsent#RPC|UserOptInConsent).
 
+
 ----
 ## Set host info
 
@@ -406,6 +413,7 @@ opaque authenticator, if present.
     <success/>
 </am_set_host_info_reply>
 ```
+
 
 ----
 ## Get account/host credit information
@@ -486,6 +494,7 @@ or
 </user>
 ```
 
+
 ----
 ## Get status of result(s)
 ### URL
@@ -560,6 +569,7 @@ http://boinc.bakerlab.org/rosetta/pending.php?format=xml&authenticator=X
     <total_claimed_credit> N </total_claimed_credit>
 </pending_credit>
 ```
+
 ----
 ## Create team
 
@@ -594,6 +604,7 @@ team country (if present, must be one of [these countries](https://boinc.berkele
     <teamid>N</teamid>
 </create_team_reply>
 ```
+
 
 ----
 ## Look up teams by name
@@ -638,6 +649,7 @@ http://boinc.bakerlab.org/team_lookup.php?team_name=BOINC&format=xml
 ```
 
 
+
 ----
 ## Look up team by ID
 
@@ -666,6 +678,7 @@ http://boinc.bakerlab.org/rosetta/team_lookup.php?team_id=111
   <expavg_time>1178908429.9883</expavg_time>
 </team>
 ```
+
 
 ----
 ## Get team member list
@@ -714,6 +727,7 @@ http://boinc.bakerlab.org/rosetta/team_email_list.php?teamid=2241&account_key=Y&
 ```
 
 
+
 ----
 ## Set forum preferences
 
@@ -750,6 +764,7 @@ opaque authenticator, if present.
 ### [ removeID ... ]
 ### output
 A lot of HTML (not XML)
+
 
 ----
 ## Get user's last posts on the forum
@@ -806,6 +821,7 @@ or
     </threads>
 </rpc_response>
 ```
+
 
 
 ----

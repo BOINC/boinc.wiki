@@ -109,6 +109,7 @@ The XML responses are relatively flat, and are parsed in one pass. The relations
 ## Requests and Replies
 
 These are the requests that can be issued to the client and the replies that are expected. The requests are placed between the opening and closing `<boinc_gui_rpc_request>` tags. The replies are described without the enclosing `<boinc_gui_rpc_reply>` tags.
+
 ----
 
 * Requests not requiring authentication
@@ -195,6 +196,7 @@ These are the requests that can be issued to the client and the replies that are
 
 
 ### The following requests do not require local authorisation.
+
 ----
 
 
@@ -998,6 +1000,7 @@ Reply:
 
 
 
+
 ----
 ### The following requests require local authentication
 
@@ -1027,6 +1030,7 @@ See also ( [Common Replies](#Commonreplies) )
 
 
 ### File transfer operations
+
 ----
 
 #### `abort_file_transfer`
@@ -1062,6 +1066,7 @@ Request:
 
 
 ### Task operations
+
 ----
 #### `abort_result`
 Abort a task
@@ -1110,6 +1115,7 @@ Request:
 
 
 ### Project operations
+
 ----
 
 
@@ -1363,6 +1369,7 @@ Unsuccessful request:
 
 
 ### Account operations (all require network access)
+
 ----
 
 #### `create_account`
@@ -1430,6 +1437,7 @@ Request:
 
 
 ### Account manager operations
+
 ----
 
 #### `acct_mgr_info`
@@ -1508,6 +1516,7 @@ Reply:
 
 
 ### Global preferences operations
+
 ----
 
 #### `get_global_prefs_file`
@@ -1611,6 +1620,7 @@ Reply:
 
 
 ### Other operations
+
 ----
 
 #### `get_notices`

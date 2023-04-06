@@ -15,10 +15,12 @@ Displays that use colors to distinguish BOINC projects should use
 
 BOINC provides a flexible architecture for distributing statistics data, with the goal of enabling new display applications.
 
+
 ----
 ![nolink](stats.png)
 
 **The BOINC statistics data architecture**
+
 ----
 
 ## Getting data from projects
