@@ -1,21 +1,19 @@
-# Overview documents (read these first)
-* [Volunteer computing](VolunteerComputing) and [grid computing](DesktopGrid)
-* [BOINC in a nutshell](BoincIntro)
-* [Why use BOINC? ](WhyUseBoinc)
-* [Tutorial #1: Quick start](QuickStart)
-* [Basic concepts](BasicConcepts)
-* [Adapting applications](AppIntro)
-* [Jobs and data](DataFlow)
-* [Validation](ValidationSummary)
-* [Security issues](SecurityIssues)
-* [Tutorial #2: Project creation cookbook](CreateProjectCookbook)
-* [Tutorial #3: Create a BOINC project in 1 hour or less](https://github.com/marius311/boinc-server-docker/blob/master/docs/cookbook.md)
+# Technical documentation
 
-# Distributed computation with BOINC
+These documents describe how to create and operate a BOINC project.
+Don't be scared by the amount of information;
+most of it is for advanced features that you probably won't need.
+
+## Quick start
+* [Create a BOINC project in 1 hour or less](https://github.com/marius311/boinc-server-docker/blob/master/docs/cookbook.md)
+
+## BOINC concepts and features
 * Computing model
+  * [Basic concepts](BasicConcepts)
   * [Platforms](BoincPlatforms)
   * [Applications and versions](AppVersion)
   * [Jobs](JobIn)
+  * [Jobs and data](DataFlow)
   * [Redundancy and errors](JobReplication)
   * [Work distribution](WorkDistribution)
   * [Locality scheduling](LocalityScheduling)
@@ -25,22 +23,23 @@
   * [File compression](FileCompression)
   * [Explicit client file management](PhysicalFileManagement)
 
-# Developing BOINC applications
+## Developing BOINC applications
 
 * [Overview](AppIntro)
   * [The BOINC wrapper](WrapperApp)
+  * [Apps that run in VirtualBox virtual machines](VboxApps)
+  * [Apps that run in Docker containers](BoincDocker)
   * [Example applications](ExampleApps)
 * Basic APIs
   * [API for native apps](BasicApi)
   * [Cross-platform utility functions](AppDev)
 * Special types of applications
   * [Multicore applications](AppMultiThread)
-   * [OpenCL CPU applications](OpenclCpu)
+    * [OpenCL CPU applications](OpenclCpu)
   * [Applications that use GPUs](AppCoprocessor)
-   * [CUDA applications](CudaApps)
-   * [OpenCL applications](OpenclApps)
+    * [CUDA applications](CudaApps)
+    * [OpenCL applications](OpenclApps)
   * [Non-CPU-intensive applications](NonCpuIntensive)
-  * [Apps that run in VirtualBox virtual machines](VboxApps)
   * [MPI applications](MpiApps)
 * Specialized APIs
   * [Startup and status data](StatusApi)
@@ -50,13 +49,14 @@
   * [Apps that do network communication](NetworkApps)
   * [API for wrappers](OptionsApi)
 * Adding graphics
+  * [Adding graphics to the manager's simple view](ProjectSkin)
   * [Graphics apps](GraphicsApps)
   * [Using OpenGL](GraphicsApi)
   * [Using HTML](GraphicsHtml)
 * Customized scheduling
   * [Plan classes](AppPlan)
-   * [Specifying plan classes in XML](AppPlanSpec)
-   * [Specifying plan classes in C++](PlanClassFunc)
+    * [Specifying plan classes in XML](AppPlanSpec)
+    * [Specifying plan classes in C++](PlanClassFunc)
   * [Job-level scheduler customization](JobSched)
 * Languages other than C/C++
   * [FORTRAN](FortranApps)
@@ -69,13 +69,13 @@
   * [Mac OS X](BuildMacApp)
   * [Linux](CompileAppLinux)
   * [Android](AndroidBuildApp)
-  * [CUDA and OpenCL](wiki:GPUApp)
+  * [CUDA and OpenCL](GPUApp)
 * [Debugging applications](AppDebug)
   * [Windows](AppDebugWin)
   * [Android](AppDebugAndroid)
 * [Testing applications](BetaTest)
 
-# Creating a BOINC project
+## Creating a BOINC project
 
 * [What is a project?](ServerComponents)
   * [The project URL](MasterUrl)
@@ -90,7 +90,8 @@
 * [Adding application versions](AppVersionNew)
 * [Administrative web interface](HtmlOps)
 * [Project control](StartTool)
-* [Project security](ProjectSecurity)
+* [Security issues](SecurityIssues)
+  * [Server security](ProjectSecurity)
   * [Encryption utility program](KeySetup)
   * [Code signing](CodeSigning)
 * [Launching your project](ProjectLaunch)
@@ -101,7 +102,7 @@
   * [Server-side file deletion](FileDeleter)
   * [Database purging utility](DbPurge)
 
-# Submitting and handling jobs
+## Submitting and handling jobs
 
 * [Introduction](JobIntro)
 * [Input and output templates](JobTemplates)
@@ -109,22 +110,24 @@
   * [Staging input files](JobStage)
   * [Submitting jobs locally](JobSubmission)
   * [Work generators](WorkGeneration)
-* [Web-based job submission](WebSubmit)
+* [Local web-based job submission](WebSubmit)
   * [Per-user file sandbox](FileSandbox)
   * [Example: LAMMPS](LammpsRemote)
 * [Remote job submission](RemoteOverview)
-  * [Remote management of input files](RemoteInputFiles)
+  * [Job-based input file management](RemoteInputFiles)
   * [Remote access to output files](RemoteOutputFiles)
-  * [Job submission](RemoteJobs)
-  * [Example: treeThreader](TreeThreader)
+  * [Job submission, monitoring, and control](RemoteJobs)
+  * [Logging of remote job submission](RemoteLogs)
+* [Job keywords](JobKeywords)
 * Managing multiple job submitters
   * [Access control and quotas](MultiUser)
   * [Prioritizing jobs](MultiUserPriority)
-* [Validating results](ValidationIntro)
-   * [Custom validators](ValidationSimple)
-   * [Homogeneous redundancy](HomogeneousRedundancy)
-   * [Homogeneous App Version](HomogeneousAppVersion)
-   * [Adaptive replication ](AdaptiveReplication)
+* [Validation](ValidationSummary)
+  * [Standard validators](ValidationIntro)
+  * [Custom validators](ValidationSimple)
+  * [Homogeneous redundancy](HomogeneousRedundancy)
+  * [Homogeneous App Version](HomogeneousAppVersion)
+  * [Adaptive replication ](AdaptiveReplication)
 * [Handling completed jobs](AssimilateIntro)
 * [Canceling jobs](CancelJobs)
 * [APIs for job-processing programs](BackendUtilities)
@@ -132,8 +135,11 @@
 * [The status of completed jobs](JobStatus)
 * [Single job submission](SingleJob)
 * [Multi-size applications](MultiSize)
+* [Condor/BOINC integration](CondorBoinc)
+* [Pinning jobs to app version numbers](JobPinning)
+* [Assigning credit to jobs](CreditOptions)
 
-# Maintaining a BOINC project
+## Maintaining a BOINC project
 
 * [Trouble-shooting server components](ServerDebug)
 * [Upgrading a project's server software](ToolUpgrade)
@@ -143,34 +149,34 @@
 * [Watchdogs](WatchDog)
 * [Stripcharts](StripChart)
 
-# Project web site
+## Project web site
 
 * [Customize web site content](WebConfig)
 * [Customize web site appearance with CSS](StyleSheets)
-* [Protection from spam](ProtectionFromSpam)
+* [Project-specific preferences](ProjectSpecificPrefs)
+* [Dealing with spam](ProtectionFromSpam)
 * [Creating and managing message boards](WebForum)
 * [Project news](ProjectNews)
 * [Web site translation](TranslateProject)
 * [Badges](BadgeDoc)
 * [Server status page](ServerStatus)
 * [Profile screening](ProfileScreen)
+* [Proof of account ownership](ProofOfOwnership): Lets users prove they are the account owner to external sites)
 * [Caching](WebCache)
 * [Adding a wiki](MediaWiki)
 * [Integration with WordPress](WordPressInt)
 * [Integration with Drupal](DrupalIntegration)
 
-# Communicating with volunteers
+## Communicating with volunteers
 
 * [Recruiting and retaining volunteers](VolunteerRecruit)
 * [GUI URLs](GuiUrls)
 * [Notices](ProjectNotices)
 * [Requiring that volunteers accept Terms of Use](TermsOfUse)
-* [Adding project graphics to the manager's simple view](ProjectSkin)
 
-# Miscellaneous
+## Miscellaneous
 
 * [Accepting donations through PayPal](PayPalDonations)
-* [Alternative ways to grant credit](CreditAlt)
 * [Blacklisting hosts](BlackList)
 * [Campus-level BOINC projects](VirtualCampusSupercomputerCenter)
 * [Code signing using X509 certificates](CertSig)
@@ -182,11 +188,13 @@
 * [Including opaque data in scheduler request messages](ClientOpaque)
 * [LDAP authentication](LdapSupport)
 * [Per-app credit](PerAppCredit)
-* [Project-specific preferences](ProjectSpecificPrefs)
 * [User app selection](AppFiltering)
 * [Volunteer storage](VolunteerStorage)
+* [Volunteer data archival](VolunteerDataArchival)
 * [What to do when you run out of database IDs](DbIds)
+* [How to be compliant with GDPR](GdprCompliance)
+* [Simplified registration/download](SimpleAttach)
 
-# Unsupported software
-* [Boinc remote job submission](RemoteJob)
-* [Leiden remote job submission](UserJobs)
+## Unsupported software
+* [RBoinc remote job submission](RemoteJob)
+
