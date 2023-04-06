@@ -1,5 +1,5 @@
-# Possible extensions
-## Integration with BOINC
+## Possible extensions
+### Integration with BOINC
 
 Some offline jobs may involve computation done through BOINC;
 i.e. if the job is assigned to a team, the computation is queued
@@ -11,10 +11,10 @@ those computers are used).
 * Tasks may be performed by a single user or by a group of cooperating users.
 * Tasks may be unvalidated, automatically validated, or validated by comparing redundant instances.
 
-## Teams as volunteers
+### Teams as volunteers
 Each job instance is assigned either to a user or to a team.
 
-## Offline jobs
+### Offline jobs
 * Offline: jobs are not online, e.g. because they're potentially handled by a group of users, or requires other asynchronous activity.
 
 A project can configure:
