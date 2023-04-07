@@ -1,6 +1,9 @@
-[[PageOutline]]
+# A local web-based system for processing LAMMPS jobs
+
 This document describes a system that allows scientists
 to submit and monitor groups of LAMMPS jobs using BOINC.
+The code is [here](https://github.com/BOINC/boinc/blob/master/html/user/lammps.php).
+
 The system has the following properties:
 
 * Job submitters interact entirely through a web-based interface.
@@ -21,7 +24,7 @@ for other applications.
 
 The system uses BOINC's [file sandbox](FileSandbox) for managing input files.
 
-# LAMMPS job submission
+## LAMMPS job submission
 
 Batches of LAMMPS jobs can be submitted using a web interface.
 This process has two steps.
@@ -52,7 +55,7 @@ From this, the FLOPS requirements of each job is estimated,
 and (based on the performance statistics of the volunteer host population)
 the completion time of the batch is estimated.
 
-# Batch monitoring, control, and output retrieval
+## Batch monitoring, control, and output retrieval
 
 Users can monitor and control batches through a web interface.
 While a batch is in progress, the user can see its fraction done
