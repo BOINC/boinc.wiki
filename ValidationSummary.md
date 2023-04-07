@@ -1,3 +1,5 @@
+# Validation and replication
+
 The results of a job cannot be trusted, because:
 
 * Some hosts have consistent or sporadic hardware problems, typically causing errors in floating-point computation.
@@ -16,7 +18,7 @@ you must supply two server-side programs:
 BOINC provides examples of each of these,
 as well as a framework that makes it easy to develop your own.
 
-# No replication
+## No replication
 
 The first option is to not use replication.
 Each job gets done once.
@@ -25,7 +27,7 @@ The validator examines single results.
 This approach is useful if you have some way (application-specific)
 of detecting wrong results with high probability.
 
-# Replication
+## Replication
 
 BOINC supports replication:
 each job gets done on N different hosts,
@@ -38,7 +40,7 @@ two different results may be equally correct.
 
 There are several different ways of dealing with this problem.
 
-## Eliminate discrepancies
+### Eliminate discrepancies
 
 It may be possible to eliminate numerical discrepancies.
 To do so you'll need to select appropriate compiler, compiler options, and math libraries,
@@ -47,14 +49,14 @@ and to make sure that your checkpoint files are full precision.
 This lets you do bitwise comparison of results.
 However, it is difficult and generally reduces the performance of your application.
 
-## Fuzzy comparison
+### Fuzzy comparison
 
 If your application is numerically stable
 (i.e., small discrepancies lead to small differences in the result)
 you can write a "fuzzy comparison function" for the validator that
 considers two results as equivalent if they agree within some tolerance.
 
-## Homogeneous replication
+### Homogeneous replication
 
 With this variant of replication,
 once an instance of a job has been sent to a host,
@@ -67,7 +69,7 @@ BOINC supplies two pre-defined equivalence relations, "coarse" and "fine".
 Use either of these ("coarse" is preferable, if it's fine enough for your app)
 or define your own if needed.
 
-# Adaptive replication
+## Adaptive replication
 
 This is a refinement of the replication policy.
 It randomly decides whether to replicate jobs,
