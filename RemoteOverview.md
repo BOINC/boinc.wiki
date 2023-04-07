@@ -1,46 +1,33 @@
-[[PageOutline]]
-"Remote job submissions" means that jobs are submitted
-by scripts or programs running on hosts other than the BOINC server.
+# Remote job submission
 
-BOINC doesn't include a generic remote job submission system,
-but it provides a number of components that can be used to build such systems.
-We'll list some example systems, then describe the components.
+"Remote job submission" means that jobs are submitted
+by scripts or programs running outside the BOINC server;
+they need not have login access to the BOINC server.
+The scripts use [Web RPCs](RemoteJobs) to create batches and jobs, and to manage input and output files.
 
-# Example: Science portal
+Remote job submission differs from local submission in several ways:
 
-Users submit jobs using forms on a web site other than the project web site:
+* A job submitters must have a user account on the BOINC project.
+   Their submissions are associated with that account, and must supply its credentials.
+   Users must be granted [access rights and quotas](MultiUser) in order to create jobs.
+* Jobs are submitted and controlled in "batches".
+   If you want to submit a single job, submit a batch with one element.
+* Don't use an assimilator for remote jobs;
+   Instead, use the "retire batch" operation to tell that the batch's
+   file and database records can be cleaned up.
+* Job submitters can monitor and control their batches and jobs via
+   an interface on the BOINC project web site.
 
-[[Image(submit.png)]]
+## Example: Science portal
 
-The scripts implementing these forms would use
-[Web RPCs](RemoteJobs) to create batches and jobs.
+Users submit jobs using forms on a web site outside the BOINC server.
 
-Input files can be handled in any of several ways:
+![Image](submit.png)
 
-* Managing them using [Web RPCs](RemoteInputFiles#Content-basedfilemanagement).
-* Using the [user file sandbox](RemoteInputFiles#Per-userfilesandbox) mechanism.
-* Serving them from a remote server.
+## Example: Condor/BOINC bridge
 
-# Example: Condor/BOINC bridge
+![Image](condor.png)
 
-[[Image(condor.png)]]
-
-In such systems, users submit jobs to a Condor system
-using any a command-line or GUI-based interface.
-The Condor system may, depending on load conditions, route the job to a BOINC project.
-This system uses web RPCs for all functions.
-
-# Components supplied by BOINC
-
-## Web RPCs for input file management
-
-BOINC provides [Web RPCs for remotely managing input files](RemoteInputFiles#Content-basedfilemanagement),
-and a C++ binding of this API.
-
-## Web RPCs for job submission
-
-BOINC provides [Web RPCs for creating and managing jobs](RemoteJobs).
-
-## Per-user file sandbox
-
-BOINC provides [a web-based system allowing users to remotely manage input files](RemoteInputFiles#Per-userfilesandbox).
+Users submit jobs to a Condor system using a command-line or GUI-based interface.
+The Condor system routes the job to a BOINC project.
+Details are [here](CondorBoinc).
