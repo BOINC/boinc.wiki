@@ -1,3 +1,5 @@
+# Using Secure Socket Layer (SSL)
+
 We encourage you to enable SSL on your project's web servers.
 If you do this, and follow the instructions below,
 the following communication will be protected from man-in-the-middle attacks:
@@ -13,44 +15,44 @@ To use SSL, you'll need to buy an SSL certificate.
 Self-signed certificates can't be used.
 You'll then need to change your Apache configuration to enable SSL.
 
-# BOINC configuration
+## BOINC configuration
 
-Add the following line to your *html/project/project.inc* file:
+Add the following line to your **html/project/project.inc** file:
 
-	
-	define("SECURE_URL_BASE", "https://your_url/");
-	
+```
+define("SECURE_URL_BASE", "https://your_url/");
+```
 
 where the URL is that of your HTTPS server
 (typically your project's master URL with "https://" at the start).
 
-# Apache configuration
+## Apache configuration
 
 Use the Linux "wget" program to test your HTTPS;
 it uses libcurl, same as the BOINC client.
 
 If you use virtual hosts your Apache config file
 will need an entry like the following:
-	
-	<VirtualHost *:443>
-	ServerName setiathome.berkeley.edu
-	DocumentRoot ... path to your /html/user
-	SSLEngine On
-	SSLCertificateFile /etc/pki/tls/certs/setiathome.berkeley.edu.SAN.cert
-	SSLCertificateKeyFile /etc/pki/tls/private/setiathome.berkeley.edu.SAN.key
-	SSLCertificateChainFile /etc/httpd/conf/ssl.crt/in_common.crt
-	</VirtualHost> 
-	
+```
+<VirtualHost *:443>
+ServerName setiathome.berkeley.edu
+DocumentRoot ... path to your /html/user
+SSLEngine On
+SSLCertificateFile /etc/pki/tls/certs/setiathome.berkeley.edu.SAN.cert
+SSLCertificateKeyFile /etc/pki/tls/private/setiathome.berkeley.edu.SAN.key
+SSLCertificateChainFile /etc/httpd/conf/ssl.crt/in_common.crt
+</VirtualHost>
+```
 
-# Intermediate CA file
+## Intermediate CA file
 
 Depending on where you get your SSL certificate,
 you may also need to get an "intermediate CA file" (also called a "chain file")
 from your certificate issuer.
 Then add a line of the form
-	
-	SSLCACertificateFile /etc/apache2/path/to/chain/file
-	
+```
+SSLCACertificateFile /etc/apache2/path/to/chain/file
+```
 to your Apache config file.
 For more info see https://degreesofzero.com/article/how-to-fix-missing-intermediate-ssl-certificate-errors-in-apache.html
 
