@@ -1,42 +1,31 @@
-[[PageOutline]]
-For a file to be used as an input file of a BOINC job,
-it must be available to BOINC clients via HTTP.
-The standard way to do this is put the file
-in the project's "download directory" on the project server.
+# Job-based input file management
 
+Input files of BOINC jobs must be available on a public web server.
 For projects that use [remote job submission](RemoteJobs),
-job submitters don't have login access to the server,
+job submitters don't have login access to the BOINC server,
 so they can't store files there directly.
-Instead, BOINC provides two mechanisms that allow
-job submitters to place files on the BOINC server.
 
-Each of these mechanisms deals with several issues:
+There are several options:
 
-* *File immutability*: BOINC requires that a file
-  of a given name can never be changed.
-  Job submitters can't be expected to obey this rule:
-  they must be able to submit one job with an input file
-  of a given name, and a second job with an input file of
-  the same name but different contents.
-* File cleanup: There must be some way to clean up
-  files on the server when they are no longer needed.
-* Authorization: only users authorized to submit jobs
-  should be able to move files to the server.
+* Files are served from a publicly-accessible server,
+  possibly other than the BOINC server.
+  They must be managed, and file immutability enforced,
+  by a mechanism outside BOINC.
+* [Per-user file sandbox](FileSandbox): job submitters explicitly maintain,
+  via a web interface, a set of files on the server.
+* **Job-based file management**: files are automatically transferred
+  from the submission machine to the BOINC server via Web RPCs.
 
-Note: both mechanisms upload files via PHP.
-PHP's default max file upload size is 2MB.
-To increase this, edit /etc/php.ini, and change, e.g.
-	
-	upload_max_filesize = 64M
-	post_max_size = 64M
-	
+This document describes the latter mechanism.
 
-# Content-based file management
 
-In this system, the name of a file on the BOINC server
-is based on its MD5 hash; thus file immutability is automatic.
+In this system, you must supply physical names of files
+that are globally unique.
+The easiest way to do this is to include a hash of the file contents in the name.
 
 File cleanup is based on file/batch associations.
+You must create a batch (with create_batch())
+before querying or uploading files.
 Each file can be associated with one or more batches.
 Files that are no longer associated with an active batch are
 automatically deleted from the server.
@@ -45,28 +34,28 @@ The system uses two Web RPCs.
 These are implemented as XML sent via HTTP POST;
 the RPC handler is html/user/job_files.php.
 
-The following C++ interfaces are provided
-(in lib/remote_submit.cpp).
-This is to be called on the job submission host;
-the files must exist on that host,
-and their MD5s must have already been computed.
-	
-	extern int query_files(
-	    const char* project_url,
-	    const char* authenticator,
-	    int batch_id,
-	    vector<string> &md5s,
-	    vector<string> &paths,
-	    vector<int> &absent_files		// output
-	);
-	
+## C++ interface
+
+The following C++ functions are provided (in lib/remote_submit.cpp).
+They are to be called on the job submission host;
+the files must exist on that host.
+```
+extern int query_files(
+    const char* project_url,
+    const char* authenticator,
+    std::vector<string> &boinc_names,        // must be unique, e.g. by including content hash
+    int batch_id,
+    std::vector<int> &absent_files,		// output
+    std::string& error_message
+);
+```
 
 Inputs:
-* *project_url*: the project's master URL
-* *authenticator*: the job submitter's authenticator.
-* *paths*: a list of file paths on the calling host.
-* *md5s*: a list of the MD5s of the files.
-* *batch_id*: the ID of a batch whose jobs will reference the files
+* **project_url**: the project's master URL
+* **authenticator**: the job submitter's authenticator.
+* **boinc_names**: a duplicate-free list of the BOINC's physical names of the files.
+  These typically will include a hash (e.g. MD5) of the file contents.
+* **batch_id**: the ID of a batch whose jobs will reference the files
   (these jobs need not exist yet).
   The operation will fail if the user is not authorized to
   submit jobs to the batch's application.
@@ -76,51 +65,64 @@ If it does, create an association to the given batch.
 
 Output:
 * return value: nonzero on error
-* *absent_files*: a list of files not present on the server
-  (represented as indices into the file vector).
+* **absent_files**: a list of files not present on the server
+  (represented as indices into the boinc_names vector).
+* **error_message**: if error, an explanatory string.
 
-	
-	extern int upload_files (
-	    const char* project_url,
-	    const char* authenticator,
-	    vector<string> &paths,
-	    vector<string> &md5s,
-	    int batch_id
-	);
-	
+```
+extern int upload_files (
+    const char* project_url,
+    const char* authenticator,
+    std::vector<string> &paths,
+    std::vector<string> &boinc_names,
+    int batch_id,
+    std::string& error_message
+);
+```
 
 Inputs:
-* *project_url, authenticator, batch_id*: as above.
-* *paths*: a list of paths of files to be uploaded
-* *md5s*: a list of MD5 hashes of these files
-* *batch_id*: the ID of a batch with which the files are associated.
-  The operation will fail if the user is not authorized to
-  submit jobs to the batch's application.
+* **project_url, authenticator, batch_id**: as above.
+* **paths**: a list of paths of files to be uploaded
+* **boinc_names**: a list of BOINC names of these files (see above).
+* **batch_id**: the ID of a batch with which the files are associated.
+  The operation will fail if the user is not authorized to submit jobs to the batch's application.
 
 Action: Upload the files, and create associations to the given batch.
 
 Output:
 * return value: nonzero on error
+* **error_message**: if error, an explanatory string.
 
 If you use this system, periodically run the script
-*html/ops/delete_job_files*.
-This will delete files that are no longer associated
-with an active batch.
+**html/ops/delete_job_files**.
+This will delete files that are no longer associated with an active batch.
 
-# Per-user file sandbox
+## Python interface
 
-This mechanism allows job submitters to explicitly
-upload files via a web interface: PROJECT_URL/sandbox.php.
+The Python interface does both RPCs in one function (in lib/submit_api.py):
+```
+import submit_api
 
-Links to the files are stored in a "sandbox directory"
-PROJECT_ROOT/sandbox/USERID/.
-The entries in this directory have contents
-	
-	size MD5
-	
+req = UPLOAD_FILES_REQ()
+req.project = project_url
+req.authenticator = get_auth()
+req.batch_id = 271
+req.local_names = ('updater.cpp', 'kill_wu.cpp')
+req.boinc_names = ('xxx_updater.cpp', 'xxx_kill_wu.cpp')
+r = upload_files(req)
+if r[0].tag == 'error':
+	print 'error: ', r[0].find('error_msg').text
+	return
+print 'success'
+```
 
-The actual files are stored in the download directory,
-under the name *sb_userid_MD5*.
+## File size limits
 
-Currently, files in the sandbox are not cleanup up automatically.
-The web interface allows users to delete their files.
+**Note**: This mechanism upload files via a PHP script.
+PHP's default max file upload size is 2MB.
+To increase this, edit /etc/php.ini, and change, e.g.
+```
+upload_max_filesize = 64M
+post_max_size = 64M
+```
+
