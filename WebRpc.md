@@ -241,9 +241,9 @@ Invitation code if project requires invitation to create accounts.
 ### [ team_name ]
 optional name of a team to put user in.
 ### [ consent_flag ]
-optional - If true, sets the consent_flag to 1. If false the consent_flag is set to 0 and consent_not_required is set to 1. See [[UserOptInConsent#RPC|UserOptInConsent]] for discussion.
+optional - If true, sets the consent_flag to 1. If false the consent_flag is set to 0 and consent_not_required is set to 1. See [UserOptInConsent#RPC|UserOptInConsent](UserOptInConsent#RPC|UserOptInConsent) for discussion.
 ### [ source ]
-optional - Set the source of who is setting consent, e.g., 'manager' or 'web'. See [[UserOptInConsent#RPC|UserOptInConsent]] for discussion.
+optional - Set the source of who is setting consent, e.g., 'manager' or 'web'. See [UserOptInConsent#RPC|UserOptInConsent](UserOptInConsent#RPC|UserOptInConsent) for discussion.
 
 ### example
 http://ralph.bakerlab.org/create_account.php?email_addr=user@example.com&passwd_hash=2ab548fae3162ccfa1a2d41a55557a92&user_name=CrunchAll

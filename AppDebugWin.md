@@ -104,7 +104,7 @@ Reason: Breakpoint Encountered (0x80000003) at address 0x7C822583
 
 This section if included in the thread describes what event occurred that caused the runtime debugger to engage. Structured Exceptions in Windows are not the same thing as C++ exceptions. Unless you are using a compiler that knows about both types it is unlikely that a C++ catch is going to actually catch this type of exception.
 
-Further information about Structured Exception Handling can be found  [ here.](http://msdn.microsoft.com/library/default.asp?url=/library/en-us/debug/base/about_structured_exception_handling.asp)
+Further information about Structured Exception Handling can be found  [here.](http://msdn.microsoft.com/library/default.asp?url=/library/en-us/debug/base/about_structured_exception_handling.asp )
 
 It is important to note that both hardware and software exceptions can bubble up from the operating system through this mechanism.
 

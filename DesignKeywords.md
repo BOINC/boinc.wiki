@@ -119,7 +119,7 @@ that keyword is implicitly associated with all the project's jobs.
 ## Volunteer preferences
 
 A volunteer can specify (e.g. via an account manager) a set of "preferences",
-which is a map from keywords to [no, maybe](yes,).
+which is a map from keywords to [yes, no, maybe].
 
 "no" means don't send jobs with that keyword.
 
