@@ -1,3 +1,5 @@
+# Homogeneous app version
+
 BOINC's [homogeneous redundancy](HomogeneousRedundancy) (HR) mechanism lets you
 specify that multiple instances of a job must be run on hosts
 whose CPU and OS type are similar,
@@ -7,11 +9,11 @@ The HR mechanism doesn't handle GPU app versions;
 e.g. it can't prevent situations where one instance is
 run with a GPU app version and another instance is run with a CPU app version.
 
-Instead, there is a mechanism called *homogeneous app version* (HAV)
+Instead, there is a mechanism called **homogeneous app version** (HAV)
 which ensures that instances of a given job are run using the same app version
 (e.g., Win32/CUDA etc.).
 This flag can be specified on a per-application basis.
-You can set it using the [web interface](admin)(http://boinc.berkeley.edu/trac/wiki/HtmlOps).
+You can set it using the [admin web interface](HtmlOps).
 
 Notes:
 
