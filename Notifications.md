@@ -1,6 +1,6 @@
-[[PageOutline]]
+# GUI notices
 
-# Goals
+## Goals
 
 The goal is to create a way to notify users of events
 that require their attention or are likely to interest them.
@@ -15,7 +15,7 @@ Examples include:
 * Project news (scientific, credit milestones, etc.)
 * An RSS feed specified by the project or the user.
 
-# User interface
+## User interface
 
 The Messages tab will be renamed the "Event Log".
 It will be available via a menu item rather than a tab.
@@ -37,43 +37,43 @@ Notices are classified as "private" and "public";
 e.g., private messages and friend requests are private.
 The screensaver will show only public messages.
 
-# Notice architecture
+## Notice architecture
 
 The client collects notices and delivers them via GUI RPC.
 There are three general sources of notices :
 
 * RSS feeds
-* Server notices (<message> elements in scheduler replies)
+* Server notices (\<message> elements in scheduler replies)
 * Client notices (from calls to msg_printf with priority MSG_USER_ERROR)
 
 Whatever the source, notices have the following attributes:
-	
-	struct NOTICE {
-	    int seqno;
-	    bool private;    // requires authentication
-	    char category[256];
-	    std::string description;
-	    double create_time;   // when notice was created
-	    double arrival_time;  // when notice arrived at client
-	    char url[256];
-	};
-	
+```
+struct NOTICE {
+    int seqno;
+    bool private;    // requires authentication
+    char category[256];
+    std::string description;
+    double create_time;   // when notice was created
+    double arrival_time;  // when notice arrived at client
+    char url[256];
+};
+```
 
 The following GUI RPCs return notices :
-	
-	get_notices(    // requires authentication
-	   int seqno,   // return only notices with this seqno > this
-	   vector<NOTICE>&
-	}
-	
-	get_notices_public()
-	// returns only non-private notices, doesn't require authentication
-	// screensavers use this
-	
+```
+get_notices(    // requires authentication
+   int seqno,   // return only notices with this seqno > this
+   vector<NOTICE>&
+}
+
+get_notices_public()
+// returns only non-private notices, doesn't require authentication
+// screensavers use this
+```
 
 The client stores the set of all notices in a deque, ordered by seqno.
 
-## Server and client notices
+### Server and client notices
 
 Client notices include:
 * error msg from account manager
@@ -96,35 +96,35 @@ Server notices include:
 These notices are not saved across BOINC restarts,
 because in many cases the transient problem may have been fixed,
 and if not the notice will eventually be regenerated.
- 
+
 Server and client notices are added to the deque.
 If 60 secs have elapsed since last write,
 the server and client notices are written to a disk file.
 
-## Notice feeds
+### Notice feeds
 
 Scheduler replies include a list of RSS feeds to be used as notice sources:
-	
-	<scheduler_reply>
-	   ...
-	   <notice_feeds>
-	      <notice_feed>
-	         <name>...</name>
-	         <url>...</url>
-	         <poll_interval>x</poll_interval>
-	         <append_last_guid>0|1</append_last_guid>
-	      </notice_feed>
-	      ...
-	   </notice_feeds>
-	</scheduler_reply>
-	
+```
+<scheduler_reply>
+   ...
+   <notice_feeds>
+      <notice_feed>
+         <name>...</name>
+         <url>...</url>
+         <poll_interval>x</poll_interval>
+         <append_last_guid>0|1</append_last_guid>
+      </notice_feed>
+      ...
+   </notice_feeds>
+</scheduler_reply>
+```
 
 * url: where to poll
 * poll_interval: how often to poll
 * append_last_guid: if true, append "&last_guid=x" to url
    (server will return only newer items)
 
-If <notice_feeds> is present in a scheduler reply,
+If \<notice_feeds> is present in a scheduler reply,
 the client adds and/or removes feeds from the project.
 
 The client periodically polls each URL.
@@ -138,19 +138,19 @@ In response to a scheduler RPC with a weak authenticator,
 the scheduler supplies only URLs for public notices,
 and passes the weak authenticator.
 
-## Client startup
+### Client startup
 
 On startup, the client reads the client/server notice file
 and all the feed files into the deque.
 It then sorts the deque by decreasing arrival_time
 and assigns sequence numbers.
 
-## Localization
+### Localization
 
 Strings of the form _(...) in notice title and content are localizable.
 
 
-## Default project feed
+### Default project feed
 
 This feed generates
 
@@ -164,26 +164,26 @@ Other useful messages might be milestones and anniversaries.
 Either could contain a link to a certificate generated on demand that the volunteer could print out.
 
 The URL is:
-	
-	http://<project_url>/notices.php?userid=x&auth=y
-	
+```
+http://<project_url>/notices.php?userid=x&auth=y
+```
 
-# BOINC Manager
+## BOINC Manager
 
-## Options Dialog
+### Options Dialog
 
 
-## Taskbar Notifications
-[[Image(taskbarnotification.jpg)]]
+### Taskbar Notifications
+![Image](taskbarnotification.jpg)
 
-## Advanced View
+### Advanced View
 
-## Simple View
+### Simple View
 
 TBD
 
-# BOINC Screensaver
+## BOINC Screensaver
 
-# Note
+## Note
 
-The ProjectNotices page describes an alternative mechanism for delivering notifications.
+The [ProjectNotices](ProjectNotices) page describes an alternative mechanism for delivering notifications.
