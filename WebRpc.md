@@ -35,7 +35,7 @@ Parameter values must be URL-encoded (for example, using PHP's `urlencode` funct
 ```
 
 where N is a BOINC error number and xxx is a textual description.
-BOINC error numbers are in [lib/error_numbers.h](source:boinc/lib/error_numbers.h);
+BOINC error numbers are in [lib/error_numbers.h](https://github.com/BOINC/boinc/lib/error_numbers.h);
 common errors are:
 
  **-1**: Generic error (error_string may have more info)

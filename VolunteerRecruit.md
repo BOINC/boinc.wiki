@@ -151,7 +151,7 @@ Your email is less likely to be rejected by spam filters if:
 
 ## Newsletters
 
-The script [html/ops/mass_email_script.php](source:boinc/html/ops/mass_email_script.php)
+The script [html/ops/mass_email_script.php](https://github.com/BOINC/boinc/html/ops/mass_email_script.php)
 is for sending email newsletters.
 Run it from the command line.
 The optional arguments are:

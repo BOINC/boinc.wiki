@@ -83,5 +83,5 @@ function decay_average($avg, $avg_time, $now = 0) {
 ```
 If you don't apply this decay, inactive entities will have incorrectly high RAC.
 
-PHP code for the decay function can be found in [html/inc/credit.inc](source:boinc/html/inc/credit.inc)
-and [html/inc/host.inc](source:boinc/html/inc/host.inc).
+PHP code for the decay function can be found in [html/inc/credit.inc](https://github.com/BOINC/boinc/html/inc/credit.inc)
+and [html/inc/host.inc](https://github.com/BOINC/boinc/html/inc/host.inc).

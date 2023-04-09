@@ -8,23 +8,23 @@ The files related to Bolt are:
 
 Include files:
 
-* [bolt.inc](source:boinc/html/inc/bolt.inc): implementation of course document functions.
-* [bolt_db.inc](source:boinc/html/inc/bolt_db.inc): Bolt-specific DB abstraction layer.
-* [db_conn.inc](source:boinc/html/inc/db_conn.inc): General DB abstraction layer.
-* [bolt_ex.inc](source:boinc/html/inc/bolt_ex.inc): Exercise API functions.
-* [bolt_util.inc](source:boinc/html/inc/bolt_util.inc): Miscellaneous HTML.
+* [bolt.inc](https://github.com/BOINC/boinc/html/inc/bolt.inc): implementation of course document functions.
+* [bolt_db.inc](https://github.com/BOINC/boinc/html/inc/bolt_db.inc): Bolt-specific DB abstraction layer.
+* [db_conn.inc](https://github.com/BOINC/boinc/html/inc/db_conn.inc): General DB abstraction layer.
+* [bolt_ex.inc](https://github.com/BOINC/boinc/html/inc/bolt_ex.inc): Exercise API functions.
+* [bolt_util.inc](https://github.com/BOINC/boinc/html/inc/bolt_util.inc): Miscellaneous HTML.
 
 User-visible files:
 
-* [bolt.php](source:boinc/html/user/bolt.php): List of courses.
-* [bolt_course_sample.php](source:boinc/html/user/boltcourse_sample.php): Example course document.
-* [bolt_course.php](source:boinc/html/user/bolt_course.php): Home page for a particular course.
-* [bolt_sched.php](source:boinc/html/user/bolt_sched.php): Scheduler: makes sequencing decisions and adds navigation.
+* [bolt.php](https://github.com/BOINC/boinc/html/user/bolt.php): List of courses.
+* [bolt_course_sample.php](https://github.com/BOINC/boinc/html/user/boltcourse_sample.php): Example course document.
+* [bolt_course.php](https://github.com/BOINC/boinc/html/user/bolt_course.php): Home page for a particular course.
+* [bolt_sched.php](https://github.com/BOINC/boinc/html/user/bolt_sched.php): Scheduler: makes sequencing decisions and adds navigation.
 
 Administrative files:
 
-* [bolt_refresh.php](source:boinc/html/ops/bolt_refresh.php): Periodic task to send refresh emails.
-* [bolt_setup_sample.php](source:boinc/html/ops/bolt_setup_sample.php): Example script to create a course.
+* [bolt_refresh.php](https://github.com/BOINC/boinc/html/ops/bolt_refresh.php): Periodic task to send refresh emails.
+* [bolt_setup_sample.php](https://github.com/BOINC/boinc/html/ops/bolt_setup_sample.php): Example script to create a course.
 
 ## How exercises are implemented
 

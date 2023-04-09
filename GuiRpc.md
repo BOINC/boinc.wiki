@@ -155,7 +155,7 @@ and have been reported to their project.
 (These results are not returned by [get_results()](#function-get_results)).
 
 ### `get_screensaver_mode(int& status)`
-Return screensaver mode (values are listed in [common_defs.h](source:boinc/lib/common_defs.h)).
+Return screensaver mode (values are listed in [common_defs.h](https://github.com/BOINC/boinc/lib/common_defs.h)).
 
 ### `get_simple_gui_info(SIMPLE_GUI_INFO&)`
 Return the list of projects and of active results.
