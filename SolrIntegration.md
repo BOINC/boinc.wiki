@@ -96,7 +96,6 @@ On a redhat system: /usr/sbin/chkconfig --add solr
 
 Once started, the Solr admin interface should be available at: http://localhost:8983/solr/admin/
 
-[=#configsolr]
 ## Configure Solr Integration
 
 If not already done (i.e. if this is a pre-existing implementation of Solr), copy schema.xml, solrconfig.xml, and protwords.text from the solr-conf directory of the apachesolr Drupal module to the conf directory of the Solr installation (e.g. example/solr/conf). Also, be sure the data directory is exists parallel to the conf directory and that the web service has write access to it.

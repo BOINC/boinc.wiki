@@ -64,7 +64,7 @@ The Drupal system ties into the BOINC database in order to display information f
 
 
 ## Code Organization
-Drupal is installed in a web directory, typically at the root of a virtual host. Initially, this installation is the Drupal core only and contains no contributed modules or custom code. At the top level of the core Drupal installation is a //sites/// directory. This is where contributed and custom modules are deployed. Hosting multiple sites from one instance of Drupal is possible by creating directories for each site domain here, each with the modules needed for its corresponding site, and an additional //all/// directory for shared modules and themes. In a single-site deployment, the //default/// directory will be used instead of a domain name.
+Drupal is installed in a web directory, typically at the root of a virtual host. Initially, this installation is the Drupal core only and contains no contributed modules or custom code. At the top level of the core Drupal installation is a *sites*/ directory. This is where contributed and custom modules are deployed. Hosting multiple sites from one instance of Drupal is possible by creating directories for each site domain here, each with the modules needed for its corresponding site, and an additional *all*/ directory for shared modules and themes. In a single-site deployment, the *default*/ directory will be used instead of a domain name.
 
 ![500px](BOINC-Drupal_web_root.png)
 
@@ -90,7 +90,7 @@ Using drush on the command line:
 Typical deployment process:
 
  1. Make changes to code and configuration on development system
- 1. Check Features list for overrides and run //drush fu// (or use the web interface to recreate any overridden Features) to capture changes
+ 1. Check Features list for overrides and run *drush fu* (or use the web interface to recreate any overridden Features) to capture changes
  1. Commit changes to relevant git repository and branch, push to origin
  1. Pull changes into web root of deployment target (e.g. beta system)
- 1. Run //drush fr-all// or opt to revert individual Features to apply changes present in code to the Drupal database
+ 1. Run *drush fr-all* or opt to revert individual Features to apply changes present in code to the Drupal database

@@ -223,7 +223,6 @@ Report power, battery, and WiFi status to the client.
 This is used on Android, where the interfaces for this info are in Java
 and therefore easier to access from the GUI than from the client.
 
-[=#reset_host_info]
 ### `reset_host_info()`
 Tell the client to get host parameters
 (RAM and disk sizes, #CPUs) again.
