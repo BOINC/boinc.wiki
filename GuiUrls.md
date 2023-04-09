@@ -34,11 +34,11 @@ Like with any XML file, all text (including URLs) must be entity-escaped:
 | <!-- --> | <!-- --> | <!-- --> |
 | --- | --- | --- |
 |      | Character | Escape Code |
-| Ampersand    | & | &amp; |
-| Single Quote | ' | &apos; |
-| Double Quote | " | &quot;
-| Greater Than | > | &gt;
-| Less Than    | < | &lt;
+| Ampersand    | & | \&amp; |
+| Single Quote | ' | \&apos; |
+| Double Quote | " | \&quot;
+| Greater Than | > | \&gt;
+| Less Than    | < | \&lt;
 
 
 The components of a \<gui_url> element are:
