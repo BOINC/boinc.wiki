@@ -1,4 +1,4 @@
-[[PageOutline]]
+# BOINC on Android
 
 Because of the increasing power of mobile computers (e.g. smart phones and tablets)
 and their large population (~5 billion)
@@ -12,7 +12,7 @@ During these periods the device typically is on wifi.
 To avoid using up cell-phone data transfer quotas,
 we plan to do network communication only over wifi.
 
-# History and people
+## History and people
 
 Jeff Eastlack (then of Freescale) has been working on getting SETI@home
 (and other scientific programs) to run fast on ARM processors since 2007.
@@ -34,43 +34,43 @@ but can potentially also control a local client.
 
 At the 2011 BOINC Workshop, Keith Uplinger, Peter Hanappe and Michael Tarantino
 experimented with Android and wrote up
-[instructions for building Android apps on Windows](wiki:WorkShop11/HackFest#BOINConAndroid).
+[instructions for building Android apps on Windows](WorkShop11_HackFest#BOINConAndroid).
 
 In 2011, Carl Christensen and Peter Hanappe independently built the BOINC client
 (and the various libraries it uses) on Android.
 
-In 2012 Janus Kristensen wrote a [document about the battery and energy impacts of computing on phones](wiki:BOINConPhones).
+In 2012 Janus Kristensen wrote a [document about the battery and energy impacts of computing on phones](BOINConPhones).
 
-In March 2012 
-[BOINC for Android](Native)(https://github.com/matszpk/native-boinc-for-android);
+In March 2012
+[Native BOINC for Android](https://github.com/matszpk/native-boinc-for-android);
 was released.
 This consists of modified versions of the BOINC client (based on 6.10.58)
 and AndroBOINC,
 together with Android versions of several applications.
 
-# Resources
+## Resources
 
 Source code:
 
 * Carl's code and instructions for building the client, libssl and Curl is
-   [here](http://boinc.berkeley.edu/android-boinc).
+   [here](https://boinc.berkeley.edu/android-boinc).
 * Peter's script for building the client and libraries is
-   in the BOINC repository [here](http://boinc.berkeley.edu/trac/browser/boinc/trunk/boinc/client/android/AndroidBuild.sh).
+   in the BOINC repository [here](https://boinc.berkeley.edu/trac/browser/boinc/trunk/boinc/client/android/AndroidBuild.sh).
 * Jeff Eastlack's instructions for building apps for ARM (both cross-compile and native)
    are [here](http://code.google.com/p/boincmobile/).
 
 Documents:
 
-* Jeff Eastlack's MS Thesis, [Volunteer Computing to Mobile Devices"]("Extending)(http://boinc.berkeley.edu/Thesis_Eastlack_Nov09.pdf) (.pdf)
-* [management in Android](Memory)(http://mobworld.wordpress.com/2010/07/05/memory-management-in-android/)
+* Jeff Eastlack's MS Thesis, ["Extending Volunteer Computing to Mobile Devices"](https://boinc.berkeley.edu/Thesis_Eastlack_Nov09.pdf) (.pdf)
+* [Memory management in Android](http://mobworld.wordpress.com/2010/07/05/memory-management-in-android/)
 
 Communication:
 * A Google group was created to discuss BOINCoid: http://groups.google.com/group/boinc-droid.
    We might want to use this group in the future.
 
-# Current plans for BOINC on Android
+## Current plans for BOINC on Android
 
-## Goals
+### Goals
 
 * A BOINC client and GUI that we (BOINC project staff)
    can cross-compile on Linux, and can debug using an Android emulator.
@@ -86,13 +86,13 @@ Communication:
    using the graphical identity of that project.
 * Cookbooks for putting these installers on several Android app stores.
 
-## Architecture
+### Architecture
 
 The proposed architecture is based on the standard BOINC client,
 so that we can allow multiple attachments, multiple jobs running in parallel,
 and queued jobs.
 
-On !Win/Mac/Linux, the GUI and the client are separate processes.
+On Win/Mac/Linux, the GUI and the client are separate processes.
 However (as proposed by Peter Hanappe) for Android it may be better
 to bundle them in the same program.
 The BOINC client would be included as a library,
@@ -101,9 +101,9 @@ We'd still use the TCP-based GUI RPC mechanism
 (this eliminates the synchronization issues that would arise
 if we had the GUI call client functions directly).
 
-## Runtime system
+### Runtime system
 
-On !Win/Mac/Linux, apps are run in separate processes,
+On Win/Mac/Linux, apps are run in separate processes,
 which communicate with the client via shared-memory message-passing.
 Android doesn't let apps download and run other programs,
 so we can't use this approach.
@@ -111,13 +111,13 @@ so we can't use this approach.
 However, Android lets apps download and dynamically link .so files.
 So the plan is that apps will be deployed as .so files that combine
 the application (main()) with an Android version of the BOINC API.
-This API includes an entry point *app_start*,
+This API includes an entry point **app_start**,
 which does initialization and then calls main().
 
 The client will run apps as follows:
 * Link the .so file using dlopen() if it's not already linked.
 * Create a PTHREAD_APP_INFO structure, which contains control and status info.
-* Create a pthread, running the .so's *app_start* function,
+* Create a pthread, running the .so's **app_start** function,
    and passing to it a pointer to the PTHREAD_APP_INFO structure.
 
 Process control operations (suspend, resume, quit, abort, check completion)
@@ -136,7 +136,7 @@ This architecture has some drawbacks, of course:
 TO BE DETERMINED: can the client map in the .so file, then fork()?
 That would allow apps to be run in separate processes.
 
-## GUI
+### GUI
 
 The current BOINC GUI (the Manager) is implemented using WxWidgets,
 for which no port to Android exists.
@@ -150,11 +150,11 @@ are available in Java but not C++.
 So we'll do these things in the GUI,
 and create GUI RPCs for passing the info to the client.
 
-## Building apps
+### Building apps
 
 We'll provide a cookbook for cross-compiling apps on Linux.
 
-## Packaging
+### Packaging
 
 It's desirable that what users see in Android app stores is
 branded with a particular project's identity,
@@ -164,7 +164,7 @@ for email/password on that project
 (this could be made optional, in which case we'd create
 an anonymous account for them).
 
-## Technical issues
+### Technical issues
 
 Power management turns the CPU to low power usage
 (1/10 clock rate or slower) when user not active.

@@ -1,8 +1,8 @@
-[[PageOutline]]
+# Android GUI discussion
 
 (note from June 17 2014 conf call)
 
-# Goals
+## Goals
 
 We'd like the GUI to
 
@@ -23,7 +23,7 @@ And
    they should be in units that are easily understandable to the volunteer,
    e.g. hours of computing rather than credits.
 
-# GUI structure
+## GUI structure
 
 The GUI currently has a set of pages, or "tabs":
 projects, tasks, prefs, notices.
@@ -37,7 +37,7 @@ It probably needs two additions:
    and mention some of the science projects.
 * A top-level page to show info for this device as a whole.
 
-# Ideas
+## Ideas
 
 I think the Tasks tab is good more or less as is,
 except that it should always show a progress bar for each task.
@@ -45,7 +45,7 @@ except that it should always show a progress bar for each task.
 Most of the following idea apply to the Projects tab
 and the project detail page.
 
-## Computing time
+### Computing time
 
 (By "computing time" I mean the time that BOINC is allowed to compute;
 this is not the same as CPU time).
@@ -65,7 +65,7 @@ We could show total computing time,
 either textually or as a graph showing its increase
 over long time scales (weeks, months, or since the beginning).
 
-## Task completion by this device
+### Task completion by this device
 
 We could show the # of tasks completed by this device
 * per project, or summed over projects
@@ -76,7 +76,7 @@ We could show a time line with horizontal lines
 (color coded by project)
 showing the lifetime of each task.
 
-## Contribution as fraction of whole
+### Contribution as fraction of whole
 
 For the various quantities (computing time, credit, tasks)
 we could show the device's contribution relative to the project as a whole.
@@ -85,7 +85,7 @@ and your device did 2 of them".
 
 It's not clear whether volunteers would find this discouraging.
 
-## Contribution relative to average volunteer
+### Contribution relative to average volunteer
 
 For the various quantities (time, credit, tasks)
 we could show the device's contribution relative to the Android average.
@@ -93,7 +93,7 @@ E.g. "Your device computed 7.4 hours per day, and the average is 6.9".
 Or we could show the distribution of the quantity,
 and where this device lies on the distribution.
 
-## Badges
+### Badges
 
 Projects can grant "badges" for any kind of achievement:
 * total credit
@@ -104,7 +104,7 @@ Badges have corresponding images and textual descriptions.
 The GUI should show badges,
 and it should notify the volunteer when a new badge has been earned.
 
-## Project "big picture"
+### Project "big picture"
 
 We could convey the idea of the project as a whole by showing
 
@@ -112,7 +112,7 @@ We could convey the idea of the project as a whole by showing
 * The total # of jobs completed (this could continuously increment;
    i.e. if 100K jobs/day, increment every 0.86 sec).
 
-## PC suggestion
+### PC suggestion
 
 We could say, somewhere in the GUI, something like
 "Want to help more?  You can also run Einstein@home (and ...) on your
@@ -122,7 +122,7 @@ We should probably make the GUI aware of whether the volunteer
 is in fact already running BOINC on other computers,
 and if so not show this message.
 
-# Game-ification
+## Game-ification
 
 An alternative is to present BOINC as a game.
 A couple of takes on this:
@@ -145,7 +145,7 @@ A couple of takes on this:
   preferences, no nothing. just a game. and it *actually helps science*
   they will say.
 
-# Available data
+## Available data
 
 GUI RPCs currently make available the following data,
 which could be used by GUIs:
@@ -154,10 +154,10 @@ which could be used by GUIs:
   * "active time" (computation enabled) during current run of client
   * Total active time.  If the GUI wants to show e.g. active time in last week,
    it can use this.
-  * The time BOINC first ran
+* The time BOINC first ran
 * In PROJECT
-  * User and team names
-  * User and team total and average credit
-  * # of successful and failed jobs
-  * Elapsed time (total, of all jobs of this project).
+* User and team names
+* User and team total and average credit
+* # of successful and failed jobs
+* Elapsed time (total, of all jobs of this project).
    May be > active time if multicore.
