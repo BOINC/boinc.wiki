@@ -1,3 +1,5 @@
+# Adding a wiki to a project
+
 BOINC projects can, if they choose, add a wiki to the project website,
 using MediaWiki, the same software used by the Wikipedia.
 
