@@ -1,3 +1,5 @@
+# Project news
+
 Most projects have a "News" section on their front page.
 
 This is typically implemented using BOINC's forum system.
@@ -10,16 +12,16 @@ so that only project admins will be able to create threads
 The forum-creation script ops/create_forums.php creates this forum.
 
 To show news items on your front page, include
-	
-	show_news(0, 5);
-	
+```
+show_news(0, 5);
+```
 in your index.php (the "5" says to show the 5 most recent items).
 
 Prior to 12/2009 (specifically r19949),
 news was stored in a flat file html/project/project_news.inc.
 To convert this to forum format, run the script html/ops/news_convert.php
 
-# Temporary news items
+## Temporary news items
 
 You may want to show "temporary" news items,
 e.g. saying that your project is offline.
@@ -28,9 +30,9 @@ and edit it.
 
 The resulting items will be shown at the top of your news if you put
 
-	
-	include("motd.php");
-	
+```
+include("motd.php");
+```
 just before show_news().
 
 If your database server is down,
