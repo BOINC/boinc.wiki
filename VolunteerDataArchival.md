@@ -1,4 +1,6 @@
-*Volunteer data archival* means using disk space on volunteered home computers
+# Volunteer data archival
+
+**Volunteer data archival** means using disk space on volunteered home computers
 to store large data files.
 This document describes the design of a VDAB, a system to
 provide volunteer data archival on BOINC.
@@ -6,7 +8,7 @@ The goals of VDAB include:
 * Storing large (e.g. petabyte) files.
    Files may be thousands of times larger than the
    amount of space available on individual computers.
-* Store files are long periods.
+* Store files for long periods.
 * Be able to reduce the probability of data loss
    to arbitrarily small levels.
 
@@ -28,7 +30,7 @@ Properties of the volunteer host population include:
    and involves HTTP requests to trusted project servers.
    We don't consider direct client-to-client communication.
 
-# Modeling recovery
+## Modeling recovery
 
 Recovering from the failure of a host, using techniques like replication,
 involves uploading data from a 2nd host, then downloading it to a 3rd host.
@@ -46,7 +48,7 @@ Volunteer data archival, on the other hand, must be modeled as process
 in which multiple recoveries may be in progress at the same time,
 and new failures may occur during these recoveries.
 
-# The need for server storage
+## The need for server storage
 
 Initially a file is stored in its entirety on the server.
 It is downloaded to volunteer hosts.
@@ -66,12 +68,12 @@ Also, note that data recovery uses network bandwidth.
 It's conceivable that the capacity of the system is limited
 not by client disk space, but by network bandwidth at the server.
 
-# Increasing reliability
+## Increasing reliability
 
 There are two basic techniques for achieving reliable storage using
 unreliable resources:
 
-## Replication
+### Replication
 
 With this technique, a file is divided into N chunks,
 and each chunk is stored on M hosts.
@@ -93,7 +95,7 @@ and disadvantages:
 * Even if individual chunks are made reliabile,
   the failure rate for the file as a whole increases exponentially with N
 
-## Coding
+### Coding
 
 With Reed-Solomon coding, a file is divided into N 'packets',
 and an additional K checksum packets are generated.
@@ -111,13 +113,13 @@ and disadvantages:
 * Regenerating a chunk requires reassembling the entire file on the server,
   imposing a high storage and network communication overhead.
 
-# Hybrid reliability mechanisms
+## Hybrid reliability mechanisms
 
 Because of the above disadvantages,
 neither replication nor coding alone is sufficient for volunteer data archival.
 However, we can combine them in various ways that reduce the disadvantages.
 
-## Multi-level coding
+### Multi-level coding
 
 One way to reduce the reconstruction overhead of coding
 is to divide the file into M parts, and encode each part separately.
@@ -134,7 +136,7 @@ with a space overhead of 125%.
 
 The scheme can be extended to any number of levels of encoding.
 
-## Coding plus replication
+### Coding plus replication
 
 To achieve high reliability, we need to use fairly large values of coding's N and K parameters,
 like 10-50.
@@ -150,7 +152,7 @@ Although this doubles the client storage requirement,
 it could potentially increase system capacity
 by reducing network bandwidth at the server.
 
-# The VDAB simulator
+## The VDAB simulator
 
 We have developed a simulator for VDAB.
 The simulator models a set of hosts.
