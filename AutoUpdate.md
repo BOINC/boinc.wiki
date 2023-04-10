@@ -1,54 +1,56 @@
+# Auto-update design
+
 DEPRECATED - NO PLANS TO SUPPORT THIS
 
 A design for auto-update of the BOINC client software.
 
-# Auto-updates come from projects
+## Auto-updates come from projects
 
 A project wishing to provide auto-updates should offer a web interface letting users opt in or out. The auto-update mechanism uses BOINC's existing code-signing mechanism; update files are signed with the project's code-signing key.
 
-# Version directories
+## Version directories
 
-A 'version' of BOINC includes the core client, the Manager, the screensaver, and possibly other files, such as graphics files and XML skin description files. It also contains an 'updater' program. A version is stored under the project directory in a 'version directory' named *boinc_MAJ_MIN_REL*.
+A 'version' of BOINC includes the core client, the Manager, the screensaver, and possibly other files, such as graphics files and XML skin description files. It also contains an 'updater' program. A version is stored under the project directory in a 'version directory' named **boinc_MAJ_MIN_REL**.
 
-# Scheduler RPC changes
+## Scheduler RPC changes
 
 A scheduler reply may contain an instruction to download and switch to a new version:
-	
-	<auto_update>
-	    <version>
-	        <major>5</major>
-	        <minor>9</minor>
-	        <release>5</release>
-	    </version>
-	    <file_ref>
-	        <file_name>boinc_5.9.5.exe</file_name>
-	    </file_ref>
-	    <file_ref>
-	        <file_name>updater_5.9.5.exe</file_name>
-	        <main_program>1</main_program>
-	    </file_ref>
-	    ...
-	</auto_update>
-	
+```
+<auto_update>
+    <version>
+        <major>5</major>
+        <minor>9</minor>
+        <release>5</release>
+    </version>
+    <file_ref>
+        <file_name>boinc_5.9.5.exe</file_name>
+    </file_ref>
+    <file_ref>
+        <file_name>updater_5.9.5.exe</file_name>
+        <main_program>1</main_program>
+    </file_ref>
+    ...
+</auto_update>
+```
 A scheduler request (in addition to existing fields for the core client's major/minor/release) has a new optional field
-	
-	<update_in_progress>
-	    <version>
-	        <major>5</major>
-	        <minor>9</minor>
-	        <release>5</release>
-	    </version>
-	</update_in_progress>
-	
+```
+<update_in_progress>
+    <version>
+        <major>5</major>
+        <minor>9</minor>
+        <release>5</release>
+    </version>
+</update_in_progress>
+```
 
-# Scheduler changes
+## Scheduler changes
 
 The scheduler should send an update request only if
 * the client has a version earlier than current;
 * the client's version is at least 5.10 (or whenever this feature is added); and
 * an update to the current version is not in progress.
 
-## Core client changes
+### Core client changes
 
 Add `-launched_by_manager` flag; tells the core client that it was launched the the Manager.
 
@@ -75,14 +77,14 @@ The updater program does the following:
 * (Others) Launch the core client.
 * If 'run_manager' exists, launch the Manager.
 
-# Manager changes
+## Manager changes
 
 The reply to the `get_cc_status()` RPC (which is done every second) includes an optional `<quit>` tag. If present, quit. The `authorize()` RPC request includes a flag saying whether the Manager launched this client.
 
 
-# Screensaver changes
+## Screensaver changes
 The screensaver periodically does GUI RPCs to the core client. Each GUI RPC reply includes an optional flag telling it to quit (this exists already).
 
-# Pathological cases
+## Pathological cases
 
 A user can enable multiple projects for auto-update. If an update is in progress, update commands for the same version from other projects will be ignored.
