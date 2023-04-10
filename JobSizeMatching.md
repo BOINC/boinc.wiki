@@ -1,3 +1,5 @@
+# Job size matching
+
 The difference in throughput between a slow processor
 (e.g. an Android device that runs infrequently)
 and a fast processor (e.g. a GPU that's always on)
@@ -12,10 +14,10 @@ Having a single job size can therefore present problems:
 
 This document describes a set of mechanisms that address these issues.
 
-# Job size classes
+## Job size classes
 
 We'll assume that jobs for a given application can be generated
-in several discrete *size classes*;
+in several discrete **size classes**;
 the number of size classes is a parameter of the application.
 
 BOINC will try to send jobs of size class i
@@ -29,7 +31,7 @@ This involves 3 new integer DB fields:
 
 The size class of a job is specified in the call to create_work().
 
-Apps with n_size_classes > 1 are called *multi-size apps*.
+Apps with n_size_classes > 1 are called **multi-size apps**.
 A project can have both multi-size and non-multi-size apps.
 
 Notes:
@@ -42,21 +44,21 @@ Notes:
 * app.n_size_classes can be changed but you need to be careful
    because of existing jobs.
 
-# Computing device quantiles
+## Computing device quantiles
 
 The order statistics of device effective speed will be computed
-by a new program *size_census*.
+by a new program **size_census**.
 For each multi-size app this does:
 
 * enumerate host_app_versions for that app
-* compute "effective speed" as hav.et.avg * host.available_frac
+ * compute "effective speed" as hav.et.avg * host.available_frac
 * sort the results, and find the quantile points
 * write these to a flat file
 
 The feeder reads these flat files (on startup, and when they change)
 and stores the quantile points in shared memory.
 
-# Scheduler changes
+## Scheduler changes
 
 When the scheduler sends jobs of a given multi-size app to a given processor,
 it should preferentially send jobs whose size class matches
@@ -100,7 +102,7 @@ Notes:
   rather than send a job of non-optimal size class.
   This could potentially lead to starvation issues; we'll have to see if this is a problem.
 
-# Regulating the flow of jobs into shared memory
+## Regulating the flow of jobs into shared memory
 
 How can we prevent shared memory from becoming "clogged" with jobs of one size?
 
@@ -117,11 +119,11 @@ We'd like to be able to have a large buffer of unsent jobs in the DB.
 Instead, we'll do the following:
 * when jobs are created for a multi-size app (in the transitioner),
   set their state to INACTIVE rather than UNSENT.
-* have a new daemon (*size_regulator*) that polls for the number of unsent
+* have a new daemon (**size_regulator**) that polls for the number of unsent
   jobs of each type, and changes a few jobs from INACTIVE to UNSENT
   is N falls below a certain level.
 
-The parameters of *size_regulator* are:
+The parameters of **size_regulator** are:
 * The name of the app
 * Low- and high-water marks for the number of UNSENT jobs of each size class.
 * The polling frequency.

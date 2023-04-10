@@ -1,3 +1,5 @@
+# Project selection in the Manager
+
 Currently the Choose Project page in the Manager shows
 an alphabetic list of project names.
 Hovering over a project name brings up a balloon with the project description.
@@ -15,11 +17,11 @@ Other specific problems:
 * Info about project area, subarea, and institution is not shown,
    even though it's available to the manager
 
-# Proposed redesign
+## Proposed redesign
 
 * The Choose Project page has left and right panes.
 * The left pane is a scrollable list of project names,
-   grouped by area (Biomedicine, Environment, !Astronomy/Physics, etc.),
+   grouped by area (Biomedicine, Environment, Astronomy/Physics, etc.),
    alphabetic within area.
    Each area is preceded by a header row.
 * The right pane shows a description of a particular project, including
@@ -32,7 +34,7 @@ Other specific problems:
 * Hovering over a project name in left pane brings up its info in right pane
 * Everything is translatable (even, potentially, project names).
 
-# Issues
+## Issues
 
 * Moving the mouse from left to right pane would be tricky.
    Maybe it's better to click on project name rather than hover.

@@ -1,12 +1,14 @@
+# Proposal for a new credit system
+
 This is a tentative proposal for a new credit system for BOINC.
 
-# Requirements
+## Requirements
 
 * The system should reflect how much "utility" volunteers provide to projects.  There are many types of utility (see below).  Projects should be able to define utility however they want.
 * The system should normalize the amount of credits given by different projects, so that there will be no incentive for average volunteers to select projects based on credit (however, volunteers with unusual computers should have an incentive to select projects that need such resources).
 * The average amount of credit per host per day should remain constant over time.
 
-# Types of utility
+## Types of utility
 
 Possible types of utility:
 
@@ -22,20 +24,20 @@ Possible types of utility:
 * Computation with human "steering".
 * Human activity (e.g. Stardust@home-type projects).
 
-# Proposal
+## Proposal
 
 * Computers are described by a set of parameters (FP and int benchmarks, #CPUs, cache sizes, memory bandwidth, available RAM, available disk, presence of particular GPUs, network bandwidth, available fraction, connected fraction, maybe others).
 * Each project P publishes a "credit function" C(H) specifying, for a host H with given parameters, how much credit per day would be granted if H is attached exclusively to P.
 * Normalization rule: for each project, the average of C(H) over all hosts participating in BOINC must be about 100.
 * Accounting rule: the credit granted by a project P cannot exceed the sum over hosts H of
-	
-	RS(H, P)*C(H)
-	
+```
+RS(H, P)*C(H)
+```
  where RS(H, P) is the fractional resource share of H's attachment to P.
 
 The normalization and accounting rules would be evaluated by cross-project statistics sites.
 
-# Examples
+## Examples
 
 * Computational projects would have to derive a credit function based on how fast various types of computers run their applications (and how much they value each application). We can supply automated tools for this.
 * Suppose a project's application needs at least 16 GB RAM.  Its credit function would be zero for hosts with < 16 GB RAM.  Its value for hosts with at least 16 GB would be limited by the normalization rule.
@@ -43,7 +45,7 @@ The normalization and accounting rules would be evaluated by cross-project stati
 * Using the published credit functions, it would be possible to develop a "credit maximizer" web site, where users can enter the parameters of their computer, and it tells them how much credit/day each project would give them.
 * Similarly, it would be possible to develop a web site that tells users how much additional credit/day they could get by adding more disk/RAM/network bandwidth etc. to an existing computer.
 
-# Questions and comments
+## Questions and comments
 
 * BOINC doesn't currently have code to measure memory bandwidth or cache sizes; we'd need to develop this.
 * How should credit functions be represented (e.g., as a data structure? a PHP function?).

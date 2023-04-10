@@ -1,4 +1,6 @@
-On the science app API, `boinc_send_trickle_up()` creates a file 'trickle_up.xml' in the slot directory and signals the core client via shared memory. When the core client gets this signal, or when the application exits, it moves the file from 'slot/trickle_up.xml' to 'project/trickle_up__resultname''_''time_.xml'.
+# Trickle message implementation
+
+On the science app API, `boinc_send_trickle_up()` creates a file 'trickle_up.xml' in the slot directory and signals the core client via shared memory. When the core client gets this signal, or when the application exits, it moves the file from 'slot/trickle_up.xml' to 'project/trickle_up_*resultname*_*time*.xml'.
 
 When the core client sends an RPC to a server, it scans the project directory for these trickle-up files includes them in the request, and appends '.sent' to their filenames. On successful RPC completion it deletes trickle-up files that were sent earlier.
 

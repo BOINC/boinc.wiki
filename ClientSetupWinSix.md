@@ -1,11 +1,12 @@
-[[PageOutline]]
+# Windows installer version 6 design
 
-# Introduction
+
+## Introduction
 
 This document describes the design of the BOINC Windows installer for version 6.
 See also the [implementation notes](ClientSetupLogicWinSix).
 
-# New features
+## New features
 
 Changes to BOINC version 6 include:
 
@@ -14,14 +15,14 @@ Changes to BOINC version 6 include:
 * Separate data and executable directories
 * Simplified installer interface
 
-# Account-based sandboxing
+## Account-based sandboxing
 
 The installer offers two security modes:
 
-*Secure*: the BOINC client and applications run under unprivileged accounts.
+**Secure**: the BOINC client and applications run under unprivileged accounts.
 The client runs as a service, and runs even when no user is logged in.
 
-*Graphics compatible*: the client runs only when a user is logged in.
+**Graphics compatible**: the client runs only when a user is logged in.
 It and applications run under the account of the logged-in user.
 This allows users to see graphics from older as well as newer science applications,
 or projects with long running tasks which won't complete for a while.
@@ -31,8 +32,8 @@ can control BOINC (i.e. attach/detach projects).
 
 The advantages of Secure mode are:
 * It limits the damage that can be done by buggy or malicious applications
-* It limits the damage due to bugs or network security vulnerabilities in the core client. 
-* Keyboard/mouse detection works with multiple users. By default non-administrative accounts cannot create globally named shared memory segments, so keyboard and mouse activity could not be monitored without setting up an account with that additional user right. 
+* It limits the damage due to bugs or network security vulnerabilities in the core client.
+* Keyboard/mouse detection works with multiple users. By default non-administrative accounts cannot create globally named shared memory segments, so keyboard and mouse activity could not be monitored without setting up an account with that additional user right.
 
 In secure mode, the BOINC client is started at system boot time by the service control manager.
 For a Public installation, the BOINC Manager is launched at login for all users
@@ -41,18 +42,18 @@ For a Private installation, the Manager is started at login only for the install
 
 In graphics compatible mode, the BOINC Manager is launched when the installing user logs on (a shortcut to it is in the user's Startup folder).  The Manager in turn launches the BOINC client.
 
-# Access control modes
+## Access control modes
 
 With Secure installs, the installer offers two access-control modes:
 
-*Public*: all users can control BOINC.
+**Public**: all users can control BOINC.
 
-*Private*: The only users who can control BOINC are: the installing user,
+**Private**: The only users who can control BOINC are: the installing user,
 members of the Administrator group, and members of the 'boinc_users' group.
 When other users run the BOINC Manager,
 they'll get a dialog saying to contact the administrator to add them to the 'boinc_users' group.
 
-# Separation of executable and data files
+## Separation of executable and data files
 
 Previous versions of BOINC on Windows stored the data files and executable files
 in the same directory.
@@ -70,80 +71,80 @@ and simplifies backing up BOINC.
 The V6 installer create a new data directory and migrates existing data files to the new data directory.
 The default executable directory remains C:\Program Files\BOINC
 The default data directory is:
-	
-	Vista:
-	C:\ProgramData\BOINC
-	
-	2000/XP:
-	C:\Documents and Settings\All Users\Application Data\BOINC
-	
+```
+Vista:
+C:\ProgramData\BOINC
+
+2000/XP:
+C:\Documents and Settings\All Users\Application Data\BOINC
+```
 
 
-# Simplified installer interface
+## Simplified installer interface
 
 The new installer eliminates the Single/Multi/Service choice,
 the Run on Startup checkbox,
 and the directory selection
 (the equivalent choices are available, but under an Advanced screen).
 
-## Welcome Screen
+### Welcome Screen
 
 Same as before.
 
-## License Screen
+### License Screen
 
 Same as before.
 
-## Configuration Screen
+### Configuration Screen
 
-	
-	title: Installation options
-	subtitle: These are the current installation options
-	
-	Program directory:  [...]
-	Data directory:  [...]
-	
-	Use BOINC screensaver
-	Protected application execution
-	Allow all users on this computer to control BOINC
-	
-	Click Next to use these options.
-	Click Advanced to customize options.
-	[Advanced] [Next]
-	
+```
+title: Installation options
+subtitle: These are the current installation options
+
+Program directory:  [...]
+Data directory:  [...]
+
+Use BOINC screensaver
+Protected application execution
+Allow all users on this computer to control BOINC
+
+Click Next to use these options.
+Click Advanced to customize options.
+[Advanced] [Next]
+```
 
 Advanced goes to the advanced configuration page.
 Next goes to the Confirmation screen.
 
-## Advanced Configuration
+### Advanced Configuration
 
-	
-	title: Customize installation options
-	subtitle: Customize how BOINC is installed on your computer
-	
-	Program directory: [...] [Browse]
-	Data directory: [...] [Browse]
-	
-	[X] Use BOINC Screensaver
-	[X] Protected application execution.
-	    Run project applications under an unprivileged account.
-	    This provides increased protection against faulty applications,
-	    but it may cause graphics to not work with older applications.
-	[X] Allow all users on this computer to control BOINC
-	[Next]
-	
+```
+title: Customize installation options
+subtitle: Customize how BOINC is installed on your computer
 
-Checkboxes labeled as [X] are enabled by default, otherwise they are disabled.
+Program directory: [...] [Browse]
+Data directory: [...] [Browse]
+
+[X] Use BOINC Screensaver
+[X] Protected application execution.
+    Run project applications under an unprivileged account.
+    This provides increased protection against faulty applications,
+    but it may cause graphics to not work with older applications.
+[X] Allow all users on this computer to control BOINC
+[Next]
+```
+
+Checkboxes labeled as [X](X) are enabled by default, otherwise they are disabled.
 If any values are present from previous install, use them.
 The "Allow users" checkbox is disabled unless the "Protected" checkbox is set.
 
 'Next' goes to 'Confirmation' screen.
 
-## Confirmation Screen
+### Confirmation Screen
 
 Same as before.
 
-# Discussion Topics
+## Discussion Topics
 
 * Why was the 'Launch BOINC on startup' option removed from the installer?
 
