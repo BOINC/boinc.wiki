@@ -1,3 +1,5 @@
+# Server job scheduling
+
 This document describes proposed changes to server scheduling policies:
 
 * Feeder enumeration order
@@ -8,7 +10,7 @@ This document describes proposed changes to server scheduling policies:
 These policies work in conjunction with
 [batch scheduling policies](PortalFeatures).
 
-# Quality of service types
+## Quality of service types
 
 We seek to handle the following types of QoS:
 
@@ -19,7 +21,7 @@ We seek to handle the following types of QoS:
    with no a priori deadline.
 * Batches with a short deadline.
 
-# Goals
+## Goals
 
 The goals of the policies include:
 
@@ -27,14 +29,14 @@ The goals of the policies include:
 * Avoid assigning "tight" deadlines unnecessarily, because
   * Doing so may make it impossible to assign tight deadlines
     to jobs that actually need it.
-  * Tight deadlines often force the client to preempt other jobs,
+* Tight deadlines often force the client to preempt other jobs,
     which irritates some volunteers.
 * Avoid long delays between the completion of a job instance
    and its validation.
-   These delays irritate volunteers and increase server disk usage. 
+   These delays irritate volunteers and increase server disk usage.
 * Minimize server configuration.
 
-# Host statistics
+## Host statistics
 
 We need a way to identify hosts that can turn around jobs quickly
 and reliably.
@@ -42,9 +44,9 @@ Notes:
 * This is a property of (host, app version), not host.
 * This is not the same as processor speed.
    A host may have high turnaround time for various reasons:
-  * Large min work buffer size.
-  * Attached to lots of other projects.
-  * Long periods of unavailability or network disconneciton.
+* Large min work buffer size.
+* Attached to lots of other projects.
+* Long periods of unavailability or network disconneciton.
 
 We propose the following.
 For each app A:
@@ -65,7 +67,7 @@ Notes:
    on the assumption that hosts reliable for on version
    will be reliable for the next.
 
-# Batch completion estimation
+## Batch completion estimation
 
 The proposed policies require estimates C(B) of batch completion,
 I'm not sure exactly how to compute these, but
@@ -88,15 +90,15 @@ Notes:
    I.e. if it takes a long time to dispatch the first instances,
    adjust the deadline accordingly to avoid creating a deadline crunch.
 
-# Proposed feeder policy
+## Proposed feeder policy
 
 Proposed enumeration order:
-	
-	(LET(J) asc, nretries desc)
-	
+```
+(LET(J) asc, nretries desc)
+```
 where LET(J) is the logical end time of the job's batch.
 
-# Proposed scheduler policy
+## Proposed scheduler policy
 
 For each processor type T (CPU and GPU) we have a "busy time" BT:
 the time already committed to high-priority jobs.
@@ -109,19 +111,19 @@ For each app A and processor type T, compute the best app version
 BAV(A, T) at the start of handling each request.
 
 The rough policy then is:
-	
-	for each job J in the array, belonging to batch B
-		for each usable app version AV of type T
-			if B is AFAP an there's no estimate yet
-				if P(H, AV) > 50%
-					send J using AV, with deadline BT + R
-			else
-				x = MD(J, T)
-				if x < C(B)
-					send J using AV, with deadline C(B)
-				else if P(H, AV) > 90%
-					send J using AV, with deadline x
-	
+```
+for each job J in the array, belonging to batch B
+	for each usable app version AV of type T
+		if B is AFAP an there's no estimate yet
+			if P(H, AV) > 50%
+				send J using AV, with deadline BT + R
+		else
+			x = MD(J, T)
+			if x < C(B)
+				send J using AV, with deadline C(B)
+			else if P(H, AV) > 90%
+				send J using AV, with deadline x
+```
 
 Make an initial pass through the array
 sending only jobs that have a percentile requirement.
@@ -140,6 +142,6 @@ Notes
    so it doesn't make sense to assign it a score in isolation.
    It's simpler to scan jobs and make a final decision for each one.
    There are a few properties we need to give priority to:
-   * Limited locality scheduling
-   * beta jobs
+* Limited locality scheduling
+* beta jobs
    We can handle these in separate passes, as we're doing now.

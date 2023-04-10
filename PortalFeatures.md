@@ -1,27 +1,27 @@
-[[PageOutline]]
+# Scheduling for multi-user projects
 
-# Computing share
+## Computing share
 
 Demand for a multi-user project's computing power may exceed supply,
 in which case we need a mechanism for dividing the supply among users.
 Assume that every job is associated with a particular user,
 
-and that each such user has a numeric *quota* representing
+and that each such user has a numeric **quota** representing
 the fraction of the computing resource they should get.
 
 What are the precise semantics of quotas?
 Ideally the mechanism should accommodate two classes of scientists:
 
-* *Throughput-oriented*: those who have an infinite stream of jobs,
+* **Throughput-oriented**: those who have an infinite stream of jobs,
    want maximum throughput, and don't care about the turnaround times
    of individual jobs.
-   
-* *Latency-oriented*: those who occasionally have large batches of jobs,
+
+* **Latency-oriented**: those who occasionally have large batches of jobs,
    and who want the entire batch to be finished fast.
    Such a user, for example, might not submit any jobs for a month,
    then submit a batch that takes a day to complete using the entire resource.
 
-## Scheduling batches
+### Scheduling batches
 
 Scheduling batches involves two decisions:
 
@@ -42,7 +42,7 @@ the batch's execution.
 This algorithm can be repeated as jobs complete or time out,
 and as new hosts arrive.
 
-# Prioritizing batches
+## Prioritizing batches
 
 Goals:
 * Give short batches priority over long batches
@@ -65,7 +65,7 @@ LST(U) + R
 
 Priority is given to batches for which LET(B) is least.
 
-## Prioritizing a user's batches
+### Prioritizing a user's batches
 
 With the above design, the batches of a particular user
 are processed in FCFS (possibly with overlap).
@@ -82,7 +82,7 @@ and add R(B)/share(U) to both LST(A) and LET(A).
 In effect, B inherits A's initial global position,
 and A's position is moved back accordingly.
 
-## Notes
+### Notes
 
 The scheme uses a-priori batch size estimates.
 These may be wildly wrong, perhaps intentionally.
@@ -95,7 +95,7 @@ For throughput-oriented users
 the scheme should handle them OK by viewing each
 job as a 1-element batch.
 
-# Combining multiple scheduling types
+## Combining multiple scheduling types
 
 BOINC potentially supports the following types of work,
 each with its own scheduling mechanism:
@@ -116,10 +116,10 @@ in particular, how can we maintain resource shares in their presence?
 One simple approach is to maintain, for each scheduling type T,
 the least LET(T) of any unsent job of type T.
 Then use this top-level policy:
-	
-	for each scheduling type T in order of increasing LET(T)
-		send jobs of type T
-	
+```
+for each scheduling type T in order of increasing LET(T)
+	send jobs of type T
+```
 How to maintain LET(T):
 
 * Job-stream: maintain in the feeder (consider only jobs in the cache)
