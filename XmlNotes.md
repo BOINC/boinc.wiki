@@ -51,4 +51,4 @@ TEAM::name, url, name_hteml, description
 RESULT::stderr_out
 ```
 
-In addition, the RESULT::stderr_out (client) is enclosed in <![CDATA[ ...]]>
+In addition, the RESULT::stderr_out (client) is enclosed in \<![CDATA[ ...]]>
