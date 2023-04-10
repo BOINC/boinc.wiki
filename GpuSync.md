@@ -1,3 +1,5 @@
+# Support for synchronous GPU apps
+
 GPU apps run much faster, like 2X,
 if their CPU and GPU parts synchronize using busy-waiting instead of interrupts.
 (Busy-waiting means it uses 100% of a CPU,
@@ -10,7 +12,7 @@ so we can't make it the default.
 
 This raises several issues:
 
-# What is the volunteer interface?
+## What is the volunteer interface?
 
 Possibilities:
 * A new preference.
@@ -32,18 +34,18 @@ If the user changes the pref (or config option)
 should running GPU jobs change their synch mode?
 What about unstarted jobs?
 
-# How does it affect apps?
+## How does it affect apps?
 
 Should there be separate app versions for the 2 types of synch?
 No; that would prevent users from changing mode mid-job.
 Apps should be able to do either type of synch, based on a flag in APP_INIT_DATA.
-Let's call such app versions *synch-selectable*.
+Let's call such app versions **synch-selectable**.
 
 BOINC needs to know whether a given app version is synch-selectable.
 We'll do this with an element in the app version's XML doc
 (update_versions will have to be changed to support this).
 
-# How does it affect server scheduling?
+## How does it affect server scheduling?
 
 What avg_ncpus does the scheduler report?  (I guess the non-busywait value).
 
@@ -53,7 +55,7 @@ What avg_ncpus does it use in accounting the CPU seconds for jobs sent?
 How is job completion time estimation impacted?
 (potentially not at all - the system will adapt).
 
-# How does it affect client scheduling?
+## How does it affect client scheduling?
 
 Let's assume that app_version.avg_ncpus is the non-busywait value (e.g. 0.1 or so).
 

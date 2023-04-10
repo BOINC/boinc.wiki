@@ -1,3 +1,5 @@
+# Generalizing credit
+
 Note: in the following
 * FLOP = floating-point operation
 * FLOPs = plural of FLOP
@@ -46,7 +48,7 @@ This situation has several undesirable consequences:
    for a type of computation that is specific to BU
    and is not usable for other projects.
 
-# Proposal
+## Proposal
 
 The basic problem is that we have a credit system based on FLOPs,
 but we want to give credit for things (like hashes) that are not FLOPs.
@@ -60,10 +62,10 @@ So, I propose that, rather than trying to shoehorn everything into one number,
 we keep track of multiple types of credit.
 In particular, I propose 4 types:
 
-* *Computing credit*: general-purpose FLOPs, i.e. what we have now.
-* *Storage credit*, measured in byte/seconds (possibly multiplied by availability).
-* *Network credit*, measured in bytes, the sum of upload and download.
-* *Project-defined credit*.
+* **Computing credit**: general-purpose FLOPs, i.e. what we have now.
+* **Storage credit**, measured in byte/seconds (possibly multiplied by availability).
+* **Network credit**, measured in bytes, the sum of upload and download.
+* **Project-defined credit**.
    Projects can define and grant this however they like.
    For BU, this would be proportional to hashes.
    Projects like Quake-Catcher Network or Radioactive@Home
@@ -88,9 +90,9 @@ the XML statistics files exported by projects.
 Statistics sites (such as BOINCStats) will be extended to
 show the new types of credit.
 
-# Discussion
+## Discussion
 
-## Are these 4 types enough?
+### Are these 4 types enough?
 
 I'd prefer to use only these 4 types,
 rather than e.g. having an extensible system where projects can add several
@@ -98,7 +100,7 @@ of their own types.
 Reasons: conceptual simplicity, and also ease and efficiency of implementation
 (add fields to existing DB tables rather than create new/big tables).
 
-## Other app-specific coprocessors
+### Other app-specific coprocessors
 
 Eric pointed out the possibility of a variant of the SETI@home app
 that uses an ASIC or FPGA to compute FFTs.
@@ -106,7 +108,7 @@ What if these were 1000X faster than GPUs or CPUs?
 We'd have the same problem as we do now with BU.
 
 My feeling about this is that computing credit should measure
-*general-purpose FLOPs*, i.e. FLOPs that are usable by most science applications.
+**general-purpose FLOPs**, i.e. FLOPs that are usable by most science applications.
 FFT FLOPs are not general-purpose.
 So the right thing would be for SETI@home to grant both computing credit
 and project-defined credit.

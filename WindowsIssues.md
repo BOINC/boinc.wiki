@@ -1,4 +1,6 @@
-# Don't compute while movie playing
+# Windows Issue
+
+## Don't compute while movie playing
 
 Problem: while a movie is playing there's no mouse/kbd input,
 and CPU usage can be low,
@@ -23,7 +25,7 @@ but it seems to be just whether the user has registered a screensaver
 
 GPU usage tools: http://www.ozone3d.net/gpushark/
 
-# Don't turn on the fan
+## Don't turn on the fan
 
 People don't like it when BOINC makes their fan go on high,
 especially if it pulses because of CPU throttling.

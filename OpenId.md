@@ -1,3 +1,5 @@
+# Support for OpenID
+
 The goal is to let people use OpenID to attach and log in to BOINC projects.
 
 There are now two types of accounts on a given BOINC project:
@@ -8,7 +10,7 @@ There are now two types of accounts on a given BOINC project:
 In both cases, an email address uniquely identifies the account;
 OpenID can be used only with providers who return an email address and a name.
 
-# Web interface
+## Web interface
 
 The Login page will show links to various OpenID providers
 as well as an email/password form.
@@ -44,7 +46,7 @@ able to edit their user name; this comes from the OpenID provider.
 
 
 
-# Manager interface
+## Manager interface
 
 * On the "identify your account" page of the Attach Project wizard,
    add a "Log in with OpenID" button.
@@ -57,7 +59,7 @@ able to edit their user name; this comes from the OpenID provider.
 * On successful login, user sees Welcome page on project site
 * Wizard shows Done page
 
-# Implementation
+## Implementation
 
 DB table
 * openid_login.
@@ -65,27 +67,27 @@ DB table
 
 Project PHP pages
 
-* *openid_login.php*:
+* **openid_login.php**:
   Manager goes here.
   It takes a nonce ID as an arg.
   It creates an openid_login record.
   Shows list of links to OpenID providers.
-* *openid_callback.php*:
+* **openid_callback.php**:
   Called by OpenID provider.
   Takes nonce ID as arg.
   Creates user record if needed.
   Displays status to user.
   Updates status field of openid_login record.
-* *openid_poll.php*:
+* **openid_poll.php**:
   Web RPC called by client.
   Takes nonce ID as arg.
   Returns status and, if successful, authenticator.
 
 GUI RPCs
 
-* *openid_poll(url, nonce)*:
+* **openid_poll(url, nonce)**:
   initiate call to openid_poll.php
-* *openid_poll_poll(status)*:
+* **openid_poll_poll(status)**:
   poll for completion; if success, return authenticator
 
 Manager
