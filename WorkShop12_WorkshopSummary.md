@@ -1,4 +1,6 @@
-# Replacing the heartbeat mechanism
+# 8th BOINC Workshop: Summary and work items
+
+## Replacing the heartbeat mechanism
 
 Problem: while an app is doing I/O-intensive stuff,
 other apps get no-heartbeat exits;
@@ -12,7 +14,7 @@ other apps get no-heartbeat exits;
 * We discussed having the client send heartbeat messages in a separate thread.
    I propose not doing this because the problem should be solved by the above.
 
-# Handling long non-checkpoint jobs
+## Handling long non-checkpoint jobs
 
 Problem: need a mechanism for sending long jobs that don't checkpoint
 only to hosts that are likely to finish them.
@@ -24,42 +26,42 @@ only to hosts that are likely to finish them.
    only if its expected runtime is less than the host's uptime
    or previous uptime.
 
-# Server software testing and release management
+## Server software testing and release management
 
 Goals include:
 * Increase the quality and frequency of server software releases.
 * Increase the stability of the server software in trunk.
 
 We discussed the following:
-* *Automated system-level testing of server software.*
+* **Automated system-level testing of server software.**
    We used to have frameworks for this (boinc/test/)
    but they're not maintained.
    We lack the manpower to do this; volunteers are needed.
-* *How to test server software?  When to do releases?*
+* **How to test server software?  When to do releases?**
    Automated testing would help,
    but a large number of features can feasibly be tested only in live use.
    I think we need projects to help as follows:
-  * Operate test projects for testing new server software.
-  * Use these project to beta-test server software.
-  * When have a release candidate, create a new branch,
+* Operate test projects for testing new server software.
+* Use these project to beta-test server software.
+* When have a release candidate, create a new branch,
     test it using these projects, release it when all bugs fixed.
-* *Unit testing of server software.*
+* **Unit testing of server software.**
    I'm not sure if this has good cost/benefit;
    few if any would be detected.
    But if a volunteer wants to write unit tests,
    I'd be happy to add them to the tree.
-* *Automated nightly builds.*
+* **Automated nightly builds.**
    Rom will look into this.
-   ~~How to do for Win, Mac?~~ [[http://jenkins-ci.org|Jenkins]] supports build slaves running on any OS that supports Java.
-* *Automated system testing of web software.*
-   We lack the manpower to do this; volunteer help is needed. Hint: take a look at [[http://seleniumhq.org|Selenium]].
-* *Improved SCM workflow*: We need to introduce code branches to isolate ongoing development from release and maintenance processes _in order to stabilise the codebase and facilitate stable releases_.
-    * Develop new features in dedicated "feature branches", branching off master. Merge back into master when developer testing was successful (features can be pretty small, merge often)
-    * Create a "next" or a "release candidate" branch for the upcoming release, branching off master. Test and fix release until ready for release, merge fixes back to master
-    * Maintain each release in its dedicated branch to allow for maintenance. Merge fixes back to master.
-    * Alternatively, go for "[[thing](real)(http://nvie.com/posts/a-successful-git-branching-model|the)]" using [[https://github.com/nvie/gitflow|git-flow]].
+   ~~How to do for Win, Mac?~~ [http://jenkins-ci.org|Jenkins](http://jenkins-ci.org|Jenkins) supports build slaves running on any OS that supports Java.
+* **Automated system testing of web software.**
+   We lack the manpower to do this; volunteer help is needed. Hint: take a look at [http://seleniumhq.org|Selenium](http://seleniumhq.org|Selenium).
+* **Improved SCM workflow**: We need to introduce code branches to isolate ongoing development from release and maintenance processes *in order to stabilise the codebase and facilitate stable releases*.
+  * Develop new features in dedicated "feature branches", branching off master. Merge back into master when developer testing was successful (features can be pretty small, merge often)
+  * Create a "next" or a "release candidate" branch for the upcoming release, branching off master. Test and fix release until ready for release, merge fixes back to master
+  * Maintain each release in its dedicated branch to allow for maintenance. Merge fixes back to master.
+  * Alternatively, go for "[real thing](http://nvie.com/posts/a-successful-git-branching-model|the)" using [[https://github.com/nvie/gitflow|git-flow]].
 
-# Remote job submission
+## Remote job submission
 
 Some changes were proposed but I forget what they were.
 Wenjing?
@@ -71,20 +73,20 @@ Key features:
 * Scientists submit/control jobs using "mini-shell"
 * WU generate limits outstanding WUs per batch (to limit DB size)
 
-# Server scheduling (user quotas, accelerated batch completion)
+## Server scheduling (user quotas, accelerated batch completion)
 
 Several people expressed interest in these features.
 We will work on them, hopefully in the 2-3 month timeframe.
-Design docs are here: JobPrioritization, PortalFeatures
+Design docs are here: [JobPrioritization](JobPrioritization), [PortalFeatures](PortalFeatures)
 
 Comments (on boinc_dev) are welcome.
 
-# Python framework for validation and assimilation
+## Python framework for validation and assimilation
 
 David Coss worked on documentation for this.
 David, please add to the Wiki or send to me.
 
-# Support for job DAGs
+## Support for job DAGs
 
 David Coss presented this.
 I think it would be a useful feature,
@@ -98,19 +100,19 @@ We discussed the ideas of:
 * Deciding when jobs that are small but have large intermediate files
    can be grouped together and done (using the wrapper) on a single client
 
-# Drupal/BOINC integration
+## Drupal/BOINC integration
 
 Oliver demonstrated this.
 My impression is that it's about 90% complete.
 When done we can potentially add it to BOINC.
 
-# Locality scheduling
+## Locality scheduling
 
 This is on hold until someone (e.g. Einstein@home) needs it.
 
-More info: LocalityNew
+More info: [LocalityNew](LocalityNew)
 
-# BOINC on Android
+## BOINC on Android
 
 Current work items:
 
@@ -121,6 +123,6 @@ Current work items:
   * Show graphics of some sort (BOINC and/or project-specific)
 * Get some projects to add Android/ARM app versions.
 
-# VM Apps
+## VM Apps
 
 Nils Hoimyr expressed a wish for including VBox in the BOINC installer.
