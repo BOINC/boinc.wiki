@@ -1,6 +1,8 @@
+# Credit notes
+
 Some random notes about credit.
 
-# Inconsistent goals
+## Inconsistent goals
 
 Consider these goals:
 
@@ -21,14 +23,16 @@ So the two goals are inconsistent; we can't satisfy them both.
 
 We've had two "credit philosophies":
 
- Credit for FLOPs performed:: this provides device neutrality (more or less).
- 
- Credit for peak FLOPS * time:: this provides project neutrality.
+### Credit for FLOPs performed
+this provides device neutrality (more or less).
+
+### Credit for peak FLOPS * time
+this provides project neutrality.
 
 Neither approach is adequate by itself.
 We need to find something in the middle.
 
-# Scenarios
+## Scenarios
 
 Extending the above example:
 suppose
