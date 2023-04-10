@@ -1,7 +1,9 @@
+# Work fetch and GPUs
+
 This document describes changes to BOINC's work fetch mechanism
 in the 6.6 client and the scheduler as of [17024].
 
-# Problems with the old work fetch policy
+## Problems with the old work fetch policy
 
 The old work-fetch policy is essentially:
 * Do a weighted round-robin simulation, computing the CPU shortfall (i.e., the idle CPU time we expect during the work-buffering period).
@@ -21,12 +23,12 @@ And various problems related to GPUs:
 * If a project has both CPU and GPU jobs, the client should be able to tell it to send only GPU (or only CPU) jobs.
 * LTD is computed solely on the basis of CPU time used, so it doesn't provide a meaningful comparison between projects that use only GPUs, or between a GPU and CPU projects.
 
-# Examples
+## Examples
 
 In following examples, the client is attached
 to projects A and B with equal resource share.
 
-## Example 1
+### Example 1
 
 Suppose that:
 * A has only GPU jobs and B has both GPU and CPU jobs.
@@ -39,7 +41,7 @@ The target behavior is:
 
 This provides equal total processing to A and B.
 
-## Example 2
+### Example 2
 
 A has a 1-year CPU job with no slack, so it runs in high-priority mode.
 B has jobs available.
@@ -49,18 +51,18 @@ Goal: after A's job finishes, B gets the CPU for a year.
 Variation: a new project C is attached when A's job finishes.
 It should immediately share the CPU 50/50 with B.
 
-## Example 3
+### Example 3
 
 A has GPU jobs but B doesn't.
 After a year, B gets a GPU app.
 
 Goal: A and B immediately share the GPU 50/50.
 
-# The new policy
+## The new policy
 
-## Resource types
+### Resource types
 
-New abstraction: *processing resource type* or just "resource type".
+New abstraction: **processing resource type** or just "resource type".
 Examples of resource types:
 * CPU
 * A coprocessor type (a kind of GPU, or the SPE processors in a Cell)
@@ -70,7 +72,7 @@ Summary of the new policy: it's like the old policy,
 but with a separate copy for each resource type,
 and scheduler requests can now ask for work for particular resource types.
 
-## Per-resource-type backoff
+### Per-resource-type backoff
 
 We need to keep track of whether projects have work for particular
 resource types,
@@ -87,9 +89,9 @@ This is independent of the overall backoff timer for each project,
 which is triggered by requests from the project,
 RPC failures, job errors and so on.
 
-## Long-term debt
+### Long-term debt
 
-We continue to use the idea of *long-term debt* (LTD),
+We continue to use the idea of **long-term debt** (LTD),
 representing how much work (measured in device instance-seconds) is "owed" to each project P.
 This increases over time in proportion to P's resource share,
 and decreases as P uses resources.
@@ -124,7 +126,7 @@ Debt is adjusted as follows:
 * An offset is added to debt-eligible projects so that the net change is zero.  This prevents debt-eligible projects from drifting away from other projects.
 * An offset is added so that the maximum debt across all projects is zero (this ensures that when a new project is attached, it starts out debt-free).
 
-## Summary of the new policy
+### Summary of the new policy
 
 Every 60 seconds, and when various events happen (e.g. jobs finish),
 the following is done.
@@ -133,18 +135,18 @@ AW is the "additional work" preference.
 
 Auxiliary functions:
 
-*get_major_shortfall(resource)*
+**get_major_shortfall(resource)**
 
 If the resource will have an idle instance before CI,
 return the greatest-overall-debt non-backed-off project P
 (P may be overworked).  Otherwise return NULL.
 
-*get_minor_shortfall(resource)*
+**get_minor_shortfall(resource)**
 
 If the resource will have an idle instance between CI and CI+AW,
 return the greatest-overall-debt non-backed-off non-overworked project P
 
-*get_starved_project(resource)*
+**get_starved_project(resource)**
 
 If any project is not overworked, not backed off, and has no runnable jobs
 for any resource, return the one with greatest overall debt
@@ -162,48 +164,56 @@ Main logic:
 In the get_major_shortfall() case, ask only for work of that resource type.
 Otherwise ask for all types of work for which there is a shortfall.
 
-# Implementation notes
+## Implementation notes
 
 A job sent to a client is associated with an app version,
 which uses some number (possibly fractional) of CPUs,
 and some number of instances of a particular coprocessor type.
 
-## Scheduler request and reply message
+### Scheduler request and reply message
 
 New fields in the scheduler request message:
 
-*double cpu_req_secs*:: number of CPU seconds requested
-*double cpu_req_instances*:: send enough jobs to occupy this many CPUs
+### **double cpu_req_secs**
+number of CPU seconds requested
+### **double cpu_req_instances**
+send enough jobs to occupy this many CPUs
 
 And for each coprocessor type:
 
-*double req_secs*:: number of instance-seconds requested
-*double req_instances*:: send enough jobs to occupy this many instances
+### **double req_secs**
+number of instance-seconds requested
+### **double req_instances**
+send enough jobs to occupy this many instances
 
 The semantics: a scheduler should send jobs for a resource type
 only if the request for that type is nonzero.
 
-For compatibility with old servers, the message still has *work_req_seconds*,
+For compatibility with old servers, the message still has **work_req_seconds**,
 which is the max of the req_seconds.
 
-## Client data structures
+### Client data structures
 
- RSC_WORK_FETCH:: The work-fetch state for a particular resource type. There are instances for CPU (*cpu_work_fetch_') and NVIDIA GPUs ('_cuda_work_fetch*).
- RSC_PROJECT_WORK_FETCH:: The work-fetch state for a (resource type, project pair).
- PROJECT_WORK_FETCH:: Per-project work fetch state.
- WORK_FETCH:: Overall work-fetch state.
+### RSC_WORK_FETCH
+The work-fetch state for a particular resource type. There are instances for CPU (**cpu_work_fetch**) and NVIDIA GPUs (**cuda_work_fetch**).
+### RSC_PROJECT_WORK_FETCH
+The work-fetch state for a (resource type, project pair).
+### PROJECT_WORK_FETCH
+Per-project work fetch state.
+### WORK_FETCH
+Overall work-fetch state.
 
-## Scheduler changes
+### Scheduler changes
 
 * WORK_REQ has fields for requests (secs, instances) of the various resource types
 * WORK_REQ has a field no_gpus indicating that user prefs don't allow using GPUs
-* WORK_REQ has a field *rsc_spec_request* indicating whether it's a new-style request
+* WORK_REQ has a field **rsc_spec_request** indicating whether it's a new-style request
 * for new-style-requests work_needed() returns true if either additional seconds or instances are still needed
 * add_result_to_reply() decrements the fields in WORK_REQ
 * get_app_version(): if we first chose a GPU version but don't need more GPU work, clear the record so that we can pick another version
 * get_app_version(): skip app versions for resource for which we don't need more work.
 
-# Notes
+## Notes
 
 The idea of using RAC as a surrogate for LTD was discussed and set aside for various reasons.
 

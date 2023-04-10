@@ -1,3 +1,5 @@
+# Client CPU/GPU scheduling
+
 Prior to version 6.3, the BOINC client assumed that each running application uses 1 CPU.
 Starting with version 6.3, this is generalized.
 * Apps may use coprocessors (such as GPUs).
@@ -9,7 +11,7 @@ This information is visible in the BOINC Manager.
 The client's scheduler (i.e., the decision of which apps to run)
 has been modified to accommodate this diversity of apps.
 
-# The way things used to work
+## The way things used to work
 
 The old scheduling policy is:
 
@@ -19,7 +21,7 @@ The old scheduling policy is:
 There's a bit more to it than that - e.g., we avoid preempting jobs that haven't checkpointed recently -
 but that's the basic idea.
 
-# How things work in 6.3
+## How things work in 6.3
 
 The main design goal of the new scheduler is to use all resources.
 In particular, we try to always use the GPU even if that means
@@ -33,11 +35,11 @@ The new policy is:
 
 Example: suppose we're on a machine with 1 CPU and 1 GPU,
 and that we have the following runnable jobs (in order of decreasing importance):
-	
-	1) 1 CPU, 0 GPU
-	2) 1 CPU, 0 GPU
-	3) .5 CPU, 1 GPU
-	
+```
+1) 1 CPU, 0 GPU
+2) 1 CPU, 0 GPU
+3) .5 CPU, 1 GPU
+```
 
 What should we run?
 If we use the old policy we'll just run 1), and the GPU will be idle.
@@ -54,8 +56,8 @@ So we end up running jobs whose CPU demand is 1.5.
 That's OK - they just run slower than if running alone.
 
 
-# Feature requests
+## Feature requests
 
 * A preference to limit # of GPUs used.
 * (More specific) a preference to say which specific GPU(s) can be used
- 
+
