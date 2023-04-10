@@ -1,27 +1,30 @@
-This document describes _BOINC Basics_,
+# BOINC Basics: support for working communities
+
+This document describes *BOINC Basics*,
 a software infrastructure (implemented using PHP and MySQL) for web-based "working communities".
 Boinc Basics provides mechanisms for user accounts,
 grouping of users, communication among users, and credit.
 
 BOINC Basics provides a basis for three 'activities':
 
-* [BOINC](http://boinc.berkeley.edu/) - volunteer computing
+* [BOINC](https://boinc.berkeley.edu/) - volunteer computing
 * [BOSSA](BossaIntro) - distributed thinking
 * [BOLT](BoltIntro) - Web-based learning
 
-[[Image(boinc_basics.png,nolink)]]
+![nolink](boinc_basics.png)
 
-A _project_ is an organization that does one or more of these activities,
+
+A *project* is an organization that does one or more of these activities,
 and runs the BOINC Basics software on a server.
 A project can add activities without requiring users to re-register.
 
-# Accounts #accounts
+## Accounts
 
-Users (i.e. people in the working community) create *accounts*.
+Users (i.e. people in the working community) create **accounts**.
 Each account is identified by an email address and password,
 and can have the following user-supplied attributes:
 
-* A *profile* in which the user can provide a picture and text describing themselves, and their interest in the project or activity.
+* A **profile** in which the user can provide a picture and text describing themselves, and their interest in the project or activity.
 * An avatar - a small image used to represent the user.
 * A signature for message boards
 * Demographic attributes: birth year, sex, nationality, education level.
@@ -29,16 +32,16 @@ and can have the following user-supplied attributes:
 
 An account has the following project-supplied attributes
 
-* A numerical _credit_, representing the amount of contribution to the project, possibly involving computation, distributed thinking, recruitment of other users, etc. BOINC Basics keeps track of the account's total credit, and its recent average.
+* A numerical *credit*, representing the amount of contribution to the project, possibly involving computation, distributed thinking, recruitment of other users, etc. BOINC Basics keeps track of the account's total credit, and its recent average.
 * Activity-specific attributes: how well the user has mastered a body of knowledge, their aptitude at various types of tasks, and so on.
 
 Each user has a file upload/download area, accessible only to that user.
 
-# Communication mechanisms #communication
+## Communication mechanisms
 
-## Message boards #forums
+### Message boards
 
-BOINC Basics supports archived group communication via *message boards*.
+BOINC Basics supports archived group communication via **message boards**.
 Message boards consist of 'forums', each one having a particular topic.
 Each forum consists of a set of 'threads',
 and each thread consists of a set of 'posts'.
@@ -62,19 +65,19 @@ BOINC Basics message boards support various features
 A project can provide a set of forums accessible to all users.
 In addition, each group can have its own forum (see below).
 
-## Private messages #private-messages
+### Private messages
 
-A user has a queue of _private messages_.
+A user has a queue of *private messages*.
 Users can send private message to another user.
 A user's home page has a link to a page showing the private message queue,
 and allowing the user to read and delete private messages.
 
-## RSS feeds #rss
+### RSS feeds
 
 Each user has an RSS feed containing one or more of:
 
 * Messages from the project.
-* Notifications of new message-board posts.
+* [Notifications](Notifications) of new message-board posts.
 * Private messages.
 
 The user can control which of these sources are included.
@@ -82,18 +85,18 @@ Users can include this RSS feed in whatever RSS reader they use.
 In addition, the BOINC client will periodically scan the RSS
 feeds of all attached projects, and display any new items in a popup dialog.
 
-## Possible additional communication mechanisms #possible-comm-mechanisms
+### Possible additional communication mechanisms
 * Skype and Skypecast.
 * IRC or other chat.
 
-# Groups and teams #groups
+## Groups and teams
 
-BOINC Basics allows users to form _groups_.
+BOINC Basics allows users to form *groups*.
 Each group has:
 
 * A name.
 * A description.
-* A reference to a _team_ (a top-level group).
+* A reference to a *team* (a top-level group).
 * Whether the permission of a "group admin" (see below) is required to join the group.
 * An optional forum.
 * A file upload/download area, accessible only to group members.
@@ -104,7 +107,7 @@ Each group membership has the following attributes:
 
 * Whether the user is an administrator of the group.
 
-_Teams_ are a type of group with the property that teams are disjoint,
+*Teams* are a type of group with the property that teams are disjoint,
 i.e. each user can belong to at most one team.
 Each team has associated:
 
@@ -120,10 +123,10 @@ A team administrator can:
 * Assign administrator status to groups within the team.
 * Only the team founder can control administrator status for the team itself.
 
-There is a mechanism for _BOINC-wide teams_ that are automatically created
+There is a mechanism for *BOINC-wide teams* that are automatically created
 on all projects that use BOINC Basics.
 
-# Notes and issues #notes
+## Notes and issues
 
 * With the exception of BOINC-wide teams, everything is per-project.  It might be nice to unify things so that, e.g., a user has a single profile that spans all the projects he belongs to.
 

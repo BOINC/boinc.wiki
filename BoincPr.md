@@ -1,3 +1,5 @@
+# Help attract volunteers
+
 The more people participate in volunteer computing,
 the more computing power will be available to science projects,
 and the more scientific progress will be made.
@@ -15,7 +17,7 @@ Please scan the following list of magazines,
 and select magazines in your country (and, preferably,
 that you subscribe to or read occasionally).
 Add any magazines that are not already listed.
-Wikipedia has a good [of computer magazines](list)(http://en.wikipedia.org/wiki/Computer_magazines).
+Wikipedia has a good [list of computer magazines](http://en.wikipedia.org/wiki/Computer_magazines).
 You can find more info about many of these magazines there.
 
 For a given magazine, you can:
@@ -24,10 +26,10 @@ For a given magazine, you can:
 * Send a letter to their editor, encouraging him/her to run a story on BOINC, to include BOINC on any CD/DVD that they include with their magazine, to develop a "private label" version of the BOINC client with their logo, to create magazine-centered teams on the BOINC projects, and so on. Please have the magazines contact [David Anderson](ProjectPeople), and/or the leaders of BOINC-based projects, for info.
 * If the magazine has Web-based forums, join them and post about BOINC in the appropriate forum.
 
-'''If you contact a magazine in any of these ways, please edit this web page
+**If you contact a magazine in any of these ways, please edit this web page
 (below the magazine's entry in the list below),
 saying what you did, and the date.
-This will reduce duplication of effort.'''
+This will reduce duplication of effort.**
 
 To get a magazine to write about BOINC, you need to convince them
 that there's something new and exciting.
@@ -39,192 +41,192 @@ Here are some possible "talking points":
 * Each BOINC-based project has a global community of volunteers, with whom you can communicate using message boards, profiles, and private messages.
 * BOINC is open source, and many of the projects' applications are too.  It's possible (and encouraged) for volunteers to optimize applications for specific architectures.
 
-## Australia
+### Australia
 
 * [Atomic](http://www.atomicmpc.com.au/)
   * Emphasis: gaming, modding, hardware
 * [APC](http://www.apcmag.com/)
-* [User](PC)(http://www.pcuser.com.au/)
+* [PC User](http://www.pcuser.com.au/)
 * [Computerworld](http://www.computerworld.com.au/)
-* [World](PC)(http://www.pcworld.idg.com.au/)
+* [PC World](http://www.pcworld.idg.com.au/)
 * [Macworld](http://www.niche.com.au/mw/macworld.html)
 
-## Bangladesh
-* [World](PC)(http://www.pcworld.com.bd/)
+### Bangladesh
+* [PC World](http://www.pcworld.com.bd/)
 
-## Brazil
-* [World](PC)(http://www.pcworld.uol.com.br/)
-* [Magazine](PC)(http://pcmag.uol.com.br/)
+### Brazil
+* [PC World](http://www.pcworld.uol.com.br/)
+* [PC Magazine](http://pcmag.uol.com.br/)
 
-## Canada
-* [World](PC)(http://www.pcworld.ca/)
+### Canada
+* [PC World](http://www.pcworld.ca/)
 
-## China
-* [Magazine](PC)(http://www.pcmag.com.cn/)
+### China
+* [PC Magazine](http://www.pcmag.com.cn/)
 
-## Croatia
+### Croatia
 * [BUG](http://www.bug.hr/)
 
-## Czech Republic
+### Czech Republic
 * [Chip](http://www.chip.cz/)
 
-## Denmark
+### Denmark
 * [Computerworld](http://www.computerworld.dk/)
-* [World](PC)(http://www.pcworld.dk/)
+* [PC World](http://www.pcworld.dk/)
 
-## Germany
+### Germany
 * [Chip](http://www.chip.de/)
-* [Welt](PC)(http://www.pcwelt.de/)
+* [PC Welt](http://www.pcwelt.de/)
 * [Macwelt](http://www.macwelt.de/)
 * [Netzwelt](http://www.netzwelt.de/)
 * [c't](http://www.heise.de/ct/)
-* [Bild](Computer)(http://www.computerbild.de/)
+* [Computer Bild](http://www.computerbild.de/)
 
-## Greece
-* [World](PC)(http://www.pcw.gr/)
-* [Magazine](PC)(http://www.e-pcmag.gr/)
+### Greece
+* [PC World](http://www.pcw.gr/)
+* [PC Magazine](http://www.e-pcmag.gr/)
 
-## Hong Kong
+### Hong Kong
 * [Computerworld](http://www.cw.com.hk/)
 
-## Hungary
+### Hungary
 * [Computerworld](http://www.computerworld.hu/)
-* [World](PC)(http://www.pcworld.hu/)
+* [PC World](http://www.pcworld.hu/)
 
-## India
+### India
 * [Digit](http://www.thinkdigit.com/)
-* [Quest](PC)(http://www.pcquest.com/)
-* [world](PC)(http://www.pcworld.in/)
+* [PC Quest](http://www.pcquest.com/)
+* [PC world](http://www.pcworld.in/)
 
-## Indonesia
+### Indonesia
 * [Chip](http://www.chip.co.id/)
 
-## Ireland
-* [Scope](Computer)(http://www.mediateam.ie/cs/about.html)
+### Ireland
+* [Computer Scope](http://www.mediateam.ie/cs/about.html)
 
-## Italy
-* [World](PC)(http://www.pcworld.it/)
+### Italy
+* [PC World](http://www.pcworld.it/)
 * [Macworld](http://www.macworld.it/)
 
-## Japan
+### Japan
 * [Computerworld](http://www.computerworld.jp/english/)
 
-## Malaysia
+### Malaysia
 * [Chip](http://www.chip.com.my/)
 * [Computerworld](http://www.computerworld.com.my/)
 
-## Mexico
-* [Magazine](PC)(http://www.esmas.com/pcmagazine/)
+### Mexico
+* [PC Magazine](http://www.esmas.com/pcmagazine/)
 
-## "Middle East"
-* [Magazine](PC)(http://pcmag.dit.net/)
+### "Middle East"
+* [PC Magazine](http://pcmag.dit.net/)
 
-## New Zealand
+### New Zealand
 * [NetGuide](http://www.netguide.co.nz/)
-* [World](PC)(http://www.pcworld.co.nz/)
+* [PC World](http://www.pcworld.co.nz/)
 
-## Norway
-* [World](PC)(http://www.pcworld.no/)
+### Norway
+* [PC World](http://www.pcworld.no/)
 
-## Netherlands, The
+### Netherlands, The
 * [C't](http://www.fnl.nl/ct/)
 * [Chip](http://www.fnl.nl/chip/)
-* [Totaal](Computer)(http://www.computertotaal.nl/)
+* [Computer Totaal](http://www.computertotaal.nl/)
   * An article about BOINC (and DC in general) was published in the latest (september 2007) issue.
-* [fan](Mac)(http://http://www.macfan.nl/)
+* [Mac fan](http://http://www.macfan.nl/)
 * [PCM](http://www.pcmweb.nl/)
-* [magazine](PC)(http://pcmagazine.zdnet.nl/)
-* [active](PC)(http://www.pc-active.nl/)
+* [PC magazine](http://pcmagazine.zdnet.nl/)
+* [PC active](http://www.pc-active.nl/)
 * [Publish](http://publish.nl/)
-* [plus magazine](PC)(http://www.pcplusmagazine.nl/nl/)
-* [consument](PC)(http://www.pcconsument.nl/nl/)
-* [& trucs](tips)(http://www.tipwereld.nl/)
+* [PC plus magazine](http://www.pcplusmagazine.nl/nl/)
+* [PC consument](http://www.pcconsument.nl/nl/)
+* [tips & trucs](http://www.tipwereld.nl/)
 
-## Peru
-* [World](PC)(http://www.elcomercioperu.com.pe/pcworld/)
+### Peru
+* [PC World](http://www.elcomercioperu.com.pe/pcworld/)
 
-## Philippines
-* [World](PC)(http://www.pcworld.com.ph/)
-* [Magazine](PC)(http://www.pcmag.ph/)
+### Philippines
+* [PC World](http://www.pcworld.com.ph/)
+* [PC Magazine](http://www.pcmag.ph/)
 
-## Poland
-* [World](PC)(http://www.pcworld.pl/)
-* [Świat](Komputer)(http://www.komputerswiat.pl/)
+### Poland
+* [PC World](http://www.pcworld.pl/)
+* [Komputer Świat](http://www.komputerswiat.pl/)
   * An article about BOINC was published in the latest (14/07) issue.
 
-## Romania
+### Romania
 * [Chip](http://www.chip.ro/)
-* [Magazine](PC)(http://www.pcmagazine.ro/)
+* [PC Magazine](http://www.pcmagazine.ro/)
 
-## Russia
+### Russia
 * [Computerworld](http://www.computerworld.ru/)
-* [Magazine](PC)(http://www.pcmag.ru/)
+* [PC Magazine](http://www.pcmag.ru/)
 
-## Serbia
-* [Magazine](PC)(http://www.pcmagazin.co.yu/)
+### Serbia
+* [PC Magazine](http://www.pcmagazin.co.yu/)
 
-## Singapore
+### Singapore
 * [Chip](http://www.chip.com.sg/)
 * [Computerworld](http://www.computerworld.com.sg/)
 
-## Slovenia
-* [Format](PC)(http://www.pcformatslo.net/)
+### Slovenia
+* [PC Format](http://www.pcformatslo.net/)
 
-## South Africa
-* [Format](PC)(http://www.pcformat.co.za/)
+### South Africa
+* [PC Format](http://www.pcformat.co.za/)
 
-## Spain
-* [World](PC)(http://www.idg.es/pcworldtech/)
+### Spain
+* [PC World](http://www.idg.es/pcworldtech/)
 * [Macworld](http://www.idg.es/macworld/)
-* [Interesante](Muy)(http://www.muyinteresante.es/) (contacted 1 July 07)
+* [Muy Interesante](http://www.muyinteresante.es/) (contacted 1 July 07)
 
-## Sweden
+### Sweden
 * [Macworld](http://macworld.idg.se/)
 
-## Syria
+### Syria
 * [F1](http://www.f1-mag.com/)
 
-## Thailand
+### Thailand
 * [Chip](http://www.vbc.co.th/)
 
-## Turkey
+### Turkey
 * [Chip](http://www.chip.com.tr/)
-* [World](PC)(http://www.pcworld.com.tr/)
+* [PC World](http://www.pcworld.com.tr/)
 
-## United Kingom
-* [Shopper](Computer)(http://www.computershopper.co.uk/)
+### United Kingom
+* [Computer Shopper](http://www.computershopper.co.uk/)
 * [Computerworld](http://www.computerworlduk.com/)
-* [PC](Maximum)(http://www.maximumpc.com/)
-* [Answers](PC)(http://www.pcanswers.co.uk/)
-* [Format](PC)(http://www.pcformat.co.uk/)
-* [Plus](PC)(http://www.pcplus.co.uk/)
-* [Pro](PC)(http://www.pcpro.co.uk/)
+* [Maximum PC](http://www.maximumpc.com/)
+* [PC Answers](http://www.pcanswers.co.uk/)
+* [PC Format](http://www.pcformat.co.uk/)
+* [PC Plus](http://www.pcplus.co.uk/)
+* [PC Pro](http://www.pcpro.co.uk/)
   * UBT - Timbo contacted Editor on 25th June about possibility of running feature on BOINC and including software on cover mounts. Have now spoken to their News Editor and details have been requested by them to use as a NEWS feature. Maybe we can follow this up with more news and the cover mount idea.
-* [Utilities](PC)(http://www.magnesiummedia.com/pcutilities/)
-* [Advisor](PC)(http://www.pcadvisor.co.uk/)
-* [Computer World](Personal)(http://www.pcw.co.uk/)
+* [PC Utilities](http://www.magnesiummedia.com/pcutilities/)
+* [PC Advisor](http://www.pcadvisor.co.uk/)
+* [Personal Computer World](http://www.pcw.co.uk/)
 * [Computing](http://www.computing.co.uk/)
-* [Weekly](Computer)(http://www.computerweekly.com/)
+* [Computer Weekly](http://www.computerweekly.com/)
 * [MacFormat](http://www.macformat.co.uk/)
 * [MacUser](http://www.macuser.co.uk/)
 * [Macworld](http://www.macworld.co.uk/)
   * UBT - Timbo - The three MAC titles above will be contacted soon, as a PR friend has some useful contact info available.
-* [PC](Custom)(http://www.custompc.co.uk/)
+* [Custom PC](http://www.custompc.co.uk/)
 
-## United States
-* [Shopper](Computer)(http://www.computershopper.com/)
-* [Power User (CPU)](Computer)(http://www.computerpoweruser.com/)
+### United States
+* [Computer Shopper](http://www.computershopper.com/)
+* [Computer Power User (CPU)](http://www.computerpoweruser.com/)
 * [Computerworld](http://www.computerworld.com/)
-* [Computing](Smart)(http://www.smartcomputing.com/)
-* [World](PC)(http://www.pcworld.com/)
-* [Magazine](PC)(http://www.pcmag.com/)
-* [A.P.P.L.E](Call)(http://www.callapple.org/)
+* [Smart Computing](http://www.smartcomputing.com/)
+* [PC World](http://www.pcworld.com/)
+* [PC Magazine](http://www.pcmag.com/)
+* [Call A.P.P.L.E](http://www.callapple.org/)
 * [MacLife](http://www.maclife.com/)
 * [MacWorld](http://www.macworld.com/)
-* [Dobb's Journal](Dr.)(http://www.ddj.com/)
+* [Dr. Dobb's Journal](http://www.ddj.com/)
 
-# Other PR ideas
-* [to an MP3 file, featuring UBT - Timbo being interviewed by Jim Hawkins of BBC Radio Shropshire on 17th July 2007 (10:40 am BST)](Link)(http://www.ukboincteam.org.uk/timbospeaks.mp3) 
+## Other PR ideas
+* [Link to an MP3 file, featuring UBT - Timbo being interviewed by Jim Hawkins of BBC Radio Shropshire on 17th July 2007 (10:40 am BST)](http://www.ukboincteam.org.uk/timbospeaks.mp3)
 * Various online and on-air TV and Radio broadcasters
   * UBT - Timbo has submitted BOINC info to "The Register" an online technology website
   * UBT - Timbo has submitted BOINC info to the BBC Click online program, broadcast via the web - no further news yet

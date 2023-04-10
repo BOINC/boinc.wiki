@@ -1,3 +1,5 @@
+# BoincLite: A thin BOINC client library
+
 Peter Hanappe, Tangui Morlier and Anthony Beurivé, Sony Computer Science Laboratory
 
 BoincLite defines the minimum API to realise a simple BOINC client.
@@ -22,7 +24,7 @@ The BoincConfiguration is another shallow abstraction layer. It manages all the 
 authenticator string, and also the disk usage or the FLOPS of the host machine.
 
 BoincLite source code and documentation are here:
-	
-	svn co http://boinc.berkeley.edu/svn/trunk/BoincLite
-	
+```
+svn co https://boinc.berkeley.edu/svn/trunk/BoincLite
+```
 
