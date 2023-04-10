@@ -1,91 +1,72 @@
+# The BOINC translation system=
+
 The translation of BOINC involves several steps:
 
 * Generate "templates" (.pot files) containing translatable strings from the BOINC source code.
-* Import these templates into Pootle.
-* Volunteers translate the strings in Pootle.
-* Export the translations (*.po files) from Pootle to the BOINC Git repo
+* Commit updated template(s) and upload to Transifex.
+* Volunteers translate the strings on Transifex.
+* Updated translations are downloaded to the BOINC Git repo on GitHub.
 * Deploy the new translations.
 
 BOINC is divided into the following components, each with its own template file:
 
- ||||||||||
- || BOINC web site || doc/ || BOINC-Web.pot || build_po.php ||
- || Project web site || html/user/ || BOINC-Project-Generic.pot || html/ops/build_po_boinc.php ||
- || Client || client/ || BOINC-Client.pot || build_po ||
- || Manager || clientgui/ || BOINC-Manager.pot || build_po ||
- || Mac installer || mac_installer/ || BOINC-Setup.pot || build_po ||
- || Android GUI || android/ || BOINC-Android.pot || a2po export -v ||
 
-All template files are stored in *locale/templates/* in the BOINC repo.
-The translations for language X are stored in *locale/X/*.
+|  Component  |  directory  |  Template file  |  Language files  |
+| --- | --- | --- | --- |
+| BOINC web site | doc/ | locale/templates/BOINC-Web.pot | locale/\<lang>/BOINC-Web.po |
+| Project web site | html/user/ | locale/templates/BOINC-Project-Generic.pot | html/languages/translations/\<lang>.po |
+| Drupal web site | drupal/ | locale/templates/BOINC-Drupal.pot | imported directly from transifex into Drupal DB |
+| Client | client/ | locale/templates/BOINC-Client.pot | locale/\<lang>/BOINC-Client.po |
+| Manager | clientgui/ | locale/templates/BOINC-Manager.pot | locale/\<lang>/BOINC-Manager.po |
+| Mac installer | mac_installer/ | locale/templates/BOINC-Setup.pot | locale/\<lang>/BOINC-Setup.po |
+| Android GUI | android/ | android/BOINC/res/values/strings.xml | android/BOINC/res/values-\<lang>/strings.xml |
 
-# Software releases
+In order to update templates or translations one needs to have write permissions in the BOINC github repository and be a maintainer on the BOINC Transifex project. The tools **xgettext, tx, pofilter and pocompile** (Debian packages: sqlite3, gettext, transifex-client, translate-toolkit) need to be installed to do the updates.
+The transifex client needs to be configured with credentials of your transifex account in order to use it (see: https://docs.transifex.com/client/client-configuration#-transifexrc).
+Android uses different language codes for regional languages so there is an additional mapping configured in **.tx/config**.
 
-Translation activity takes place in trunk.
+## Software releases
+
+Translation activity takes place in master.
 When a release branch (client or server) is created,
-its translations are the contents of *locale/* at that point.
+its translations are the contents of **locale/** at that point.
 If translations change after that,
 or new translatable strings are added to the branch,
 we'll need to back-port changes to the .po files.
 
-# Template generation
+## Template generation
 
-If a faulty template file is committed to the BOINC repo and picked up by Pootle,
-all existing translations will be lost.
-Therefore manual validation is used.
-The process is as follows:
+New templates are needed if translatable strings change in source code. The script **locale/update_templates.sh** generates the templates (except Drupal and Android) and prepares them for commit. See script output for further manual steps. Transifex has a Translation Memory so pushing a faulty template does not remove existing translations. Just push a fixed template and translations will be recovered.
 
-* Once a day, a script *build_pos* is run as a cron job.
-    This script generates a template for each component,
-    leaving the .pot file in the component directory.
-    It then compares the .pot file with the one in *locale/templates*.
-    If they differ (not counting comments) it sends an email to Rom and David.
-* On receiving this email, Rom and/or David examines the new template file.
-    If it's valid, they move it to *locale/templates* and commit it.
+Templates for Android and Drupal need to be committed and pushed to Transifex (use **tx push -s**) separately.
 
-# Translation
+Projects can create templates for their project specific website using **html/ops/build_po.php** and send it to Transifex for translation too. There needs to be project Transifex project first so contact the PMC first.
 
-Twice daily a cron job (~boincam/pootle/update.sh) pulls modified templates from 
-the BOINC repo and adds them to the Pootle database.
+## Translation
 
-Various [Commands](Pootle)(http://docs.translatehouse.org/projects/pootle/en/stable-2.5.0/server/commands.html).
+New translations need to be downloaded from Transifex and committed into the BOINC Github repository using **locale/update_translations.sh**. Translations are only downloaded if they are at least 97% complete and already present in the repository. New translations need to be downloaded using **tx pull -a**.
 
-update.sh should perform the following functions for each supported pootle project (boinctrunk, setiweb):
-1. Commit to VCS all existing changes to PO files. (pootle command: commit_to_vcs)
-2. Update from VCS all templates for each project. (pootle command: update_from_vcs)
-3. Apply template changes to all projects/languages. (pootle command: update_against_templates)
-4. Compile all catalogs used by the client software into MO files. (Execute: boinc/locale/updatetrans.sh)
-5. Commit to VCS all existing changes to MO files. (git command: commit)
+**Note:** Transifex uses the timestamp of .po files to determine if new ones need to be downloaded. Since git updates timestamps when switching branches it may be necessary to force the download of translations (**tx -f**) in order to get the newest ones.
 
-All pootle operations are limited to just the boinc/locale directory structure.  Projects are expected to
-have a similar structure.
+This workflow currently does not delete outdated translation files from the git repository!
 
-'boinc/locale/updatetrans.sh' compiles BOINC-Manager.po, BOINC-Client.po, BOINC-Web.po, and BOINC-Setup.po if
-the datestamps on the po and mo file are different.  After completing the compilation process it touches both
-files.
+## Deployment
 
-# Post Translation Updates
-
-Converting the Android PO file back into the native Android localization system XML files involves executing:
-	
-	a2po export -v
-	
-
-# Deployment
-
-## The BOINC web site
+### The BOINC web site
 
 The BOINC web code expects translation files to be in ../languages/translations/.
 On the BOINC web server, this directory contains symbolic links from X.po
-to *../../locale/X/BOINC-Web.po*.
+to **../../locale/X/BOINC-Web.po**.
 
 'When we add a new language, we need to add a new symbolic link.'
 
 Deploying new translations requires running the script
-*doc/update_translations.php*,
+**doc/update_translations.php**,
 which converts the .po files to a PHP translation array.
 This is done from cron.
 
-## Project web sites
+### Project web sites
 
+There is currently no detailed workflow how to deploy project specific translations. But one needs to adapt **.tx/config** and **locale/update_translations.sh** accordingly to download project-specific translations to **html/languages/project_specific_translations/** and compile them together using **html/ops/update_translations.php**.
 
+The Drupal website contains an admin function to directly download translations from Transifex (for Drupal generic and project-specific parts).
