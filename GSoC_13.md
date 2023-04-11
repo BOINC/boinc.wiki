@@ -1,4 +1,6 @@
-# Enhance the BOINC Android GUI
+# Google Summer of Code 2013 project ideas
+
+## Enhance the BOINC Android GUI
 
 The current BOINC Android GUI is functional but not visually appealing,
 and it lacks some usability features.
@@ -13,14 +15,14 @@ Possibilities includes:
 * Implement the "notices" mechanism that allows project to push
    news items to volunteers.
 
-# Automated testing of BOINC
+## Automated testing of BOINC
 
 We're in the process of deploying a Jenkins-based automated test system for BOINC.
 Help us add unit tests to the BOINC code,
 and to design end-to-end tests that exercise the entire system
 under a range of use cases and error conditions.
 
-# Job size matching
+## Job size matching
 
 Some BOINC projects now have applications with versions for GPUs, CPUs, and mobile devices.
 The speed of these devices varies by roughly 3 orders of magnitude;
@@ -31,7 +33,7 @@ based on a dynamic resource pool,
 and we need a scheduling mechanisms that distributes jobs appropriately.
 Design and implement these.
 
-# Accelerating batch completion
+## Accelerating batch completion
 
 Volunteer computing resources are unreliable - computers fail,
 people uninstall BOINC, and so on.
