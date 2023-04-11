@@ -77,4 +77,4 @@ The generic form `intertrac_prefix:module:id` is translated to the corresponding
 
 
 ----
-See also: TracLinks, InterWiki
+See also: TracLinks, [InterWiki](InterWiki)
