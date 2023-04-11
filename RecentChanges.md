@@ -1,3 +1,3 @@
-* [Index by Title](TitleIndex) _' | '_ Index by Date *
+** [Index by Title](TitleIndex) ** | ** Index by Date**
 
-[[RecentChanges]]
+[RecentChanges](RecentChanges)
