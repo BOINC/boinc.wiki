@@ -1,3 +1,5 @@
+# Drupal conversion
+
 We plan to integrate BOINC's web features with Drupal.
 BOINC features that have Drupal equivalents will be eliminated,
 and we'll use Drupal instead.
@@ -22,4 +24,4 @@ BOINC's web RPCs will continue to exist as they are now.
 
 (This is being implemented by Tristan Olive under the direction of Matt Blumberg).
 
-* How to InstallDrupal
+* How to [InstallDrupal](InstallDrupal)
