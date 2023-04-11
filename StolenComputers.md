@@ -1,3 +1,5 @@
+# Locating stolen computers
+
 BOINC may help you recover a stolen computer.
 If a computer running BOINC is stolen:
 
@@ -8,7 +10,7 @@ If a computer running BOINC is stolen:
 This will show you the IP address from which your computer connected.
 If you supply this information to police, it may help them locate the computer.
 
-# Mapping IP address to ISP
+## Mapping IP address to ISP
 
 You can perform a "WHOIS" query to know which ISP owns the rights to assign an IP. Depending on the continent, you can perfom the query from one of the following websites:
 

@@ -1,10 +1,12 @@
-# Consistency of team names between projects
+# Team discussion
+
+## Consistency of team names between projects
 
 This issue was resolved by creating a mechanism for
-[teams](BOINC-wide)(http://boinc.berkeley.edu/teams/).
- 
+[BOINC-wide teams](https://boinc.berkeley.edu/teams/).
 
-# Web feature requests
+
+## Web feature requests
 
 Implemented:
 * Membership change tracking: a mechanism for finding changes in team membership (join/leave) over time.
@@ -12,7 +14,7 @@ Implemented:
 * let team founder tag members as "team assistant" (displayed next to user name).  Special privileges: can edit team settings
 
 To do:
-* *start a discussion of this in some official place, not outsourced on Google*
+* **start a discussion of this in some official place, not outsourced on Google**
 * Ownership change: interface to transfer ownership to another member (requires their password).
 * Membership management: include email addresses in sortable team list,
   instead of having a separate page
@@ -31,7 +33,7 @@ Not doing:
 * ability to send mass email to team members.
    (problems w/ bounces, etc.)
 
-# Client feature requests
+## Client feature requests
 
 To do:
 * Ability for teams to make their own installers.
@@ -44,7 +46,7 @@ Under consideration:
 * Ability to show an RSS feed (e.g. for messages from team).  Not clear where this should go.
 * Show cross-project user and team credit totals in the BOINC manager.
 
-# Team challenges
+## Team challenges
 
 Note: these should probably be implemented by a stats site, like BOINCStats.
 
