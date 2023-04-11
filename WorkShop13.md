@@ -39,40 +39,40 @@ David Anderson will be at INRIA with Arnaud, available for talking/helping/hacki
 
 **Wed 25 Sept**
 
-9:30  [Opening remarks regarding organization](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/boinc_forewords_legrand.pdf) (Arnaud)
+9:30  [Opening remarks regarding organization](boinc_forewords_legrand.pdf) (Arnaud)
 
-9:45-11:00 [David Anderson: BOINC status and plans](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/anderson.pdf) ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Anderson.avi))
+9:45-11:00 [David Anderson: BOINC status and plans](anderson.pdf) ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Anderson.avi))
 
 coffee break
 
 11:15 - 12:45 talks
 
-* Joachim Fritzsch: "[BOINC on Android: state & outlook](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/boa-state_and_outlook.pdf)"  ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Joachim_Fritz.avi))
-* Peter Hanappe: "[Latest developments on energy measurements](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/boinc-workshop-2013-hanappe.pdf)"
-* Christian Beer and Uwe Beckert: "[News from Rechenkraft.net and RNA World](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/Rechenkraft-News.pdf)" ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Christian_Beer.avi))
-* Jozsef Kovacs: "[SZTAKI & International Desktop Grid Federation: status report](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/BOINC-ws-2013-IDGF-kovacs.pptx)"([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Jozsef_Kovacs.avi))
-* Adam Visegradi: "[Random linear coding in distributed storage](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/rnc_boincWS_2013.pdf​)" ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Adam_Visegradi.avi))
+* Joachim Fritzsch: "[BOINC on Android: state & outlook](boa-state_and_outlook.pdf)"  ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Joachim_Fritz.avi))
+* Peter Hanappe: "[Latest developments on energy measurements](boinc-workshop-2013-hanappe.pdf)"
+* Christian Beer and Uwe Beckert: "[News from Rechenkraft.net and RNA World](Rechenkraft-News.pdf)" ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Christian_Beer.avi))
+* Jozsef Kovacs: "[SZTAKI & International Desktop Grid Federation: status report](BOINC-ws-2013-IDGF-kovacs.pptx)"([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Jozsef_Kovacs.avi))
+* Adam Visegradi: "[Random linear coding in distributed storage](rnc_boincWS_2013.pdf​)" ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Adam_Visegradi.avi))
 
 lunch (INRIA cafeteria)
 
 14:00-15:30 talks
 
-* [Keith Uplinger](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/BOINC%20Workshop%202013%20-%20World%20Community%20Grid%20-%20Status.odp) and [Kevin Reed](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/BOINC%20Workshop%202013%20-%20World%20Community%20Grid%20-%20User%20Study.ppt): Update on World Community Grid and Results of our User Participation Study ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Keith_and_Kevin.avi))
-* Wenjing Wu: [CAS@home status](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/BOINC_workshop2013_Wenjin.ppt) ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Wenjing_Wu.avi))
+* [Keith Uplinger](BOINC%20Workshop%202013%20-%20World%20Community%20Grid%20-%20Status.odp) and [Kevin Reed](BOINC%20Workshop%202013%20-%20World%20Community%20Grid%20-%20User%20Study.ppt): Update on World Community Grid and Results of our User Participation Study ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Keith_and_Kevin.avi))
+* Wenjing Wu: [CAS@home status](BOINC_workshop2013_Wenjin.ppt) ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Wenjing_Wu.avi))
 * Matt Blumberg: GridRepublic and Progress Thru [sic](sic) Processors status report
-* Tristan Olive: [BOINC/Drupal integration](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/BOINC-Drupal%20presentation.pdf) ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Tristan_Olive.avi))
+* Tristan Olive: [BOINC/Drupal integration](BOINC-Drupal%20presentation.pdf) ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Tristan_Olive.avi))
 
 coffee break
 
 15:45-17:15 talks
-* Carlos Osuna: "[The Blue Brain project](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/BBPBoinc-Carlos.ppt)" ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Carlos_Osuna.avi))
-* Gerdus Benade: "[Using BOINC for the enumeration of mutually orthogonal Latin squares](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/gerdus_boinc.pdf)" ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Gerdus_Benade.avi))
-* Francisco Sanz Garcia: "[Twitter Bootstrap and BOINC](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/boinc_tb.pdf)" ([beginning of the video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Francisco_and_Dario.avi))
-* Dario Ferrer: "[University of Westmister and University of Portsmouth, Desktop Grids in Academy environments](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/WminDG_and_portsmouth_DGs.pdf)" ([end of the video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Francisco_and_Dario.avi))
-* Nils Høimyr "[Status of LHC@home](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/LHC%40home-BOINC-workshop2013.pdf)" ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Nils_Hoimyr.avi))
-* Wenjie Fang: "[BOINC Volunteer Community in Mainland China](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/tc.pdf)" and "[Parallelizing large search in BOINC: a case study](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/dfs.pdf)". (sorry for the video, the recording failed and we were running out of time...)
-* Andy Bowery: "[Updates on CPDN](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/BOINC_Workshop_2013_ABowery.pdf)"
-* Mark McAndrew:  "[Charity Engine status](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/CharityEngineVisualPitch_04pdf.pdf​ )"
+* Carlos Osuna: "[The Blue Brain project](BBPBoinc-Carlos.ppt)" ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Carlos_Osuna.avi))
+* Gerdus Benade: "[Using BOINC for the enumeration of mutually orthogonal Latin squares](gerdus_boinc.pdf)" ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Gerdus_Benade.avi))
+* Francisco Sanz Garcia: "[Twitter Bootstrap and BOINC](boinc_tb.pdf)" ([beginning of the video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Francisco_and_Dario.avi))
+* Dario Ferrer: "[University of Westmister and University of Portsmouth, Desktop Grids in Academy environments](WminDG_and_portsmouth_DGs.pdf)" ([end of the video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Francisco_and_Dario.avi))
+* Nils Høimyr "[Status of LHC@home](LHC%40home-BOINC-workshop2013.pdf)" ([video](http://mescal.imag.fr/membres/arnaud.legrand/blog/2013/09/25/2013-09-25-Nils_Hoimyr.avi))
+* Wenjie Fang: "[BOINC Volunteer Community in Mainland China](tc.pdf)" and "[Parallelizing large search in BOINC: a case study](dfs.pdf)". (sorry for the video, the recording failed and we were running out of time...)
+* Andy Bowery: "[Updates on CPDN](BOINC_Workshop_2013_ABowery.pdf)"
+* Mark McAndrew:  "[Charity Engine status](CharityEngineVisualPitch_04pdf.pdf​ )"
 
 **Thu 26 Sept**
 
@@ -109,7 +109,7 @@ Same schedule as Thursday, except:
 
 **Sat 28 Sept**
 
-  All day: hike in the mountains; details TBD.  Bring hiking boots.  [See team who hiked](https://boinc.berkeley.edu/trac/raw-attachment/wiki/WorkShop13/IMG_20130928_150637_286.jpg)
+  All day: hike in the mountains; details TBD.  Bring hiking boots.  [See team who hiked](IMG_20130928_150637_286.jpg)
 
 ## Hackfest topics
 * Making Android apps

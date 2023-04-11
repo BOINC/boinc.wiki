@@ -21,7 +21,7 @@ to indicate the user of the RBoinc client and their machine.
 It will take some work to get it working on other projects.**
 
 * For details please see the paper T. Giorgino, M. J. Harvey and G. De Fabritiis, * [Distributed computing as a virtual supercomputer: Tools to run and manage large-scale BOINC simulations](http://www.sciencedirect.com/science/article/B6TJ5-4YWYYYV-1/2/3f19f31d3342113d21ea83a3974620c1)*, Comp. Phys. Commun. 181, 1402 (2010).  [pdf](https://boinc.berkeley.edu/rboinc.pdf)
-* Powerpoint slides describing the system  [are here](https://boinc.berkeley.edu/trac/attachment/wiki/WorkShop09/boinc09_giorgino_submitting_and_managing.pdf?format=raw).
+* Powerpoint slides describing the system  [are here](boinc09_giorgino_submitting_and_managing.pdf).
 * Client instructions are at http://www.multiscalelab.org/utilities/RemoteBoincPublic
 
 (c) 2011 Universitat Pompeu Fabra. Author: Toni Giorgino (at gmail).
