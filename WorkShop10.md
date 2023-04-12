@@ -1,4 +1,4 @@
-[[PageOutline]]
+# The 6th BOINC Workshop
 
 A workshop on BOINC and volunteer computing will be held 31 Aug - 1 Sept 2010, in London.
 
@@ -21,27 +21,27 @@ Areas of interest include:
 All participants will have the opportunity to present and discuss their work.
 Slides will be published on the web, but there will be no papers or proceedings.
 
-The workshop is being held in conjunction with a [Cyberscience Summit](Citizen)(http://www.citizencyberscience.net/summit/) conference,
+The workshop is being held in conjunction with a [Citizen Cyberscience Summit](http://www.citizencyberscience.net/summit/) conference,
 to be held in the same location on 2-3 Sept.
 BOINC workshop attendees are encouraged to attend the CC Summit as well.
 There will be a small charge for the CC Summit conference;
 let me know if you are interested in attending.
 
-# Venue
+## Venue
 
 The workshop will be held at
-[College London, Strand Campus](King's)(http://maps.google.co.uk/maps?f=q&source=s_q&hl=en&geocode=&q=king's+college+london+&sll=51.523434,-0.134125&sspn=0.011508,0.033045&ie=UTF8&ll=51.511707,-0.117567&spn=0.011538,0.033045&z=16&iwloc=F)
-in the [Theatre and Museum](Anatomy)(http://www.anatomytheatreandmuseum.kcl.ac.uk/).
+[King's College London, Strand Campus](http://maps.google.co.uk/maps?f=q&source=s_q&hl=en&geocode=&q=kings+college+london+&sll=51.523434,-0.134125&sspn=0.011508,0.033045&ie=UTF8&ll=51.511707,-0.117567&spn=0.011538,0.033045&z=16&iwloc=F)
+in the [Anatomy Theatre and Museum](http://www.anatomytheatreandmuseum.kcl.ac.uk/).
 
 
-# Registration #registration
+## Registration
 
 The workshop is free but attendance is limited.
 If you are interested in attending, or have any questions,
 please contact David Anderson,
 indicating your areas of interest.
 
-# Talks
+## Talks
 
 All participants are encouraged to give a short (~20 min) talk describing
 their work with BOINC.
@@ -49,9 +49,9 @@ Please send your talk title to me (David Anderson).
 A video projector will be available.
 Let me know if you need anything else.
 
-# Accommodations
+## Accommodations
 
-*Stamford Street Apartments* :
+**Stamford Street Apartments** :
  Rooms are single and en-suite and cost £41.50 per person per night.
  Stamford Street Apartments are located in Waterloo in central London.
  This is just south of the river Thames in Zone 1.
@@ -67,7 +67,7 @@ Let me know if you need anything else.
 
  [footnote: the Stamford Street brochure is no longer accurate regarding Eurostar train services. They now use St. Pancras station, 1.5 miles north of the workshop venue, rather than Waterloo station](UK)
 
-*Goodenough student rooms*:
+**Goodenough student rooms**:
  Prices: Visiting academics £40, Students £30
  There are a very small number of student rooms available all year.
  Bathroom facilities are shared and meals can be taken in the Great Hall.
@@ -77,27 +77,27 @@ Let me know if you need anything else.
  http://www.goodenough.ac.uk/visitor_accommodation.html
 
 
-*Strand Palace Hotel*:
+**Strand Palace Hotel**:
  £85
  http://www.strandpalacehotel.co.uk/
 
-*Travelodge on Drury Lane*:
+**Travelodge on Drury Lane**:
  £72.50
  http://www.travelodge.co.uk/search_and_book/hotel_overview.php?hotel_id=318
 
-*The Fielding Hotel*:
+**The Fielding Hotel**:
  £90
  http://www.thefieldinghotel.co.uk/
 
-*Goodenough Club*:
+**Goodenough Club**:
  £99
  http://www.club.goodenough.ac.uk/
 
-*Swissotel*
+**Swissotel**
  £125
  http://www.swissotel.com/EN/Destinations/United+Kingdom/Swissotel+The+Howard/Hotel+Home/Hotel+Description
 
-# Attendees
+## Attendees
 
 (as of Aug 2)
 
@@ -113,7 +113,7 @@ Confirmed:
   * BOINC: The Year in Review
 * Adam Bazinet, U. Maryland
   * The Lattice BOINC Project - Public Computing for the Tree of Life
-* Uwe Beckert, [e.V.](Rechenkraft.net)(http://www.rechenkraft.net/wiki/index.php?title=Verein:Rechenkraft.net_e.V./en)
+* Uwe Beckert, [Rechenkraft.net e.V.](http://www.rechenkraft.net/wiki/index.php?title=Verein:Rechenkraft.net_e.V./en)
   * The past and future of yoyo@home and Rechenkraft.net
 * Christian Beer
 * Matt Blumberg, GridRepublic
@@ -129,13 +129,13 @@ Confirmed:
   * Socializing BOINC
 * Diggory Hardy, Swiss Trop. Inst.
 * Richard Haselgrove
-* Torbjoern Klatt, [e.V.](Rechenkraft.net)(http://www.rechenkraft.net/wiki/index.php?title=Verein:Rechenkraft.net_e.V./en)
+* Torbjoern Klatt, [Rechenkraft.net e.V.](http://www.rechenkraft.net/wiki/index.php?title=Verein:Rechenkraft.net_e.V./en)
 * Benjamin Knispel, MPI
   * Update on E@H's search for radio pulsars
 * Derrick Kondo, INRIA
   * Volunteer Computing in the Clouds
 * Martin Korth, Cambridge
-  * More quantum chemistry with BOINC 
+  * More quantum chemistry with BOINC
 * Bernd Machenschalk, MPI
 * Nicolas Maire, Swiss Trop. Inst.
   * malariacontrol.net: Status report
@@ -150,7 +150,7 @@ Confirmed:
 * Kevin Reed, IBM
   * WCG status report
 * Chris Reynolds, U. Westminster
-  * Distributed Video Rendering using Blender, VirtualBox, and BOINC
+  * Distributed Video Rendering using Blender, [VirtualBox](VirtualBox), and BOINC
 * Ben Segal, CERN (and 2 students?)
   * BOINC-VM and Volunteer Cloud Computing
 * Fermin Serrano, Ibercivis
@@ -170,67 +170,67 @@ Possible:
 * Jaspal Subhlok, U Houston
 * Jeremy Cowles, UC Berkeley
 
-# Schedule
+## Schedule
 
-*Tuesday 31 August*
+**Tuesday 31 August**
 
 9:00-10:30: welcome and talks
-* [BOINC: the year in review](attachment:anderson_workshop_10.pdf) (David Anderson)
+* [BOINC: the year in review](anderson_workshop_10.pdf) (David Anderson)
 
 10:30-10:50 coffee
 
 10:50-12:30 talks
-* [Update on E@H's search for radio pulsars](attachment:BOINCws2010_Knispel.pdf) (Benjamin Knispel)
+* [Update on E@H's search for radio pulsars](BOINCws2010_Knispel.pdf) (Benjamin Knispel)
 * CPDN status report (Tolu Aina)
-* [The Lattice BOINC Project - Public Computing for the Tree of Life](attachment:lattice_boinc_london_2010.pdf) (Adam Bazinet)
-* [More quantum chemistry with BOINC](attachment:korth_6th-boinc-workshop_v2.pdf) (Martin Korth)
+* [The Lattice BOINC Project - Public Computing for the Tree of Life](lattice_boinc_london_2010.pdf) (Adam Bazinet)
+* [More quantum chemistry with BOINC](korth_6th-boinc-workshop_v2.pdf) (Martin Korth)
 
 12:30-14:00 lunch
 (on your own; there's a cafeteria on-site)
 
 14:00-15:30 talks
-* [WCG status report](attachment:WorldCommunityGrid.KevinReed.pdf) (Kevin Reed)
-* [malariacontrol.net: status report](attachment:MaireBOINCWS2010.pdf) (Nicolas Maire)
-* [3 Prime Tests, 3 Factorization Algorithms, and BOINC](attachment:wanless.pdf) (James Wanless)
-* [Puzzle@home: Finding the minimum number of sudoku clues](attachment:Puzzle%40home_%20BOINC_workshop.ppt) (Yu-Ting Chen)
+* [WCG status report](WorldCommunityGrid.KevinReed.pdf) (Kevin Reed)
+* [malariacontrol.net: status report](MaireBOINCWS2010.pdf) (Nicolas Maire)
+* [3 Prime Tests, 3 Factorization Algorithms, and BOINC](wanless.pdf) (James Wanless)
+* [Puzzle@home: Finding the minimum number of sudoku clues](Puzzle%40home_%20BOINC_workshop.ppt) (Yu-Ting Chen)
 
 15:30-15:45 coffee
 
 15:45-17:15 talks
 * Custom Execution Environments in BOINC (Diego Ferriera)
-* [BOINC-VM and Volunteer Cloud Computing](attachment:segal_BOINC_Wkshop_2010.ppt) (Ben Segal)
-* [Distributed Video Rendering using Blender, VirtualBox, and BOINC](attachment:reynolds.ppt) (Chris Reynolds)
-* [Volunteer Computing in the Clouds](attachment:1_pdfsam_kondo_boinc10.pdf) (Derrick Kondo)
+* [BOINC-VM and Volunteer Cloud Computing](segal_BOINC_Wkshop_2010.ppt) (Ben Segal)
+* [Distributed Video Rendering using Blender, VirtualBox, and BOINC](reynolds.ppt) (Chris Reynolds)
+* [Volunteer Computing in the Clouds](1_pdfsam_kondo_boinc10.pdf) (Derrick Kondo)
 
-*Wednesday 1 September*
+**Wednesday 1 September**
 
 9:00-10:30: talks
-* [Overview of the Ibercivis project](attachment:ibercivis_london_boinc.pdf) (Fermin Serrano)
-* [The past and future of yoyo@home and Rechenkraft.net](attachment:yoyo_rechenkraft_net.ppt) (Uwe Beckert)
-* [Socializing BOINC](attachment:daniel-lombrana.pdf) (Daniel Lombraña Gonzalez)
-* [International Desktop Grid Federation](attachment:IDGF-Introduction-v1.pdf) (Ad Emmen)
-* [The Progress Thru Processors Initiative](attachment:2010-09-01-BOINCWorkshop-PTP.pdf) (Matt Blumberg)
+* [Overview of the Ibercivis project](ibercivis_london_boinc.pdf) (Fermin Serrano)
+* [The past and future of yoyo@home and Rechenkraft.net](yoyo_rechenkraft_net.ppt) (Uwe Beckert)
+* [Socializing BOINC](daniel-lombrana.pdf) (Daniel Lombraña Gonzalez)
+* [International Desktop Grid Federation](IDGF-Introduction-v1.pdf) (Ad Emmen)
+* [The Progress Thru Processors Initiative](2010-09-01-BOINCWorkshop-PTP.pdf) (Matt Blumberg)
 
 10:30-11:00 coffee break
 
 11:00-12:30 talks
-* [Remote validation of BOINC tasks](attachment:marosi_boinc_workshop_2010.pdf) (Attila Marosi)
-* [Volpex/BOINC status report](attachment:BOINC-Volpex-InterprocsCommunication-HienNX.ppt) (Hien Nguyen)
-* [Improved 3G Bridge scalability to support desktop grids](attachment:farkas_workshop.pdf) (Zoltan Farkas)
+* [Remote validation of BOINC tasks](marosi_boinc_workshop_2010.pdf) (Attila Marosi)
+* [Volpex/BOINC status report](BOINC-Volpex-InterprocsCommunication-HienNX.ppt) (Hien Nguyen)
+* [Improved 3G Bridge scalability to support desktop grids](farkas_workshop.pdf) (Zoltan Farkas)
 * Scheduling for Heterogeneous Desktop Grids (Issam Al-Azzoni/Derrick Kondo)
 
 12:30-14:00 lunch
 
 14:00-15:30 parallel BOF sessions
 possible topics:
-* [VM apps](wiki:WorkShop10/VmApps)
+* [VM apps](WorkShop10_VmApps)
   * what are the requirements of a VM wrapper?
   * can we standardize on a VM wrapper?
   * how to make it easy for scientists to develop/deploy VM apps?
   * how to deploy VM executive?  Which one?
-* [Scheduling](attachment:scheduling.pdf) (batch completion, co-scheduling, adaptive replication)
+* [Scheduling](scheduling.pdf) (batch completion, co-scheduling, adaptive replication)
   * how to study performance?
-* [Volunteer issues](wiki:WorkShop10/VolunteerIssues) (web interfaces, preferences, credit)
+* [Volunteer issues](WorkShop10_VolunteerIssues) (web interfaces, preferences, credit)
   * how to make BOINC easier to install, more engaging, etc.
   * how to leverage social networks and mobile devices
 * Scientist adoption issues
@@ -246,7 +246,7 @@ In each case:
 
 16:00-17:00 BOF presentations and discussion
 
-# Hike
+## Hike
 
 Traditionally the BOINC workshop has been followed by a rigorous full-day hike.
 This isn't feasible this year because of time and location.
@@ -254,7 +254,7 @@ However, several of us plan to do a long walk in the Chiltern Hills near London
 on Monday 30 Aug.
 
 We'll meet at London Marylebone Railway Station at 9:00am in front of the ticket offices for Chiltern Railways.
-Marylebone can be reached by tube on the Bakerloo Line. 
+Marylebone can be reached by tube on the Bakerloo Line.
 
 We will leave from London Marylebone Station at 9:15, on the Chiltern Railways, destination Princes Risborough.
 The fare is 17.20 pounds round-trip.
@@ -271,4 +271,4 @@ But we may adapt that plan to weather conditions and head back from another stat
 We can discuss that on the day.
 
 People should bring hiking shoes and some sort of rain gear,
-just in case, although the current weather outlook for Monday is quite good. 
+just in case, although the current weather outlook for Monday is quite good.
