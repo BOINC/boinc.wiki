@@ -31,7 +31,7 @@
 
 
     To download a file in Java we were able to use simple stream input and output from a URL object.  The code below is pretty straight forward.
-    ```
+```
 //Direct url to download the file from
 URL u = new URL("http://home.cddot.net/hello-jni");
 URLConnection conn = u.openConnection();
@@ -57,17 +57,17 @@ while((count = input.read(data)) != -1) {
 output.flush();
 output.close();
 input.close();
-    ```
+```
   a. Change permissions of a file.
     Next you will be required to change the newly downloaded file into execute mode within the linux environment on the Android OS.  To do this is a simple Runtime execution.
-    ```
+```
 //assume process variable was already declared above (Process process = null)
 //This line changes permissions of the file to be executable by the owner.
 process = Runtime.getRuntime().exec("chmod 744 " + filename);
-    ```
+```
   a. Run your binary file and read the output from stdout to be printed in the log file caught by Dalvik Debuger.
     This step will execute your binary file and catch the output of stdout.  For the purpose of this example our binary catches "hello world" from the binary.
-    ```
+```
 //process still declared from before
 process = Runtime.getRuntime().exec(filename);
 
@@ -78,10 +78,10 @@ while((s=stdInput.readLine()) != null) {
   //For your sanity when viewing logs in Dalvik, I would add tags...like "WCG" so that you can filter on the logs later.
   Log.i("WCG", s);
 }
-    ```
+```
   a. Check to see what the contents of the application directory.
     This will output the file directory structure to the debugger.  From our binary we actually created a new file and wrote data into it.  This proves that many of the basics allowed for BOINC exist.
-    ```
+```
 process = Runtime.getRuntime().exec("ls -la /data/data/com.example.helloandroid/");
 process.waitFor();
 stdInput = new BufferedReader(new InputStreamReader(process.getInputStream()));
@@ -89,7 +89,7 @@ stdInput = new BufferedReader(new InputStreamReader(process.getInputStream()));
 while((s=stdInput.readLine()) != null) {
 	Log.i("WCG", s);
 }
-    ```
+```
   a. View the output of Dalvik Debugger
     This should be simple Here is a screen shot of what we are expected to see.
 ![Image](Dalvik_debug_manager.png)
@@ -98,7 +98,7 @@ while((s=stdInput.readLine()) != null) {
     You will need to have cygwin installed as well as make version 1.81 from their repository.
   a. Copy the hello-jni project from samples within Android ndk.  When this is ready you will see a file called hello-jni.c that exists within the jni folder.  This will be where your Makefile and source code should exist.
   a. Modify c code that will be compiled.  For this it is a VERY simple c program with basic c calls.  I just deleted the contents of hello-jni.c and replaced with the contents below for this example.
-    ```
+```
 #include <stdio.h>
 #include <string.h>
 
@@ -115,32 +115,32 @@ int main() {
 
   return 0;
 }
-    ```
+```
   a. Now, since I did not want the application to spawn from a java instance, I had to modify the make file to not build a shared object as this could have caused issues later for boinc.
 
 
     I changed this line within the Android.mk file
-    ```
+```
 include $(BUILD_SHARED_LIBRARY)
-    ```
+```
     to
-    ```
+```
 include $(BUILD_EXECUTABLE)
-    ```
+```
   a. Compiled the code within cygwin.
     You will need to navigate to the folder where hello-jni project exists.
-    ```
+```
 cd /cygdrive/c/directorys/
-    ```
+```
     Once you are in that directory, you will need to call ndk-build.  This may vary on where you installed the ndk.
-    ```
+```
 $ /cygdrive/c/cygwin/android-ndk-r6/ndk-build
 Gdbserver      : [arm-linux-androideabi-4.4.3] libs/armeabi/gdbserver
 Gdbsetup       : libs/armeabi/gdb.setup
 Compile thumb  : hello-jni <= hello-jni.c
 Executable     : hello-jni
 Install        : hello-jni => libs/armeabi/hello-jni
-    ```
+```
   a. Once this is complete you should have the file called hello-jni in your libs/armeabi/ directory of your project.  I uploaded this to my personal server as shown by the code of the java URL earlier.
  1. Run your application in emulator
    You are now ready to run it on your emulator with dalvik debugger running and you should see similar output as I have noted above.

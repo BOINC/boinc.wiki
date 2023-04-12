@@ -3,7 +3,6 @@
 Here is an example of the BOINC file layout after installation:
 
 ```
-
  Volume in drive C is System
  Volume Serial Number is 3CD7-48B7
 

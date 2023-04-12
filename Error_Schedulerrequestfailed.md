@@ -33,9 +33,9 @@ This is a known problem with some ported BOINC releases, especially certain Linu
 If you see this error message in your message log, then you probably need to apply this fix.
 
  1. Determine your BOINC data directory. Check the beginning of your message log. There will be a line near the beginning like this:
- ```
+```
  08/06/2007 13:18:00|Data directory: C:\Program Files\BOINC
- ```
+```
  1. [Download the missing file](/trac/export/b1fe0fd87791e4d9657e3302305e3b9fb0dd53bf/boinc/curl/ca-bundle.crt). - make sure you name the file **ca-bundle.crt**.
  1. Place the file in your BOINC data directory.
  1. Restart BOINC. The way you do this will depend on your installation.

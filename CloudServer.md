@@ -30,7 +30,6 @@ Then, connect to Public IP nnn.nnn.nnn.nnn by ssh. For instance, download PuTTY,
 
 
 ```
-
 $su boincadm
 
 password: boincadm
@@ -60,7 +59,6 @@ $sudo -- sh -c 'cat /home/boincadm/projects/uppercase/uppercase.httpd.conf >> /e
 Check in a web browser that the page "http://nnn.nnn.nnn.nnn/uppercase" works and has the title "REPLACE WITH PROJECT NAME"
 
 ```
-
 $bin/xadd
 
 $bin/update_versions
@@ -70,7 +68,6 @@ $bin/update_versions
 Choose "y" repeatedly
 
 ```
-
 $bin/start
 
 ```
@@ -86,7 +83,6 @@ Using a BOINC client, add the project "nnn.nnn.nnn.nnn/uppercase" and the client
 To protect your administrator page:
 
 ```
-
 $cd /home/boincadm/projects/uppercase/html/ops
 
 $htpasswd -c .htpasswd boincadm
@@ -106,7 +102,6 @@ In the web browser, navigate to your project administrator web interface at "htt
 To create your application, you need a work generator, a client program in Windows/unix, and an assimilator to combine the work that comes back. To modify the work generator and sample assimilator:
 
 ```
-
 $cd /home/boincadm/boinc/sched/
 
 $emacs sample_work_generator.cpp
@@ -132,7 +127,6 @@ $bin/start
 To modify the Unix client program in Unix,
 
 ```
-
 $emacs /home/boincadm/boinc/samples/example_app/uc2.cpp
 
 $make
@@ -150,7 +144,6 @@ $cp /home/boinc/boinc/samples/example_app/uc2 /home/boinc/projects/apps/example_
 and delete the other files in that directory. To create updated client program for Windows, download Microsoft C++ Express Version 10, download the boinc source, Build All, in project "example_app" of the "boinc" solution, edit "uc2.cpp", Build All, run the compiled program win_build\Build\Win32\Release with input file "in", and review the output file "out" and the "stderr.txt". When the program is ready, use FileZilla to transfer the file example_app.exe to http://nnn.nnn.nnn.nnn/, SFTP, username "ubuntu", select the private .ppk key under Settings, SFTP, and click on the example_app.exe file in the left hand tree. Connect to your server, and look for the file in "/home/ubuntu". Then
 
 ```
-
 $cp /home/ubuntu/example_app.exe /home/boincadm/projects/uppercase/apps/example_app/30000/windows_intelx86/example_app_30000_windows_intelx86.exe
 
 ```

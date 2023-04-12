@@ -88,7 +88,7 @@
 +ZLIBLIBS     = zlib1.lib
  WINLIBS      = ws2_32.lib wldap32.lib advapi32.lib
  CFLAGS       = $(CFLAGS)
- ```
+```
 
 ## Debug/x64
 
@@ -124,4 +124,4 @@
 +ZLIBLIBS     = zlib1d.lib
  WINLIBS      = ws2_32.lib wldap32.lib advapi32.lib
  CFLAGS       = $(CFLAGS)
- ```
+```

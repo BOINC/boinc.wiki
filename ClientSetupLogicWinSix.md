@@ -194,7 +194,6 @@ MoveFileEx("C:\\Program Files\\Climate Change Experiment", strInstallDirectory, 
 Creates the two user accounts used for a protected installation.  Passwords are base64 encoded before being stored to disk.
 
 ```
-
 strComputerName = GetComputerName()
 bIsDomainController = IsDomainController()
 
@@ -242,7 +241,6 @@ WriteAccountsToDisk(strBOINCUsername, strBOINCAccountPassword, strBOINCProjectUs
 Creates the two security groups that BOINC will need to complete a secure installation.
 
 ```
-
 strComputerName = GetComputerName()
 bIsDomainController = IsDomainController()
 

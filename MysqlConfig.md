@@ -143,7 +143,6 @@ MySQL on localhost (4.0.23-max-log)
 It shows the historic queries/sec is 432 qps and the current sample was measured at 382 qps. The query cache hit rate is 17.9% historically and for the current sample period it is 10.6% and the cache fulfillment rate is 39.2 qps. Useful Innodb information from Mytop is shown towards the end of the display for Innodb. The buffer pools information in given in number of pages that are 16KB in size. See example below:
 
 ```
-
 --------
 FILE I/O
 --------

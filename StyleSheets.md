@@ -25,8 +25,8 @@ https://pikock.github.io/bootstrap-magic/app/index.html#!/editor
 
 * Add your own CSS,  to be added after Bootstrap.
    To do this, put
-   ```
+```
    define("STYLESHEET", "your_stylesheet.css");`
-   ```
+```
    in the file `html/project/project.inc`.
 

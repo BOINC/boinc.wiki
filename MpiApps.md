@@ -73,7 +73,6 @@ Here's an example wrapper job.xml file for a Linux or Mac application with multi
 
 
 ```
-
 <job_desc>
     <task>
         <application>movefiles</application>
