@@ -1,4 +1,6 @@
-# Remote job submission
+# Multi-User Project group notes
+
+## Remote job submission
 
 We discussed how to extend BOINC's new remote job submission
 to match the capabilities of Legion and others.
@@ -16,12 +18,12 @@ Items:
 
 * Add an RPC to get batch "meta-data":
    e.g., for each job in the batch:
-   * host into (OS and CPU type, etc.)
-   * time info (elapsed, CPU)
-   * volunteer info (name)
-   * which app version was used
+* host into (OS and CPU type, etc.)
+* time info (elapsed, CPU)
+* volunteer info (name)
+* which app version was used
 
-# Remote app creation
+## Remote app creation
 
 We then discussed the idea of remote app and app version
 creation, inspired by Natalia Nikitina's system.
@@ -47,7 +49,7 @@ The interface to add an app version would include
 * file attributes (copy file etc.)
 * signatures
 
-# Job graphs
+## Job graphs
 
 We discussed whether the remote job submission should
 support graphs as well as bags of tasks.
