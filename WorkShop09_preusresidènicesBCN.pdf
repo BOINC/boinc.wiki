@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/usr/lib/python2.7/dist-packages/trac/web/api.py", line 702, in send_error
+    add_stylesheet(self, 'common/css/code.css')
+  File "/usr/lib/python2.7/dist-packages/trac/web/chrome.py", line 152, in add_stylesheet
+    href = chrome_resource_path(req, filename)
+  File "/usr/lib/python2.7/dist-packages/trac/web/chrome.py", line 367, in chrome_resource_path
+    elif filename.startswith('common/') and 'htdocs_location' in req.chrome:
+  File "/usr/lib/python2.7/dist-packages/trac/web/api.py", line 492, in __getattr__
+    value = self.callbacks[name](self)
+  File "/usr/lib/python2.7/dist-packages/trac/web/chrome.py", line 800, in prepare_request
+    if req.locale is not None and str(req.locale) != 'en_US':
+  File "/usr/lib/python2.7/dist-packages/trac/web/api.py", line 492, in __getattr__
+    value = self.callbacks[name](self)
+  File "/usr/lib/python2.7/dist-packages/trac/web/main.py", line 358, in _get_locale
+    preferred = req.session.get('language')
+  File "/usr/lib/python2.7/dist-packages/trac/web/api.py", line 492, in __getattr__
+    value = self.callbacks[name](self)
+  File "/usr/lib/python2.7/dist-packages/trac/web/main.py", line 350, in _get_session
+    return Session(self.env, req)
+  File "/usr/lib/python2.7/dist-packages/trac/web/session.py", line 242, in __init__
+    if req.authname == 'anonymous':
+  File "/usr/lib/python2.7/dist-packages/trac/web/api.py", line 492, in __getattr__
+    value = self.callbacks[name](self)
+  File "/usr/lib/python2.7/dist-packages/trac/web/main.py", line 172, in authenticate
+    authname = authenticator.authenticate(req)
+  File "/usr/local/lib/python2.7/dist-packages/acct_mgr/admin.py", line 1526, in authenticate
+    if init and req.path_info == '/login' and not req.remote_user and \
+  File "/usr/lib/python2.7/dist-packages/trac/web/api.py", line 527, in path_info
+    path_info=path_info))
+HTTPNotFound: 404 Not Found (Invalid URL encoding (was '/raw-attachment/wiki/WorkShop09/preus resid\xe8nices BCN.pdf'))

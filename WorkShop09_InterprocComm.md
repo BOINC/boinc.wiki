@@ -1,4 +1,3 @@
-
 BOF 1: (INTER PROCESS COMMUNICATION)
 vulnerability issues in IPC (get/read/put) -- how can we prevent malicious users from corrupting the database?
 
@@ -9,9 +8,9 @@ what type of applications can use this?
 MPI applications -- not all MPI applications require tightly coupled processors, some have more appropriate computation to communication ratios.
 
 somewhat coupled applications
-         * load balancing -- appropriately balancing load can reduce inter client communication and maybe make IPC useful to some applications
-         * process migration -- can aid in load balancing
-         * latency detection -- grouping clients with low latency could allow group computation
+* load balancing -- appropriately balancing load can reduce inter client communication and maybe make IPC useful to some applications
+* process migration -- can aid in load balancing
+* latency detection -- grouping clients with low latency could allow group computation
 
 malaria control
         memory bound simulation can benefit from having a workunit split between hosts
