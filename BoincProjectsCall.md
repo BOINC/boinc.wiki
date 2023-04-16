@@ -1,4 +1,4 @@
-== BOINC Projects Call page
+## BOINC Projects Call page
 
 The **BOINC Projects Call** (BPC) is a quarterly open public Conference Call (Google Meet) organised by the Berkeley Open Infrastructure for Network Computing (BOINC) Program Management Committee (PMC).  An Agenda will be posted in advance, and Minutes will be made available afterwards.
 

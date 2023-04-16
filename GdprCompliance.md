@@ -39,7 +39,7 @@ These are the short and  quick instructions to enable GDPR related features.  Re
         <output>delete_expired_users_and_hosts.out</output>
     </task>
 ```
-==  ==
+##  ==
 # GDPR Introduction
 [A Presentation](https://tinyurl.com/yad2m7uv) on GDPR and BOINC.
 

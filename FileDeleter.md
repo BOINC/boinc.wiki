@@ -6,7 +6,7 @@ programs:
 * The **antique file deleter** deletes files that were missed by the file_deleter
    and "fell through the cracks".
 
-== The File Deleter
+## The File Deleter
 
 **file_deleter** is a daemon.
 Typically you don't need to customize it.
