@@ -1,9 +1,9 @@
-[[PageOutline]]
+# Proceedings of the 4th BOINC Workshop
 
-# Tutorials
+## Tutorials
 
 Quick start: distributed computing in one hour or less (David Anderson).
-[Slides](http://boinc.berkeley.edu/slides/boinc_intro.pdf),
+[Slides](https://boinc.berkeley.edu/slides/boinc_intro.pdf),
 [Video](http://video.google.com/videoplay?docid=-2165956560306220048&hl=en)
 
 Building and debugging BOINC applications (Rom Walton).
@@ -11,74 +11,74 @@ Building and debugging BOINC applications (Rom Walton).
 
 
 Customizing your BOINC server (Kevin Reed).
-[Slides,](attachment:wiki:WorkShop08:ServerManagement-BOINC2008.pdf)
-[1](Video)(http://video.google.com/videoplay?docid=5364245900174474780&hl=en)
-[2](Video)(http://video.google.com/videoplay?docid=-8901194215430577695&hl=en)
+[Slides,](wiki:WorkShop08:ServerManagement-BOINC2008.pdf)
+[Video 1](http://video.google.com/videoplay?docid=5364245900174474780&hl=en)
+[Video 2](http://video.google.com/videoplay?docid=-8901194215430577695&hl=en)
 
 
 Bossa: middleware for distributed thinking (Anderson).
-[Slides](http://boinc.berkeley.edu/slides/bossa_intro.pdf)
+[Slides](https://boinc.berkeley.edu/slides/bossa_intro.pdf)
 [Video](http://video.google.com/videoplay?docid=-1294758672634714266&hl=en)
 
 Bolt: teaching and training for citizen cyber-science (Anderson).
-[Slides](http://boinc.berkeley.edu/slides/bolt_intro.pdf)
+[Slides](https://boinc.berkeley.edu/slides/bolt_intro.pdf)
 [Video](http://video.google.com/videoplay?docid=2705676599135884317&hl=en)
 
-# Talks
+## Talks
 
 Bill Bovermann, Kevin Reed: 	 World Community Grid.
-[ Slides (general)](attachment:kevin_reed_general.pdf),
-[ Slides (technical)](attachment:kevin_reed_technical.pdf),
-[1 (general)](Video)(http://video.google.com/videoplay?docid=-3444263289404288582&hl=en),
-[2 (general)](Video)(http://video.google.com/videoplay?docid=-3851444747769588211&hl=en),
-[3 (general)](Video)(http://video.google.com/videoplay?docid=-1263355731203747309&hl=en), 
-[3 (tech)](Video)(http://video.google.com/videoplay?docid=-610074712885244200&hl=en)
+[Slides (general)](kevin_reed_general.pdf ),
+[Slides (technical)](kevin_reed_technical.pdf ),
+[Video 1 (general)](http://video.google.com/videoplay?docid=-3444263289404288582&hl=en),
+[Video 2 (general)](http://video.google.com/videoplay?docid=-3851444747769588211&hl=en),
+[Video 3 (general)](http://video.google.com/videoplay?docid=-1263355731203747309&hl=en),
+[Video 3 (tech)](http://video.google.com/videoplay?docid=-610074712885244200&hl=en)
 
 Marc Garbey :	Volunteer computing for ecology: the Virtual Prairie BOINC project
-[Slides](attachment:marc_garbey_prairie.pdf)
+[Slides](marc_garbey_prairie.pdf)
 [Video](http://video.google.com/videoplay?docid=4679700496305837798&hl=en)
 
 Bruce Allen: 	Future directions for Einstein@home
-[Slides](attachment:bruce_allen_eath.pdf),
+[Slides](bruce_allen_eath.pdf),
 [Video](http://video.google.com/videoplay?docid=4359309722932373566&hl=en)
 
 Alejandro Rivero: 	Ibercivis: status, configuration, and expectations
-[Slides](attachment:alejandro_rivero_ibercivis.pdf),
+[Slides](alejandro_rivero_ibercivis.pdf),
 [Video](http://video.google.com/videoplay?docid=-4849393269611156985&hl=en)
 
 Jack Shultz: 	Modeling biological hydrogen production.
-[Slides](attachment:jack_shultz_hydrogen.pdf),
+[Slides](jack_shultz_hydrogen.pdf),
 [Video](http://video.google.com/videoplay?docid=3194141520738939724&hl=en)
 
 Francois Grey, Ana Gago Da Silva: 	The AfricaMap Project and CCC.
-[Slides](attachment:ana_silva_unosat.pdf),
-[1,](Video)(http://video.google.com/videoplay?docid=-6132975935470715791&hl=en)
-[2](Video)(http://video.google.com/videoplay?docid=-9077873199684513974&hl=en)
+[Slides](ana_silva_unosat.pdf),
+[Video 1,](http://video.google.com/videoplay?docid=-6132975935470715791&hl=en)
+[Video 2](http://video.google.com/videoplay?docid=-9077873199684513974&hl=en)
 
 Ben Segal: 	Status and future of LHC@home.
-[Slides 1,](attachment:ben_segal_cernvm.pdf)
-[Slides 2,](attachment:ben_segal_vmware.pdf)
+[Slides 1,](ben_segal_cernvm.pdf)
+[Slides 2,](ben_segal_vmware.pdf)
 [Video](http://video.google.com/videoplay?docid=-6613910315780135862&hl=en)
 
 Matt Blumberg: 	GridRepublic status report.
-[Slides 1.](attachment:matt_blumberg_gridrepublic.pdf) 
-[Slides 2](attachment:matt_blumberg_distributed_thinking.pdf)
+[Slides 1.](matt_blumberg_gridrepublic.pdf)
+[Slides 2](matt_blumberg_distributed_thinking.pdf)
 
 
 Andrew Gillette: 	The Invisible Hand and Hidden Markets of the BOINC Community Platform.
-[Slides](attachment:andrew_gilette_markets.pdf),
+[Slides](andrew_gilette_markets.pdf),
 [Video](http://video.google.com/videoplay?docid=783748341511036941&hl=en)
 
 Peter Kacsuk: 	EDGeS: integrating BOINC-based DGs with EGEE.
-[Slides](attachment:peter_kacsuk_sztaki.pdf)
+[Slides](peter_kacsuk_sztaki.pdf)
 [Video](http://video.google.com/videoplay?docid=-310032339086161735&hl=en)
 
 Gabor Gombas: 	Security issues in hierarchically connected BOINC systems
-[Slides](attachment:gabor_gombas_sztaki.pdf),
+[Slides](gabor_gombas_sztaki.pdf),
 [Video](http://video.google.com/videoplay?docid=825523933927918614&hl=en)
 
 Jozsef Kovacs: 	BOINC extensions in the SZTAKI Desktop Grid system.
-[Slides](attachment:jozsef_kovacs_sztaki.pdf)
+[Slides](jozsef_kovacs_sztaki.pdf)
 [Video](http://video.google.com/videoplay?docid=-8260101518522447362&hl=en)
 
 
@@ -90,15 +90,15 @@ Fernandez de Vega: 	Extending BOINC by means of virtualization.
 
 
 Daniel Lombraña González: 	An organizational grid management system for BOINC
-[Slides](attachment:daniel_lombrana_orggrid.pdf),
+[Slides](daniel_lombrana_orggrid.pdf),
 [Video](http://video.google.com/videoplay?docid=-1333885568458265043&hl=en)
 
 Jaspal Subhlok: 	Inter-task communication on volatile nodes.
-[Slides](attachment:jaspal_subhlok_sync.pdf),
+[Slides](jaspal_subhlok_sync.pdf),
 [Video](http://video.google.com/videoplay?docid=6560663072045801424&hl=en)
 
 Carlos Varela: 	Enabling synchronous computations on volunteer computing environments.
-[Slides](attachment:carlos_varela_sync.pdf),
+[Slides](carlos_varela_sync.pdf),
 [Video](http://video.google.com/videoplay?docid=-172770322543046657&hl=en)
 
 
@@ -106,25 +106,25 @@ Oded Ben-Dov: 	BOINC goes Mobile [Site](http://boincoid.sourceforge.net/index.ht
 [Video](http://video.google.com/videoplay?docid=-8072824613637876590&hl=en)
 
 Carl Christensen: The Quake Catcher Network.
-[Slides](attachment:carl_christensen_quakecatcher.pdf) [Video](http://video.google.fr/videoplay?docid=-9164697903306066550)
+[Slides](carl_christensen_quakecatcher.pdf) [Video](http://video.google.fr/videoplay?docid=-9164697903306066550)
 
 Matt Blumberg: 	Distributed Thinking.
-[Slides](attachment:matt_blumberg_dist_thinking.pdf) 
+[Slides](matt_blumberg_dist_thinking.pdf)
 
 
 David Anderson: BOINC: the year in review.
-[Slides](attachment:david_anderson_boinc_progress.pdf),
-[1](Video)(http://video.google.com/videoplay?docid=-644727350466355321&hl=en),
-[2](Video)(http://video.google.com/videoplay?docid=7555790004202535277&hl=en), 
-[3](Video)(http://video.google.com/videoplay?docid=5212270110295471946&hl=en)
+[Slides](david_anderson_boinc_progress.pdf),
+[Video 1](http://video.google.com/videoplay?docid=-644727350466355321&hl=en),
+[Video 2](http://video.google.com/videoplay?docid=7555790004202535277&hl=en),
+[Video 3](http://video.google.com/videoplay?docid=5212270110295471946&hl=en)
 
-# BOF notes
+## BOF notes
 
-[1](Video)(http://video.google.com/videoplay?docid=3389117294186642914&hl=en),
-[2](Video)(http://video.google.com/videoplay?docid=2154649416770801216&hl=en)
+[Video 1](http://video.google.com/videoplay?docid=3389117294186642914&hl=en),
+[Video 2](http://video.google.com/videoplay?docid=2154649416770801216&hl=en)
 
 
-## Social Networks etc.
+### Social Networks etc.
 
 Distinguish between:
 * improving communication for people already in BOINC projects
@@ -146,18 +146,18 @@ Some ideas include:
 
 * Get professionals to comment on websites and videos used to promote BOINC projects.
 * Get scientists to engage more in forums, and also have regular Q&A sessions.
-   * Make it easier for scientists to edit information
-   * Make system for RSS feeds focused on the science
-   * NB WCG redesigning their website to focus on scientific results
+  * Make it easier for scientists to edit information
+  * Make system for RSS feeds focused on the science
+  * NB WCG redesigning their website to focus on scientific results
 * Hire a full-time communications officer for BOINC projects?
 * Make competitions amongst volunteers to make the best website
 * Give users credit for bringing in more users
 * Icons/badges seem to be very effective (WCG experience)
 * Develop tools so BOINC projects can be used easily by educators (high school).
 
-## Volunteer thinking and education
+### Volunteer thinking and education
 
-There was discussion about BOLT being used for education, for example, modules for high-school teachers that use BOINC project science. David emphasized that BOLT is not designed for this. “ BOLT is just a framework for showing web stuff and seeing how useful it is for education.” But there was agreement that it could be useful to have a mechanism to generate useful educational material - funding sources like this!
+There was discussion about BOLT being used for education, for example, modules for high-school teachers that use BOINC project science. David emphasized that BOLT is not designed for this. " BOLT is just a framework for showing web stuff and seeing how useful it is for education." But there was agreement that it could be useful to have a mechanism to generate useful educational material - funding sources like this!
 
 Discussion of what to call volunteer thinking:
 * Distributed thinking
@@ -189,7 +189,7 @@ Or develop mobile phone version for killer app
 
 …to be continued!
 
-## Virtual machines for BOINC apps
+### Virtual machines for BOINC apps
 
 Mostly we talked about two approaches:
 
@@ -208,7 +208,7 @@ We agreed that app versions should have info (plan_class?) saying which VM playe
 and that the BOINC client should detect VM players.
 
 
-# Wish list
+## Wish list
 
 Comments and requests during the workshop wrap-up:
 
