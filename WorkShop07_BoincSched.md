@@ -1,4 +1,6 @@
-* How to address diverse scheduler requirements: 
+# Scheduler
+
+* How to address diverse scheduler requirements:
   * Differential sized workunits (different lengths)
   * HR Classes
   * Different applications
@@ -13,5 +15,5 @@
 * Syntax validation
   * Modify the validation to create an optional two-phase validation approach.  The first pass would be to perform a project supplied syntax check of the file (size, contents, etc)  The second pass would be the standard existing validator
   * Two possible approaches were discussed:
-   * Embed the check in the scheduler so that when the result is reported by the client, the check is performed at that time.  Upside of this is less coding is required.  Downside is that this then requires that the scheduler have access to the upload filesystem
-   * 2nd option is that a new state for outcome_state would be added.  A daemon would run that would look for that new state and then perform the syntax check.  The result would then be marked as outcome success or outcome error and the transition time for the workunit would be set to now.  Advantage – good logic separation of this function that could be moved around as needed by the project.  Disadvantage – requires changes to the state machine which is tricky 
+    * Embed the check in the scheduler so that when the result is reported by the client, the check is performed at that time.  Upside of this is less coding is required.  Downside is that this then requires that the scheduler have access to the upload filesystem
+    * 2nd option is that a new state for outcome_state would be added.  A daemon would run that would look for that new state and then perform the syntax check.  The result would then be marked as outcome success or outcome error and the transition time for the workunit would be set to now.  Advantage – good logic separation of this function that could be moved around as needed by the project.  Disadvantage – requires changes to the state machine which is tricky

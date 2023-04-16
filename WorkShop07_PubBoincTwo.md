@@ -1,5 +1,4 @@
-
-# Retention, Publicity, Teams, Help Publicise BOINC. Discussion 2.
+## Retention, Publicity, Teams, Help Publicise BOINC. Discussion 2.
 
 This discussion was along similar lines to the earlier discussion with a similar heading.
 
@@ -10,7 +9,7 @@ This discussion was along similar lines to the earlier discussion with a similar
 * Ask new users how things are going?
 * Tooting horn v Buzz Marketing.
 * Old news Results/New angles, making it hard to get in.
-* BOINC logos and slogan might help with publicity; “Do you BOINC?”
+* BOINC logos and slogan might help with publicity; "Do you BOINC?"
 * Possible selective marketing to top users.
 * More tools to publicise BOINC.
 
@@ -19,7 +18,7 @@ This discussion was along similar lines to the earlier discussion with a similar
 * Problems with sharing news. Update RSS feed.
 * Get better data and stats on retention. Analyse it, deduce best practice, and experiment with best approaches.
 * Get companies to join BOINC (Very challenging, security!).
-* Monthly BOINC newsletter, Default ticked to “Opt in”. Example ISGTW.
+* Monthly BOINC newsletter, Default ticked to "Opt in". Example ISGTW.
 * Do publicity, list as many ways as possible on one page with links to more detailed ways for each method.
 * New opportunities, Myspace, Facebook, Web buttons.
 * Enthusiastic users will help if they have easy access to lots of ideas.

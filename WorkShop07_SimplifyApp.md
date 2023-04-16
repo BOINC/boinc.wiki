@@ -1,7 +1,10 @@
+# Simplified application development
+
+
 Greg Becker has an application that is seperated from the boinc framework.... using
 monte carlo simulation... they need more computing power ...
 
-Users get scared away by the master side programming, too complicated _(ChristianB: What do you mean with master side programming?)_
+Users get scared away by the master side programming, too complicated *(ChristianB: What do you mean with master side programming?)*
 
 Kornafeld Adam:    BOINC should provide an example master app, which aggregates all master side
 project specific functionality

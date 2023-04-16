@@ -1,6 +1,8 @@
+# Security
+
 * Fortune 500 Companies would be more likely to deploy BOINC within their infrastructure if they were able to control the distribution of applications (and new versions thereof).  One suggestion would be a configuration file that would cause new application versions to be downloaded from the server specified rather then from the project servers.  They would still be signed by the project.
   * Mechanism to lock down client to make sure that only specified project websites could be accessed by the BOINC client
-  * BOINC ‘funnel’ that would be able to distribute work to internal clients and itself download and return work and apps from the project server (allows virus scanning and locking down of work).  Firewalls on machines can be configured to restrict communications of client to only that internal server
+  * BOINC ‘funnel' that would be able to distribute work to internal clients and itself download and return work and apps from the project server (allows virus scanning and locking down of work).  Firewalls on machines can be configured to restrict communications of client to only that internal server
   * Security is !#1 problem faced when WCG talks to large organizations about become partners and broadly deploying BOINC to their internal computers
 * Risk of vulnerabilities within the client or server
   * Desired – periodic security review by external orgnizations
