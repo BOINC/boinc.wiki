@@ -2,8 +2,12 @@
 * [Development workflow](Development_workflow)
 * [Design documents](SoftwareDevelopment)
 * [Testing](SoftwareTesting)
-
-## Status
+* [Projects](DevProjects)
+* [QA proposal](DevQualityAssurance)
+* Using Git
+   * [Intro](SourceCodeGit)
+   * [Windows](sourcecodegit_windows)
+   * [Windows key gen](sourcodegit_windowskeygen)
 
 | Build Status | Code Quality |
 | --- | --- |
