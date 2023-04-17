@@ -1,0 +1,7 @@
+[Home](Home)
+* [Scientists](ProjectMain)
+* [Volunteers](https://boinc.berkeley.edu/wiki/User_manual)
+* [BOINC developers](SoftwareDevelopment)
+* [Add-on developers](SoftwareAddon)
+* [BOINC admin](AdminTasks)
+* [Community](BOINCEvents)
