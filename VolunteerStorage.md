@@ -146,3 +146,10 @@ and a workunit and result that contain a single input or output file.
 The result has a name of the form **file_xfer_***,
 which tells the scheduler to treat it specially.
 
+See also
+
+[Get file](GetFile)
+
+[Get file list](GetFileList)
+
+[Send file](SendFile)
