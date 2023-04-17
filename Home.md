@@ -1,4 +1,4 @@
-## [Scientists](ProjectMain)
+## [Scientists](ScientistMain)
 
 Use volunteer computing to get lots of computing power at little cost
 
