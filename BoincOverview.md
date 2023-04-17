@@ -1,4 +1,4 @@
-# Computing with BOINC
+# BOINC Overview
 
 BOINC is a platform for distributed **high throughput computing**,
 i.e. large numbers of independent compute-intensive jobs,
