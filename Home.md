@@ -1,4 +1,4 @@
-## [Scientists](Computing_with_boinc)
+## [Scientists](Computing-with-boinc)
 
 Use volunteer computing to get lots of computing power at little cost
 
