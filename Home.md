@@ -6,7 +6,7 @@ Use volunteer computing to get lots of computing power at little cost
 
 Donate your idle computing power to science
 
-## [BOINC developers](DevMain)
+## [BOINC developers](boinc-software-development)
 
 Help develop and maintain BOINC
 
