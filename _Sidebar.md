@@ -1,5 +1,5 @@
 [Home](Home)
-* [Scientists](Compute-with-boinc)
+* [Scientists](Computing-with-boinc)
 * [Volunteers](https://boinc.berkeley.edu/wiki/User_manual)
 * [BOINC developers](boinc-software-development)
 * [Add-on developers](SoftwareAddon)
