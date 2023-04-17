@@ -1,4 +1,7 @@
 * [Why compute with BOINC?](BoincOverview)
 * [Advantages of BOINC](BoincIntro)
-* [Quick start](QuickStart)
-* [Create and operate a BOINC project](ProjectMain)
+* Create and operate a BOINC project
+    * [Quick start 1](QuickStart)
+    * [Quick start 2](CreateProjectCookbook)
+    * [Quick start 3 using Docker](https://github.com/marius311/boinc-server-docker/blob/master/docs/cookbook.md)
+    * [Detailed documentation](ProjectMain)
