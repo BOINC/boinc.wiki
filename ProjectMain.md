@@ -1,11 +1,6 @@
-# Technical documentation
-
 These documents describe how to create and operate a BOINC project.
 Don't be scared by the amount of information;
 most of it is for advanced features that you probably won't need.
-
-## Quick start
-* [Create a BOINC project in 1 hour or less](https://github.com/marius311/boinc-server-docker/blob/master/docs/cookbook.md)
 
 ## BOINC concepts and features
 * Computing model
