@@ -8,9 +8,7 @@ and you'll automatically compute for current and future projects in those areas.
 * Or you can download BOINC from [the BOINC web site](https://boinc.berkeley.edu/download.php)
 and pick specific projects.
 
-* Read the [BOINC User Manual](https://boinc.berkeley.edu/wiki/User_manual).
-
-* See [Web resources](WebResources)
+* For more info, see the [BOINC User Manual](https://boinc.berkeley.edu/wiki/User_manual) and [Web resources](WebResources)
 
 ## Programming
 
@@ -19,8 +17,11 @@ Various technical skills (C++, PHP, CSS, SQL, WxWidgets) are required
 for different parts of BOINC; details are [here](DevProjects).
 
 Use the [boinc_dev](http://lists.ssl.berkeley.edu/mailman/listinfo/boinc_dev) email list
-for discussion,
-and the Github issue tracking system for specific bugs and feature requests.
+for general discussion,
+and Github issues for specific bugs and feature requests.
+
+Some BOINC projects may also need technical help;
+contact them using the [boinc_projects](http://lists.ssl.berkeley.edu/mailman/listinfo/boinc_projects) email list
 
 ## Report bugs
 
