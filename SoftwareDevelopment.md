@@ -10,7 +10,6 @@
 
 ## Design docs for proposed development
 * [Supporting Windows hosts with > 64 cores](WinMulticore)
-* [Generalized credit](CreditGeneralized)
 * [Maintaining upload statistics](UploadStatistics)
 * [Locality scheduling redesign](LocalityNew)
 * [Support for OpenID](OpenId)
@@ -49,12 +48,16 @@
 
 ### Client: packaging
 * [Sandbox implementation](https://boinc.berkeley.edu/sandbox_design.php)
-* [Windows installer (V5)](ClientSetupLogicWin)
-* [Client package layout for Unix](UnixClientPackage)
-* [Version 6 Windows installer, design](ClientSetupWinSix)
-* [Version 6 Windows installer, implementation](ClientSetupLogicWinSix)
-* [Unix client packaging](UnixClientPackage)
-* [Spec info for RPMs](RpmSpec)
+* Linux
+    * [Unix client packaging](UnixClientPackage)
+    * [Spec info for RPMs](RpmSpec)
+    * [Client package layout for Unix](UnixClientPackage)
+* Windows
+    * [Version 6 Windows installer, design](ClientSetupWinSix)
+    * [Version 6 Windows installer, implementation](ClientSetupLogicWinSix)
+    * [File layout](ClientSetupLogicWinFileLayout)
+    * [Cleanup](ClientSetupLogicWinSixCleanup)
+    * [Windows installer (V5)](ClientSetupLogicWin)
 
 ### Client: screensaver
 * [Screensaver enhancements](ScreensaverEnhancements)
@@ -69,7 +72,6 @@
 * [APIs for remote job submission](RemoteJobs)
 * [Homogeneous app version](HomogeneousAppVersion)
 * [job runtime estimation](RuntimeEstimation)
-* [Credit system as of 5/2010](CreditNew)
 * [The BOINC database](DataBase)
 * [Backend state transitions](BackendState)
 * [The logic of backend programs](BackendLogic)
@@ -102,6 +104,12 @@
 * [The BOINC Client Emulator](https://boinc.berkeley.edu/dev/sim_web.php)
 * [EmBoinc BOINC server emulator](http://gcl.cis.udel.edu/projects/emboinc/index.php)
 
+### Credit
+* [Notes](CreditNotes)
+* [Credit system as of 5/2010](CreditNew)
+* [Credit system proposal](CreditProposal)
+* [Generalized credit](CreditGeneralized)
+
 ### Source code documentation (in progress)
 * [API](https://boinc.berkeley.edu/doxygen/api/html/index.html)
 * [Client](https://boinc.berkeley.edu/doxygen/client/html/index.html)
@@ -113,7 +121,6 @@
 * [Volunteer data archival](VolunteerDataArchival)
 * [BOINC/Condor integration](CondorBoinc)
 * [Low latency computing](LowLatency)
-* [Credit system proposal](CreditProposal)
 * [Organizational Grid Management](OrgGrid)
 * [Python-based simplified app development](PythonAppDev)
 * [Python master/worker system](PythonMw)
@@ -126,6 +133,8 @@
 * [Diagnostics API](DiagnosticsApi)
 * [Simple Account Creation](Proposal_ProjectSimpleAccountCreation)
 * [BOINC on Phones](BOINConPhones)
+* [Extended logging](LogExtension)
+* [Power management](PowerManagement)
 
 ## Historical
 Design docs for old versions, or for ideas that never happened.
