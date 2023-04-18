@@ -2,9 +2,7 @@
 
 ## Web site
 
-The BOINC web site (https://boinc.berkeley.edu) is currently hosted
-on isaac.ssl.berkeley.edu, which runs Scientific Linux.
-
+The BOINC web site is https://boinc.berkeley.edu.
 Post news items as needed.
 
 Isaac runs a number of software systems:
@@ -23,12 +21,10 @@ TODO: a plan for migrating the server to a different machine or VM if isaac dies
 
 TODO: move as much from BOINC server to github as possible.
 E.g. the trac wiki and mediawiki pages.
-Rom looked at this; there are some conversion tools but they didn't work completely.
 
 ## Code-signing key
 
 Maintain the code-signing key used for Win.  We get this from Comodo, and it's about $100/year.
-
 
 ## Project list maintenance
 
