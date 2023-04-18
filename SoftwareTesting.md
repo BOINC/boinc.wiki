@@ -61,6 +61,8 @@ This includes the scheduler, transitioner and other back-end programs,
 make_project, create_work, start script,
 remote file management, and remote job submission.
 
+See [Server test instructions](ServerTestInstructions)
+
 Testing the server software is hard because:
 
 * Basic functionality is complex, e.g.:
