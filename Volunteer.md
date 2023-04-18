@@ -32,7 +32,7 @@ Instructions for reporting bugs are [here](ReportBugs).
 Help test new versions of BOINC
 by [becoming an Alpha tester](AlphaInstructions)
 
-Use the [boinc_alpha](http://lists.ssl.berkeley.edu/mailman/listinfo/boinc_alpha) email list,
+Use the [boinc_alpha](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_alpha) email list,
 and the [Github issue tracking system](https://github.com/BOINC/boinc).
 The boinc_alpha list is where new versions (for testing) are announced.
 
@@ -56,7 +56,7 @@ the generic part of BOINC project sites,
 and the project-specific part of some project's web sites.
 You can volunteer to [translate this text](TranslateIntro) into non-English languages.
 
-Use the [boinc_loc](http://lists.ssl.berkeley.edu/mailman/listinfo/boinc_loc) email list.
+Use the [boinc_loc](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_loc) email list.
 ### To contribute
 Post a request on the email list to do translation for a language of your choice.
 
@@ -71,7 +71,7 @@ the message boards on the BOINC web site,
 and [an online system where users can contact you personally via Skype or email](https://boinc.berkeley.edu/help.php).
 
 Use the BOINC message boards,
-and the [boinc_helpers](http://lists.ssl.berkeley.edu/mailman/listinfo/boinc_helpers) email list.
+and the [boinc_helpers](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_helpers) email list.
 
 You can jump right in by answering questions on the BOINC message boards.
 If you're willing to provide online (one on one) support,
