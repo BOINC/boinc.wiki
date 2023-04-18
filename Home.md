@@ -20,4 +20,4 @@ Release management, packaging, and other processes
 
 ## [Community](BOINC-community)
 
-Email lists and workshops
+Email lists, workshops, papers
