@@ -1,3 +1,6 @@
+* [Email lists](EmailLists)
 * [Workshops](BOINCEvents)
 * [Contributors call](BOINCContributersCall)
 * [Projects call](BOINCProjectsCall)
+* [Conferences](ConferenceList)
+* [Contact](ProjectPeople)
