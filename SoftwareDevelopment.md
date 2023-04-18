@@ -135,6 +135,7 @@
 * [BOINC on Phones](BOINConPhones)
 * [Extended logging](LogExtension)
 * [Power management](PowerManagement)
+* [Prefs presers](PrefsPresets)
 
 ## Historical
 Design docs for old versions, or for ideas that never happened.
@@ -156,3 +157,4 @@ Design docs for old versions, or for ideas that never happened.
 * [Mac Menubar](https://boinc.berkeley.edu/menubar.php)
 * [Usability discussion](https://boinc.berkeley.edu/suggestions.php)
 * [Screensaver logic](ScreensaverLogic)
+* [Reduce use of auth impl](Reduce_usage_of_authenticator_implementation)
