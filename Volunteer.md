@@ -28,7 +28,8 @@ Instructions for reporting bugs are [here](ReportBugs).
 
 ## Testing
 
-Help test new versions of BOINC.
+Help test new versions of BOINC
+by [becoming an Alpha tester](AlphaInstructions)
 
 Use the [boinc_alpha](http://lists.ssl.berkeley.edu/mailman/listinfo/boinc_alpha) email list,
 and the [Github issue tracking system](https://github.com/BOINC/boinc).
