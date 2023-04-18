@@ -5,3 +5,4 @@
     * [Quick start 2](CreateProjectCookbook)
     * [Quick start 3 using Docker](https://github.com/marius311/boinc-server-docker/blob/master/docs/cookbook.md)
     * [Detailed documentation](ProjectMain)
+* [External docs](OtherProjectDocs)
