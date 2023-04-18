@@ -47,7 +47,9 @@
 * [Client scheduling policies](ClientSched)
 
 ### Client: packaging
-* [Sandbox implementation](https://boinc.berkeley.edu/sandbox_design.php)
+* Security sandbox
+    * [Design](https://boinc.berkeley.edu/sandbox_design.php)
+    * [Implementation](SandboxUser)
 * Linux
     * [Unix client packaging](UnixClientPackage)
     * [Spec info for RPMs](RpmSpec)
@@ -158,3 +160,5 @@ Design docs for old versions, or for ideas that never happened.
 * [Usability discussion](https://boinc.berkeley.edu/suggestions.php)
 * [Screensaver logic](ScreensaverLogic)
 * [Reduce use of auth impl](Reduce_usage_of_authenticator_implementation)
+* [Super host](SuperHost)
+* [Team discussion](TeamDiscussion)
