@@ -44,7 +44,6 @@ Use the [boinc_doc](https://groups.google.com/group/boinc_doc) Google group.
 Review, update, improve, and extend the BOINC documentation.
 Although both user and project documentation are in Wiki form,
 they're not publicly editable because of problems with spammers.
-You can send revisions to a committer.
 
 ## Translation
 
@@ -58,7 +57,6 @@ You can volunteer to [translate this text](TranslateIntro) into non-English lang
 Use the [boinc_loc](http://lists.ssl.berkeley.edu/mailman/listinfo/boinc_loc) email list.
 ### To contribute
 Post a request on the email list to do translation for a language of your choice.
-### Committers
 
 ## Support
 
