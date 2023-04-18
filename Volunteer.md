@@ -16,12 +16,12 @@ Help develop, maintain, and debug BOINC.
 Various technical skills (C++, PHP, CSS, SQL, WxWidgets) are required
 for different parts of BOINC; details are [here](DevProjects).
 
-Use the [boinc_dev](http://lists.ssl.berkeley.edu/mailman/listinfo/boinc_dev) email list
+Use the [boinc_dev](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_dev) email list
 for general discussion,
 and Github issues for specific bugs and feature requests.
 
 Some BOINC projects may also need technical help;
-contact them using the [boinc_projects](http://lists.ssl.berkeley.edu/mailman/listinfo/boinc_projects) email list
+contact them using the [boinc_projects](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects) email list
 
 ## Report bugs
 
