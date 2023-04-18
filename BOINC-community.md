@@ -5,3 +5,4 @@
 * [Projects call](BOINCProjectsCall)
 * [Conferences](ConferenceList)
 * [Papers related to BOINC](BoincPapers)
+* [CS research projects](ResearchProject)
