@@ -17,6 +17,7 @@
 * [Computing preferences version 2](Prefs2)
 * [support for synchronous GPU apps](GpuSync)
 * [Windows Issues](WindowsIssues)
+* [Project config defaults](ProjectDefaults)
 
 ## Design docs for completed development
 * [Work fetch with max concurrent constraints](WorkFetchMaxConcurrent)
