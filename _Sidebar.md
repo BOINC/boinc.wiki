@@ -4,4 +4,4 @@
 * [BOINC developers](boinc-software-development)
 * [Add-on developers](SoftwareAddon)
 * [BOINC admin](AdminTasks)
-* [Community](BOINCEvents)
+* [Community](boinc-community)
