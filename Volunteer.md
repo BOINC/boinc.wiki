@@ -53,7 +53,7 @@ the BOINC Manager and Android GUI,
 the BOINC web site,
 the generic part of BOINC project sites,
 and the project-specific part of some project's web sites.
-You can volunteer to translate this text into non-English languages.
+You can volunteer to [translate this text](TranslateIntro) into non-English languages.
 
 Use the [boinc_loc](http://lists.ssl.berkeley.edu/mailman/listinfo/boinc_loc) email list.
 ### To contribute
