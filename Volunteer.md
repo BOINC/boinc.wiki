@@ -10,6 +10,8 @@ and pick specific projects.
 
 * Read the [BOINC User Manual](https://boinc.berkeley.edu/wiki/User_manual).
 
+* See [Web resources](WebResources)
+
 ## Programming
 
 Help develop, maintain, and debug BOINC.
