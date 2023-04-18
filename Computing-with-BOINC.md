@@ -1,5 +1,6 @@
 * [Why compute with BOINC?](BoincOverview)
 * [Advantages of BOINC](BoincIntro)
+* [Projects and apps](ProjectsApps)
 * Create and operate a BOINC project
     * [Quick start 1](QuickStart)
     * [Quick start 2](CreateProjectCookbook)
