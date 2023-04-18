@@ -18,6 +18,6 @@ Develop systems that interface to BOINC
 
 Release management, packaging, and other processes
 
-## [Community](BOINCEvents)
+## [Community](BOINC-community)
 
 Email lists and workshops
