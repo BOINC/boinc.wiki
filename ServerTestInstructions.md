@@ -30,7 +30,7 @@ Testers must subscribe to the [boinc_dev email list](mlist:boinc_dev).
 
 ## How to test
 
-See [the set of test cases](http://isaac.ssl.berkeley.edu/alpha/server_test_matrix.php).
+See [the set of test cases](https://boinc.berkeley.edu/alpha/server_test_matrix.php).
 For each release, please do all the General tests,
 and as many of the other tests as your time and computer environment permit.
 
