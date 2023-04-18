@@ -12,7 +12,7 @@ Help develop and maintain BOINC
 
 ## [Add-on developers](SoftwareAddon)
 
-Develop systems that interface to BOINC
+Develop systems that interface to BOINC via APIs
 
 ## [BOINC admin](AdminTasks)
 
