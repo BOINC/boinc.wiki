@@ -1,5 +1,7 @@
 # Creating installers for Linux
 
+See [Building BOINC on Unix](BuildSystem).
+
 See [Unix client package layout](UnixClientPackage).
 
 See [BOINC RPM spec](RpmSpec).
