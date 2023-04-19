@@ -3,7 +3,9 @@
 * [Design documents](SoftwareDevelopment)
 * [Testing](SoftwareTesting)
 * [Possible tasks](DevProjects)
-* [Mac development](MacDeveloper)
+* Mac
+    * [Help wanted](MacDeveloper)
+    * [Debugging](MacBackTrace)
 * [QA proposal](DevQualityAssurance)
 * Using Git
    * [Intro](SourceCodeGit)
