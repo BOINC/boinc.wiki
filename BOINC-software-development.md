@@ -2,7 +2,8 @@
 * [Development workflow](Development_workflow)
 * [Design documents](SoftwareDevelopment)
 * [Testing](SoftwareTesting)
-* [Projects](DevProjects)
+* [Possible tasks](DevProjects)
+* [Mac development](MacDeveloper)
 * [QA proposal](DevQualityAssurance)
 * Using Git
    * [Intro](SourceCodeGit)
