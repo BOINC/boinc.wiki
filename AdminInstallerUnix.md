@@ -1,10 +1,10 @@
 # Creating installers for Linux
 
-See [Building BOINC on Unix](BuildSystem).
-
-See [Unix client package layout](UnixClientPackage).
-
-See [BOINC RPM spec](RpmSpec).
+See:
+* [Prepare build machine](PrepareLinuxBuildMachine)
+* [Building BOINC on Unix](BuildSystem).
+* [Unix client package layout](UnixClientPackage).
+* [BOINC RPM spec](RpmSpec).
 
 The recommended actions of a BOINC installer for Linux:
 
