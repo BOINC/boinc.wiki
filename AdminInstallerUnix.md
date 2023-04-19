@@ -1,5 +1,9 @@
 # Creating installers for Linux
 
+See [Unix client package layout](UnixClientPackage).
+
+See [BOINC RPM spec](RpmSpec).
+
 The recommended actions of a BOINC installer for Linux:
 
 * Create a user 'boinc' and group 'boinc' if they don't already exist.  All files and directories created by the installer should have this owner and group.
