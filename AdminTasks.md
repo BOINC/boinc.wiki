@@ -51,7 +51,9 @@ This is for building applications to run on old Linux systems.
  Administer the [BOINC translation system](AdminLocalize).
 
 ## Server software management
-Release-manage the BOINC server software
+Release-manage the BOINC server software.
+
+Possibly [make it a package](UnixProjectPackage).
 
 ## Security management
 
