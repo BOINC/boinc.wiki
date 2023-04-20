@@ -1,5 +1,3 @@
-## The BOINC out-of-box experience
-
 Suppose a scientist (let’s call her Mary) needs lots of high-throughput computing and can’t afford the usual sources.  Let’s assume that
 
 * Mary’s programs are Linux/Intel executables or Python scripts.  She normally runs them on a Linux laptop.
