@@ -1,14 +1,10 @@
 # BOINC Design Documents
 ## Design docs for current development
-* [Reduce use of authenticator](Reduce_usage_of_authenticator)
-* BOINC on Android
-  * [GUI discussion](AndroidGuiDiscuss)
-  * [GUI development items](AndroidBoincTodo)
-  * [Current implementation](AndroidBoincImpl)
-  * [Building apps](AndroidBuildApp)
-  * [Original planning document](AndroidBoinc)
 
 ## Design docs for proposed development
+* Scientist interface
+    * [The BOINC out of box experience](The-BOINC-out-of-box-experience)
+    * [The BOINC test drive](The-BOINC-test-drive)
 * [Supporting Windows hosts with > 64 cores](WinMulticore)
 * [Maintaining upload statistics](UploadStatistics)
 * [Locality scheduling redesign](LocalityNew)
@@ -17,6 +13,7 @@
 * [support for synchronous GPU apps](GpuSync)
 * [Windows Issues](WindowsIssues)
 * [Project config defaults](ProjectDefaults)
+* [Reduce use of authenticator](Reduce_usage_of_authenticator)
 
 ## Design docs for completed development
 * [Work fetch with max concurrent constraints](WorkFetchMaxConcurrent)
@@ -30,6 +27,12 @@
 * [Manager menu reorganization](ManagerMenus)
 * [Scheduling for multi-user projects](PortalFeatures)
 * [Job prioritization](JobPrioritization)
+* BOINC on Android
+  * [GUI discussion](AndroidGuiDiscuss)
+  * [GUI development items](AndroidBoincTodo)
+  * [Current implementation](AndroidBoincImpl)
+  * [Building apps](AndroidBuildApp)
+  * [Original planning document](AndroidBoinc)
 
 ## Implementation notes
 ### Client: general
