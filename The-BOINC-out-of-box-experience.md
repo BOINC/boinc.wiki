@@ -10,7 +10,7 @@ Mary hears about volunteer computing and BOINC, and decides to investigate it.  
 1. Within ~1 hour she successfully runs jobs, using existing applications, on ~100 volunteer computers.
 1. What she ends up with is something that she can continue to use in production, and to which she can add other applications, GPU apps, larger volumes of jobs and data, BOINC features like result validation, etc.
 
-The current BOINC OOBE doesn’t achieve this.  The main BOINC server documentation (https://boinc.berkeley.edu/trac/wiki/ProjectMain) is a sprawling mess.  Marius’ Docker work (https://github.com/marius311/boinc-server-docker/blob/master/docs/cookbook.md) is a big step in the right direction, but more is needed to complete the above scenario.
+The current BOINC OOBE doesn’t achieve this.  The main [BOINC server documentation](https://github.com/BOINC/boinc/wiki/ProjectMain) is a sprawling mess.  Marius’ Docker work (https://github.com/marius311/boinc-server-docker/blob/master/docs/cookbook.md) is a big step in the right direction, but more is needed to complete the above scenario.
 
 BOINC competes with systems like HTCondor and AWS.  We should study the OOBEs of these systems, borrow their good ideas, and make sure that we’re competitive.
 
