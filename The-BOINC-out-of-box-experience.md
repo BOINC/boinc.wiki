@@ -10,26 +10,38 @@ Mary hears about volunteer computing and BOINC, and decides to investigate it.  
 1. Within ~1 hour she successfully runs jobs, using existing applications, on ~100 volunteer computers.
 1. What she ends up with is something that she can continue to use in production, and to which she can add other applications, GPU apps, larger volumes of jobs and data, BOINC features like result validation, etc.
 
-The current BOINC OOBE doesn’t achieve this.  The main [BOINC server documentation](https://github.com/BOINC/boinc/wiki/ProjectMain) is a sprawling mess.  Marius’ Docker work (https://github.com/marius311/boinc-server-docker/blob/master/docs/cookbook.md) is a big step in the right direction, but more is needed to complete the above scenario.
+The current BOINC OOBE doesn’t achieve this.
+The main [BOINC server documentation](https://github.com/BOINC/boinc/wiki/ProjectMain) is a sprawling mess.
+Marius’ Docker work (https://github.com/marius311/boinc-server-docker/blob/master/docs/cookbook.md) is a big step in the right direction,
+but more is needed to complete the above scenario.
 
-BOINC competes with systems like HTCondor and AWS.  We should study the OOBEs of these systems, borrow their good ideas, and make sure that we’re competitive.
+BOINC competes with systems like HTCondor and AWS.
+We should study the OOBEs of these systems, borrow their good ideas, and make sure that we’re competitive.
 
 ## The goal
-The following is a sketch of what I think the OOBE should be like.  The target configuration involves:
+The following is a sketch of what I think the OOBE should be like.
+The target configuration involves:
 
-* A “server host”.  This runs a BOINC server, as a set of Docker containers.  It must be on a machine visible to the outside Internet, possibly a cloud instance.
-* One or more “job submission hosts”.  Scientists log in to these to do their work.  They may be behind a firewall.
-Setting up the server host
+* A “server host”.  This runs a BOINC server, as a set of Docker containers.
+It must be on a machine visible to the outside Internet, possibly a cloud instance.
+* One or more “job submission hosts”.
+Scientists log in to these to do their work.  They may be behind a firewall.
 
-This involves downloading a .gz file containing the BOINC server software and some VM and docker images.  Then you run a script that asks one or two questions, then creates and runs a server (as Docker processes).  It creates a read-me file saying:
+### Setting up the server host
+
+This involves downloading a .gz file containing the BOINC server software and some VM and docker images.
+Then you run a script that asks one or two questions, then creates and runs a server (as Docker processes).  It creates a read-me file saying:
 
 * How to make the server start on boot (edit /etc files).
 * Where the config files are in case you need to change something later.
 
-Admin functions (start/stop server, create accounts for job submitters) are done through a web interface.  After the initial setup there should be no need to log in.
-Setting up a job submission host
+Admin functions (start/stop server, create accounts for job submitters) are done through a web interface.
+After the initial setup there should be no need to log in.
+
+### Setting up a job submission host
+
 This involves installing a package that contains job submission scripts (see below) but not the BOINC server.
-Running jobs
+### Running jobs
 We should handle at least two cases:
 
 * The scientist has an executable and the libraries it needs.
