@@ -156,7 +156,7 @@ We could have a system that estimates these for you, based on past jobs
     - BOINC server is a black box to user
     - run commands to install apps from library
     - submit jobs through same cmdline or web interface
-    - register your BOINC server with BOINC Central
+    - register your BOINC server with SU
         no vetting
         server is registered with SU as "unvetted project"
 
@@ -171,7 +171,7 @@ Vetting:
         - your identity and affiliation are true
         - you're doing the kind of computing you claim
             (science area, location)
-        This gives you access to more computing but you still need to use trusted apps
+        This gives you access to more computing but you can only use library apps
     fully vetting: partial vetting plus
         - we believe that your apps are not malware
         - we believe that you do code signing
