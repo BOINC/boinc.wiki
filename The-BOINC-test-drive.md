@@ -36,7 +36,9 @@ running them on a computer doesn't pose a security risk,
 regardless of the input files and cmdline parameters,
 even if the job was created by a malevolent hacker.
 That means we have to be careful about what we put in the library;
-we need to build it ourselves or vet the people who build it.
+we need to build the versions ourselves or vet the people who build them.
+And the apps themselves must not have - for example - the ability
+to run scripts in input files.
 
 The app library exports a list of the app versions and their hashes.
 The BOINC client imports this list,
