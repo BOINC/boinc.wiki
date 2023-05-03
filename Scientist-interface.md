@@ -149,7 +149,8 @@ There are several job-submission variants:
 * Use BC's generic file-management and job-submission web interfaces
 to submit jobs to Autodock (or other apps on BC).
 * Install the BOINC job-submission and boinc2docker packages.
-Submit jobs for arbitrary (Linux/x86 or Python) applications.
+Use the [command-line job submission system](https://github.com/BOINC/boinc/wiki/BOINC-CLI:-command-line-job-submission)
+to submit jobs for arbitrary (Linux/x86 or Python) applications.
 In this case the user must select science area keywords.
 
 Initially, jobs will run on demo grid hosts.
