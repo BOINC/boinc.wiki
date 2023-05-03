@@ -130,25 +130,41 @@ make this into a package
 
 ## Tiers
 
-### Tier 0 (serverless option)
+### Tier 0 (serverless)
 
-* user creates "job submitter" account on BC
-    * set up keywords
-* submit jobs (to safe apps, including VM app)
-    * via job submission scripts
-        * install BOINC job submission package
-        and boinc2docker package if needed
-    * via BC web interface
-    * via Raccoon
-    * jobs will run on demo grid hosts
-* After partial vetting on BC
-    * jobs will run on all SU hosts
+This is the "quick start" option.
+The goal is that non-technical scientists can run jobs
+for standard apps almost immediately,
+and for their own apps in an hour,
+without having to read much documentation.
 
-Could have an option for user to attach their computers to BC
-with a config that only does their own jobs
+The user doesn't create a BOINC server;
+the BOINC Central (BC) server is used.
+The user starts by creating a "job submitter" account on BC,
+and selects location keywords.
 
-### Tier 1 (basic server option; BOINC OOBE doc)
+There are several job-submission variants:
+
+* Use Raccoon to run Autodock jobs.
+* Use BC's generic file-management and job-submission web interfaces
+to submit jobs to Autodock (or other apps on BC).
+* Install the BOINC job-submission and boinc2docker packages.
+Submit jobs for arbitrary (Linux/x86 or Python) applications.
+In this case the user must select science area keywords.
+
+Initially, jobs will run on demo grid hosts.
+If the user applies for partial vetting on BC,
+jobs will run on all SU hosts (subject to keywords).
+We could provide an option where the user can attach their computers to BC,
+with a config so that these computers only run their jobs.
+
+This is the quick-start option, but for many users this
+may be all they need.
+
+### Tier 1 (basic server)
+
 Use if:
+
 * you need more capacity (computing or data)
     than what BC can provide
 * or you want to run apps not in library
@@ -170,10 +186,13 @@ To do:
     * install your own (e.g. native Win/Mac)
         * some remote way of doing this?
 
-Goal: no server login needed
+This requires some sysadmin resources to set up the server.
+But it should require almost no knowledge of BOINC
+(unless you want to use native apps).
+In particular, it should not be necessary to log into
+the BOINC server container.
 
-### Tier 2: Advanced server option
-
+### Tier 2 (advanced server)
 Use if:
 * you need more efficient job processing, e.g.:
     * not have to move files between hosts
@@ -184,11 +203,12 @@ Use if:
 1. Develop work generators, validators, assimilators on the server
 1. Move your server from Docker to bare system (optional)
 
-You need to log in to your server and develop software there.
+You need to log in to your server container and develop software there.
 
-A lot of server documentation goes here.
+A lot of server documentation goes here
+(all the job processing stuff).
 
-### Tier 3: Public server option
+### Tier 3: (Web site)
 
 Use if:
 * you need more computing than what SU provides
@@ -200,23 +220,24 @@ Use if:
 1. Promote your project
 
 A lot of server documentation goes here
+(all the web site related stuff).
 
 # Scientist intro
 
+The intro for scientists (web page, handouts, etc.) might look like:
 ```
-intro page
-    do you do high-throughput computing?
-        explain what it is
+do you do high-throughput computing?
+    explain what it is
 
-    could you use more HTC computing power?
-        Is it expensive?
-        Do you have to wait a long time for jobs to finish?
-        could you do more/different science if you had more power?
+could you use more HTC computing power?
+    Is it expensive?
+    Do you have to wait a long time for jobs to finish?
+    could you do more/different science if you had more power?
 
-    If so, consider using BOINC-base volunteer computing
+If so, consider using BOINC-base volunteer computing
 
-    1) get started: link to serverless option
-    2) need more and can run a public-facing server: link to basic server option
-    3) need even more and have programming resources: link to advanced server option
-    4) need still more and can do PR: link to public server option
+1) get started: link to tier 0
+2) need more power and can run a public-facing server: link to tier 1
+3) need even more power and have programming resources: link to tier 2
+4) need still more and can do PR: link to tier 3
 ```
