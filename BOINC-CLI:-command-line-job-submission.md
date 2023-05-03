@@ -19,47 +19,114 @@ One of these files is designated as the "main program".
 
 BOINC-CLI collects these files, puts them in a VM, and runs them in a Docker container in the VM.
 
+## Packaging an application
 
+An application is described by a TOML-format config file:
+```toml
+app_name = "foo"
 
-In each case, let’s assume that all files for an app are stored in a directory.
+files = [
+    {path = "foo.sh", "main=true"},
+    {path = "prog"},
+    {path = "/usr/lib/blah.sh"},
+    {path = "foo.py"}
+]
+```
 
-To submit a job:
 ```
-boinc_run --app app_dir_path
+boinc_package app_config_file
 ```
-Run this in a directory containing input files.  It makes a job with those input files, running the given app. The file “cmdline”, if present, contains command-line args.
 
-To run multiple jobs, create a directory for each job, and put input files there.  Then do
-```
-boinc_run_jobs --app app_dir_path dir1 dir2 ...
-```
-To see the status of the job(s) started in the current directory:
-```
-boinc_status 
-```
-If the job failed, show info like stderr output.
+This reads the config file,
+collects all needed files, builds Docker layers,
+and stores them in a directory `~/boinc_apps/name`.
 
-To abort jobs started in the current directory.
+TODO: how do we collect Python dependencies?
+Info is here:
+https://docs.docker.com/language/python/build-images/
+
+TODO: what Docker packages are required?
+
+TODO: how do we collect the libraries needed for a binary executable?  Use ldd?
+
+## Testing an application package
+
+To test an application locally:
+make a directory containing input files.
+In that directory, run
 ```
-boinc_abort
+boinc_run_local app_name [--cmdline x y z]
 ```
-To fetch the output files of completed jobs started in the current directory.
+
+This runs the given application in a Docker container,
+copying the input files to its directory,
+passing the given args to the main program.
+
+It shows all resulting error messages.
+Any resulting output files are put in the current directory.
+
+# Submitting jobs
+
+Create a file ~/.boinc/project containing
+```toml
+# project URL and account authenticator
+
+project_url = "https://foo.blah/"
+auth = "fkjeifkjfkf"
 ```
-boinc_fetch
+
+To submit jobs, prepare a config file of the form
+```toml
+app_name = "foo"
+jobs = [
+    {
+        id: "1",
+        cmdline: "--foo",
+        infiles = {"in1": "path1", "in2": "path2"},
+        outfiles = {"out1", "path1"}
+    },
+    # ...
+]
 ```
-Note: fancier features can be added to this, but the basic features are ultra-simple.  No XML editing, estimating job sizes, etc.
+
+To check the validity of the config file:
+```
+boinc_submit --check job_config_file
+```
+
+To submit the jobs:
+```
+boinc_submit job_config_file
+```
+
+This creates a "batch" and shows the batch ID
+
+To see the status of running jobs:
+```
+boinc_status [--batch id]
+```
+
+This shows the list of batches.
+If an ID is given, it shows the status of each job
+(queued, running, succeeded, failed).
+
+To abort jobs:
+```
+boinc_abort --batch id
+```
+To fetch the output files of completed jobs:
+```
+boinc_fetch --batch id
+```
 
 ## Implementation
-The implementation shouldn’t be that hard.  It’s based on technology we alreadyhave: boinc-server-docker and boinc2docker, and the remote job and file management mechanisms.
+The implementation shouldn’t be that hard.  It’s based on technology we already have:
+boinc2docker, and the remote job and file management mechanisms.
 
-The server host setup script creates a BOINC project running in Docker containers, equipped with the VBox-based universal app, and some standard Docker containers, e.g. for Python apps.
-
-On the submission host, each user has a directory ~/.boinc to contain various configuration and status files.  A file ~/.boinc/apps contains a list of applications that have been used.  Each one is identified by a directory path. We keep track of the mod time of the directory and the files in it; we maintain a Docker layer corresponding to the application.
-
-The boinc_run command (a Python script) does the following:
+The boinc_submit command (a Python script) does the following:
 
 1. Check ~/.boinc/apps to see whether we have a Docker layer for the app.  If not, build one using boinc2docker.
 1. Use the remote file management mechanism to copy files (app and input) to the Apache container.
-1. Use the remote job submission mechanism to submit the job.  Write its ID to a file.
+1. Use the remote job submission mechanism to submit the jobs.  Write its ID to a file.
 
 boinc_status etc. use the remote job submission mechanism.
