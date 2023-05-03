@@ -5,6 +5,7 @@
 * [Scientist interface](Scientist-interface).  This is based on and replaces:
     * [The BOINC out of box experience](The-BOINC-out-of-box-experience)
     * [The BOINC test drive](The-BOINC-test-drive)
+* [Command-line job submission](https://github.com/BOINC/boinc/wiki/BOINC-CLI:-command-line-job-submission)
 * [Supporting Windows hosts with > 64 cores](WinMulticore)
 * [Maintaining upload statistics](UploadStatistics)
 * [Locality scheduling redesign](LocalityNew)
