@@ -8,11 +8,11 @@ Please post such questions on the [BOINC Message Boards](https://boinc.berkeley.
 
 Google groups:
 
-### [boinc_projects](https://groups.google.com/a/ssl.berkeley.edu/forum/#forum/boinc_projects)
+### [boinc_projects](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects)
 For people developing and operating BOINC projects.
 * Questions and problems involving BOINC API and server software.
 * Announcements of upgrades and changes to the API and server software.
-### [boinc_dev](https://groups.google.com/a/ssl.berkeley.edu/forum/#forum/boinc_dev)
+### [boinc_dev](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_dev)
 For people developing, debugging or porting the BOINC software (client, server, and Web).
 ### [boinc_alpha](https://groups.google.com/a/ssl.berkeley.edu/forum/#forum/boinc_alpha)
 Announcements and discussion related to software testing.
