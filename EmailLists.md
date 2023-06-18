@@ -14,7 +14,7 @@ For people developing and operating BOINC projects.
 * Announcements of upgrades and changes to the API and server software.
 ### [boinc_dev](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_dev)
 For people developing, debugging or porting the BOINC software (client, server, and Web).
-### [boinc_alpha](https://groups.google.com/a/ssl.berkeley.edu/forum/#forum/boinc_alpha)
+### [boinc_alpha](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_alpha)
 Announcements and discussion related to software testing.
 ### [boinc_admin](https://groups.google.com/group/boinc_admin)
 Discussion of the BOINC project as a whole.
@@ -22,11 +22,11 @@ Discussion of the BOINC project as a whole.
 Discussion of team-related issues.
 ### [boinc_doc](https://groups.google.com/group/boinc_doc)
 Discussion of BOINC documentation.
-### [boinc_loc](https://groups.google.com/a/ssl.berkeley.edu/forum/#forum/boinc_loc)
+### [boinc_loc](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_loc)
 For people doing non-English translations of the BOINC GUI or web interfaces.
-### [boinc_stats](https://groups.google.com/a/ssl.berkeley.edu/forum/#forum/boinc_stats)
+### [boinc_stats](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_stats)
 For people developing web sites showing statistics for BOINC projects.
-### [boinc_opt](https://groups.google.com/a/ssl.berkeley.edu/forum/#forum/boinc_opt)
+### [boinc_opt](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_opt)
 For people porting and optimizing BOINC applications.
-### [boinc_helpers](https://groups.google.com/a/ssl.berkeley.edu/forum/#forum/boinc_helpers)
+### [boinc_helpers](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_helpers)
 For BOINC Help Volunteers, to discuss policies and user problems.
