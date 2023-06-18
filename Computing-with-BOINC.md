@@ -7,3 +7,6 @@
     * [Quick start 3 using Docker](https://github.com/marius311/boinc-server-docker/blob/master/docs/cookbook.md)
     * [Detailed documentation](ProjectMain)
 * [External docs](OtherProjectDocs)
+
+For help, post to the
+[BOINC projects email list](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects).
