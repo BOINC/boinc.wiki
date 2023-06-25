@@ -24,3 +24,10 @@ The purpose of this page is to show the last version of BOINC available for ever
 | --- | --- | --- | --- | --- |
 | ✔️ | 37 | November 2023 | 2.36 | |
 | ✔️ | 38 | May 2024 | 2.37 | |
+
+## openSUSE
+
+| Supported | Version | End of support | GLIBC version | BOINC version |
+| --- | --- | --- | --- | --- |
+| ✔️ | 15.4 | December 2023 | 2.31 | |
+| ✔️ | 15.5 | December 2024 | 2.37 | |
