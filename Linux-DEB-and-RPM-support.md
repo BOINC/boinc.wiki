@@ -1,5 +1,12 @@
 The purpose of this page is to show the last version of BOINC available for every supported Linux OS
 
+# Debian
+
+| Supported | Version | Codename | End of support | GLIBC version | BOINC version |
+| --- | --- | --- | --- | --- | --- |
+| ✔️ | 10 | buster | June 2024 | 2.28 | |
+| ✔️ | 11 | bullseye | July 2024 | 2.31 | |
+
 # Ubuntu
 
 | Supported | Version | Codename | End of support | GLIBC version | BOINC version |
