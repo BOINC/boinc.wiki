@@ -1,4 +1,4 @@
-# BOINC on Android testing
+# BOINC on Android testing (DEPRECATED)
 
 There are two levels of testing for BOINC on Android:
 * alpha (early-stage development versions)
