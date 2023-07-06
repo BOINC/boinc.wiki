@@ -30,11 +30,7 @@ Please try to report test results within a few days of receiving the email.
 
 ## Installing test software
 
-For Windows, Mac, and Linux,
-download test software from the [BOINC download page](https://boinc.berkeley.edu/download_all.php?dev=1).
-
-
-More info on Android testing is [here](AndroidBoincTesting).
+Download test software from the [BOINC download page](https://boinc.berkeley.edu/download_all.php?dev=1).
 
 ## How to test
 
