@@ -3,8 +3,8 @@
 ## Technical papers involving BOINC
 
 ### High level
-* David P. Anderson.  Globally Scheduling Volunteer Computing. Future Internet 13(9), 229; https://doi.org/10.3390/fi13090229
-* David P. Anderson.  BOINC: A Platform for Volunteer Computing.  Journal of Grid Computing 18(1), p. 99-122.  DOI 10.1007/s10723-019-09497-9
+* David P. Anderson.  Globally Scheduling Volunteer Computing. Future Internet 13(9), Aug 2021; https://doi.org/10.3390/fi13090229
+* David P. Anderson.  BOINC: A Platform for Volunteer Computing.  Journal of Grid Computing 18(1), p. 99-122, 2019.  DOI 10.1007/s10723-019-09497-9
 * David P. Anderson. 5th IEEE/ACM International Workshop on Grid Computing.
   [BOINC: A System for Public-Resource Computing and Storage](https://boinc.berkeley.edu/grid_paper_04.pdf).
   November 8, 2004, Pittsburgh, USA.  (Also available in [Japanese](http://boinc.oocp.org/grid_paper_04.html))
