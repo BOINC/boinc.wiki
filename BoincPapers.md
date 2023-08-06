@@ -8,8 +8,8 @@
 * David P. Anderson. 5th IEEE/ACM International Workshop on Grid Computing.
   [BOINC: A System for Public-Resource Computing and Storage](https://boinc.berkeley.edu/grid_paper_04.pdf).
   November 8, 2004, Pittsburgh, USA.  (Also available in [Japanese](http://boinc.oocp.org/grid_paper_04.html))
-* D. P. Anderson, "Volunteer computing: The ultimate cloud,"
- ACM Crossroads, vol. 16, no. 3, pp. 7-10, Mar. 2010
+* David P. Anderson, "Volunteer computing: The ultimate cloud,"
+ ACM Crossroads, vol. 16, no. 3, pp. 7-10, Mar. 2010.
 * Derrick Kondo, Bahman Javadi, Paul Malecot, Franck Cappello and David Anderson.
   [Cost-Benefit Analysis of Cloud Computing versus Desktop Grids](http://mescal.imag.fr/membres/derrick.kondo/pubs/kondo_hcw09.pdf).
   18th International Heterogeneity in Computing Workshop, May 25 2009, Rome.
