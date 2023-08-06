@@ -19,7 +19,8 @@
 * João Nuno Silva ; Luís Veiga ; Paulo Ferreira.
   nuBOINC: BOINC Extensions for Community Cycle Sharing.
   2008 Second IEEE International Conference on Self-Adaptive and Self-Organizing Systems Workshops. Venice, Italy (2008).
-  [job submission](volunteer)
+* Antonio Cerrato.  [The democratization of science: Analysis of the voluntary distributed
+computing platform BOINC](https://boinc.berkeley.edu/TESI%20pub%20en.pdf).  Masters thesis from Università degli Studi di Milano Statale, 2023.
 
 ### Runtime system
 * David P. Anderson, Carl Christensen and Bruce Allen.
