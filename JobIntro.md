@@ -77,7 +77,7 @@ the web page **submit.php** allows users to view submitted batches and jobs
 and retrieve their output files.
 This link should be shown only to authorized users.
 You can do this, e.g., by putting the following on your home page (index.php):
-```
+```php
 $user = get_logged_in_user(false);
 if ($user && BoincUserSubmit::lookup_userid($user->id);
     echo '
@@ -93,7 +93,7 @@ you can optionally put links to the job-submission pages
 on the control panel.
 To do so, add something like the following to
 your **html/project/project.inc**:
-```
+```php
 $submit_urls = array(
     "uppercase" => "uppercase_submit.php",
     "remote_test" => "submit_example.php",
