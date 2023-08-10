@@ -196,7 +196,7 @@ but each ```begin``` must have a matching ```end``` call.
 To facilitate atomic checkpoint,
 an application can write to output and state files using the `MFILE` class.
 
-```c+
+```c
 class MFILE {
 public:
     int open(char* path, char* mode);
