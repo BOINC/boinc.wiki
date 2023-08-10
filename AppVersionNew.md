@@ -53,7 +53,7 @@ The contents of a particular directory are:
 
 The structure of **version.xml** is:
 
-```
+```xml
 <version>
   <file>
     <physical_name>PNAME</physical_name>
@@ -127,7 +127,7 @@ make sure that their user execute (u+x) flag is set
 If your application has a graphics program, it must have the logical name 'graphics_app';
 use an entry such as the following:
 
-```
+```xml
   <file>
     <physical_name>qcn_graphics_6.65_i686-apple-darwin</physical_name>
     <logical_name>graphics_app</logical_name>

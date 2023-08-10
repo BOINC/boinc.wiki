@@ -14,7 +14,7 @@ What needs to be done:
 - Use the [wrapper](WrapperApp) to start the launcher you created.
 - JSmooth has a lot of options, and some of them are important for everything to run smoothly, so it's probably best to test the application at this stage in an environment where you know that all computers have Java installed.
 - We recommend the a configuration similar to this:
-```
+```xml
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <jsmoothproject>
     <JVMSearchPath>registry</JVMSearchPath>
@@ -62,7 +62,7 @@ What needs to be done:
 
 
 - Use boinc_zip from within the wrapper application by adding something like this to wrapper.cpp:
-```
+```c
 	string inzip;
 	boinc_resolve_filename_s("jre.zip",inzip);
 	string outzip("jre");
