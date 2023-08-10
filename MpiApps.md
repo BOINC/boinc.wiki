@@ -43,7 +43,7 @@ Note that Windows Firewall will block these programs (as well as your MPI app) u
 
 Here is an example wrapper job.xml file for a Windows MPI app.  I assume you will zip the above files and put them in a subdirectory "bin" of your boinc project dir (using a small program called "movefiles").  So the first task is "movefiles" which unzips the programs, then the next task is to run the smpd.exe MPI daemon/service locally, and then the final task is to run the MPI job.  You will probably have another post-processing task after that.
 
-```
+```xml
 <job_desc>
     <task>
         <application>movefiles</application>
@@ -72,7 +72,7 @@ Here is an example wrapper job.xml file for a Windows MPI app.  I assume you wil
 Here's an example wrapper job.xml file for a Linux or Mac application with multiple non-MPI and MPI tasks:
 
 
-```
+```xml
 <job_desc>
     <task>
         <application>movefiles</application>

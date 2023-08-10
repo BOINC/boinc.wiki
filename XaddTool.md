@@ -10,7 +10,7 @@ cd ~/projects/project_name
 ```
 
 The structure of **project.xml** is:
-```
+```xml
   <boinc>
     <app>
         <name>setiathome</name>

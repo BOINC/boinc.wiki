@@ -16,7 +16,7 @@ This graphics app must have the properties that:
 
 The logical name of the program must be 'graphics_app'.
 When you set up your [application version directory](AppVersionNew), use an entry like
-```
+```xml
 <file>
    <physical_name>uppercase_graphics_6.14_windows_intelx86.exe</physical_name>
    <logical_name>graphics_app</logical_name>
@@ -42,14 +42,14 @@ Communicating large amounts of data
 can be done efficiently using shared memory.
 The BOINC library supplies the following functions to facilitate this:
 
-```
+```c
 void* boinc_graphics_make_shmem(char* appname, int size);
 ```
 Called from the main app.
 Creates a shared memory segment of the given size.
  'appname' should be the name of this application (used to ensure uniqueness of the shared-memory segment name).
 
-```
+```c
 void* boinc_graphics_get_shmem(char* appname);
 ```
 Called from the graphics app.
@@ -60,7 +60,7 @@ The contents of the shared memory segment are application-dependent;
 typically it contains numeric information describing the state of the computation.
 
 You may want to include the following items:
-```
+```c
 struct UC_SHMEM {
     double update_time;
     double fraction_done;
@@ -111,7 +111,7 @@ See [the example application](ExampleApps) for an example.
 Alternatively, you can communicate data from main app to graphics app via a file.
 The BOINC library provides two functions for this purpose.
 The main program can call
-```
+```c
 int boinc_write_graphics_status(
     const char* filename, double cpu_time, double elapsed_time,
     double fraction_done
@@ -119,7 +119,7 @@ int boinc_write_graphics_status(
 ```
 to write a file containing its status in XML format.
 The graphics app can call
-```
+```c
 int boinc_parse_graphics_status(
     const char* filename, double* update_time, double* cpu_time,
     double* elapsed_time, double* fraction_done, BOINC_STATUS* status

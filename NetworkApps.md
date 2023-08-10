@@ -22,7 +22,7 @@ If your application needs to do network communication and it appears that there 
 * Do whatever communication is needed.
 * When done, call `boinc_network_done()`. This enables the hangup of a modem connection, if needed.
 
-```c++
+```c
 void boinc_need_network();
 int boinc_network_poll();
 void boinc_network_done();
@@ -31,7 +31,7 @@ void boinc_network_done();
 ## Reporting network usage
 
 If your app does significant network I/O, it should periodically call
-```
+```c
 void boinc_network_usage(double sent, double received);
 ```
 This reports the cumulative number of bytes sent and received

@@ -16,7 +16,7 @@ Developing a wrapper involves:
 
 ## Initialization for wrappers
 
-```
+```c
 BOINC_OPTIONS options;
 
 boinc_options_defaults(options);
@@ -25,7 +25,7 @@ options.main_program = true;
 boinc_init_options(&options);
 ```
 
-```
+```c
 struct BOINC_OPTIONS {
     int normal_thread_priority;
     int multi_thread;

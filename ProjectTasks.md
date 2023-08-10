@@ -9,23 +9,23 @@ Periodic tasks are short-running, but in case they aren't, the 'start' script de
 
 Your project's periodic tasks are described in its [config.xml](ProjectConfigFile) file, with elements of the following form:
 
-```
-    <task>
-      <cmd> get_load </cmd>
-      <output> get_load.out </output>
-      <period> 5 min </period>
-      [ <host> host.ip </host>       ]
-      [ <disabled>  0|1 </disabled>   ]
-      [ <always_run> 0|1  </always_run> ]
-    </task>
-    <task>
-      <cmd> run_in_ops update_forum_activities.php </cmd>
-      <output> update_form_activities.out </output>
-      <period> 1 day </period>
-    </task>
-    <task>
-    ...
-    </task>
+```xml
+<task>
+   <cmd> get_load </cmd>
+   <output> get_load.out </output>
+   <period> 5 min </period>
+   [ <host> host.ip </host>       ]
+   [ <disabled>  0|1 </disabled>   ]
+   [ <always_run> 0|1  </always_run> ]
+</task>
+<task>
+   <cmd> run_in_ops update_forum_activities.php </cmd>
+   <output> update_form_activities.out </output>
+   <period> 1 day </period>
+</task>
+<task>
+...
+</task>
 ```
 
 ### cmd
@@ -75,7 +75,7 @@ Delete tokens stored on the token table (such as tokens used in confirming email
 Delete users and hosts off of the user_deleted and host_deleted table when they are older than 60 days.  This is the final step in the delete account process.  Recommended period: 1 day.
 
 The XML for these is:
-```
+```xml
   <tasks>
     <task>
       <output>

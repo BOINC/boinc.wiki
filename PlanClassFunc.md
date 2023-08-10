@@ -5,7 +5,7 @@ If you need more generality than is provided by
 you can specify plan classes in C++.
 
 The scheduler is linked with a function
-```
+```c
 bool app_plan(SCHEDULER_REQUEST &sreq, char* plan_class, HOST_USAGE&);
 ```
 The **sreq** argument describes the host.
@@ -20,7 +20,7 @@ It contains:
 When called with a particular SCHEDULER_REQUEST and plan class,
 the function returns true if the host's resources are sufficient for apps of that class.
 If true, it populates the HOST_USAGE structure:
-```
+```c
 struct HOST_USAGE {
    double ncudas;     // number of NVIDIA GPUs used
    double natis;      // number of ATI GPUs used
@@ -47,7 +47,7 @@ The BOINC scheduler comes with a default **app_plan()** (in sched/sched_customiz
 Here's a plan class function for a multicore app that it achieves a linear speedup on up to 64 processors,
 and no additional speedup beyond that.
 
-```
+```c
 bool app_plan_mt(
     SCHEDULER_REQUEST& sreq, HOST_USAGE& hu
 ) {
@@ -72,7 +72,7 @@ To define a new NVIDIA/CUDA plan class, add a new clause
 to **app_plan_cuda()** in sched/sched_customize.cpp.
 For example, the plan class **cuda23** is defined by:
 
-```
+```c
     ...
     if (!strcmp(plan_class, "cuda23")) {
         if (!cuda_check(c, hu,
@@ -93,7 +93,7 @@ For example, the plan class **cuda23** is defined by:
 To define a new ATI/CAL plan class, add a new clause
 to **app_plan_ati()**.
 For example:
-```
+```c
     if (!strcmp(plan_class, "ati14")) {
         if (!ati_check(c, hu,
             1004000,    // min display driver version (10.4)
@@ -112,7 +112,7 @@ To define a new OpenCL plan class, add a new clause to
 **app_plan_opencl()**.
 For example:
 
-```
+```c
     if (!strcmp(plan_class, "opencl_nvidia_101")) {
         return opencl_check(
             c, hu,

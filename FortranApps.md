@@ -32,7 +32,7 @@ make sure the FORTRAN files are compiled with the DLL setting.
 
 For every BOINC function you want to call from Fortran you must add an interface and subroutine:
 
-```
+```fortran
 INTERFACE
   SUBROUTINE boinc_finish(status)
   END SUBROUTINE boinc_finish
@@ -43,13 +43,13 @@ Remember to declare the type of arguments. INTEGER status
 
 You must then tell the compiler that the function you are interfacing is a C routine. You do this by adding the statement:
 
-```
+```fortran
  !DEC$ ATTRIBUTES C :: boinc_finish
 ```
 
 The interface will end up looking like this:
 
-```
+```fortran
 INTERFACE
   SUBROUTINE boinc_finish(status)
     !DEC$ ATTRIBUTES C :: boinc_finish
@@ -60,7 +60,7 @@ END INTERFACE
 
 You can now call the BOINC function in FORTRAN.
 
-```
+```fortran
 call boinc_finish(0)
 ```
 
@@ -120,7 +120,7 @@ boinc_api_fortran.C seems work just fine, except that a few modifications were n
  3. Comment out these functions: boinc_write_init_data_file, boinc_zip
  4. Change the function boincrf_ to the following:
 
-```
+```c
 void boincrf_(const char* s, char* t, int * s_len, int * t_len) {
     STRING_FROM_FORTRAN sff(s, *s_len);
     sff.strip_whitespace();
@@ -140,7 +140,7 @@ We were unable to get the either the INTERFACE or boinc_api_fortran.C approaches
 
 Also, you'll want to explicitly include Fortran INTERFACEs to your code. boincrf_ is especially tricky:
 
-```
+```fortran
 INTERFACE
   SUBROUTINE boincrf_(s, t, s_len, t_len)
     !DEC$ ATTRIBUTES C :: boincrf_

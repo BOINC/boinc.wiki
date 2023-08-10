@@ -8,18 +8,18 @@ A complete example can be found in [boinc/samples/example_app](ExampleApps).
 
 BOINC supplies a library (libboinc_graphics2.a) with support for graphics apps.
 To use this library, the graphics app must call
-```
+```c
 boinc_graphics_loop(int argc, char** argv);
 ```
 after its initialization.
 This function executes an event loop, and does not return.
 
 The application must supply the following functions:
-```
+```c
 void app_graphics_init();
 ```
 Called once, after the window has been created.
-```
+```c
 void app_graphics_render(int xs, ys, double time_of_day);
 ```
 
@@ -27,13 +27,13 @@ This will be called periodically.
 It should generate the current graphic.
 `xs` and `ys` are the X and Y sizes of the window, and `time_of_day` is the relative time in seconds.
 
-```
+```c
 void app_graphics_resize(int x, int y);
 ```
 
 Called when the window size changes.
 
-```
+```c
 void boinc_app_mouse_move(
     int x, int y,       // new coords of cursor
     int left,          // whether left mouse button is down
@@ -102,7 +102,7 @@ BOINC supports the display of text using TrueType fonts.
   you'll need to adjust the list of font names in `ttfont.cpp`.
   (Another source of free fonts is the [GNU Freefont project](http://www.gnu.org/software/freefont).)
 * To display text, use the following API functions:
-```
+```c
 float white[4] = {1., 1., 1., 1.};
 APP_INIT_DATA aid;
 boinc_get_init_data(aid);

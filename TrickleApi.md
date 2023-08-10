@@ -6,13 +6,13 @@ The interface for [trickle messages](TrickleMessages) includes both client-side 
 
 To send a trickle-up message, call
 
-```
+```c
 int boinc_send_trickle_up(char* variety, char* text)
 ```
 
 To receive a trickle-down message, call
 
-```
+```c
 int boinc_receive_trickle_down(char* buf, int len)
 ```
 
@@ -25,7 +25,7 @@ This returns true (nonzero) if there was a message.
 To handle trickle-up messages, use a 'trickle_handler' daemon.
 This is a program, based on sched/trickle_handler.cpp, linked with functions
 
-```
+```c
 int handle_trickle_init(int argc, char** argv);     // initialize
 int handle_trickle(MSG_FROM_HOST&);                 // handle a trickle message
 
@@ -54,7 +54,7 @@ For example, by setting these to 1 and 2 respectively you can add a 2nd stage of
 To send trickle-down messages (from a trickle handler daemon or other program) you must insert a record in the 'msg_to_host' table.
 From C/C++, this is done as follows:
 
-```
+```c
 DB_MSG_TO_HOST mth;
 
 mth.clear();
@@ -72,7 +72,7 @@ retval = mth.insert();
 
 To send trickle-down messages, include
 
-```
+```xml
 <msg_to_host/>
 ```
 
@@ -81,7 +81,7 @@ in your [configuration](ProjectOptions#Clientcontrol) (config.xml) file.
 ## Purging trickle messages
 
 If you use either type of trickle message, you should include
-```
+```xml
 <task>
   <output>purge_trickles.out</output>
   <cmd>run_in_ops purge_trickles.php</cmd>
@@ -103,7 +103,7 @@ You can arrange to have trickle-up messages sent not only the the project's sche
 but to other schedulers as well.
 To do this, including the following in your gui_urls.xml file:
 
-```
+```xml
 <trickle_up_urls>
     <url>http://a.b.edu/test2_cgi/cgi</url>
     [ ... ]

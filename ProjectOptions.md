@@ -779,11 +779,11 @@ NOTE: according to Bernd Machenschalk, using a separate user account with read-o
 access to the replica increases the apparent consistency between main and replica.
 
 ```xml
-[ \<replica_db_name>name</replica_db_name> ]
-[ \<replica_db_user>database_user_name</replica_db_user> ]
-[ \<replica_db_host>hostname</replica_db_host> ]
-[ \<replica_db_passwd>database_password</replica_db_passwd> ]
-[ \<replica_fallback_mode>N</replica_fallback_mode> ]
+[ <replica_db_name>name</replica_db_name> ]
+[ <replica_db_user>database_user_name</replica_db_user> ]
+[ <replica_db_host>hostname</replica_db_host> ]
+[ <replica_db_passwd>database_password</replica_db_passwd> ]
+[ <replica_fallback_mode>N</replica_fallback_mode> ]
 ```
 N=
 * 0 = default, use db_user if no replica_db_user is specified, first try replica_db_host (if specified) then db_host
@@ -797,6 +797,7 @@ N=
 <master_url>URL</master_url>
 <long_name>name</long_name>
 ```
+Project URL and name.
 ```xml
 <host>hostname</host>
 ```
@@ -845,10 +846,9 @@ Location to store user-uploaded files (only for projects using remote job submis
 
 ```xml
 <bin_dir>relative-path</bin_dir>      <!-- relative to project_dir -->
-```
-```xml
 <cgi_bin_dir>relative-path</cgi_dir>      <!-- relative to project_dir -->
 ```
+
 ```xml
 <sched_lockfile_dir>path</sched_lockfile_dir>
 ```

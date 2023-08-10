@@ -7,11 +7,11 @@ set reasonable defaults for these settings.
 If for some reason you want different settings, this API lets you do it.**
 
 BOINC applications can call
-```
+```c
 int boinc_init_diagnostics(int flags)
 ```
 BOINC graphics applications can call
-```
+```c
 int boinc_init_graphics_diagnostics(int flags)
 ```
 to initialize various diagnostic functions. **This call should be made early in the program - before `boinc_init()` - so that error info is routed appropriately.** `flags` is formed by or'ing together a subset of the following flags.
