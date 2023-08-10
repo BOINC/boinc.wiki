@@ -7,21 +7,31 @@ such as cross-platform interfaces to operating system features.
 
 General functions (in lib/util.cpp/h):
 
-### double dtime()
+```c
+double dtime()
+```
 return Unix time with fractional seconds
-### double dday()
+```c
+double dday()
+```
 return Unix time at start of this day
-### void boinc_sleep(double)
+```c
+void boinc_sleep(double)
+```
 sleep for given number of seconds
-### double drand(), rand_normal()
+```c
+double drand(), rand_normal()
+```
 uniform and normal random numbers
-### read_file_string(const char* path, string&)
+```c
+read_file_string(const char* path, string&)
+```
 read file into string
 
 ## File system
 
 File system functions (in lib/filesys.cpp/h):
-```
+```c
   extern int boinc_delete_file(const char*);
   extern int boinc_touch_file(const char *path);
   extern FILE* boinc_fopen(const char* path, const char* mode);

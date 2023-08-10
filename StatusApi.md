@@ -82,7 +82,7 @@ struct APP_INIT_DATA {
 ## Getting runtime system status
 
 The status of the runtime system is represented by the following structure:
-```
+```c++
 typedef struct BOINC_STATUS {
     int no_heartbeat;
     int suspended;
@@ -95,23 +95,43 @@ typedef struct BOINC_STATUS {
 } BOINC_STATUS;
 ```
 
-### **no_heartbeat**
+```c
+no_heartbeat
+```
 no heartbeat from client; clean up and exit(0).
-### **suspended**
+```c
+suspended
+```
 the client has requested that we suspend ourself.
-### **quit_request**
+```c
+quit_request
+```
 the client has requested that we exit (will restart).
- **reread_init_data_file**: project preferences have changed; reread them if needed.
- **abort_request**: the client has request that we abort (no restart).
-### **working_set_size**
-our current working-set size
-### **max_working_set_size**
-the amount of available RAM
-### **network_suspended**
-set of network activity is not currently allowed
+```c
+reread_init_data_file
+```
+project preferences have changed; reread them if needed.
+
+```c
+abort_request
+```
+the client has request that we abort (no restart).
+
+```c
+working_set_size
+```
+the apps' current working-set size.
+```c
+max_working_set_size
+```
+the max working set size so far.
+```c
+network_suspended
+```
+set if network activity is not currently allowed.
 
 You can get the current status using
 
-```
+```c
 void boinc_get_status(BOINC_STATUS*);
 ```

@@ -25,7 +25,7 @@ the parent process must always wait for children to exit before exiting itself.
 ## Thread priorities
 
 You should set the priority of new threads to that of the main thread.
-```
+```c
 #ifdef MSVC
 #define getThreadPriority() GetThreadPriority(GetCurrentThread())
 #define setThreadPriority(num) SetThreadPriority(GetCurrentThread(), num)

@@ -22,7 +22,7 @@ initialization and the thread yielding is automatically provided when you
 launch device kernels from your host code.  There is no need to poll or use
 sleep-loop.  Sleeping is done in the driver and your thread will resume very
 quickly when the GPU completes the scheduled task.
-```
+```c
 bool SetCUDABlockingSync(int device) {
     CUdevice  hcuDevice;
     CUcontext hcuContext;
@@ -50,7 +50,7 @@ Don't set up a cuda context via the CUDART runtime API before the calling of the
 Your application should use normal thread priority on Windows.
 To do this, initialize BOINC as follows:
 
-```
+```c
 BOINC_OPTIONS options;
 boinc_options_defaults(options);
 options.normal_thread_priority = 1;

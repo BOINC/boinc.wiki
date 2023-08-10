@@ -21,7 +21,7 @@ GPU memory allocations may fail because other applications are using the GPU.
 This is typically a temporary condition.
 Rather than exiting with an error in this case, call
 
-```
+```c
 boinc_temporary_exit(60);
 ```
 This exits the application and tells the BOINC client to restart
@@ -38,7 +38,7 @@ Old (pre-7.0.12) clients pass the device number via a command-line argument, **-
 In this case API_INIT_DATA::gpu_device_num will be -1,
 and your application must check its command-line args.
 So to be compatible with all clients, your app should do something like
-```
+```c
 int device_num;
 APP_INIT_DATA aid;
 boinc_get_init_data(aid);
@@ -59,7 +59,7 @@ The BOINC client may kill your application during execution.
 If a GPU kernel is in progress at this point, a system crash or hang may occur.
 To prevent this, do GPU kernels within a critical section, e.g.
 
-```
+```c
 boinc_begin_critical_section();
 ... do GPU kernel
 boinc_end_critical_section();

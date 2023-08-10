@@ -6,7 +6,7 @@ so that they can be used from programs written in C and other languages.
 Unless otherwise specified, the functions return an integer error code;
 zero indicates success.
 To use the API include the header file:
-```
+```c
 #include "boinc_api.h"
 ```
 
@@ -18,14 +18,14 @@ The API for these graphics apps is [here](GraphicsApps).
 
 Initialization must be done before calling other BOINC functions.
 For sequential (single-threaded) apps, call
-```
+```c
 boinc_init();
 ```
 
 ### Parallel apps
 
 If your uses multiple threads or processes for parallelism, initialize using
-```
+```c
 BOINC_OPTIONS options;
 
 boinc_options_defaults(options);
@@ -39,7 +39,7 @@ Do this before creating any threads or processes, or storing the PID.
 ### GPU and coprocessor apps
 
 If your app uses GPUs or coprocessors, initialize using
-```
+```c
 BOINC_OPTIONS options;
 
 boinc_options_defaults(options);
@@ -51,7 +51,7 @@ so that the GPU will run at full speed even if the CPUs are loaded.
 ## Termination
 When the application has completed it must call
 
-```c++
+```c
 int boinc_finish(int status);
 ```
 
@@ -63,7 +63,7 @@ If you do, BOINC will restart the app, which is probably not what you want.
 
 Alternatively, if you want to show a message to the user
 (e.g. because of an error condition that the user can remedy) use
-```
+```c
 boinc_finish_message(int status, const char* msg, bool is_notice);
 ```
 If **is_notice** is true, the message will be shown as a notice in the GUI
@@ -73,25 +73,25 @@ If **is_notice** is true, the message will be shown as a notice in the GUI
 
 Applications that use named input or output files must call
 
-```c++
+```c
 int boinc_resolve_filename(char *logical_name, char *physical_name, int len);
 ```
 
 or
 
-```c++
+```c
 int boinc_resolve_filename_s(char *logical_name, std::string& physical_name);
 ```
 
 to convert logical file names to physical names. For example, instead of
 
-```c++
+```c
 f = fopen("my_file", "r");
 ```
 
 the application might use
 
-```c++
+```c
 string resolved_name;
 retval = boinc_resolve_filename_s("my_file", resolved_name);
 if (retval) fail("can't resolve filename");
@@ -107,7 +107,7 @@ or files that are part of the application version.
 
 Applications should replace `fopen()` calls with
 
-```c++
+```c
 boinc_fopen(char* path, char* mode);
 ```
 
@@ -132,14 +132,14 @@ Most applications are able to checkpoint only at specific points,
 e.g. at the end the outer loop.
 Whan the application is at such a point, it must call
 
-```c++
+```c
 int boinc_time_to_checkpoint();
 ```
 
 If this returns nonzero (True) then the application should checkpoint immediately
 (i.e., write the state file and flush all output files), then call
 
-```c++
+```c
 void boinc_checkpoint_completed();
 ```
 
@@ -154,7 +154,7 @@ This minimum interval is the maximum of:
   (e.g. laptop users might want to checkpoint infrequently).
 * An optional application-supplied, specified by calling
 
-```
+```c
 boinc_set_min_checkpoint_period(int nsecs);
 ```
 
@@ -166,7 +166,7 @@ This requires:
 * If your app uses random numbers, save and restore the state of the RNG.
    If you use rand(), you can do this by surrounding every boinc_time_to_checkpoint()
    with the following:
-```
+```c
 int x = rand();
 if (boinc_time_to_checkpoint()) {
    ...
@@ -178,7 +178,7 @@ and do a srand(x) when restarting from a checkpoint.
 
 ## Critical sections
 
-```c++
+```c
 void boinc_begin_critical_section();
 void boinc_end_critical_section();
 ```
@@ -196,7 +196,7 @@ but each ```begin``` must have a matching ```end``` call.
 To facilitate atomic checkpoint,
 an application can write to output and state files using the `MFILE` class.
 
-```c++
+```c+
 class MFILE {
 public:
     int open(char* path, char* mode);
@@ -218,7 +218,7 @@ This lets you write output files and state files more or less atomically.
 The BOINC Manager displays the percent done of tasks in progress.
 To keep this display current, an application should periodically call
 
-```c++
+```c
 boinc_fraction_done(double fraction_done);
 ```
 
@@ -234,13 +234,13 @@ If your application can supply an accurate fraction done, set the
 
 ## Timing information
 
-```c++
+```c
 int boinc_wu_cpu_time(double &cpu_time);
 ```
 
 gets the total CPU time (from the beginning of the work unit, not just since the last restart).
 
-```
+```c
 double boinc_elapsed_time();
 ```
 returns the elapsed runtime (i.e. wall-clock time during which the job
@@ -258,7 +258,7 @@ if the application is running standalone.
 To determine if the application is running in standalone mode or
 under the control of the BOINC client, call
 
-```c++
+```c
 int boinc_is_standalone(void);
 ```
 
@@ -267,7 +267,7 @@ and zero (False) if the application is running under the control of the BOINC cl
 
 ## Registering a timer handler
 
-```c++
+```c
 typedef void (*FUNC_PTR)();
 void boinc_register_timer_callback(FUNC_PTR);
 ```
@@ -280,7 +280,7 @@ which will be called once per second.
 If an application is unable to run because of a transient condition,
 it should call
 
-```c++
+```c
 int boinc_temporary_exit(int delay, const char* reason=NULL, bool is_notice=false);
 ```
 

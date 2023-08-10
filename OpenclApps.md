@@ -5,8 +5,10 @@ You can run OpenCL applications under BOINC.
 ## Application requirements
 
 Your application must call
-```
-int boinc_get_opencl_ids(int argc, char** argv, int type, cl_device_id* device, cl_platform_id* platform);
+```c
+int boinc_get_opencl_ids(
+    int argc, char** argv, int type, cl_device_id* device, cl_platform_id* platform
+);
 ```
 
 This returns the OpenCL platform and device IDs for the GPU that your app should use.
