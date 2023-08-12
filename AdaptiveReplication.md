@@ -36,7 +36,7 @@ To use adaptive replication for a given app:
 
 * Set app.target_nresults to 2 in the database.
 * Create jobs with target_nresults=1 and min_quorum=1; i.e. include
-```
+```xml
 <target_nresults>1</target_nresults>
 <min_quorum>1</min_quorum>
 ```

@@ -83,7 +83,7 @@ In addition, an account manager must provide the following RPC, which uses an HT
 ### URL
 BASE_URL/rpc.php, where BASE_URL is the URL of the AM.
 ### input
-```
+```xml
 <acct_mgr_request>
     <name>John</name>
     <password_hash>xxx</password_hash>
@@ -141,7 +141,7 @@ The one enclosed in
 is the one currently in effect on the client;
 it includes local modifications (overrides) to the web-based preferences.
 ### output
-```
+```xml
 <acct_mgr_reply>
     [
      <error_num>N</error_num>

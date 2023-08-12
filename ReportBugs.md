@@ -70,7 +70,7 @@ and then include the message log in your email.
 To do this, use a text editor like Notepad to create a file
 **cc_config.xml** in your BOINC data directory.
 It has the following form:
-```
+```xml
 <cc_config>
    <log_flags>
        <work_fetch_debug>1</work_fetch_debug>
@@ -97,13 +97,13 @@ You should also check the [complete list of logging flags](https://boinc.berkele
 
 BOINC gets too much or too little work
 
-```
+```xml
 <work_fetch_debug>1</work_fetch_debug>
 ```
 
 BOINC thinks apps are running but they aren't
 
-```
+```xml
 <task_debug>1</task_debug>
 <cpu_sched_debug>1</cpu_sched_debug>
 <mem_usage_debug>1</mem_usage_debug>
@@ -111,13 +111,13 @@ BOINC thinks apps are running but they aren't
 
 CPU benchmark problems
 
-```
+```xml
 <benchmark_debug>1</benchmark_debug>
 ```
 
 Bad task scheduling decisions
 
-```
+```xml
 <cpu_sched>1</cpu_sched>
 <debt_debug>1</debt_debug>
 <cpu_sched_debug>1</cpu_sched_debug>
@@ -125,26 +125,26 @@ Bad task scheduling decisions
 
 Memory usage and non-BOINC CPU usage
 
-```
+```xml
 <mem_usage_debug>1</mem_usage_debug>
 ```
 
 File transfer problems
 
-```
+```xml
 <file_xfer_debug>1</file_xfer_debug>
 <http_debug>1</http_debug>
 ```
 
 Screensaver problems
 
-```
+```xml
 <scrsave_debug>1</scrsave_debug>
 ```
 
 Applications not reporting CPU time, fraction done correctly
 
-```
+```xml
 <app_msg_receive>1</app_msg_receive>
 ```
 
