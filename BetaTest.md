@@ -25,7 +25,7 @@ warning them in advance that these versions are more likely to crash.
 These "beta-test users" will get a mixture of regular and test results, and they'll get credit for both.
 
 To use these mechanisms, include the line
-```
+```php
 $project_has_beta = true;
 ```
 in your html/project/project_specific_prefs.inc file.

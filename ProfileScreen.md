@@ -6,7 +6,7 @@ Users can create profiles containing text and/or pictures. These profiles are di
 
 * **Loose screening**: Only profiles with nonzero recent average are screened. The UOTD is selected randomly from among approved profiles.     Profile pictures are shown independently of whether they have been screened. This is the default.
 * **Tight screening**: All profiles are screened. A profile's picture is shown only if the project has approved it. The UOTD is selected randomly from among approved profiles that have nonzero recent average credit. To use tight screening, include the line
-```
+```xml
 <profile_screening>1</profile_screening>
 ```
  in your [config.xml file](ProjectConfigFile).

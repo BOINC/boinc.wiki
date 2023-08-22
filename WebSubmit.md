@@ -33,7 +33,7 @@ Input files can be handled in any of several ways:
 
 Job-submissions scripts must check that the user is allowed to submit jobs.
 You can do this as follows:
-```
+```php
 $user = get_logged_in_user();
 $user_submit = BoincUserSubmit::lookup_userid($user->id);
 if (!$user_submit) error_page("no submit access");
@@ -50,7 +50,7 @@ if (!$user_submit->submit_all) {
 ## Creating batches and jobs
 
 You can create a batch as follows:
-```
+```php
 $batch_id = BoincBatch::insert(
     "(user_id, create_time, njobs, name, app_id, state)
     values ($user->id, $now, $njobs, '$batch_name', $app->id, ".BATCH_STATE_IN_PROGRESS.")"

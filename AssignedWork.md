@@ -18,7 +18,7 @@ or [assimilator](AssimilateIntro).
 You must develop your own daemon that processes completed broadcast jobs.
 
 To enable broadcast jobs, add
-```
+```xml
 <enable_assignment_multi>1</enable_assignment_multi>
 ```
 to your config.xml file.
@@ -60,7 +60,7 @@ They are not replicated; if the job fails on one host in the set,
 it will be retried on another host in the set, and so on until it completes successfully.
 
 To enable targeted jobs, add
-```
+```xml
 <enable_assignment>1</enable_assignment>
 ```
 to your config.xml file.
@@ -83,7 +83,7 @@ the completion of batches of jobs by targeting the "stragglers" to dedicated hos
 
 This can be done using C++ API calls:
 
-```
+```c
 int restrict_wu_to_user(WORKUNIT& wu, int userid);
 int restrict_wu_to_host(WORKUNIT& wu, int hostid);
 ```

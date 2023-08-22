@@ -11,7 +11,7 @@ From the user's point of view, their BOINC accounts already exist;
 they use "Login" rather than "Create new account".
 
 To enable this, add the following to your **html/project/project.inc**:
-```
+```php
 define("LDAP_HOST", "ldap://ldap1.ssl.berkeley.edu");
 define("LDAP_BASE_DN", "ou=people,dc=ssl,dc=berkeley,dc=edu");
 ```

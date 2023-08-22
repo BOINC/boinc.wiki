@@ -96,6 +96,6 @@ The file names are `sched_request_H_R` and `sched_reply_H_R` where H=hostid and 
 This can be turned off by deleting the 'debug_sched' file.
 
 To get core files for scheduler crashes, uncomment the following line in sched/sched_main.cpp, and recompile:
-```
+```c
 #define DUMP_CORE_ON_SEGV 1
 ```

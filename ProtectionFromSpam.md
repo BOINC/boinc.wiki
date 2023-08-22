@@ -19,7 +19,7 @@ and for removing existing spam.
 ### Spam teams
 
 If you put
-```
+```php
 define("TEAM_CREATE_NEED_CREDIT", true);
 ```
 in your html/project/project.inc,
@@ -34,7 +34,7 @@ which is recognizable to humans but not computers.
 
 In order to use reCAPTCHA, to register your web site on [http://www.google.com/recaptcha](http://www.google.com/recaptcha) and get a pair of keys.
 Add these keys to config.xml:
-```
+```xml
 <recaptcha_public_key>Site key</recaptcha_public_key>
 <recaptcha_private_key>Secret key</recaptcha_private_key>
 ```
@@ -48,7 +48,7 @@ To do so, put a ```<profile_min_credit>``` element in your [config.xml](ProjectO
 http://www.stopforumspam.com is a service that maintains a database of spammer
 email addresses and IP addresses.
 If you include
-```
+```php
 define("USE_STOPFORUMSPAM", true);
 ```
 in your html/project/project.inc, this database will be checked before
@@ -96,7 +96,7 @@ can protect some forums while leaving a "Help" forum open.
 #### Require validated email address to post
 
 To require email address validation in order to post to the forums, send PMs, or create a profile, put
-```
+```php
 define('VALIDATE_EMAIL_TO_POST', '1');
 ```
 in your html/project/project.inc.

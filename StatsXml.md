@@ -15,7 +15,7 @@ BOINCstats is exporting combined BOINC statistics state, which is available at `
 
 ### user_total_credit.xml
 A list of top users, ordered by decreasing cross-project total credit. Should include at least top 100 users.
-```
+```xml
 <users>
     <nusers>100</nusers>
     <time>1129844599</time>   (when this file was generated)
@@ -53,7 +53,7 @@ A list of top users, ordered by decreasing cross-project recent average credit. 
 
 ### host_total_credit.xml
 
-```
+```xml
 <hosts>
     <nhosts>100</nhosts>
     <time>1129844599</time>   (when this file was generated)
@@ -99,7 +99,7 @@ Same, ordered by decreasing recent average credit.
 
 ### get_user.php?cpid=####
 
-```
+```xml
 <user>
     <name>John Keck</name>
     <total_credit>42698.813543</total_credit>
@@ -117,7 +117,7 @@ Same, ordered by decreasing recent average credit.
 
 ### get_host.php?cpid=####
 
-```
+```xml
 <host>
     <total_credit>0.000000</total_credit>
     <expavg_credit>0.000000</expavg_credit>
@@ -151,7 +151,7 @@ Same, ordered by decreasing recent average credit.
 ```
 
 ### http://www.boincstats.com/xml/boinc_state.php
-```
+```xml
 <state>
     <participants>1301536</participants>
     <participants_day>920</participants_day>

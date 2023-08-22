@@ -1,7 +1,7 @@
 # Job-level scheduler customization
 
 sched/sched_customize.cpp contains the following function:
-```
+```c
 bool wu_is_infeasible_custom(WORKUNIT& wu, APP& app, BEST_APP_VERSION& bav);
 ```
 

@@ -33,7 +33,7 @@ In addition, you must tell BOINC what the earliest usable version for the app is
 i.e. the lowest version number for jobs currently in progress.
 Do this by setting the "min_version" field in the app's DB entry.
 The easiest way to do this is to change the project.xml, e.g.
-```
+```xml
     <app>
         <name>uppercase</name>
         <user_friendly_name>upperCASE</user_friendly_name>
@@ -48,7 +48,7 @@ This, however, requires you to specify exactly one app version that is to be use
 
 So here's a fourth way using plan classes:
 To the plan classes of the old app versiomn add
-```
+```xml
     <plan_class>
         <name>apppc</name>
         ...
@@ -57,7 +57,7 @@ To the plan classes of the old app versiomn add
 ```
 
 Add a new plan class for the new app version(s)
-```
+```xml
     <plan_class>
         <name>apppcNEW</name>
         ...

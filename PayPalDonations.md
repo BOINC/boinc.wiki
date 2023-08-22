@@ -1,7 +1,7 @@
 ## Accepting donations through PayPal
 
 BOINC offers a donation system based on [PayPal](http://www.paypal.com). It is disabled by default; to enable it, add the following code to your `project/project.inc` file:
-```
+```php
 define("PAYPAL_ADDRESS", "paypal@example.com");
 define("DONATION_CURRENCY", "EUR");
 ```

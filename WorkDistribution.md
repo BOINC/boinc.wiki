@@ -1,7 +1,7 @@
 # Work distribution
 
 A host asks a project for work by including a
-```
+```xml
 <work_req_seconds>X</work_req_seconds>
 ```
 element in a scheduler RPC request message.

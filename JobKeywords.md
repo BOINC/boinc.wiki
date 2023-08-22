@@ -34,7 +34,7 @@ The [job submission interfaces](JobSubmission) let you associate keywords with j
 ## Keyword scheduling
 
 If you include
-```
+```xml
 <keyword_sched/>
 ```
 in your project's config.xml, score-based scheduling will include a keyword component:
@@ -48,7 +48,7 @@ they will preferentially be sent jobs with that keyword.
 You can also associate keywords with your project as a whole.
 Do this by creating a file "project_keywords.xml" in the project root directory.
 This file has the format
-```
+```xml
 <project_keywords>
    <keyword>
       <id>4</id>

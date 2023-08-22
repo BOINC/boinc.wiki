@@ -8,7 +8,7 @@ Note: this is separate from the anonymous platform mechanism.
 A volunteer can configure a project's apps by putting a file **app_config.xml**
 in the project's directory.
 This file has the following form:
-```
+```xml
 <app_config>
    <app>
       <name>name</name>

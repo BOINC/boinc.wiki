@@ -97,7 +97,7 @@ You should use plan classes so that
 * non-PIE versions are sent only to pre-5.0 devices.
 
 For example (using [XML plan class specification](AppPlanSpec)):
-```
+```xml
 <plan_class>
   <name>android_arm_pie</name>
   <min_android_version>40100</min_android_version>

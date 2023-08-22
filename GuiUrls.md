@@ -2,7 +2,7 @@
 
 **GUI URLs** is a mechanism that projects to pass URLs to the client, for display as hyperlinks in the GUI. These links will be shown when the project is selected in the **Projects** tab. To use this feature, include a file 'gui_urls.xml' in the project root directory, with the following form:
 
-```
+```xml
 <gui_urls>
     <gui_url>
         <name>Your account</name>

@@ -13,7 +13,7 @@ php create_forums.php
 ## User attributes
 The Special user feature allows certain users, like project administrators, developers etc., to be shown with that title under their name in the forums. It is important that people who are new to a project knows who to pay attention to - and this is a way of giving them a hint. To enable the feature simply run a query on the forum_preferences table. You can currently use the following list of titles:
 
-```
+```php
 $special_user_bitfield[0]="Forum moderator";
 $special_user_bitfield[1]="Project administrator";
 $special_user_bitfield[2]="Project developer";

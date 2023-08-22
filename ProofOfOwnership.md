@@ -21,7 +21,7 @@ This is an optional extension which was implemented in v[1.2.0](https://github.c
 
 Everything you need to verify the signature is included within the XML snippet; the `signature` tag is a base64 encoded SHA512 signature of the contents of `msg`.
 
-```
+```xml
 <account_ownership_verification>
 <master_url>http://domain.tld/project_name/</master_url>
 <msg>1 Enter text</msg>
@@ -75,14 +75,14 @@ Follow the user guide with a project that has this feature enabled, copy the out
 
 Extract the PUBLIC_KEY_VALUE from the XML output produced by '\<master_url>/get_project_config.php' into a file called 'ownership_sign_public.pem'. Don't include the 'ownership_signature_public_key' tags in the file, don't include trailing return/newline characters in the text file.
 
-```
+```xml
 <ownership_signature_public_key>PUBLIC_KEY_VALUE</ownership_signature_public_key>
 ```
 
 ### Python verification script
 The below script takes the public key and the saved xml file and prints whether it's valid or not. Requires the following python modules: pycryptodome, base64, xmltodict
 
-```
+```python
 from Crypto.PublicKey import RSA # package: pycryptodome
 from Crypto.Signature import PKCS1_v1_5
 from Crypto.Hash import SHA512

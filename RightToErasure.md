@@ -68,7 +68,7 @@ host_deleted
 ### Token Generation
 Tokens will be generated from the function inc/util.inc random_string().  However, that function currently relies on functions that are not cryptographically secure.  As a result, this function will be replaced with the following implementation:
 
-```
+```php
 function random_string() {
     return bin2hex(random_bytes(16));
 }
@@ -89,7 +89,7 @@ BOINC provides a mechanism for the mass export of data (db_dump).  GDPR requires
 The current format of the data for users looks like (user.xml):
 
 
-```
+```xml
 <user>
  <id>13306</id>
  <name>etest051717a</name>
@@ -115,7 +115,7 @@ The current format of the data for users looks like (user.xml):
 
 We are proposing this is changed to so that users that remain continue to be exported in users.xml as before.  However, users who have been deleted will no longer be exported in this file.
 
-```
+```xml
 <user>
  <id>13306</id>
  <name>etest051717a</name>
@@ -129,7 +129,7 @@ We are proposing this is changed to so that users that remain continue to be exp
 </user>
 ```
 However, there will also be a new file created called user_deleted.xml that contains a list of users who have been deleted.
-```
+```xml
 <user>
  <id>13384</id>
  <cpid>a09031094836310f043f0ff8bcfca355</cpid>
@@ -140,7 +140,7 @@ The user_deleted file indicates those users that must be deleted from the downst
 
 Hosts would be handled similarly where the existing host.xml would only contain those hosts that still exist on the host table and that host_deleted.xml would contain those that were deleted and would look like:
 
-```
+```xml
 <host>
     <id>884</id>
     <host_cpid>36e9d265f8fe553bedbbef1cd21a6182</host_cpid>

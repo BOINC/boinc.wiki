@@ -14,7 +14,7 @@ File upload is done using POST operations to a CGI program. A security mechanism
 
 The request message has the form:
 
-```
+```xml
 <data_server_request>
     <core_client_major_version>1</core_client_major_version>
     <core_client_minor_version>1</core_client_minor_version>
@@ -25,7 +25,7 @@ The request message has the form:
 
 The reply message has the form:
 
-```
+```xml
 <data_server_reply>
     <status>x</status>
     [ <message>text<message>
@@ -46,7 +46,7 @@ In the error cases, the `<file_size>` element is omitted and the \<message> elem
 
 Request message format:
 
-```
+```xml
 <data_server_request>
 <core_client_major_version>1</core_client_major_version>
 <core_client_minor_version>1</core_client_minor_version>
@@ -70,7 +70,7 @@ The \<file_info> element is the exact text sent from the scheduling server to th
 
 Reply message format:
 
-```
+```xml
 <data_server_reply>
     <status>x</status>
     <message>text</message>

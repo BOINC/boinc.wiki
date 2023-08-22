@@ -16,7 +16,7 @@ It also includes the UNIX time when the files were last generated,
 a list of the project's applications,
 and the list of [badges](BadgeDoc) defined by the project.
 For example:
-```
+```xml
 <tables>
     <update_time>1046220857</update_time>
     [ <credit_by_app/> ]
@@ -77,7 +77,7 @@ The format of the various XML elements in the output files is as follows.
 
 **Team summary**
 
-```
+```xml
 <team>
  <id>2</id>
  <type>1</type>
@@ -97,7 +97,7 @@ The format of the various XML elements in the output files is as follows.
 
 **User summary**
 
-```
+```xml
 <user>
  <id>12</id>
  <name>John Keck</name>
@@ -115,7 +115,7 @@ The format of the various XML elements in the output files is as follows.
 
 **Host summary**
 
-```
+```xml
 <host>
   <id>102</id>
   <userid>3</userid>

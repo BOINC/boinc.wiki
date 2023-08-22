@@ -6,7 +6,7 @@ The page at this URL has two functions.
 * It is the home page of the project; when viewed in a browser it describes the project
    and contains links for downloading the BOINC client.
 * It contains XML elements of the form
-```
+```xml
 <scheduler>http://host.domain.edu/cgi/scheduler</scheduler>
 <scheduler>http://host2.domain.edu/cgi/scheduler</scheduler>
 ```
@@ -19,7 +19,7 @@ The page at this URL has two functions.
 
 Some ISPs remove HTML comments from downloaded pages.
 To avoid problems with that, an alternative syntax is allowed:
-```
+```html
 <link rel="boinc_scheduler" href="http://host.domain.edu/cgi/scheduler">
 ```
 You should still use the `<scheduler>` format too, since older clients won't parse this new syntax.

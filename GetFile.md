@@ -2,8 +2,8 @@
 
 A persistent file can be retrieved from a specific host. This can be done using the function
 
-```
-get_file(int host_id, const char* file_name)
+```c
+get_file(int host_id, const char* file_name);
 ```
 
 or the command line program (run in the project root dir)
@@ -21,7 +21,7 @@ Example: get_test.mpg_34_123456789 is a result representing the  upload of test.
 
 An upload message is created for the specific host and added to the msg_to_host table in the database.  This message instructs the client to upload the file and acknowledge a successful upload. The upload message included in the next RPC reply to the host. The message has the form:
 
-```
+```xml
 <app>
     <name>FILE_MOVER</name>
 </app>

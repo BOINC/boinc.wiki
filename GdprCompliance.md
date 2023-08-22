@@ -25,7 +25,7 @@ These are the short and  quick instructions to enable GDPR related features.  Re
  * In project config file `config.xml`, set **enable_delete_account** to either 1 or 2 (see below for explanation of settings): `<enable_delete_account>1</enable_delete_account>`
 * In project config file `config.xml`, add the following project tasks:
 
-```
+```xml
     <task>
         <cmd>run_in_ops ./delete_expired_tokens.php</cmd>
         <period>24 hours</period>
@@ -104,7 +104,7 @@ BOINC projects can enable this feature by setting the field \<enable_delete_acco
 
 Projects should also enable the following tasks in their [project tasks](ProjectTasks) in their project config file in order to ensure proper processing:
 
-```
+```xml
     <task>
         <cmd>run_in_ops ./delete_expired_tokens.php</cmd>
         <period>24 hours</period>

@@ -2,7 +2,7 @@
 
 To create a validator, you must supply three functions:
 
-```
+```c
 extern int init_result(RESULT& result, void*& data);
 ```
 This takes a result, reads its output file(s), parses them into a memory structure,
@@ -22,7 +22,7 @@ To locate and open the result's output files, use
 [utility functions](BackendUtilities) such as **get_output_file_path()** and **try_fopen()**
 (see example below).
 
-```
+```c
 extern int compare_results(
     RESULT& r1, void* data1, RESULT& r2, void* data2, bool& match
 );
@@ -31,7 +31,7 @@ This takes two results and their associated memory structures.
 It returns (via the 'match' argument) true if the two results are equivalent
 (within the tolerances of the application).
 
-```
+```c
 extern int cleanup_result(RESULT& r, void* data);
 ```
 This frees the structure pointed to by data, if it's non-NULL.
@@ -41,7 +41,7 @@ The result is your custom validator.
 
 If for some reason you need to access the WORKUNIT in your init_result() etc. functions:
 
-```
+```c
 DB_WORKUNIT wu;
 wu.lookup_id(result.workunitid);
 ```
@@ -55,7 +55,7 @@ that a job's computation is roughly proportional to its FLOPS estimate (workunit
 If there are exceptions to this (e.g. jobs that exit immediately because of unusual input data)
 these mechanisms will work better if you label them as such.
 To do this, set
-```
+```c
 result.runtime_outlier = true;
 ```
 in init_result() for these results.
@@ -65,7 +65,7 @@ Here's an example for an application
 whose output file contains an integer and a double.
 Two results are considered equivalent if the integers are equal and the doubles differ by no more than 0.01.
 
-```
+```c
 #include <string>
 #include <vector>
 #include <math.h>
@@ -159,7 +159,8 @@ For applications that don't need output file syntax checking, the init script ne
 
 As an example, the following PHP script, used as a compare script,
 would require that results match exactly:
-```/usr/bin/env
+```php
+#/usr/bin/env
 <?php
 
 $f1 = $argv[1];
@@ -173,7 +174,7 @@ if (md5_file($f1) != md5_file($f2)) {
 ```
 
 The corresponding entry in config.xml would look like
-```
+```xml
 <daemon>
     <cmd>script_validator --app uppercase -d 3 --compare_script compare.php</cmd>
 </daemon>

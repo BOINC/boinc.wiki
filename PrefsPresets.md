@@ -14,7 +14,7 @@ Eventually the Manager should provide the same interface.
 Projects can define their own sets of presets.
 Presets will be stored in a file "prefs_presets.xml" in the project directory,
 with the structure
-```
+```xml
 <presets>
    <preset>
       <name>Green</name>
@@ -96,7 +96,7 @@ If a user selects a preset,
 we store the preset name (max, standard, green) in user.global_prefs,
 rather than the prefs themselves.
 Example:
-```
+```xml
 <global_preferences>
 <preset>low_power</preset>
 <venue name="home">

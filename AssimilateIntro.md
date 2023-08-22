@@ -8,7 +8,7 @@ or they might parse the output files and insert results into a database.
 ## Creating an assimilator
 
 To create an assimilator, link the program **sched/assimilator.cpp** with a function of the form
-```
+```c
 int assimilate_handler(
     WORKUNIT& wu, vector<RESULT>& results, RESULT& canonical_result
 );
@@ -39,7 +39,7 @@ You can use BOINC's [back-end utility functions](BackendUtilities) to get file p
 ## Running assimilators
 
 Run assimilators as BOINC daemons: that is, add an entry
-```
+```xml
 <daemon>
    <cmd> my_assimilator --app APPNAME </cmd>
 </daemon>

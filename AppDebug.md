@@ -51,14 +51,14 @@ and an output file with logical name **out** and physical name **output.txt**.
    Modify this file as needed to reflect the input and output files of your application
    (add **\<file_info>** and **\<file_ref>** elements).
 * Create a file **account_test.xml** containing
-```
+```xml
 <account>
     <master_url>http://test.test</master_url>
     <project_name>test_project</project_name>
 </account>
 ```
 * Create a file **cc_config.xml** containing
-```
+```xml
 <cc_config>
     <options>
         <skip_cpu_benchmarks/>
@@ -84,7 +84,7 @@ Your app's stderr output will be somewhere in client_state.xml.
 
 If your app isn't working, there are two ways to debug it.
 First, if you put
-```
+```xml
 <exit_before_start/>
 ```
 in the config options,
@@ -100,7 +100,7 @@ In this approach the app runs in standalone mode, since the BOINC client is not 
 When it's done, its output files and stderr output file will be in the slot directory.
 
 The second approach is to put
-```
+```xml
 <run_apps_manually/>
 ```
 in the config options.

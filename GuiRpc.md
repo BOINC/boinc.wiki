@@ -34,7 +34,7 @@ All member functions return an integer error code.
 
 To establish an RPC connection to a host:
 
-```
+```c
 RPC_CLIENT rpc;
 rpc.init(char* host)
 ```
@@ -44,7 +44,7 @@ rpc.init(char* host)
 The GUI RPC protocol changes over time.
 If you're writing a GUI program that needs to communicate with older
 versions of the BOINC client:
-```
+```c
 exchange_versions("your program name", VERSION_INFO& v));
 ```
 The client's version is returned in v.
@@ -59,8 +59,8 @@ Some of the RPC operations can be done without authentication;
 others can be done without authentication,
 but only by a GUI program running on the same machine.
 
-```
-retval = rpc.authorize(char* password)
+```c
+retval = rpc.authorize(char* password);
 ```
 Authorize with the peer, using given password.
 
@@ -72,7 +72,7 @@ A few function headers like set_screensaver_mode, project_attach and acct_mgr_rp
 parts broken that way to allow word wrap.
 
 ### `get_cc_status(CC_STATUS&)`
-```
+```c
 struct CC_STATUS {
     int network_status;
     bool ams_password_error;
@@ -244,7 +244,7 @@ Otherwise the argument must be a valid `<global_preferences>` element.
 Convert the given structure to XML and write it to the global [preferences override](PrefsOverride) file.
 
  To modify a particular preference (e.g., CPU throttle):
-```
+```c
 GLOBAL_PREFS prefs;
 GLOBAL_PREFS_MASK prefs_mask;
 RPC_CLIENT rpc;
@@ -275,7 +275,7 @@ Otherwise revert to last permanent mode after duration seconds elapse.
 ## Android-specific RPCs
 
 The RPC
-```
+```c
 int report_device_status(DEVICE_STATUS&);
 ```
 

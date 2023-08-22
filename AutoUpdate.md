@@ -15,7 +15,7 @@ A 'version' of BOINC includes the core client, the Manager, the screensaver, and
 ## Scheduler RPC changes
 
 A scheduler reply may contain an instruction to download and switch to a new version:
-```
+```xml
 <auto_update>
     <version>
         <major>5</major>
@@ -33,7 +33,7 @@ A scheduler reply may contain an instruction to download and switch to a new ver
 </auto_update>
 ```
 A scheduler request (in addition to existing fields for the core client's major/minor/release) has a new optional field
-```
+```xml
 <update_in_progress>
     <version>
         <major>5</major>

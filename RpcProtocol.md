@@ -4,7 +4,7 @@
 
 The core client communicates with scheduling servers using HTTP. The following 'nucleus' of the protocol should be considered immutable. This will allow any version of the core client to talk to any version of the scheduling server, and for the server, if needed, to tell the core client that it's out of date. The form of the request is:
 
-```
+```xml
 <scheduler_request>
     <platform_name>i686-pc-linux-gnu</platform_name>
     <core_client_major_version>1</core_client_major_version>
@@ -17,7 +17,7 @@ The 'platform' and version number elements identify the version of the core clie
 
 The form of the reply is:
 
-```
+```xml
 <scheduler_reply>
     [ <message priority='low'> arbitrary text </message> ... ]
     [ <request_delay>3600</request_delay> ]
@@ -40,7 +40,7 @@ A **redirect** element gives the URL for a scheduling server for this project. I
 ## Extensible protocol
 The remaining protocol may evolve over time. Request elements include
 
-```
+```xml
 <prefs_mod_time>0</prefs_mod_time>
 <authenticator>3f7b90793a0175ad0bda68684e8bd136</authenticator>
 <hostid>1</hostid>
@@ -110,7 +110,7 @@ The remaining protocol may evolve over time. Request elements include
 
 Reply elements include
 
-```
+```xml
 <request_delay>10</request_delay>
 <message priority='low'>no work available</message>
 <code_sign_key>

@@ -67,7 +67,7 @@ when request work, ask for this much beyond min
 keep at least this much work
 
 The XML representation of setting groups:
-```
+```xml
 <settings>
    [ <max_ncpus_pct>x</max_ncpus_pct> ]
    ...
@@ -137,7 +137,7 @@ There are three types of assertions:
 A term can also have a "not" flag, which if set reverses its sense.
 
 The XML representation of a term:
-```
+```xml
 <term>
    <item>item-name</item>
    <type>x</type>                  // greater_than, nonzero, time_range, app_running
@@ -146,7 +146,7 @@ The XML representation of a term:
 </term>
 ```
 The representation of a time range:
-```
+```xml
 <time_range>
    <start>x</start>
    <end>y</end>
@@ -168,7 +168,7 @@ This is overwritten by day_of_week elements.
 
 A "condition" is the conjunction ("and") of a set of terms, possibly negated.
 XML format:
-```
+```xml
 <condition>
    [<not/>]
    <term> ... </term>
@@ -182,7 +182,7 @@ The conjunction of an empty set of terms is true.
 
 A "clause" is the combination of a condition and a dynamic setting group.
 XML format:
-```
+```xml
 <clause>
    <condition> ... </condition>
    <settings> ... </settings>
@@ -193,7 +193,7 @@ XML format:
 
 A "preference set" is a list of clauses.
 XML format:
-```
+```xml
 <computing_prefs>
    <clause> ... </clause>
    ...
@@ -213,7 +213,7 @@ At the conclusion, X is the dynamic settings to be enforced by the client.
 The following says to use all the CPUs and 90% of the RAM if
 there has been no user input in 3 minutes,
 and to use 50% of the CPUs and 50% of the RAM otherwise:
-```
+```xml
 <computing_prefs>
    <clause>
       <settings>

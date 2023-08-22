@@ -19,7 +19,7 @@ but it doesn't matter what the proportion is
 
 Apps use a new API to report how many app units they've performed
 (call this right before boinc_exit()):
-```
+```c
 void boinc_app_units(double x);
 ```
 This is optional (the default is one).
@@ -27,7 +27,7 @@ However, if an app's jobs have highly variable size and don't report app units,
 BOINC will tend to give too little credit for them.
 
 The following API functions are deprecated:
-```
+```c
 boinc_ops_per_cpu_second()
 boinc_ops_cumulative()
 ```

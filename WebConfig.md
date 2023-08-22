@@ -11,7 +11,7 @@ Before your project goes public, you'll want to change this web site as follows:
   * Add new pages, linked to from the main page.
      These might describe your project's research, its leadership team, etc.
      Typically these are .php files of the form
-```
+```php
 <?php
 require_once("../inc/util.inc");
 page_head("Title");

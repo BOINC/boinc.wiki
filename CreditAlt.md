@@ -19,7 +19,7 @@ To do so:
 
 * Have your application periodically send [trickle-up messages](TrickleApi)
   with variety **runtime** and content
-```
+```xml
 <runtime>X</runtime>
 ```
   where X is the runtime since the last trickle message.

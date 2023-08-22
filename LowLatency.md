@@ -19,7 +19,9 @@ Then, within W seconds of the batch creation, all of the jobs have been sent to 
 ## How to do low-latency computing
 The key component in the above is the ability to control Z, the time between requests for a given host. Starting with version 5.6 of the BOINC client, it is now possible to control this: each scheduler reply can include a tag
 
-```<next_rpc_delay>x</next_rpc_delay>```
+```xml
+<next_rpc_delay>x</next_rpc_delay>
+```
 
 telling the client when to contact the scheduler again. By varying this value, a project can achieve a rate of connection requests necessary to achieve its latency bounds.  Projects can currently add this tag to the project configuration file to ensure that all clients will perform a RPC no later then X seconds after their last RPC with the project.  In the future it would be nice to expand the capability of this field and make it dynamic.  The following scheduler changes would need to be done:
 

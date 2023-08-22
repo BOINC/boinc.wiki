@@ -1,8 +1,8 @@
 # Retrieving file lists
 
 To instruct a host to send a list of all persistent files, use the function
-```
-request_file_list(int host_id)
+```c
+request_file_list(int host_id);
 ```
 or the command line program (run from the project root directory)
 ```

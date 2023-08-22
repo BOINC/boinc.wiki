@@ -6,7 +6,7 @@ The second, "app filtering", lets users select apps individually.
 
 App filtering is disabled by default.
 To enable it, add to your html/project/project_specific_prefs.inc:
-```
+```php
 define ('APP_SELECT_PREFS', true);
 ```
 
@@ -29,7 +29,7 @@ Post a news item to notify users that app filtering is available.
 Suppose you want to define a default other than enabling all apps.
 For new users you can do this by adding some lines to your
 **html/project/project_specific_prefs.inc**:
-```
+```php
 function project_specific_prefs_default() {
 	... existing code
 	$x .= "<app_id>ID1</app_id>\n";

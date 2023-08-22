@@ -2,7 +2,7 @@
 
 The main loop of the core client repeatedly calls the following function:
 
-```
+```c
 bool CLIENT_STATE::do_something() {
     bool action=false;
 

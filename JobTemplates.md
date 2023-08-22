@@ -37,7 +37,7 @@ There are also several special types of input files:
     Note: in this case you're either generating an input template per job,
     or you're using the file like a constant file.
 
-```
+```xml
 <input_template>
     <file_info>
         [ <gzip/> ]
@@ -160,7 +160,7 @@ and expanding them prior to running on the client machine.
 
 An output template file describes a job's output files.
 It has the form
-```
+```xml
 <output_template>
     <file_info>
         <name><OUTFILE_0/></name>

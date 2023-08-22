@@ -185,7 +185,7 @@ To use the script, create the following files in html/ops/mass_email:
 
 ### `failed_html`
 HTML message sent to failed users. Example:
-```
+```html
 <html>
 <body bgcolor="ffffcc">
 Dear <name/>:

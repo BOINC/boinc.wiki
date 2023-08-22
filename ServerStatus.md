@@ -16,7 +16,7 @@ The default is 1 hour.
 If your project runs daemons on hosts other than the web server,
 you'll need to run the script **html/ops/remote_server_status.php**
 as a period script; i.e. put something like
-```
+```xml
 <task>
    <cmd>run_in_ops remote_server_status.php</cmd>
    <period>1 hour</period>

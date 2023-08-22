@@ -3,7 +3,7 @@
 ## Submitting one job
 
 Here's a program that submits one job (error-checking is omitted for clarity):
-```
+```c
 #include "boinc_db.h"
 #include "backend_lib.h"
 
@@ -62,7 +62,7 @@ you'll want the jobs to differ in their input files and/or their command-line ar
 
 For example, let's say you want to run a program on ten input files 'file0', 'file1', ..., 'file9'.
 You might modify the above program with the following code:
-```
+```c
     char filename[256];
     char* infiles[1];
     infiles[0] = filename;
@@ -86,7 +86,7 @@ Note that you only need one workunit template file and one result template file.
 Now suppose you want to run a program against a single input file,
 but with ten command lines, '-flag 0', '-flag 1', ..., '-flag 9'.
 You might modify the above program with the following code:
-```
+```c
     char command_line[256];
     ...
     for (i=0; i<10; i++) {

@@ -2,7 +2,7 @@
 
 If the file **client_opaque.txt** exists in the client data directory,
 it will be included in scheduler request messages as follows:
-```
+```xml
 <client_opaque>
 <![CDATA[
 (contents of client_opaque.txt)

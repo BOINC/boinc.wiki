@@ -8,7 +8,7 @@ This information is stored in DB tables **credit_user** and **credit_team**.
 Note: doing this will increase DB size and server load.
 
 To maintain per-app credit, put
-```
+```xml
 <credit_by_app/>
 ```
 in your config.xml file.
@@ -18,7 +18,7 @@ in your config.xml file.
 Per-app credit is displayed and exported in terms of **sub-projects**.
 A sub-project is a named set of apps.
 Define your sup-projects in *html/project/project.inc* in the form
-```
+```php
 $sub_projects = array(
     array("name" => "Remote Test", "short_name" => "RT", "appids" => array(16)),
     array("name" => "Uppercase", "short_name" => "UC", "appids" => array(1, 25)),
@@ -31,7 +31,7 @@ $sub_projects = array(
 To display per-app credit on your web site
 (in the user and team pages)
 you must supply functions
-```
+```php
 project_user_credit($user)
 project_team_credit($team)
 ```
@@ -55,7 +55,7 @@ However, if a user or team stops getting credit, this won't happen;
 you need to run a script **decay_credit_by_app.php**
 to decay the credit of inactive users and teams.
 Add something like this to your config.xml:
-```
+```xml
     <task>
       <output>decay_per_app_credit.out</output>
       <cmd>run_in_ops decay_credit_by_app.php</cmd>

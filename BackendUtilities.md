@@ -4,7 +4,7 @@ The following functions (in sched/validate_util.cpp and sched/sched_util.cpp)
 can be used in your validator and assimilator code.
 
 
-```
+```c
 struct OUTPUT_FILE_INFO {
     std::string path;
     bool optional;
@@ -20,7 +20,7 @@ Returns the paths of a result's output file(s).
 The OUTPUT_FILE_INFO variants also return each file's "optional" attribute.
 
 
-```
+```c
 int try_fopen(char* path, FILE*& f, char* mode);
 ```
 
@@ -31,7 +31,7 @@ Returns ERR_FOPEN if the directory is present but not the file
 Returns ERR_OPENDIR if the directory is not there
 (this is generally a recoverable error, like NFS mount failure).
 
-```
+```c
 int cancel_jobs(int min_id, int max_id);
 ```
 Cancel jobs (workunits) with IDs min_id to max_id inclusive.

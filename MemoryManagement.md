@@ -97,7 +97,7 @@ since this means it can't be scheduled.
 
 The following items will be added to the BOINC_STATUS structure:
 
-```
+```c
 double working_set_size;        // app's current WS (non-smoothed)
 double max_working_set_size;    // app will be aborted if WS exceeds this
 ```

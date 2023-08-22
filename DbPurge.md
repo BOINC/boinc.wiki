@@ -74,7 +74,7 @@ The ID field of the WU or result, 5 spaces, the timestamp part of the archive fi
 
 The format of a record in the result archive file is:
 
-```
+```xml
 <result_archive>
   <id>%d</id>
   <create_time>%d</create_time>
@@ -109,7 +109,7 @@ The format of a record in the result archive file is:
 ```
 
 The format of a record in the WU archive file is:
-```
+```xml
 <workunit_archive>
   <id>%d</id>
   <create_time>%d</create_time>

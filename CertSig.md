@@ -18,7 +18,7 @@ Beside the project owned executable signing keys (code_sign_public, code_sign_pr
 
 The .sig file beside any aplication binary may hold either the "traditional" signature of the file created with sign_executable, or a mixed version, or only signatures to be verified using certificates. When using either mixed or certificate only version, the .sig file should have the following structure:
 
-```
+```xml
 <signatures>
     <entry>
      <signature>

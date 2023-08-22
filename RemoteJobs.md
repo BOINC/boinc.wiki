@@ -107,7 +107,7 @@ The following mode has been proposed but is not implemented yet:
 
 The following example submits a 10-job batch:
 
-```
+```php
 $req = new StdClass;
 $req->project = "http://foo.bar.edu/test/";
 $req->authenticator = "xxx";
@@ -248,7 +248,7 @@ All functions return zero on success, else an error code as defined in lib/error
 ### create_batch()
 Create a batch - a set of jobs, initially empty.
 
-```
+```c
 int create_batch(
     const char* project_url,
     const char* authenticator,
@@ -277,7 +277,7 @@ if nonzero, the Unix time when the batch should be aborted and removed from the 
 ### estimate_batch()
 Get an estimate of the makespan of a (potential) batch.
 
-```
+```c
 int estimate_batch(
     const char* project_url,
     const char* authenticator,
@@ -295,7 +295,7 @@ the estimated makespan (time to completion).
 ### submit_jobs()
 Submit a set of jobs; place them in an existing batch, and make them runnable.
 
-```
+```c
 int submit_jobs(
 	const char* project_url,
 	const char* authenticator,
@@ -366,7 +366,7 @@ BOINC's physical name for the file.  The file must already be staged.
 ### query_batches()
 Query the status of this user's batches.
 
-```
+```c
 int query_batches(
     const char* project_url,
     const char* authenticator,
@@ -396,7 +396,7 @@ struct BATCH_STATUS {
 ### query_batch()
 Return the detailed status of jobs in a given batch (can specify by either ID or name).
 
-```
+```c
 extern int query_batch(
     const char* project_url,
     const char* authenticator,
@@ -418,7 +418,7 @@ struct JOB_STATE {
 ### abort_jobs()
 Abort a set of jobs.
 
-```
+```c
 extern int abort_jobs(
     const char* project_url,
     const char* authenticator,
@@ -430,7 +430,7 @@ extern int abort_jobs(
 ### query_completed_job()
 Query a completed job.
 
-```
+```c
 extern int query_completed_job(
     const char* project_url,
     const char* authenticator,
@@ -467,7 +467,7 @@ stderr output of canonical or failed instance
 ### retire_batch()
 "Retire" a batch. The server is then allowed to delete the batch's input and output files, and its database records.
 
-```
+```c
 extern int retire_batch(
     const char* project_url,
     const char* authenticator,
@@ -478,7 +478,7 @@ extern int retire_batch(
 ### set_expire_time()
 Change the expiration time of a batch.
 
-```
+```c
 extern int set_expire_time(
     const char* project_url,
     const char* authenticator,
@@ -490,7 +490,7 @@ extern int set_expire_time(
 ### ping_server()
 Ping the project's server; return zero if the server is up.
 
-```
+```c
 extern int ping_server(
     const char* project_url,
     string& error_msg
@@ -500,7 +500,7 @@ extern int ping_server(
 Return the status of the jobs in a given set of batches.
 This is used by the Condor interface; it's probably not useful outside of that.
 
-```
+```c
 extern int query_batch_set(
     const char* project_url,
     const char* authenticator,
@@ -526,7 +526,7 @@ For examples of its use, see tools/submit_api_test.py.
 
 To build a description of a batch of jobs, use the BATCH_DESC, JOB_DESC, and FILE_DESC classes:
 
-```
+```python
 def make_batch():
     file = FILE_DESC()
     file.mode = 'remote'
@@ -554,7 +554,7 @@ def make_batch():
 ```
 You can then pass this to either estimate_batch() or submit_batch():
 
-```
+```python
     from submit_api import *
     batch = make_batch()
     r = estimate_batch(batch)
@@ -567,7 +567,7 @@ The return value of all the API functions is an EntityTree representation of the
 
 Other requests use a REQUEST object. For example, to query the status of batch 271:
 
-```
+```python
     req = REQUEST()
     [req.project, req.authenticator] = get_auth()
     req.batch_id = 271

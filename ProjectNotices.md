@@ -18,7 +18,7 @@ This will be seen even by volunteers who never visit the project web site.
 
 To use this mechanism, put the following in your **gui_urls.xml** file:
 
-```
+```xml
 <rss_feeds>
     <rss_feed>
         <url>PROJECT_URL/notices.php?userid=<userid/>&amp;auth=<rss_auth/></url>

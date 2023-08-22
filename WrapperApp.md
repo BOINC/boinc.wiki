@@ -24,7 +24,7 @@ You can get pre-compiled versions here:
 The wrapper reads a file with [logical name](BoincFiles) 'job.xml'.
 This file has the format:
 
-```
+```xml
 <job_desc>
     <task>
         <application>worker</application>
@@ -199,7 +199,7 @@ apps/
   and **worker_windows_intelx86_0.exe** in the bottom directory.
 * In the same directory, create a file **worker_job_1.0.xml**
   (1.0 is a version number) containing
-```
+```xml
 <job_desc>
     <task>
         <application>worker</application>
@@ -208,7 +208,7 @@ apps/
 </job_desc>
 ```
 * In the same directory, create a file **version.xml** containing
-```
+```xml
 <version>
    <file>
       <physical_name>wrapper_25825_windows_intelx86.exe</physical_name>
@@ -225,7 +225,7 @@ apps/
 </version>
 ```
 * In the 'PROJECT/templates' directory create a workunit template file called 'worker_in':
-```
+```xml
 <file_info>
     <number>0</number>
 </file_info>
@@ -240,7 +240,7 @@ apps/
 </workunit>
 ```
  and a result template file called 'worker_out'
-```
+```xml
 <file_info>
     <name><OUTFILE_0/></name>
     <generated_locally/>

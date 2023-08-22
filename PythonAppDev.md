@@ -8,7 +8,7 @@ the master runs on the server, and the slave is distributed.
 Here's an example, which sums the squares of integers from 1 to 100.
 The application consists of three files.
 The first, **app_types.py**, defines the input and output types:
-```
+```python
 class Input:
     def __init__(self, arg):
         self.value = arg
@@ -19,7 +19,7 @@ class Output:
 ```
 
 The second file, **app_master.py**, is the master program:
-```
+```python
 import app_types
 
 def make_calls():
@@ -39,7 +39,7 @@ print "The answer is %d", sum
 
 The third file, **pyboinc_slave.py**, is the slave function:
 
-```
+```python
 import app_types
 
 input = pyboinc_get_input()

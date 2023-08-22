@@ -39,7 +39,7 @@ the RPC handler is html/user/job_files.php.
 The following C++ functions are provided (in lib/remote_submit.cpp).
 They are to be called on the job submission host;
 the files must exist on that host.
-```
+```c
 extern int query_files(
     const char* project_url,
     const char* authenticator,
@@ -69,7 +69,7 @@ Output:
   (represented as indices into the boinc_names vector).
 * **error_message**: if error, an explanatory string.
 
-```
+```c
 extern int upload_files (
     const char* project_url,
     const char* authenticator,
@@ -100,7 +100,7 @@ This will delete files that are no longer associated with an active batch.
 ## Python interface
 
 The Python interface does both RPCs in one function (in lib/submit_api.py):
-```
+```python
 import submit_api
 
 req = UPLOAD_FILES_REQ()

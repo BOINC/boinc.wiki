@@ -22,15 +22,15 @@ a single compiled version, e.g. **html/languages/compiled/es.po.inc**.
 ## Making web pages translatable
 
 Translatable web pages must be PHP, and must include
-```
+```php
 require_once("../inc/translation.inc");
 ```
 Literal text is replaced with `tra("text")`. For example,
-```
+```php
 page_head("Current version");
 ```
 is replaced with
-```
+```php
 page_head(tra("Current version"));
 ```
 
@@ -38,7 +38,7 @@ Keep in mind that word order differs between languages,
 so you should avoid breaking a sentence up into multiple translation units.
 For example, use constructs like
 
-```
+```php
 msgid "Already have an original 'Classic' account as of May 14, 2004?"
 "%1We've transferred it, just %2activate it%3. "
 "%4Otherwise %5create a new account%6."
@@ -47,7 +47,7 @@ msgstr ""
 
 with the corresponding PHP:
 
-```
+```php
 printf(tra("Already have an original 'Classic' account as of May 14, 2004? %1We've transferred it, just %2activate it%3. %4Otherwise %5create a new account%6."),
 "<br>", "<a href=\"sah_email_form.php\">", "</a>",
 "<p><img src=\"images/arrow_right.gif\">",

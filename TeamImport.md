@@ -6,7 +6,7 @@ If a new BOINC-wide team is created, it will automatically be created
 on your project as well - but only if you add the following to your
 **config.xml** file:
 
-```
+```xml
 <task>
    <cmd>run_in_ops team_import.php</cmd>
    <output>team_import.out</output>

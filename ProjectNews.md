@@ -12,7 +12,7 @@ so that only project admins will be able to create threads
 The forum-creation script ops/create_forums.php creates this forum.
 
 To show news items on your front page, include
-```
+```php
 show_news(0, 5);
 ```
 in your index.php (the "5" says to show the 5 most recent items).
@@ -30,7 +30,7 @@ and edit it.
 
 The resulting items will be shown at the top of your news if you put
 
-```
+```php
 include("motd.php");
 ```
 just before show_news().

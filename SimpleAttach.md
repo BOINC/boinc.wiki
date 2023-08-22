@@ -67,17 +67,17 @@ Improvements:
 * Run the script **html/ops/get_versions.php** to get the current client version list.
    **You must re-run this script after new client releases; I'll email to boinc_projects about this.**
 * Add to config.xml:
-```
+```xml
 <project_id>N</project_id>
 ```
    where N is the project's ID, as shown in https://boinc.berkeley.edu/project_list.php.
 If your project requires [VirtualBox](VirtualBox), add
-```
+```xml
 <need_vbox/>
 ```
 
 If your project can use [VirtualBox](VirtualBox) but doesn't require it, use
-```
+```xml
 <recommend_vbox/>
 ```
 

@@ -99,7 +99,7 @@ Exceptions:
 
 Calls to functions that return an error code should check the code.
 Generally they should return non-zero on error, e.g.:
-```
+```c
 retval = blah();
 if (retval) return retval;
 ```
@@ -121,14 +121,14 @@ if (retval) return retval;
 
 * Each level of indentation is 4 spaces (not a tab).
 * Multi-line function call:
-```
+```c
 func(
     blah, blah, blah, blah, blah,
     blah, blah, blah, blah, blah
 );
 ```
 * `switch` statements: `case` labels are at same indent level as `switch`
-```
+```c
 switch (foo) {
 case 1:
     ...
@@ -146,7 +146,7 @@ case 2:
 ### Braces (C++ and PHP)
 
 * Opening curly brace goes at end of line (not next line):
-```
+```c
 if (foobar) {
     ...
 } else if (blah) {
@@ -156,12 +156,12 @@ if (foobar) {
 }
 ```
 * Always use curly braces on multi-line `if` statements.
-```
+```c
 if (foo)
     return blah;     // WRONG
 ```
 * 1-line `if()` statements are OK:
-```
+```c
 if (foo) return blah;
 ```
 
@@ -169,7 +169,7 @@ if (foo) return blah;
 
 * For C++ and PHP, use `*` for all comments.
 * End multi-line comments with an empty comment line, e.g.
-```
+```c
 // This function does blah blah
 // Call it when blah blah
 //
@@ -212,19 +212,19 @@ function foo() {
 
 ### Structure definitions
 
-```
+```c
 struct FOO {
     ...
 };
 ```
 You can then declare variables as:
-```
+```c
 FOO x;
 ```
 
 ### Comments
 Comment out blocks of code as follows:
-```
+```c
 #if 0
     ...
 #endif

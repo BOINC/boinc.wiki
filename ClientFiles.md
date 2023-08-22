@@ -24,7 +24,7 @@ It creates the following files and directories:
 
 ## Format of account files
 The format of an account file is as follows:
-```
+```xml
 <account>
     <master_url>http://www.myproject.com/</master_url>
     <authenticator>3f7b90793a0175ad0bda68684e8bd136</authenticator>

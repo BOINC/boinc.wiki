@@ -80,7 +80,7 @@ Problem: this makes \<file_info> elements sensitive to white space changes,
 and it makes it difficult to parse \<file_info> using XML_PARSER.
 
 Solution: the upload certificate is a signature of
-```
+```xml
 <name>x</name><max_nbytes>N</max_nbytes>
 ```
 (no white space, N written with %.0f).

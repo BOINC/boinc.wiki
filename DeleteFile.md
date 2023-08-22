@@ -13,7 +13,7 @@ it will be instructed to delete the file.
 
 To delete a sticky file from a particular host, use the function
 
-```
+```c
 delete_file(int host_id, const char* file_name)
 ```
 
@@ -28,7 +28,7 @@ This message instructs the client to delete the file.
 The message is included in the next scheduler reply to the host.
 The message XML has the form
 
-```
+```xml
 <delete_file_info>file_name</delete_file_info>
 ```
 

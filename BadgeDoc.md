@@ -41,7 +41,7 @@ https://boinc.berkeley.edu/gitweb/?p=boinc-v2.git;a=blob;f=html/ops/badge_assign
 
 To enable these badges on your project's site,
 add the following to your config.xml file:
-```
+```xml
     <task>
       <cmd>run_in_ops ./badge_assign.php</cmd>
       <period>24 hours</period>
@@ -53,20 +53,20 @@ add the following to your config.xml file:
 
 You can use the default badge-assignment script as a template for writing your own.
 The script uses the following utility functions, defined in **html/inc/util_ops.inc**:
-```
+```php
 get_badge($name, $title, $image_url)
 ```
 Return a PHP object representing the badge with the given name, title, and image file URL.
 Badge descriptions are stored in the MySQL database;
 this function creates a DB record if it's not already there.
 
-```
+```php
 assign_badge($is_user, $item, $badge)
 ```
 Assign the given badge to the given user or team;
 **item** is either a user or a team Object which has an id property. Usually this is one of the items returned by *BoincUser::enum_fields()* or *BoincTeam::enum_fields()*.
 
-```
+```php
 unassign_badges($is_user, $item, $badges, $k)
 ```
 Remove badges from a given user or team.
@@ -102,7 +102,7 @@ A script for doing that is in **html/ops/badge_assign_custom.php**.
 
 You can control the display of badges on your project's web site
 by defining the following constants in your **html/project/project.inc**:
-```
+```php
 define('BADGE_HEIGHT_SMALL', 20);
 define('BADGE_HEIGHT_MEDIUM', 24);
 define('BADGE_HEIGHT_LARGE', 56);

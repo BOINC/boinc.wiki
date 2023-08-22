@@ -25,13 +25,12 @@ e.g. **example_win32_1_17.dll** and **example_win64_1_17.dll**.
 It may be inconvenient to rebuild the application to refer to these names
 rather than **example.dll**.
 To avoid this, include something like
-```
-...
+```xml
   <file>
     <physical_name>example_win32_1_17.dll</physical_name>
     <logical_name>example.dll</logical_name>
     <copy_file/>
-...
+  </file>
 ```
 in your [version description file](AppVersionNew#Theversiondescriptionfile).
 This tells the BOINC client to copy the library to

@@ -2,8 +2,8 @@
 
 To send a file to a specific host, use the function
 
-```
-send_file(int host_id, const char* file_name)
+```c
+send_file(int host_id, const char* file_name);
 ```
 
 or the command line program (run from the project root directory)
@@ -16,7 +16,7 @@ send_file creates a result and initializes it with a name of the form send_FILEN
 
 A message is created for the host and added to the msg_to_host table.  This message instructs the client to download the file and acknowledge a successful download. The download message included in the next RPC reply to the host. The message has the form:
 
-```
+```xml
 <app>
 	<name>FILE_MOVER</name>
 </app>

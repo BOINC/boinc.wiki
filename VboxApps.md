@@ -99,7 +99,7 @@ The VBox job description file has logical name **vbox_job.xml**
 (its physical name should include a version number and other info).
 It has following structure:
 
-```
+```xml
 <vbox_job>
    <memory_size_mb>N</memory_size_mb>
    <os_name>name</os_name>

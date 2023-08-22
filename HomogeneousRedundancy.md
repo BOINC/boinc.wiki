@@ -27,7 +27,7 @@ The BOINC scheduler will send results for a given workunit only to hosts in the 
 this lets you use strict equality to compare redundant results.
 
 You can enable HR for a project by including the line
-```
+```xml
 <homogeneous_redundancy>N</homogeneous_redundancy>
 ```
 in the [config.xml](ProjectConfigFile) file, where N is the "HR type" to use (see below).
@@ -86,7 +86,7 @@ If it does, BOINC provides a mechanism that allocates slots in the job cache
 to different HR classes, in proportion to the aggregate processing rate
 of hosts in each class.
 To enable this, put
-```
+```xml
 <hr_allocate_slots/>
 ```
 in your **config.xml** file.
@@ -94,7 +94,7 @@ in your **config.xml** file.
 If you use this mechanism, you must periodically run a program called **census**
 that computes the shares for each HR class.
 To do so, add the following config.xml entry:
-```
+```xml
 <task>
    <cmd>census</cmd>
    <period>1 day</period>
@@ -119,7 +119,7 @@ it's determined by the host that is issued the first instance of the job.
 
 You can also specify the HR class of jobs [when they're created](JobSubmission).
 If you do this, put
-```
+```xml
 <hr_class_static/>
 ```
 in your config.xml file.

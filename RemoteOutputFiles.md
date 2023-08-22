@@ -31,7 +31,7 @@ Notes:
 A C++ interface to the workunit_file variant is available in
 lib/remote_submit.cpp:
 
-```
+```c
 extern int get_output_file(
     const char* project_url,
     const char* authenticator,
@@ -45,7 +45,7 @@ extern int get_output_file(
 
 The following PHP interfaces are available in html/inc/submit.inc:
 
-```
+```php
 $req->project = "http://project.url";
 $req->authenticator = "...";
 $req->instance_name = "result name";
@@ -57,7 +57,7 @@ $x = file_get_contents($url);   // read output file into memory
 
 **boinc_get_output_file()** returns the URL from which the output file can be downloaded.
 
-```
+```php
 $req->project = "http://project.url";
 $req->authenticator = "...";
 $req->batch_id = 55;

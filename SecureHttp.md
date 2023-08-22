@@ -19,7 +19,7 @@ You'll then need to change your Apache configuration to enable SSL.
 
 Add the following line to your **html/project/project.inc** file:
 
-```
+```php
 define("SECURE_URL_BASE", "https://your_url/");
 ```
 

@@ -27,7 +27,7 @@ Parameter values must be URL-encoded (for example, using PHP's `urlencode` funct
 * Optional values are shown enclosed in square brackets.
 * If an RPC fails, the returned XML document is
 
-```
+```xml
 <error>
     <error_num>N</error_num>
     <error_string>xxx</error_string>
@@ -75,7 +75,7 @@ none.
 http://setiathome.berkeley.edu/get_project_config.php
 ### output
 
-```
+```xml
 <project_config>
     <name>Project name</name>
     <master_url>URL</master_url>
@@ -169,7 +169,7 @@ output formatting. 0=HTML (default), 1=XML.
 http://lhcathome.cern.ch/lhcathome/server_status.php?xml=1
 
 ### output
-```
+```xml
 <server_status>
     <update_time>1128535206</update_time>
     <daemon_status>
@@ -250,7 +250,7 @@ http://ralph.bakerlab.org/create_account.php?email_addr=user@example.com&passwd_
 
 ### output
 
-```
+```xml
 <account_out>
     <authenticator>XXX</authenticator>
 </account_out>
@@ -285,7 +285,7 @@ The password authenticating the LDAP userid.
 http://ralph.bakerlab.org/lookup_account.php?email_addr=user@example.com&passwd_hash=2ab598faf3160ccfa1a2d41a95557a92&get_opaque_auth=1
 ### output
 
-```
+```xml
 <account_out>
     [ <authenticator>XXX</authenticator> ]
     [ <success/> ]
@@ -310,7 +310,7 @@ opaque authenticator, if present.
 
 ### output
 
-```
+```xml
 <am_get_info_reply>
     <success/>
     <id>ID</id>
@@ -376,7 +376,7 @@ The source of the consent change, most likely the account manager name, e.g. 'Gr
 
 ### output
 
-```
+```xml
 <am_set_info_reply>
     <success/>
     [ <opaque_auth>xxx</opaque_auth> ]
@@ -408,7 +408,7 @@ opaque authenticator, if present.
 ### venue
 ### output
 
-```
+```xml
 <am_set_host_info_reply>
     <success/>
 </am_set_host_info_reply>
@@ -444,7 +444,7 @@ http://boinc.bakerlab.org/rosetta/show_user.php?userid=123&format=xml
 http://boinc.bakerlab.org/rosetta/show_user.php?auth=X&format=xml
 ### output
 
-```
+```xml
 <user>
     <id>123</id>
     <cpid>fe0b2753a355b17864ec061eb1b9e8de</cpid>
@@ -508,7 +508,7 @@ such as server status, granted credit, etc.
 ### examples
 https://boinc.berkeley.edu/test/result_status.php?ids=5575279
 ### output
-```
+```xml
 <results>
     <result>
         <id>5575279</id>
@@ -557,7 +557,7 @@ opaque authenticator, if present.
 ### examples
 http://boinc.bakerlab.org/rosetta/pending.php?format=xml&authenticator=X
 ### output
-```
+```xml
 <pending_credit>
     <result>
         <resultid> N </resultid>
@@ -598,7 +598,7 @@ text describing team.
 team country (if present, must be one of [these countries](https://boinc.berkeley.edu/countries.php)).
 ### output
 
-```
+```xml
 <create_team_reply>
     <success/>
     <teamid>N</teamid>
@@ -623,7 +623,7 @@ Output formatting. 'xml' is only supported value (deafult is HTML formatting)
 http://boinc.bakerlab.org/team_lookup.php?team_name=BOINC&format=xml
 ### output
 
-```
+```xml
 <teams>
     <team>
         <id>5</id>
@@ -664,7 +664,7 @@ Team number of the team to lookup.
 http://boinc.bakerlab.org/rosetta/team_lookup.php?team_id=111
 ### output
 
-```
+```xml
 <team>
   <id>9</id>
   <create_time>1109465921</create_time>
@@ -706,7 +706,7 @@ http://boinc.bakerlab.org/rosetta/team_email_list.php?teamid=2241&account_key=Y&
 
 ### output
 
-```
+```xml
 <users>
     <user>
         <id>1</id>
@@ -787,7 +787,7 @@ number of characters to return from post content. Default returns whole post. On
 http://setiathome.berkeley.edu/forum_get_data.php?method=user_posts&userid=18&count=20&contentlength=256
 http://setiathome.berkeley.edu/forum_get_data.php?method=user_threads&userid=182&count=20
 ### output
-```
+```xml
 <rpc_response>
     <count>1</count>
     <posts>
@@ -805,7 +805,7 @@ http://setiathome.berkeley.edu/forum_get_data.php?method=user_threads&userid=182
 
 or
 
-```
+```xml
 <rpc_response>
     <count>1</count>
     <threads>
@@ -835,7 +835,7 @@ output formatting. 0=HTML, 1=XML. (default is 0)
 http://setiathome.berkeley.edu/apps.php?xml=1
 ### output
 List of applications and application versions. For example:
-```
+```xml
 <?xml version="1.0" encoding="ISO-8859-1" ?>
 <app_versions>
 <application>
@@ -884,7 +884,7 @@ In that case show a link to the BOINC download page,
 https://boinc.berkeley.edu/download.php
 
     Otherwise returns XML of the form
-```
+```xml
 <?xml version="1.0" encoding="ISO-8859-1" ?>
 <download_info>
    <project_id>X</project_id>

@@ -12,7 +12,7 @@ The PERS_FILE_XFER class encapsulates a persistent file transfer, which may invo
 
 When a file is involved in a persistent file transfer, the state is saved in the client state file in the following XML element (included in the \<file_info> element):
 
-```
+```xml
 <persistent_file_xfer>
     <num_retries>2</num_retries>
     <first_request_time>1030665600</first_request_time>

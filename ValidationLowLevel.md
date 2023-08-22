@@ -3,7 +3,7 @@
 BOINC's [simple validator framework](ValidationSimple) is sufficient in almost all cases. If for some reason you need more control, you can use the low-level framework (on which the simple framework is based).
 
 To make a validator program using the low-level framework, link validator.cpp with two application-specific functions:
-```
+```c
 int check_set(
     vector<RESULT> results, DB_WORKUNIT& wu, int& canonicalid,
     double& credit, bool& retry
@@ -17,7 +17,7 @@ int check_set(
 * If a recoverable error occurs while reading output files (e.g. a directory wasn't visible due to NFS mount failure) then check_set() should return retry=true. This tells the validator to arrange for this WU to be processed again in a few hours.
 * check_set() should return nonzero if a major error occurs. This tells the validator to write an error message and exit.
 
-```
+```c
 int check_pair(RESULT& new_result, RESULT& canonical_result, bool& retry);
 ```
 * **check_pair()** compares a new result to the canonical result. In the absence of errors, it sets the new result's validate_state to either VALIDATE_STATE_INVALID or VALIDATE_STATE_VALID.

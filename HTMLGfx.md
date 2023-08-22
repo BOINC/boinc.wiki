@@ -112,7 +112,7 @@ flag is published as part of the /api/getGraphicsStatus API.
 
 #### Calling RPCs
 Here is some prototype code for calling the described RPCs:
-```
+```c
 function createRequest {
     var xmlHttp = null;
     var XMLHttpFactories = [
@@ -173,7 +173,7 @@ The graphics description file has the logical name of **boinc_graphics.xml**
 (its physical name should include a version number and other info).
 It has following structure:
 
-```
+```xml
 <boinc_graphics>
     [ <default_url>filename</default_url> ]
     [ <running_url>filename</running_url> ]

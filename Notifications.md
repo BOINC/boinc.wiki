@@ -47,7 +47,7 @@ There are three general sources of notices :
 * Client notices (from calls to msg_printf with priority MSG_USER_ERROR)
 
 Whatever the source, notices have the following attributes:
-```
+```c
 struct NOTICE {
     int seqno;
     bool private;    // requires authentication
@@ -60,7 +60,7 @@ struct NOTICE {
 ```
 
 The following GUI RPCs return notices :
-```
+```c
 get_notices(    // requires authentication
    int seqno,   // return only notices with this seqno > this
    vector<NOTICE>&
@@ -104,7 +104,7 @@ the server and client notices are written to a disk file.
 ### Notice feeds
 
 Scheduler replies include a list of RSS feeds to be used as notice sources:
-```
+```xml
 <scheduler_reply>
    ...
    <notice_feeds>

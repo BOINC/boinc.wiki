@@ -66,9 +66,9 @@ VMwrapper works like the original [wrapper](WrapperApp) but besides running appl
 
 The source code of the **VMwrapper**-program is in []. It reads a file with [logical name](BoincFiles) 'job.xml'. This is similar to the file which the original wrapper reads but there are a few more tags.
 
-The job.xml-file has the format:
+The job.xml file has the format:
 
-```
+```xml
 <job_desc>
     <unzip_task>
         <application></application>
@@ -146,7 +146,7 @@ We assume that you have already [created a project](MakeProject) with root direc
 * We are going to run worker.py in a VM where Python is already installed; worker.py reads from stdin and writes to stdout; it also opens and reads a file 'in', and opens and writes a file 'out'. It takes one command-line argument: the number of CPU seconds to use.
 * First [Create an application](AppVersion) named 'worker.py' and a corresponding directory 'PROJECT/apps/worker'. In this directory, create a directory 'VMwrapper_1.13_i686-pc-linux-gnu.py'. Put the files 'VMwrapper_1.13_i686-pc-linux-gnu.py', 'worker_1.13_i686-pc-linux-gnu.py', 'boinc.so' (Python pindings of BOINC api), 'boincvm.tar' (VM controller), 'apache-activemq-5.2.0.tar' (broker) and 'cctools-2_5_2-i686-linux-2.6.tar' (chirp files used by the VM controller) there.  Rename the  files to 'worker.py=worker_1.13_i686-pc-linux-gnu.py' and boincvm.tar=boincvm_0.01.tar (this gives it the logical names 'worker.py' and 'boincvm.tar').
 * In the same directory, create a file 'job.xml=job_0.01.xml' (0.01 is a version number) containing:
-```
+```xml
 <job_desc>
     <unzip_task>
         <application>tar</application>
@@ -198,7 +198,7 @@ We assume that you have already [created a project](MakeProject) with root direc
  The above file (which has logical name 'job.xml' and physical name 'job_0.01.xml') is read by 'VMwrapper.py'; it tells it the name of the VM, the name of the worker program, what files to connect to its stdin/stdout, and a command-line. It also tells which packed files should be unpacked to the slot directory and what are the applications that should be run to be able to control the VM's.
 
 * In the 'PROJECT/templates' directory, we now create a workunit template file called 'worker_wu':
-```
+```xml
 <file_info>
     <number>0</number>
 </file_info>
@@ -218,7 +218,7 @@ We assume that you have already [created a project](MakeProject) with root direc
 </workunit>
 ```
  and a result template file called 'worker_result'
-```
+```xml
 <file_info>
     <name><OUTFILE_0/></name>
     <generated_locally/>

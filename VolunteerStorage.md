@@ -70,7 +70,7 @@ The distributed file management API includes several functions,
 each of which can be invoked as a command-line program
 are as a C++ function call.
 To use these features, you must include
-```
+```xml
 <msg_to_host/>
 ```
 in your config.xml.
@@ -79,8 +79,8 @@ in your config.xml.
 
 From an interface program or daemon, call
 
-```
-int send_file(int host_id, const char* file_name)
+```c
+int send_file(int host_id, const char* file_name);
 ```
 
 or use the command line program
@@ -91,7 +91,7 @@ send_file --host_id X --file_name Y
 
 From the scheduler plugin, call
 
-```
+```c
 int send_file_sched(const char* filename);
 ```
 
@@ -99,8 +99,8 @@ int send_file_sched(const char* filename);
 
 From an interface program or daemon, call
 
-```
-int get_file(int host_id, const char* file_name)
+```c
+int get_file(int host_id, const char* file_name);
 ```
 
 or use the command line program
@@ -112,7 +112,7 @@ get_file --host_id X --file_name Y
 
 From the scheduler plugin, call
 
-```
+```c
 int get_file_sched(const char* filename);
 ```
 
@@ -120,8 +120,8 @@ int get_file_sched(const char* filename);
 
 From an interface program or daemon, call
 
-```
-int delete_file(int host_id, const char* file_name)
+```c
+int delete_file(int host_id, const char* file_name);
 ```
 
 or use the command line program
@@ -132,7 +132,7 @@ delete_file -host_id X -file_name Y
 
 From the scheduler plugin, call
 
-```
+```c
 int delete_file_sched(const char* filename);
 ```
 
