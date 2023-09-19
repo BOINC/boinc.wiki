@@ -1,5 +1,5 @@
 * [The BOINC software development process](DevProcess)
-* [Development workflow](Development_workflow)
+* [Building BOINC software](SoftwareBuilding)
 * [Design documents](SoftwareDevelopment)
 * [Testing](SoftwareTesting)
 * [Possible tasks](DevProjects)
