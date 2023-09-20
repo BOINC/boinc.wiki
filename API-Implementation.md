@@ -5,7 +5,7 @@ The client and the app communicate through several shared-memory message-passing
 ### Messages from client to app
 
 #### process_control_request
-Send individually, as needed.
+Sent individually, as needed.
 ```xml
 <quit/>
 <abort/>
@@ -34,7 +34,7 @@ Not used
 ### Messages from app to client
 
 #### app_status
-Sent together when boinc_report_app_status() called by app
+Sent together, every 1 sec or when boinc_report_app_status() called by app
 ```xml
 <current_cpu_time>...
 <checkpoint_cpu_time>...
