@@ -36,7 +36,7 @@ most of it is for advanced features that you probably won't need.
     * [OpenCL applications](OpenclApps)
   * [Non-CPU-intensive applications](NonCpuIntensive)
   * [MPI applications](MpiApps)
-  * [Sporadic applications](SporadicApps)
+  * [Sporadic applications](Sporadic-Applications)
 * Specialized APIs
   * [Startup and status data](StatusApi)
   * [Diagnostics](DiagnosticsApi)
