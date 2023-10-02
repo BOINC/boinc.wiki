@@ -9,9 +9,11 @@ and distributed machine learning.
 BOINC's 'sporadic application' mechanism is designed to support these types of systems,
 and to allow them to coexist with batch processing.
 
-The sporadic app mechanism assumes that there is another distributed system -
+A sporadic app is typically part of another distributed system -
 a 'guest system' - that exists outside of BOINC.
-The guest system typically has its own server that handles and dispatches requests.
+The guest system typically has its own server that handles requests
+and dispatches them to 'worker nodes' (running BOINC).
 Its worker nodes may communicate directly with each other - peer-to-peer -
 as well as with the server.
+
 
