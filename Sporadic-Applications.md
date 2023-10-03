@@ -2,16 +2,15 @@ BOINC was originally designed as a batch processing system:
 you submit jobs, they run (independently of each other)
 and eventually finish.
 But some potential uses of volunteer computing don't fit this model.
-They may require that apps run simultaneously on different computers,
+They may require that apps run concurrently on different computers,
 and perhaps that they communicate directly with each other.
 Examples include MPI-type parallel computing and distributed machine learning.
-
 BOINC's 'sporadic application' mechanism is designed to support these types of systems,
 and to allow them to coexist with batch processing.
+
 The jobs of a sporadic app run (i.e. are present in memory)
 all the time, like non-CPU-intensive jobs,
 but compute only some of the time.
-
 Like regular apps, a sporadic app can have multiple app versions.
 Each of these has a plan class,
 which determines the processor usage (CPUs and GPUs) of its jobs.
@@ -30,11 +29,12 @@ In addition, a sporadic job computes only when it wants to.
 A sporadic app is typically part of another distributed system -
 a 'guest system' - that exists outside of BOINC.
 The guest system typically has its own server that handles requests
-and dispatches them to 'worker nodes' (running BOINC).
-Its worker nodes may communicate directly with each other - peer-to-peer or via a relay -
+and dispatches them to 'worker nodes' running the BOINC client.
+The guest system's worker part runs as a sporadic app on these nodes.
+Instances may communicate directly with each other - peer-to-peer or via a relay -
 as well as with the server.
 
-A sporadic job engages in conversations with both the BOINC client
+A sporadic job converses with both the BOINC client
 and with the guest system server;
 it computes only when the server asks it to,
 and when the client says it's OK to.
@@ -128,16 +128,23 @@ extern void boinc_sporadic_set_ac_state(SPORADIC_AC_STATE);
 extern SPORADIC_CA_STATE boinc_sporadic_get_ca_state();
 ```
 
+## Network communication
+
+Sporadic apps that do network communication should obey the
+[rules for accessing the network](NetworkApps).
+They should, for example, not communicate when
+user preferences forbid it.
+
 ## Prioritization of sporadic apps
 
-In the initial implementation of sporadic apps (client 7.26),
+In the initial implementation of sporadic apps (BOINC client version 7.26),
 sporadic apps have strict priority over regular apps.
 Thus if a sporadic app does lots of computing
 it can starve regular app.
 If multiple sporadic apps compete for a resource (say, a GPU)
-the prioritization is fixed; one of them can starve the others.
+the prioritization among them is fixed; one can starve the others.
 
 In a later version, sporadic apps will be scheduled using the same
 scheme that is used for regular apps,
-in which resource share determines prioritization
+in which project resource share determines prioritization
 and starvation is eliminated.
