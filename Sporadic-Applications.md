@@ -8,9 +8,27 @@ Examples include MPI-type parallel computing and distributed machine learning.
 BOINC's 'sporadic application' mechanism is designed to support these types of systems,
 and to allow them to coexist with batch processing.
 
+In this scheme there is a distributed system -
+let's call it a 'guest system' - that exists outside of BOINC.
+The guest system typically has its own server that handles requests
+and dispatches them to 'worker nodes' running the BOINC client.
+The guest system's worker part runs as a sporadic app on these nodes.
+Instances may communicate directly with each other - peer-to-peer or via a relay -
+as well as with the server.
+
+The guest system uses BOINC to
+
+* Securely distribute and run its worker code (the sporadic app).
+* Enforce volunteer computing preferences (when to compute,
+how many CPUs to use, etc.)
+* For volunteers already using BOINC, to divide computing power
+among projects.
+
+The guest system doesn't use BOINC's batch processing features.
+
 The jobs of a sporadic app run (i.e. are present in memory)
 all the time, like non-CPU-intensive jobs,
-but compute only some of the time.
+but they compute only some of the time.
 Like regular apps, a sporadic app can have multiple app versions.
 Each of these has a plan class,
 which determines the processor usage (CPUs and GPUs) of its jobs.
@@ -21,25 +39,19 @@ A BOINC project can provide any combination of
 regular, sporadic, and non-CPU-intensive apps.
 A client can be connected to multiple projects with sporadic apps.
 
-Like regular jobs, a sporadic job can compute only when
+Like regular jobs, a sporadic job can compute only when BOINC allows it to, i.e.:
 * computing (and GPU computing if relevant) is enabled by user preferences
 * there are sufficient processing resources and RAM
 
-In addition, a sporadic job computes only when it wants to.
-A sporadic app is typically part of another distributed system -
-a 'guest system' - that exists outside of BOINC.
-The guest system typically has its own server that handles requests
-and dispatches them to 'worker nodes' running the BOINC client.
-The guest system's worker part runs as a sporadic app on these nodes.
-Instances may communicate directly with each other - peer-to-peer or via a relay -
-as well as with the server.
-
-A sporadic job converses with both the BOINC client
+In addition, a sporadic job computes only when the guest system asks it to.
+Thus, a sporadic job converses with both the BOINC client
 and with the guest system server;
 it computes only when the server asks it to,
 and when the client says it's OK to.
 
-The client/app protocol uses the following messages:
+## The API for sporadic apps
+
+The protocol between the BOINC client and a sporadic app uses the following messages:
 
 Client to app:
  
@@ -74,6 +86,9 @@ sequenceDiagram
     A->>C: WANT_COMPUTE
     C->>A: COMPUTING
     A->>S: request confirmed, computing
+    loop Compute
+        A->>A: check for DONT_COMPUTE from client
+    end
     A->>S: I am done computing
     A->>C: DONT_WANT_COMPUTE
     C->>A: COULD_COMPUTE
