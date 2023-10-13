@@ -9,10 +9,10 @@ The goals of VDAB include:
    Files may be thousands of times larger than the
    amount of space available on individual computers.
 * Store files for long periods.
-* Be able to reduce the probability of data loss
+* Reduce the probability of data loss
    to arbitrarily small levels.
 
-Properties of the volunteer host population include:
+Properties of BOINC's volunteer host population include:
 
 * A host may be sporadically available because
    it is turned off, or because the user has suspended network activity.
