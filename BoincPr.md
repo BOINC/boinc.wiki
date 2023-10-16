@@ -6,21 +6,29 @@ and the more scientific progress will be made.
 In addition to volunteering yourself,
 you can help BOINC-based projects by attracting other volunteers.
 
+## Posters and flyers
+
+[The Science Commons Iniative](https://thesciencecommons.org) has created
+[a number of images](https://boinc.berkeley.edu/sci.php) that can be used to
+make posters or flyers.
+
+## Mass media coverage
+
 You can do this by helping to
 publicize BOINC and BOINC-based projects in the mass media.
 There are various media that could effectively publicize BOINC.
-For now we are concentrating on magazines related to computing and/or science.
+For now we are concentrating on magazines and websites related to computing and/or science.
 You can help this publicity effort by communicating
-(by mail, email, or phone) with these magazines.
+(by mail, email, or phone) with these outlets.
 
-Please scan the following list of magazines,
-and select magazines in your country (and, preferably,
+Please scan the following list of outlets,
+and select those in your country (and, preferably,
 that you subscribe to or read occasionally).
-Add any magazines that are not already listed.
+Add any outlets that are not already listed.
 Wikipedia has a good [list of computer magazines](http://en.wikipedia.org/wiki/Computer_magazines).
 You can find more info about many of these magazines there.
 
-For a given magazine, you can:
+For a given outlet, you can:
 
 * Send a letter to their "Letters to the Editor" department describing BOINC and why you use it, and urging readers to participate.
 * Send a letter to their editor, encouraging him/her to run a story on BOINC, to include BOINC on any CD/DVD that they include with their magazine, to develop a "private label" version of the BOINC client with their logo, to create magazine-centered teams on the BOINC projects, and so on. Please have the magazines contact [David Anderson](ProjectPeople), and/or the leaders of BOINC-based projects, for info.
