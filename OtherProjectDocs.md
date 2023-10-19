@@ -1,7 +1,7 @@
 # Other information on creating BOINC projects
 
 ## Client centric articles
-* [Idle Cycles - Building distributed applications with BOINC](http://www.linux-magazine.com/issue/71/Distributed_Applications_With_BOINC.pdf), an article by Marc Seil in Linux Magazine, Oct. 2006.
+* [Idle Cycles - Building distributed applications with BOINC](https://www.linux-magazine.com/content/download/63128/487167/version/1/file/Distributed_Applications_With_BOINC.pdf), an article by Marc Seil in Linux Magazine, Oct. 2006.
 
 
 ## Server centric articles
