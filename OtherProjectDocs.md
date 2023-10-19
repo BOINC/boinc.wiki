@@ -6,7 +6,6 @@
 
 ## Server centric articles
 
-* [A project-creation cookbook](http://blog.os-tools.net/) from Christian Beer (April 2007)
 * [Slides from a talk about setting up a BOINC server on Linux](https://boinc.berkeley.edu/contrib/boinc_v1.3.pdf) by Marc Seil, presented at the [LinuxDays](http://www.linuxdays.lu/) conference in Luxembourg, 1-2 Feb 2007.
 * [A project-creation cookbook](http://j4cques.blogspot.com/) from Jacques Fontignie
 * [A project-creation cookbook](https://boinc.berkeley.edu/contrib/bashford_cookbook.txt) from Don Bashford (July 2005)
