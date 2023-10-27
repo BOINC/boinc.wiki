@@ -152,7 +152,7 @@ user preferences forbid it.
 
 ## Wrapping sporadic apps
 
-You can run sporadic apps in VMs (using [vboxwrapper](vboxwrapper))
+You can run sporadic apps in VMs (using [vboxwrapper](VBoxApps))
 or [the BOINC wrapper](WrapperApp).
 In both cases the app communicates sporadic state using disk files
 ```ca``` (for client state) and ```ac``` (for app state).
