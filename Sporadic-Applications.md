@@ -150,6 +150,20 @@ Sporadic apps that do network communication should obey the
 They should, for example, not communicate when
 user preferences forbid it.
 
+## Wrapping sporadic apps
+
+You can run sporadic apps in VMs (using [vboxwrapper](vboxwrapper))
+or [the BOINC wrapper](WrapperApp).
+In both cases the app communicates sporadic state using disk files
+```ca``` (for client state) and ```ac``` (for app state).
+These files are located in the slot directory (wrapper)
+or shared directory (vboxwrapper).
+See [the sample sporadic app](blob/master/samples/sporadic/sporadic.cpp) for an example in C++;
+you can do the equivalent in Python or other languages.
+
+To use this, pass the ```--sporadic``` command-line argument
+to wrapper or vboxwrapper.
+
 ## Prioritization of sporadic apps
 
 In the initial implementation of sporadic apps (BOINC client version 7.26),
