@@ -158,6 +158,9 @@ In both cases the app communicates sporadic state using disk files
 ```ca``` (for client state) and ```ac``` (for app state).
 These files are located in the slot directory (wrapper)
 or shared directory (vboxwrapper).
+
+![image](https://github.com/BOINC/boinc/blob/master/doc/Sporadic.jpg)
+
 See [the sample sporadic app](https://github.com/BOINC/boinc/blob/master/samples/sporadic/sporadic.cpp) for an example in C++;
 you can do the equivalent in Python or other languages.
 
