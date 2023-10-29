@@ -53,6 +53,8 @@ To build on Ubuntu, I had to install the following (with apt-get):
 * make
 * m4
 * pkg-config
+* autoconf
+* libtool
 * dh-autoreconf
 * libmysqlclient-dev
 * libssl-dev
