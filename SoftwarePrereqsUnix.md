@@ -20,7 +20,7 @@ The list depends on which parts of BOINC you need.
 | **Apache** with mod_ssl and PHP5+  	                      | X |   |   |   |   |
 | **[PHP5](http://www.php.net/)** with [cli support](http://www.php.net/features.commandline) and the [GD](http://www.php.net/gd) and MySQL modules (packages php5-cli and php5-gd)                   | X |   |   |   |   |
 | **[OpenSSL](http://www.openssl.org/)** version 0.9.8+             | X | X |   |   |   |
-| **libcurl-dev(el)**               | X |   |   |   |   |
+| **libcurl-dev(el)** / **libcurl4-openssl-dev**               | X | X |   |   |   |
 | **[libcurl](http://curl.haxx.se/)** version 7.17.1+               |   | X |   |   |   |
 | **[wxWidgets](http://www.wxwidgets.org/)** 2.8.3    (Configure with the `--with-gtk` `--disable-shared` options);    BOINC needs a static library.    If you have an older wxWidgets installed, uninstall it (`make uninstall`), then install 2.8. Make sure you have the 'development' version installed.    |   |   | X |   |   |
 | since 7.4.0: **[wxWidgets](http://www.wxwidgets.org/)** 3.0.0    (Configure with the `--with-gtk` `--disable-shared` options);    BOINC needs a static library.    If you have an older wxWidgets installed, uninstall it (`make uninstall`), then install 3.0. Make sure you have the 'development' version installed. On Debian you need the packages: libwxgtk3.0-dev, libwxgtk-webview3.0-dev   |   |   | X |   |   |
