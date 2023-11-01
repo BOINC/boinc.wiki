@@ -56,7 +56,7 @@ Here is the list of packages that are needed to compile the BOINC graphics libs 
 ### Visual Studio 2022 Community Edition Build Environment
 
 Software Prerequisites:
-* Download and install Visual Studio 2022 Community Edition.
+* Download and install Visual Studio 2022 Community Edition (or any other edition of Visual Studio 2022 if you have a license).
 * Download the [BOINC source code](SourceCodeGit).
 
 #### Building via Visual Studio
@@ -66,56 +66,26 @@ From here you should be able to perform any build operation you want.
 
 #### Building via the Command Line
 
-Most everything developers will need to do during release management is handled by batch files.
-All these collections of batch files depend on the BOINC Build Environment for Windows.
-
-Launching the BOINC Build Environment for Windows:
+Launching the BOINC Build Environment for Windows x64:
 ```
 cd \src\boinc\win_build
-buildenv type release platform x64
+msbuild win_build\boinc.sln -p:Configuration=Release -p:Platform=x64
 ```
 
-Buildenv accepts several different parameters to customize what you are going to be able to build.  Command
-parameters are as follows:
+Launching the BOINC Build Environment for Windows ARM64:
 ```
-Initializing BOINC Build Environment for Windows
-Usage: buildenv.cmd TYPE <type> PLATFORM <platform> [Optional Commands]
-
-  Commands:
-    DEVENVDIR:  Which build environment executed this batch file.
-    TYPE:  Which build environment are you building executables for.
-      Current Values: Release/Debug
-    PLATFORM: Which platform are you building for.
-      Current Values: x86/amd64/ia64
+cd \src\boinc\win_build
+msbuild win_build\boinc.sln -p:Configuration=Release -p:Platform=ARM64
 ```
 
-You should get this output on success:
+To build Debug version just replace
 ```
-Initializing BOINC Build Environment for Windows
-Software Platform Detected: Visual Studio 2013
+-p:Configuration=Release
 ```
-
-To build everything, execute 'build all' from the build environment:
+with
 ```
-C:\Src\boinc>build all
-Building the World...
-  Building BOINC:
-    Success
-  Building BOINC Manager:
-    Success
-  Building BOINC Command:
-    Success
-  Building BOINC Screen Saver:
-    Success
-  Building BOINC Screen Saver Controller:
-    Success
-  Building BOINC Service Controller:
-    Success
-  Building BOINC System Tray:
-    Success
+-p:Configuration=Debug
 ```
-
-If you wish to run the compiled applications on a different computer, you may need to download and install the Visual C++ Redistributable Packages for Visual Studio 2013 from [here](https://www.microsoft.com/en-GB/download/details.aspx?id=40784).
 
 ## Mac OS X
 
