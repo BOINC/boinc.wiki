@@ -4,30 +4,30 @@ The purpose of this page is to show the last version of BOINC available for ever
 
 ## Debian
 
-| Supported | Version | Codename | End of support | GLIBC version | BOINC version | Link |
-| --- | --- | --- | --- | --- | --- | --- |
-| ✔️ | 10 | buster | June 2024 | 2.28 | | [Stable](https://boinc.berkeley.edu/dl/linux/stable/buster/) / [Alpha](https://boinc.berkeley.edu/dl/linux/alpha/buster/) |
-| ✔️ | 11 | bullseye | July 2024 | 2.31 | | [Stable](https://boinc.berkeley.edu/dl/linux/stable/bullseye/) / [Alpha](https://boinc.berkeley.edu/dl/linux/alpha/bullseye/) |
+| Supported | Version | Codename | End of support | GLIBC version | Stable | Alpha | Nightly |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ✔️ | 10 | buster | June 2024 | 2.28 | [-](https://boinc.berkeley.edu/dl/linux/stable/buster/) | [7.24.2](https://boinc.berkeley.edu/dl/linux/alpha/buster/) | [7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/buster/) |
+| ✔️ | 11 | bullseye | July 2024 | 2.31 | [-](https://boinc.berkeley.edu/dl/linux/stable/bullseye/) | [7.24.2](https://boinc.berkeley.edu/dl/linux/alpha/bullseye/) | [7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/bullseye/) |
 
 ## Ubuntu
 
-| Supported | Version | Codename | End of support | GLIBC version | BOINC version | Link |
-| --- | --- | --- | --- | --- | --- | --- |
-| ✔️ | 20.04 | focal | April 2025 | 2.31 | | [Stable](https://boinc.berkeley.edu/dl/linux/stable/focal/) / [Alpha](https://boinc.berkeley.edu/dl/linux/alpha/focal/) |
-| ✔️ | 22.04 | jammy | April 2027 | 2.35 | | [Stable](https://boinc.berkeley.edu/dl/linux/stable/jammy/) / [Alpha](https://boinc.berkeley.edu/dl/linux/alpha/jammy/) |
+| Supported | Version | Codename | End of support | GLIBC version | Stable | Alpha | Nightly |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ✔️ | 20.04 | focal | April 2025 | 2.31 | [-](https://boinc.berkeley.edu/dl/linux/stable/focal/) | [7.24.2](https://boinc.berkeley.edu/dl/linux/alpha/focal/) | [7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/focal/) |
+| ✔️ | 22.04 | jammy | April 2027 | 2.35 | [-](https://boinc.berkeley.edu/dl/linux/stable/jammy/) | [7.24.2](https://boinc.berkeley.edu/dl/linux/alpha/jammy/) | [7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/jammy/) |
 
 # RPM-based OSs
 
 ## Fedora
 
-| Supported | Version | End of support | GLIBC version | BOINC version | Link |
-| --- | --- | --- | --- | --- | --- |
-| ✔️ | 37 | November 2023 | 2.36 | | [Stable](https://boinc.berkeley.edu/dl/linux/stable/fc37/) / [Alpha](https://boinc.berkeley.edu/dl/linux/alpha/fc37/) |
-| ✔️ | 38 | May 2024 | 2.37 | | [Stable](https://boinc.berkeley.edu/dl/linux/stable/fc38/) / [Alpha](https://boinc.berkeley.edu/dl/linux/alpha/fc38/) |
+| Supported | Version | End of support | GLIBC version | Stable | Alpha | Nightly |
+| --- | --- | --- | --- | --- | --- | --- |
+| ✔️ | 37 | November 2023 | 2.36 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc37/) | [7.24.2](https://boinc.berkeley.edu/dl/linux/alpha/fc37/) |[7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/fc37/) |
+| ✔️ | 38 | May 2024 | 2.37 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc38/) | [7.24.2](https://boinc.berkeley.edu/dl/linux/alpha/fc38/) | [7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/fc38/) |
 
 ## openSUSE
 
-| Supported | Version | End of support | GLIBC version | BOINC version | Link |
-| --- | --- | --- | --- | --- | --- |
-| ✔️ | 15.4 | December 2023 | 2.31 | | [Stable](https://boinc.berkeley.edu/dl/linux/stable/suse15_4/) / [Alpha](https://boinc.berkeley.edu/dl/linux/alpha/suse15_4/) |
-| ✔️ | 15.5 | December 2024 | 2.37 | | [Stable](https://boinc.berkeley.edu/dl/linux/stable/suse15_5/) / [Alpha](https://boinc.berkeley.edu/dl/linux/alpha/suse15_5/) |
+| Supported | Version | End of support | GLIBC version | Stable | Alpha | Nightly |
+| --- | --- | --- | --- | --- | --- | --- |
+| ✔️ | 15.4 | December 2023 | 2.31 | [-](https://boinc.berkeley.edu/dl/linux/stable/suse15_4/) | [7.24.2](https://boinc.berkeley.edu/dl/linux/alpha/suse15_4/) | [7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/suse15_4/) |
+| ✔️ | 15.5 | December 2024 | 2.37 | [-](https://boinc.berkeley.edu/dl/linux/stable/suse15_5/) | [7.24.2](https://boinc.berkeley.edu/dl/linux/alpha/suse15_5/) | [7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/suse15_5/) |
