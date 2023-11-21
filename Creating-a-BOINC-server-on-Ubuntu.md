@@ -240,6 +240,9 @@ cd tools
 upgrade test
 ```
 
+You can create multiple BOINC projects on the same server.
+They just have to have different names.
+
 ## Make an account on your BOINC project
 
 Point Firefox to ```http://localhost/test/.
