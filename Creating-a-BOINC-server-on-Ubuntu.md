@@ -1,6 +1,6 @@
 This is a cookbook for creating a BOINC server on Ubuntu 18.04.
-Currently (Nov 2023) this doesn't work on Ubuntu 20 or later
-because of Python 2 issues.
+Currently (Nov 2023) this doesn't work on Ubuntu 20.04 or later
+because of Python2 issues; we'll fix this soon.
 
 ## Setting up an Ubuntu VM using VirtualBox
 
@@ -23,9 +23,9 @@ su
 adduser boincadm sudo
 su boincadm
 ```
-The root password is same as boincadm.
+The root password is the boincadm password.
 
-Set up the account as you like.
+Set up the boincadm account as you like.
 I append this to .bashrc:
 ```
 alias rm='rm -i'
@@ -41,7 +41,7 @@ set expandtab
 
 ## Install packages
 
-Do this to update apt:
+Update apt:
 ```
 sudo apt update && sudo apt upgrade -y
 sudo snap refresh
@@ -73,6 +73,8 @@ pip install MySQL-python
 
 ## Configure MySQL
 
+Run the script to secure MySQL:
+
 ```
 sudo mysql_secure_installation
     validate passwords: yes
@@ -81,11 +83,14 @@ sudo mysql_secure_installation
     disallow remote root: yes
     remove test database: yes
     reload: yes
+```
+Then create a MySQL identity for the boincadm user:
+```
 sudo mysql
 CREATE USER 'boincadm'@'localhost' IDENTIFIED BY 'foobar99';
 GRANT ALL ON *.* TO 'boincadm'@'localhost';
 ```
-See [more info](see https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-20-04).
+See [more info on this](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-20-04).
 
 Check that MySQL is working:
 ```
@@ -96,8 +101,15 @@ show databases;
 ```
 ## Configure Apache
 
-    
-Put the Apache user (www-data) in the boincadm group:
+The BOINC server runs partly as web code,
+which runs as the Apache user (www-data),
+and partly as programs that run as boincadm.
+These need to share files.
+To avoid permissions problems we put both
+users in the same group;
+all files are created with group RW access.
+
+Put www-data in the boincadm group:
 ```
 sudo usermod -a -G boincadm www-data
 ```
@@ -117,16 +129,17 @@ git clone https://github.com/BOINC/boinc.git
 ```
 Build it:
 ```
-cd boinc
+cd ~/boinc
 ./_autosetup
+./configure --disable-client --disable-manager
 make
 ```
-The compile will produce lots of compiler warnings.
+The compile will produce lots of compiler warnings; ignore them.
 
 ## Create a BOINC project
 
 ```
-cd boinc/tools
+cd ~/boinc/tools
 ./make_project --db_passwd foobar99 --url_base http://a.localhost test
 ```
 This will show something like this:
@@ -150,11 +163,11 @@ Enter 'y'.
 ```make_project``` does two things:
 
 * It creates a database (named 'test' in this case).
-* It creates a tree of files at '~/projects/test'.
+* It creates a tree of files rooted at ```~/projects/test```.
 This is called the 'project directory'.
 
 The project directory will contain a file 'test.readme'
-telling what to do next:
+telling you what to do next:
 ```
 cd ~/projects/test
 vi test.readme
@@ -168,7 +181,7 @@ sudo cp test.http.conf /etc/apache2/sites-enable
 sudo apache2ctl restart
 ```
 
-* Add crontab entries
+* Add a crontab entry to run a periodic script:
 ```
 crontab -e
 add the line:
@@ -185,6 +198,7 @@ bin/xadd
 cd ~/projects/test/html/ops
 htpasswd -c .htpasswd boincadm
 ```
+Check this by going to ```http://localhost/test_ops``` in Firefox.
 
 * Add web page content
 
@@ -193,6 +207,8 @@ cd ~/projects/test/html/project
 vi project.inc
 ... replace text for PROJECT and COPYRIGHT_HOLDER
 ```
+Check this by going to ```http://localhost/test``` in Firefox.
+
 ## Project control
 
 To start and stop the project:
@@ -214,7 +230,17 @@ crontab -e
    (remove line for test)
 ```
 
-## Make an account
+To upgrade a project to the latest BOINC code:
+```
+cd ~/boinc
+git pull
+./configure --disable-client --disable-manager
+make
+cd tools
+upgrade test
+```
+
+## Make an account on your BOINC project
 
 Point Firefox to ```http://localhost/test/.
 Click on 'Join'.
@@ -226,21 +252,29 @@ Enter a name, email address, and password.
 sudo add-apt-repository --remove ppa:costamagnagianfranco/boinc
 sudo apt-get install boinc
 ```
-Run the BOINC manager.
-Go to the Advanced view.
-Select Add Project.
-Enter ```http://a.localhost/test/```.
-Enter the email address and password of the account.
+Then:
+* Run the BOINC manager.
+* Go to the Advanced view.
+* Select Add Project.
+* Enter ```http://a.localhost/test/```.
+(The 'a.' is needed because the manager
+won't accept urls not containing a period.)
+* Enter the email address and password of the account you just created.
 
 ## Create an app
 
-Go to the admin web page.
+We'll create a test application called 'uppercase'.
+It reads a file called 'in', converts its text to uppercase,
+and writes the result to a file called 'out'.
+It also computes for 20 seconds.
+
+In Firefox, go to the admin web page: ```http://localhost.test_ops```.
 Click 'Manage applications'.
 Add an application with name 'uppercase' and description 'Uppercase'
 (or whatever you want).
 
 Input and output templates are XML files
-describing the app's input and output files.
+that describe the app's input and output files.
 ```
 cd ~/projects/test
 cp ~/boinc/apps/uppercase_in templates
@@ -249,6 +283,11 @@ cp ~/boinc/apps/uppercase_out templates
 
 Each app has a 'validator' (which checks the correctness of output files)
 and an 'assimilator' (which processes the output files).
+
+In this case we'll use a validator that
+accepts all results as correct,
+and an assimilator that moves the output files to
+a directory ```test/sample_results```.
 
 Add this to projects/test/config.xml, in the ```<daemons>``` section:
 ```
@@ -261,6 +300,9 @@ Add this to projects/test/config.xml, in the ```<daemons>``` section:
 ```
 
 ## Create an app version
+
+An app can have versions for different platforms.
+Here we'll just create a version for Linux on Intel 64-bit.
 
 Create the following directory structure:
 ```
@@ -278,24 +320,30 @@ cp ~/boinc/apps/uppercase .
 cp ~/boinc/apps/version.xml .
 ```
 
-To create the app version:
+Create the app version:
 ```
 cd ~/projects/test
 bin/update_versions
 ```
-This will give some security warnings; enter Y.
+
+This will give some security warnings related to code signing; enter Y.
 
 ## Submit and run a job
+
+BOINC projects generally process thousands or millions of jobs a day,
+and these jobs are created by 'work generator' programs.
+In this demo we'll create jobs one at a time
+using a command-line script.
 
 ```
 cd ~/projects/test
 vi infile
     (add some mixed-case text)
-bin/demo_submit uppercase infil
+bin/demo_submit uppercase infile
     (this prints a job name)
 ```
 Go to BOINC Manager.
-In the Projects tab, select test and click Update.
+In the Projects tab, select the test project and click Update.
 Go to the Tasks tab and verify that a job is running.
 Wait for it to finish.
 
@@ -303,14 +351,16 @@ In the terminal window:
 ```
 bin/demo_query <jobname>
 ```
+It should say that the job is done,
+and show you its output.
 
 ## Next steps
 
 Congratulations!
 You created a BOINC project and used it to process a job.
-Here are the next steps:
+The next steps:
 
-* Use a server that's visible on the Internet,
+* Use a server machine that's visible on the Internet,
 has a domain name, and uses Secure Socket Layer (SSL).
 
 * Use your own applications,
