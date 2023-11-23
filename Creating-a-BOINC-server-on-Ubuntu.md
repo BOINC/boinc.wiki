@@ -1,11 +1,13 @@
 This is a cookbook for creating a BOINC server on Ubuntu 18.04.
 Currently (Nov 2023) this doesn't work on Ubuntu 20.04 or later
-because of Python2 issues; we'll fix this soon.
+because of Python2 issues; we hope to fix this soon.
 
 ## Setting up an Ubuntu VM using VirtualBox
 
-You can run Ubuntu in a VM on a Windows, Mac, or Linux desktop system.
-Skip this step if you're running Ubuntu on a cloud node or on bare hardware.
+We're going to run Ubuntu in a Virtualbox virtual machine.
+You can do this on a Windows, Mac, or Linux desktop system.
+You can also run Ubuntu on a cloud node or on bare hardware;
+in that case, skip the following.
 
 * Install VirtualBox 7.0 from virtualbox.org
 * Download the Ubuntu 18.04 .iso from ubuntu.org
@@ -26,13 +28,13 @@ su boincadm
 The root password is the boincadm password.
 
 Set up the boincadm account as you like.
-I append this to .bashrc:
+I append this to .bashrc to prevent accidents:
 ```
 alias rm='rm -i'
 alias cp='cp -i'
 alias mv='mv -i'
 ```
-and put this in .vimrc:
+and I put this in .vimrc:
 ```
 set ai
 set ts=4
@@ -73,7 +75,7 @@ pip install MySQL-python
 
 ## Configure MySQL
 
-Run the script to secure MySQL:
+Run a script to secure MySQL:
 
 ```
 sudo mysql_secure_installation
@@ -89,6 +91,7 @@ Then create a MySQL identity for the boincadm user:
 sudo mysql
 CREATE USER 'boincadm'@'localhost' IDENTIFIED BY 'foobar99';
 GRANT ALL ON *.* TO 'boincadm'@'localhost';
+^D
 ```
 See [more info on this](https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-20-04).
 
@@ -101,12 +104,11 @@ show databases;
 ```
 ## Configure Apache
 
-The BOINC server runs partly as web code,
-which runs as the Apache user (www-data),
+The BOINC server runs partly as web scripts,
+which run as the Apache user (www-data),
 and partly as programs that run as boincadm.
 These need to share files.
-To avoid permissions problems we put both
-users in the same group;
+To avoid permissions problems we put both users in the same group;
 all files are created with group RW access.
 
 Put www-data in the boincadm group:
@@ -119,17 +121,18 @@ sudo a2enmod cgi
 sudo systemctl restart apache2
 ```
 Check that Apache is working by opening a web browser (in the VM)
-and visiting```http://localhost```
+and visiting```http://localhost```.
 
 ## Download and build BOINC server software
 
 Download the software:
 ```
+cd
 git clone https://github.com/BOINC/boinc.git
 ```
 Build it:
 ```
-cd ~/boinc
+cd boinc
 ./_autosetup
 ./configure --disable-client --disable-manager
 make
@@ -138,6 +141,7 @@ The compile will produce lots of compiler warnings; ignore them.
 
 ## Create a BOINC project
 
+To create a project:
 ```
 cd ~/boinc/tools
 ./make_project --db_passwd foobar99 --url_base http://a.localhost test
@@ -160,14 +164,15 @@ Continue? [Y/n]
 
 Enter 'y'.
 
-```make_project``` does two things:
+This does two things:
 
 * It creates a database (named 'test' in this case).
 * It creates a tree of files rooted at ```~/projects/test```.
 This is called the 'project directory'.
 
-The project directory will contain a file 'test.readme'
-telling you what to do next:
+The project directory will contain a file ```test.readme```
+telling you what to do next.
+Look at it:
 ```
 cd ~/projects/test
 vi test.readme
@@ -192,15 +197,24 @@ add the line:
 ```
 bin/xadd
 ```
-* Protect the admin web interface
+* Enable the 'admin web interface'.
+
+In addition to the public web site,
+your project has a web site for use by project administrators.
+To enable it, set a password:
 
 ```
 cd ~/projects/test/html/ops
 htpasswd -c .htpasswd boincadm
 ```
 Check this by going to ```http://localhost/test_ops``` in Firefox.
+You'll need to enter user name 'boincadm' and the password.
 
-* Add web page content
+* Add web page content.
+
+There are various ways that you can add your own content
+to the public web site.
+For starters, change the project name and copyright holder.
 
 ```
 cd ~/projects/test/html/project
@@ -211,12 +225,24 @@ Check this by going to ```http://localhost/test``` in Firefox.
 
 ## Project control
 
-To start and stop the project:
+A project includes a number of daemon processes that handle jobs.
+To start these processes:
 ```
 cd ~/projects/test
 bin/start
+```
+To stop the project:
+```
 bin/stop
 ```
+When a project is stopped, its web site is still available
+but it won't send or receive jobs.
+
+To check the status of the project:
+```
+bin/status
+```
+
 To delete a project:
 ```
 mysql -u boincadm -p
@@ -241,11 +267,12 @@ upgrade test
 ```
 
 You can create multiple BOINC projects on the same server.
-They just have to have different names.
+They must have different names.
+Eac one will have its own database, URL, and website.
 
 ## Make an account on your BOINC project
 
-Point Firefox to ```http://localhost/test/.
+Point Firefox to your project's web site at ```http://localhost/test/.
 Click on 'Join'.
 Enter a name, email address, and password.
 
@@ -258,18 +285,24 @@ sudo apt-get install boinc
 Then:
 * Run the BOINC manager.
 * Go to the Advanced view.
-* Select Add Project.
+* Select 'Add Project'.
 * Enter ```http://a.localhost/test/```.
 (The 'a.' is needed because the manager
-won't accept urls not containing a period.)
+won't accept URLs not containing a period.)
 * Enter the email address and password of the account you just created.
+
+The project will appear in the Projects tab.
+In the Event Log, you'll see that the client asks the project for jobs
+but doesn't get any.
 
 ## Create an app
 
 We'll create a test application called 'uppercase'.
-It reads a file called 'in', converts its text to uppercase,
-and writes the result to a file called 'out'.
+It reads a file named 'in', converts its text to uppercase,
+and writes the result to a file named 'out'.
 It also computes for 20 seconds.
+This application is supplied as part of BOINC,
+in ````/boinc/apps/uppercase.cpp```.
 
 In Firefox, go to the admin web page: ```http://localhost.test_ops```.
 Click 'Manage applications'.
@@ -277,7 +310,9 @@ Add an application with name 'uppercase' and description 'Uppercase'
 (or whatever you want).
 
 Input and output templates are XML files
-that describe the app's input and output files.
+that describe an app's input and output files.
+They're stored in the project's ```templates``` directory.
+Install the templates for the uppercase app:
 ```
 cd ~/projects/test
 cp ~/boinc/apps/uppercase_in templates
@@ -285,14 +320,14 @@ cp ~/boinc/apps/uppercase_out templates
 ```
 
 Each app has a 'validator' (which checks the correctness of output files)
-and an 'assimilator' (which processes the output files).
+and an 'assimilator' (which processes correct output files).
 
-In this case we'll use a validator that
-accepts all results as correct,
+In this case we'll use a validator that accepts all results as correct,
 and an assimilator that moves the output files to
 a directory ```test/sample_results```.
 
-Add this to projects/test/config.xml, in the ```<daemons>``` section:
+Add the following to ```projects/test/config.xml```,
+in the ```<daemons>``` section:
 ```
 <daemon>
     <cmd>sample_trivial_validator --app uppercase</cmd>
@@ -329,7 +364,7 @@ cd ~/projects/test
 bin/update_versions
 ```
 
-This will give some security warnings related to code signing; enter Y.
+This will give some warnings related to code signing; ignore them and enter Y.
 
 ## Submit and run a job
 
@@ -354,24 +389,22 @@ In the terminal window:
 ```
 bin/demo_query <jobname>
 ```
-It should say that the job is done,
-and show you its output.
+It should say that the job is done, and show you its output.
 
 ## Next steps
 
 Congratulations!
-You created a BOINC project and used it to process a job.
-The next steps:
+You've created a BOINC project and used it to process a job.
+To make a real project,
+that volunteers can participate in,
+there are several next steps:
 
 * Use a server machine that's visible on the Internet,
 has a domain name, and uses Secure Socket Layer (SSL).
 
-* Use your own applications,
+* Port your applications to BOINC,
 and make app versions for Windows and Mac as well as Linux.
 
-* Develop your own validators and assimilators for these apps.
+* Develop your own work generators, validators and assimilators for these apps.
 
-* Develop software to generate lots of jobs.
-
-* Get volunteers: publicize your project,
-or register it on Science United.
+* Recruit volunteers: publicize your project, or register it on Science United.
