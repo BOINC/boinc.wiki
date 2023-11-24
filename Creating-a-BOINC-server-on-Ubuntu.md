@@ -4,7 +4,7 @@ because of Python2 issues; we hope to fix this soon.
 
 ## Setting up an Ubuntu VM using VirtualBox
 
-We're going to run Ubuntu in a Virtualbox virtual machine.
+We're going to run Ubuntu 18.04 in a Virtualbox virtual machine.
 You can do this on a Windows, Mac, or Linux desktop system.
 You can also run Ubuntu on a cloud node or on bare hardware;
 in that case, skip the following.
@@ -14,12 +14,12 @@ in that case, skip the following.
 * Create a VM; instructions are [here](https://ubuntu.com/tutorials/how-to-run-ubuntu-desktop-on-a-virtual-machine-using-virtualbox#1-overview).
 Name it 'BOINC' or whatever you want.
 Give it at least 4 GB RAM, 1 CPU, and 25 GB disk.
-Create a user named 'boincadm', with a password of your choice.
+Create an account named 'boincadm', with a password of your choice.
 * Start the VM (this takes a few minutes)
 
 ## Set up account
 
-Log in as boincadm.  Give it sudo access:
+Log in as boincadm.  Give the account sudo access:
 ```
 su
 adduser boincadm sudo
@@ -34,7 +34,7 @@ alias rm='rm -i'
 alias cp='cp -i'
 alias mv='mv -i'
 ```
-and I put this in .vimrc:
+and I put this in .vimrc to facilitate editing indented files:
 ```
 set ai
 set ts=4
@@ -75,7 +75,7 @@ pip install MySQL-python
 
 ## Configure MySQL
 
-Run a script to secure MySQL:
+Run a script to make MySQL secure:
 
 ```
 sudo mysql_secure_installation
@@ -86,7 +86,7 @@ sudo mysql_secure_installation
     remove test database: yes
     reload: yes
 ```
-Then create a MySQL identity for the boincadm user:
+Then create a MySQL identity for the boincadm account:
 ```
 sudo mysql
 CREATE USER 'boincadm'@'localhost' IDENTIFIED BY 'foobar99';
@@ -104,12 +104,14 @@ show databases;
 ```
 ## Configure Apache
 
-The BOINC server runs partly as web scripts,
-which run as the Apache user (www-data),
-and partly as programs that run as boincadm.
-These need to share files.
-To avoid permissions problems we put both users in the same group;
-all files are created with group RW access.
+The BOINC server software has two parts.
+Some of it runs in the web server,
+under the Apache account (www-data),
+The rest of it is daemon programs and command-line scripts,
+which run as boincadm.
+To allow these two parts to share files,
+we put both users in the same group,
+and all files are created with group RW access.
 
 Put www-data in the boincadm group:
 ```
@@ -120,12 +122,12 @@ Enable CGI:
 sudo a2enmod cgi
 sudo systemctl restart apache2
 ```
-Check that Apache is working by opening a web browser (in the VM)
+Check that Apache is working by opening Firefox (in the VM)
 and visiting```http://localhost```.
 
 ## Download and build BOINC server software
 
-Download the software:
+Download the BOINC software from github:
 ```
 cd
 git clone https://github.com/BOINC/boinc.git
@@ -137,6 +139,7 @@ cd boinc
 ./configure --disable-client --disable-manager
 make
 ```
+Note that we're building just the server, not the client.
 The compile will produce lots of compiler warnings; ignore them.
 
 ## Create a BOINC project
@@ -186,7 +189,7 @@ sudo cp test.http.conf /etc/apache2/sites-enable
 sudo apache2ctl restart
 ```
 
-* Add a crontab entry to run a periodic script:
+* Add a crontab entry to run a maintenance script periodically:
 ```
 crontab -e
 add the line:
@@ -200,7 +203,7 @@ bin/xadd
 * Enable the 'admin web interface'.
 
 In addition to the public web site,
-your project has a web site for use by project administrators.
+the project has a web site for use by project administrators.
 To enable it, set a password:
 
 ```
@@ -268,12 +271,12 @@ upgrade test
 
 You can create multiple BOINC projects on the same server.
 They must have different names.
-Eac one will have its own database, URL, and website.
+Each one will have its own database, URL, and website.
 
 ## Make an account on your BOINC project
 
 Point Firefox to your project's web site at ```http://localhost/test/.
-Click on 'Join'.
+Click 'Join'.
 Enter a name, email address, and password.
 
 ## Install the BOINC client
@@ -283,23 +286,24 @@ sudo add-apt-repository --remove ppa:costamagnagianfranco/boinc
 sudo apt-get install boinc
 ```
 Then:
-* Run the BOINC manager.
+* Open the BOINC manager.
 * Go to the Advanced view.
 * Select 'Add Project'.
 * Enter ```http://a.localhost/test/```.
 (The 'a.' is needed because the manager
-won't accept URLs not containing a period.)
+won't accept URLs without a period.)
 * Enter the email address and password of the account you just created.
 
 The project will appear in the Projects tab.
-In the Event Log, you'll see that the client asks the project for jobs
+Open the Event Log;
+you'll see that the client asks the project for jobs
 but doesn't get any.
 
 ## Create an app
 
-We'll create a test application called 'uppercase'.
-It reads a file named 'in', converts its text to uppercase,
-and writes the result to a file named 'out'.
+We'll create an application called 'uppercase'.
+It reads a file named ```in```, converts its text to uppercase,
+and writes the result to a file named ```out```.
 It also computes for 20 seconds.
 This application is supplied as part of BOINC,
 in ````/boinc/apps/uppercase.cpp```.
@@ -321,6 +325,7 @@ cp ~/boinc/apps/uppercase_out templates
 
 Each app has a 'validator' (which checks the correctness of output files)
 and an 'assimilator' (which processes correct output files).
+These are daemons, which means that they run all the time.
 
 In this case we'll use a validator that accepts all results as correct,
 and an assimilator that moves the output files to
@@ -390,6 +395,50 @@ In the terminal window:
 bin/demo_query <jobname>
 ```
 It should say that the job is done, and show you its output.
+
+## Log files
+
+A BOINC project has a number of daemon processes.
+Each one writes a log file.
+These files are stored in ```projects/test/log_BOINC```
+(BOINC is the host name).
+The set of log files might be:
+```
+feeder.log
+file_upload_handler.log
+sample_trivial_validator.log
+transitioner.log
+file_deleter.log
+sample_assimilator.log
+scheduler.log
+```
+```scheduler.log``` is the log file for the job dispatcher,
+which runs as a CGI program.
+
+These files contain low-level information,
+which won't make any sense.
+But if they contain messages containing 'Error' or 'warning',
+there may be a problem you'll need to fix.
+
+Errors generated by BOINC's PHP web code are written
+to Apache's log files.
+To look at these:
+```
+sudo ls /var/log/apache2/
+sudo vi /var/log/apache2/error.log
+```
+
+## Getting help
+
+If you run into problems,
+the best way to get help is by sending email
+to the ```boinc_projects@ssl.berkeley.edu``` email list.
+
+You can also report bugs in BOINC by creating
+an issue on the BOINC github repo:
+```
+https://github.com/BOINC/boinc
+```
 
 ## Next steps
 
