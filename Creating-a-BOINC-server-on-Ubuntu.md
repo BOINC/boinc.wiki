@@ -433,12 +433,12 @@ sudo vi /var/log/apache2/error.log
 If you run into problems,
 the best way to get help is by sending email
 to the ```boinc_projects@ssl.berkeley.edu``` email list.
+You can subscribe to this list here:
+https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects
 
 You can also report bugs in BOINC by creating
 an issue on the BOINC github repo:
-```
 https://github.com/BOINC/boinc
-```
 
 ## Next steps
 
