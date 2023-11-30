@@ -199,7 +199,7 @@ The items include:
 
 * Change the Apache configuration to enable the project's web pages:
 ```
-sudo cp test.http.conf /etc/apache2/sites-enable
+sudo cp test.httpd.conf /etc/apache2/sites-enabled
 sudo apache2ctl restart
 ```
 
