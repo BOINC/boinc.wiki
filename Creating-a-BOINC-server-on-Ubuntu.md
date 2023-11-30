@@ -2,19 +2,29 @@ This is a cookbook for creating a BOINC server on Ubuntu 18.04.
 Currently (Nov 2023) this doesn't work on Ubuntu 20.04 or later
 because of Python2 issues; we hope to fix this soon.
 
+Note: you can use Xubuntu instead of Ubuntu;
+it uses less memory.
+Everything else should be the same.
+
 ## Setting up an Ubuntu VM using VirtualBox
+
+For testing purposes, we suggest setting up a BOINC server inside Virtualbox.
+This will enable you to easily rollback changes in case something breaks and makes your server portable.
+All these instructions should work on bare metal just the same, so you can skip the Virtualbox portion if you'd like.
 
 We're going to run Ubuntu 18.04 in a Virtualbox virtual machine.
 You can do this on a Windows, Mac, or Linux desktop system.
+
 You can also run Ubuntu on a cloud node or on bare hardware;
 in that case, skip the following.
 
 * Install VirtualBox 7.0 from virtualbox.org
-* Download the Ubuntu 18.04 .iso from ubuntu.org
-* Create a VM; instructions are [here](https://ubuntu.com/tutorials/how-to-run-ubuntu-desktop-on-a-virtual-machine-using-virtualbox#1-overview).
+* Download the Ubuntu 18.04 .iso from ubuntu.com
+* Create a VM; instructions are [here](https://ubuntu.com/tutorials/how-to-run-ubuntu-desktop-on-a-virtual-machine-using-virtualbox#2-create-a-new-virtual-machine).
 Name it 'BOINC' or whatever you want.
 Give it at least 4 GB RAM, 1 CPU, and 25 GB disk.
-Create an account named 'boincadm', with a password of your choice.
+In the 'Create a user profile' dialog,
+reate an account named 'boincadm', with a password of your choice.
 * Start the VM (this takes a few minutes)
 
 ## Set up account
@@ -40,6 +50,7 @@ set ai
 set ts=4
 set expandtab
 ```
+You can use any other editor (like nano) instead.
 
 ## Install packages
 
@@ -80,6 +91,7 @@ Run a script to make MySQL secure:
 ```
 sudo mysql_secure_installation
     validate passwords: yes
+        (use min password strength 0)
         set password to foobar99
     remove anon users: yes
     disallow remote root: yes
@@ -149,6 +161,8 @@ To create a project:
 cd ~/boinc/tools
 ./make_project --db_passwd foobar99 --url_base http://a.localhost test
 ```
+(if your DB password has a space, put single quotes around it).
+
 This will show something like this:
 ```
 Creating project 'test' (short name 'test'):
