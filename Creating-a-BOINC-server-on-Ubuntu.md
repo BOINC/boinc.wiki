@@ -249,7 +249,7 @@ bin/start
 
 ## Make an account on your BOINC project
 
-Point Firefox to your project's web site at ```http://localhost/test/.
+Point Firefox to your project's web site at ```http://localhost/test/```.
 Click 'Join'.
 Enter a name, email address, and password.
 
@@ -282,7 +282,7 @@ It also computes for 20 seconds.
 This application is supplied as part of BOINC,
 in ````/boinc/apps/uppercase.cpp```.
 
-In Firefox, go to the admin web page: ```http://localhost.test_ops```.
+In Firefox, go to the admin web page: ```http://localhost/test_ops```.
 Click 'Manage applications'.
 Add an application with name 'uppercase' and description 'Uppercase'
 (or whatever you want).
@@ -305,15 +305,15 @@ In this case we'll use a validator that accepts all results as correct,
 and an assimilator that moves the output files to
 a directory ```test/sample_results```.
 
-Add the following to ```projects/test/config.xml```,
+Add the following to ```~/projects/test/config.xml```,
 in the ```<daemons>``` section:
 ```
-<daemon>
-    <cmd>sample_trivial_validator --app uppercase</cmd>
-</daemon>
-<daemon>
-    <cmd>sample_assimilator --app uppercase</cmd>
-</daemon>
+      <daemon>
+          <cmd>sample_trivial_validator --app uppercase</cmd>
+      </daemon>
+      <daemon>
+          <cmd>sample_assimilator --app uppercase</cmd>
+      </daemon>
 ```
 
 ## Create an app version
@@ -329,6 +329,11 @@ projects/
             uppercase/
                 1.0/
                     x86_64-pc-linux-gnu/
+```
+You can do this with:
+```
+cd ~/projects/test/apps
+mkdir -p uppercase/1.0/x86_64-pc-linux-gnu
 ```
 Then
 ```
