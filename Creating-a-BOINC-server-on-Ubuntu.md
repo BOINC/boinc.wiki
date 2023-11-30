@@ -240,52 +240,12 @@ vi project.inc
 ```
 Check this by going to ```http://localhost/test``` in Firefox.
 
-## Project control
-
-A project includes a number of daemon processes that handle jobs.
-To start these processes:
+Finally, start the project by typing
 ```
 cd ~/projects/test
 bin/start
 ```
-To stop the project:
-```
-bin/stop
-```
-When a project is stopped, its web site is still available
-but it won't send or receive jobs.
-
-To check the status of the project:
-```
-bin/status
-```
-
-To delete a project:
-```
-mysql -u boincadm -p
-drop database test;
-^D
-
-cd ~/projects
-rm -r test
-sudo rm /etc/apache2/sites-enabled/test.httpd.conf
-crontab -e
-   (remove line for test)
-```
-
-To upgrade a project to the latest BOINC code:
-```
-cd ~/boinc
-git pull
-./configure --disable-client --disable-manager
-make
-cd tools
-upgrade test
-```
-
-You can create multiple BOINC projects on the same server.
-They must have different names.
-Each one will have its own database, URL, and website.
+(see the Project Control section below)
 
 ## Make an account on your BOINC project
 
@@ -441,6 +401,52 @@ To look at these:
 sudo ls /var/log/apache2/
 sudo vi /var/log/apache2/error.log
 ```
+## Project control
+
+A project includes a number of daemon processes that handle jobs.
+To start these processes:
+```
+cd ~/projects/test
+bin/start
+```
+To stop the project:
+```
+bin/stop
+```
+When a project is stopped, its web site is still available
+but it won't send or receive jobs.
+
+To check the status of the project:
+```
+bin/status
+```
+
+To delete a project:
+```
+mysql -u boincadm -p
+drop database test;
+^D
+
+cd ~/projects
+rm -r test
+sudo rm /etc/apache2/sites-enabled/test.httpd.conf
+crontab -e
+   (remove line for test)
+```
+
+To upgrade a project to the latest BOINC code:
+```
+cd ~/boinc
+git pull
+./configure --disable-client --disable-manager
+make
+cd tools
+upgrade test
+```
+
+You can create multiple BOINC projects on the same server.
+They must have different names.
+Each one will have its own database, URL, and website.
 
 ## Getting help
 
