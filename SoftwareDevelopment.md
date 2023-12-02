@@ -2,6 +2,7 @@
 ## Design docs for current development
 
 ## Design docs for proposed development
+* [Apple Metal Support](Apple-Metal-Support).
 * [Scientist interface](Scientist-interface).  This is based on and replaces:
     * [The BOINC out of box experience](The-BOINC-out-of-box-experience)
     * [The BOINC test drive](The-BOINC-test-drive)
