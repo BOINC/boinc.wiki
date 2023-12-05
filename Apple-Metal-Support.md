@@ -30,11 +30,52 @@ OpenCL and OpenGL.
 
 # BOINC: current
 
-The BOINC client enumerates GPUs using three APIs:
+## How GPUs (and other coprocessors) are enumerated
+
+BOINC uses ```struct COPROC``` to describe either
+* a single GPU (or coprocessor)
+* a set of (nearly) identical GPUs.
+
+There are derived classes ```COPROC_NVIDIA```, ```COPROC_ATI```, and ```COPROC_INTEL```
+that contain additional vendor-specific info
+(like CUDA capabilities, CAL version #, etc.).
+
+The class ```COPROCS``` describes all the processing resources on the host.
+It has an array of ```COPROC``` objects;
+the first element represents the CPU,
+which may be usable via OpenCL.
+It has separate vendor-specific objects for NVIDIA, ATI, and Intel.
+
+The client enumerates GPUs using three APIs:
 
 * CAL (AMD)
 * CUDA (NVIDIA)
 * OpenCL
+
+The top-level function (```COPROCS::detect_gpus()```
+first calls functions to enumerate NVIDIA and then ATI GPUs.
+Each of these returns a global vector of objects:
+```nvidia_gpus``` and ```ati_gpus```.
+
+The ```COPROCS::get_opencl()``` function
+loops over platforms (i.e. vendors).
+For each vendor it enumerates CPUs, then GPUs and accelerators.
+In the latter case it tries to match the GPU up
+with an entry in the NVIDIA and ATI vectors.
+In the Intel case it adds a record to a global vector ```intel_gpus```.
+
+Next, ```COPROCS::correlate_gpus()``` reduces the vectors (e.g. ```nvidia_gpus```)
+to a single ```COPROC``` object.
+It calls vendor-specific functions, e.g. ```COPROC_NVIDIA::correlate()```.
+Each of these identifies the most powerful instance
+(on the basis of memory, FLOPS, etc.)
+and identifies the instances that are close to that in all these dimensions.
+The result is a single ```COPROC``` object with a ```count``` field indicating the number of instances.
+
+
+## How GPUs are identified
+
+## How apps know what GPU to use
 
 When the client runs a GPU app,
 it tells it which GPU instance to use
