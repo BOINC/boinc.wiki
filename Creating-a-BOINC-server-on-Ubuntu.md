@@ -75,7 +75,7 @@ sudo apt-get -y install php-cli
 sudo apt-get -y install php-gd
 sudo apt-get -y install php-xml
 ```
-Install the Python2 MySQL interface:
+Install the Python MySQL interface:
 ```
 pip install -U pip
 pip install mysqlclient
