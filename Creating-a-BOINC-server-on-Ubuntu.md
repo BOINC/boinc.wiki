@@ -357,6 +357,14 @@ bin/update_versions
 
 This will give some warnings related to code signing; ignore them and enter Y.
 
+Then stop and restart the project to pick up these changes:
+
+```
+cd ~/projects/test
+bin/stop
+bin/start
+```
+
 ## Submit and run a job
 
 BOINC projects generally process thousands or millions of jobs a day,
