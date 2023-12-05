@@ -189,7 +189,7 @@ telling you what to do next.
 Look at it:
 ```
 cd ~/projects/test
-vi test.readme
+more test.readme
 ```
 
 The items include:
@@ -204,7 +204,7 @@ sudo apache2ctl restart
 ```
 crontab -e
 add the line:
-0,5,10,15,20,25,30,35,40,45,50,55 * * * * cd /home/boincadm/projects/central ; /home/boincadm/projects/central/bin/start --cron
+0,5,10,15,20,25,30,35,40,45,50,55 * * * * cd /home/boincadm/projects/test; /home/boincadm/projects/test/bin/start --cron
 
 ```
 * Initialize the project's database:
@@ -256,17 +256,25 @@ Enter a name, email address, and password.
 sudo add-apt-repository --remove ppa:costamagnagianfranco/boinc
 sudo apt-get install boinc
 ```
-Then:
-* Open the BOINC manager.
-* Go to the Advanced view.
-* Select 'Add Project'.
+
+Due to bugs in the BOINC client package,
+running the client requires the following:
+* ```sudo chown -R boincadm /var/lib/boinc-client```
+* Open a terminal window and enter ```boinc```.
+* In the original terminal, enter ```boincmgr```.
+
+(When we fix these, you'll be able to run BOINC by double clicking its icon).
+
+Anyway: the BOINC Manager will bring up the Add Project dialog.
+
 * Enter ```http://a.localhost/test/```.
 (The 'a.' is needed because the manager
 won't accept URLs without a period.)
 * Enter the email address and password of the account you just created.
 
+Select View / Advanced View.
 The project will appear in the Projects tab.
-Open the Event Log;
+Open the Event Log (Tools / Event Log).
 you'll see that the client asks the project for jobs
 but doesn't get any.
 
