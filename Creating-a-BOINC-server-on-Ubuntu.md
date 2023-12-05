@@ -50,7 +50,7 @@ set expandtab
 ```
 You can use any other editor (like nano) instead.
 
-You go to Settings / Power and set Screen Blank to Never to avoid annoying screen blanking.
+Go to Settings / Power and set Screen Blank to Never to avoid annoying screen blanking.
 
 ## Install packages
 
