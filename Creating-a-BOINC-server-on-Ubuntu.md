@@ -1,6 +1,4 @@
-This is a cookbook for creating a BOINC server on Ubuntu 18.04.
-Currently (Nov 2023) this doesn't work on Ubuntu 20.04 or later
-because of Python2 issues; we hope to fix this soon.
+This is a cookbook for creating a BOINC server on Ubuntu 22.04.
 
 Note: you can use Xubuntu instead of Ubuntu;
 it uses less memory.
@@ -12,14 +10,14 @@ For testing purposes, we suggest setting up a BOINC server inside Virtualbox.
 This will enable you to easily rollback changes in case something breaks and makes your server portable.
 All these instructions should work on bare metal just the same, so you can skip the Virtualbox portion if you'd like.
 
-We're going to run Ubuntu 18.04 in a Virtualbox virtual machine.
+We're going to run Ubuntu 22.04 in a Virtualbox virtual machine.
 You can do this on a Windows, Mac, or Linux desktop system.
 
 You can also run Ubuntu on a cloud node or on bare hardware;
 in that case, skip the following.
 
 * Install VirtualBox 7.0 from virtualbox.org
-* Download the Ubuntu 18.04 .iso from ubuntu.com
+* Download the Ubuntu 22.04 .iso from ubuntu.com
 * Create a VM; instructions are [here](https://ubuntu.com/tutorials/how-to-run-ubuntu-desktop-on-a-virtual-machine-using-virtualbox#2-create-a-new-virtual-machine).
 Name it 'BOINC' or whatever you want.
 Give it at least 4 GB RAM, 1 CPU, and 25 GB disk.
@@ -44,7 +42,7 @@ alias rm='rm -i'
 alias cp='cp -i'
 alias mv='mv -i'
 ```
-and I put this in .vimrc to facilitate editing indented files:
+and I put this in .vimrc to facilitate editing indented files with vim:
 ```
 set ai
 set ts=4
@@ -69,9 +67,8 @@ sudo apt-get -y install autoconf
 sudo apt-get -y install pkg-config
 sudo apt-get -y install libtool
 sudo apt-get -y install libcurl4-openssl-dev
-sudo apt-get -y install python
-sudo apt-get -y install python-pip
-sudo apt-get -y install python-dev
+sudo apt-get -y install python3-pip
+sudo apt-get -y install python3-dev
 sudo apt-get -y install libapache2-mod-php
 sudo apt-get -y install php-mysql
 sudo apt-get -y install php-cli
@@ -81,7 +78,7 @@ sudo apt-get -y install php-xml
 Install the Python2 MySQL interface:
 ```
 pip install -U pip
-pip install MySQL-python
+pip install mysqlclient
 ```
 
 ## Configure MySQL
