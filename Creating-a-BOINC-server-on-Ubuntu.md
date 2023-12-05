@@ -68,7 +68,6 @@ sudo apt-get -y install pkg-config
 sudo apt-get -y install libtool
 sudo apt-get -y install libcurl4-openssl-dev
 sudo apt-get -y install python3-pip
-sudo apt-get -y install python3-dev
 sudo apt-get -y install libapache2-mod-php
 sudo apt-get -y install php-mysql
 sudo apt-get -y install php-cli
@@ -77,7 +76,7 @@ sudo apt-get -y install php-xml
 ```
 Install the Python MySQL interface:
 ```
-pip install -U pip
+sudo pip install -U pip
 pip install mysqlclient
 ```
 
