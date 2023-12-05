@@ -1,11 +1,11 @@
-# Hardware
+# Introduction
+## Hardware
 
 Apple computers can have several types of GPUs: 
 
 * Integrated GPUs: built into the CPU.
 For example, Apple Silicon chips (M1 and M2) have built-in GPUs.
-This architecture has the advantage that CPU and GPU and share memory efficiently.
-
+This architecture has the advantage that CPU and GPU can share memory efficiently.
 * Discrete GPUs connected by Thunderbolt.
 These are called 'external GPUs' (eGPUs).
 They are typically NVIDIA or AMD.
@@ -15,7 +15,7 @@ only Intel Macs support eGPUs.
 There are signs that
 [Apple is phasing this out as well](https://www.techradar.com/news/Heres-why-the-2023-Mac-Pro-doesnt-have-a-discrete-GPU).
 
-# Software
+## Software
 
 Mac OS lets applications access GPUs via two APIs:
 
@@ -32,7 +32,7 @@ OpenCL and OpenGL.
 
 The BOINC client enumerates GPUs using three APIs:
 
-* CAL (from AMD)
+* CAL (AMD)
 * CUDA (NVIDIA)
 * OpenCL
 
