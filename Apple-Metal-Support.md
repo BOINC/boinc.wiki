@@ -26,12 +26,11 @@ and at some point will no longer include it.
 It's possible that it will be available from elsewhere.
 
 * [Metal](https://developer.apple.com/metal/) is Apple's replacement for
-OpenCL and OpenGL.
+OpenCL and OpenGL.  See also [Wikipedia](https://en.wikipedia.org/wiki/Metal_(API)).
 
-At one point there was support accessing NVIDIA GPUs via CUDA.
-I looks like
+There's support for accessing NVIDIA GPUs via CUDA, but it looks like
 [this is being phased out](https://developer.nvidia.com/nvidia-cuda-toolkit-11_6_0-developer-tools-mac-hosts).
-I don't think AMD's CAL API has ever been supported on Mac.
+I don't think AMD's CAL API has ever been supported.
 
 # BOINC: current
 
@@ -93,9 +92,9 @@ To simplify things, let's have these goals:
 * Be able to use integrated GPUs (Apple Silicon and Intel) from either Metal or OpenCL.
 * Use a single name ('Apple_M') for all Apple Silicon GPUs.
 
-Let's NOT have the goal of using discrete GPUs (NVIDIA, ATI) via Metal.
-This would add a lot of complexity because of the need to correlate GPU instances.
-For now, these GPUs can be used via OpenCL.
+For now, let's NOT have the goal of accessing discrete GPUs (NVIDIA, ATI) via Metal.
+This would add a lot of complexity because of the need to correlate multiple GPU instances.
+For now, these GPUs can be used via OpenCL (and possibly CUDA in the case of NVIDIA).
 By the time Apple removes OpenCL, discrete GPUs will probably
 have little total power compared to Apple Silicon GPUs.
 
