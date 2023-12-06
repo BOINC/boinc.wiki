@@ -82,11 +82,30 @@ it tells it which GPU instance to use
 
 # BOINC: proposal
 
-Call Metal to enumerate GPUs
+To simplify things, let's have these goals:
+
+* Be able to use Apple Silicon GPUs from either Metal or OpenCL.
+* Use a single name ('Apple_M') for all Apple Silicon GPUs.
+
+Let's NOT have this goal:
+
+* Use other GPU types (NVIDIA, ATI) via Metal.
+
+This would add a lot of complexity.
+For now, these GPUs can be used via OpenCL.
+By the time Apple cuts off OpenCL, they will probably
+have little total power compared to Apple Silicon GPUs.
+
+So here's what we need to do:
+
+* Add a new class ```COPROC_APPLE``` (with Metal-specific info)
+* Call Metal to enumerate GPUs.
+* Ignore all except Apple Silicon.
+* If OpenCL detects an Apple Silicon GPU,
+and it was detected via Metal, copy the OpenCL info to the ```COPROC_APPLE``` object.
 
 # Questions
 
-If there are multiple Apple Silicon chips,
-what does Metal return?
+If there are multiple Apple Silicon chips, what does Metal return?
 How would we distinguish between them?
 How could the client tell an app to use a particular chip?
