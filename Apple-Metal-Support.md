@@ -28,6 +28,11 @@ It's possible that it will be available from elsewhere.
 * [Metal](https://developer.apple.com/metal/) is Apple's replacement for
 OpenCL and OpenGL.
 
+At one point there was support accessing NVIDIA GPUs via CUDA.
+I looks like
+[this is being phased out](https://developer.nvidia.com/nvidia-cuda-toolkit-11_6_0-developer-tools-mac-hosts).
+I don't think AMD's CAL API has ever been supported on Mac.
+
 # BOINC: current
 
 ## How GPUs (and other coprocessors) are enumerated
@@ -91,16 +96,16 @@ To simplify things, let's have these goals:
 Let's NOT have the goal of using discrete GPUs (NVIDIA, ATI) via Metal.
 This would add a lot of complexity because of the need to correlate GPU instances.
 For now, these GPUs can be used via OpenCL.
-By the time Apple cuts off OpenCL, they will probably
+By the time Apple removes OpenCL, discrete GPUs will probably
 have little total power compared to Apple Silicon GPUs.
 
 So here's what we need to do:
 
 * Add Metal-specific info (versions, capabilities) to ```COPROC```.
-* Add a new class ```COPROC_APPLE``` (with Metal-specific info)
-* Call Metal to enumerate GPU.  Ignore all except Apple Silicon and Intel.
+* Add a new class ```COPROC_APPLE```.
+* Call Metal to enumerate GPUs.  Ignore all except Apple Silicon and Intel.
 * If OpenCL detects an Apple Silicon or Intel GPU,
-and it was detected via Metal, copy the OpenCL info to the ```COPROC_APPLE``` object.
+and it was detected via Metal, copy the OpenCL info to the ```COPROC_APPLE``` or ```COPROC_INTEL``` object.
 * Adopt a convention for Metal plan class names, and add logic
 at various places in the server code.
 
