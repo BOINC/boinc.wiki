@@ -75,34 +75,34 @@ The result is a single ```COPROC``` object with a ```count``` field indicating t
 
 ## How GPUs are identified
 
+(to be completed)
+
 ## How apps know what GPU to use
 
-When the client runs a GPU app,
-it tells it which GPU instance to use
+(to be completed)
 
 # BOINC: proposal
 
 To simplify things, let's have these goals:
 
-* Be able to use Apple Silicon GPUs from either Metal or OpenCL.
+* Be able to use integrated GPUs (Apple Silicon and Intel) from either Metal or OpenCL.
 * Use a single name ('Apple_M') for all Apple Silicon GPUs.
 
-Let's NOT have this goal:
-
-* Use other GPU types (NVIDIA, ATI) via Metal.
-
-This would add a lot of complexity.
+Let's NOT have the goal of using discrete GPUs (NVIDIA, ATI) via Metal.
+This would add a lot of complexity because of the need to correlate GPU instances.
 For now, these GPUs can be used via OpenCL.
 By the time Apple cuts off OpenCL, they will probably
 have little total power compared to Apple Silicon GPUs.
 
 So here's what we need to do:
 
+* Add Metal-specific info (versions, capabilities) to ```COPROC```.
 * Add a new class ```COPROC_APPLE``` (with Metal-specific info)
-* Call Metal to enumerate GPUs.
-* Ignore all except Apple Silicon.
-* If OpenCL detects an Apple Silicon GPU,
+* Call Metal to enumerate GPU.  Ignore all except Apple Silicon and Intel.
+* If OpenCL detects an Apple Silicon or Intel GPU,
 and it was detected via Metal, copy the OpenCL info to the ```COPROC_APPLE``` object.
+* Adopt a convention for Metal plan class names, and add logic
+at various places in the server code.
 
 # Questions
 
