@@ -102,6 +102,7 @@ So here's what we need to do:
 
 * Add Metal-specific info (versions, capabilities) to ```COPROC```.
 * Add a new class ```COPROC_APPLE```.
+* Pick a name for Apple Silicon GPUs, e.g. ```Apple_M```.
 * Call Metal to enumerate GPUs.  Ignore all except Apple Silicon and Intel.
 * If OpenCL detects an Apple Silicon or Intel GPU,
 and it was detected via Metal, copy the OpenCL info to the ```COPROC_APPLE``` or ```COPROC_INTEL``` object.
