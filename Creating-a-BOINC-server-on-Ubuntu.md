@@ -27,13 +27,14 @@ reate an account named 'boincadm', with a password of your choice.
 
 ## Set up account
 
-Log in as boincadm.  Give the account sudo access:
+Log in as boincadm.
+The account should already have sudo permission.
+If not:
 ```
 su
 adduser boincadm sudo
 su boincadm
 ```
-The root password is the boincadm password.
 
 Set up the boincadm account as you like.
 I append this to .bashrc to prevent accidents:
