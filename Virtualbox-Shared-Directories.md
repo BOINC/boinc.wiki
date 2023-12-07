@@ -30,7 +30,7 @@ they're passed into and out of the VM via a directory
 named "shared" that (on the host) is in the slot directory,
 and (in the VM) is mounted typically at ```root/shared```.
 
-Input files are copied (by the Vboxwrapper) from
+Input files are copied (by Vboxwrapper) from
 the project directory into the shared directory
 before the job starts.
 When the job is done, Vboxwrapper moves the output
@@ -50,11 +50,11 @@ I propose the following alternative:
 
 For example, if the VM runs a program ```prog``` that takes an input file
 and produces an output file, with logical names ```in``` and ```out```,
-it would do
+the top-level script would look like
 ```
 #! /bin/sh
 cd /root/slot
 inpath=`boinc_resolve in`
 outpath=`boinc_resolve out`
-prog $(inpath) $(outpath)
+prog $inpath $outpath
 ```
