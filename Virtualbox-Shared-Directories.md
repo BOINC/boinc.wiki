@@ -54,7 +54,7 @@ it would do
 ```
 #! /bin/sh
 cd /root/slot
-$inpath='boinc_resolve in'
-$outpath='boinc_resolve out'
+inpath=`boinc_resolve in`
+outpath=`boinc_resolve out`
 prog $(inpath) $(outpath)
 ```
