@@ -262,7 +262,11 @@ sudo apt-get install boinc
 Due to bugs in the BOINC client package,
 running the client requires the following:
 * ```sudo chown -R boincadm /var/lib/boinc-client```
-* Open a terminal window and enter ```boinc```.
+* Open a terminal window and enter
+```
+cd
+boinc
+```
 * In the original terminal, enter ```boincmgr```.
 
 (When we fix these, you'll be able to run BOINC by double clicking its icon).
