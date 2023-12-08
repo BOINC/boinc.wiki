@@ -30,6 +30,8 @@ the BOINC client to [VirtualBox](VirtualBox).
 
 ### Packaging options
 
+See also [Tutorial on deploying VM applications](Tutorial_DeployingVMApplications).
+
 There are two ways to package VM apps.
 NOTE: in the following, **application** and **application version**
 have [BOINC-specific meanings](AppVersion);
