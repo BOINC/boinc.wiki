@@ -1,8 +1,8 @@
-# Running apps in [VirtualBox](VirtualBox) virtual machines 
+# Running apps in VirtualBox virtual machines 
 
 ## Introduction
 
-BOINC supports "VM apps" - applications that run in [VirtualBox](VirtualBox) virtual machines.
+BOINC supports "VM apps" - applications that run in VirtualBox virtual machines.
 This provides several benefits:
 * You don't need to build app versions for different platforms.
    You can develop your app in your environment of choice (say, Debian Linux),
@@ -19,14 +19,14 @@ This provides several benefits:
 
 VM apps have the following limitations:
 
-* Only a fraction of volunteer computers have [VirtualBox](VirtualBox) installed.
-* [VirtualBox](VirtualBox) runs only on Intel-compatible processors.
+* Only a fraction of volunteer computers have VirtualBox installed.
+* VirtualBox runs only on Intel-compatible processors.
   If you want to support other processors (such as ARM, SPARC, etc.),
   you'll need to use non-VM app versions.
-* Currently you can't run GPU applications in [VirtualBox](VirtualBox) VMs.
+* Currently you can't run GPU applications in VirtualBox VMs.
 
 VM apps use a program called "vboxwrapper" that connects
-the BOINC client to [VirtualBox](VirtualBox).
+the BOINC client to VirtualBox).
 
 ### Packaging options
 
@@ -56,7 +56,7 @@ By default this will assign 2 threads (virtual cores) per VM task.
 
 For single-purpose apps, an app version includes the following files:
 
-* The VM image, in [VirtualBox](VirtualBox) format.  See "Multiattach mode" below.  If you don't use this mode, the image:
+* The VM image, in VirtualBox format.  See "Multiattach mode" below.  If you don't use this mode, the image:
   * Must have logical name "vm_image.vdi".
   * Must have the **copy_file** attribute.
   * Should have the **gzip** attribute for faster download to 7.0+ clients.
