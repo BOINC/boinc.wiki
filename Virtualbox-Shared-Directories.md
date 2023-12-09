@@ -25,16 +25,15 @@ they share a single copy of it.
 
 # VBox apps (current)
 
-If a VBox app has either input or output files,
+If a VBox app has input and/or output files,
 they're passed into and out of the VM via a directory
 named "shared" that (on the host) is in the slot directory,
 and (in the VM) is mounted typically at ```root/shared```.
 
 Input files are copied (by Vboxwrapper) from
-the project directory into the shared directory
-before the job starts.
-When the job is done, Vboxwrapper moves the output
-files from the shared directory to the project directory.
+the project directory into the shared directory before the job starts.
+When the job is done, the client moves the output files
+from the shared directory to the project directory.
 
 # VBox apps (proposed)
 
