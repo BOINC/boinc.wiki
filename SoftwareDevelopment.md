@@ -3,9 +3,9 @@
 
 ## Design docs for proposed development
 * [VirtualBox shared directories](Virtualbox-Shared-Directories)
-** [VboxApps](VboxApps)
-** [Tutorial](Tutorial_DeployingVMApplications)
-** [VmApps](VmApps.md)
+    * [VboxApps](VboxApps)
+    * [Tutorial](Tutorial_DeployingVMApplications)
+    * [VmApps](VmApps.md)
 * [Apple Metal Support](Apple-Metal-Support)
 * [Scientist interface](Scientist-interface).  This is based on and replaces:
     * [The BOINC out of box experience](The-BOINC-out-of-box-experience)
