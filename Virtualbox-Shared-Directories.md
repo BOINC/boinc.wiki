@@ -40,19 +40,33 @@ files from the shared directory to the project directory.
 
 The above design is inefficient in terms of both time
 (copying) and space (duplicate files).
-I propose the following alternative:
+I propose the following alternative.
+The ```vbox_job.xml``` file has two new options:
+```
+<share_slot_dir/>
+```
+If set, Vboxwrapper shares the slot directory with the VM.
+For compatibility, still call it ```/root/shared``` in the VM.
+If this is set, the following are not allowed:
+```
+<enable_shared_directory/>
+<copy_to_shared/>
+<copy_cmdline_to_shared/>
+```
 
-* There's no 'shared' directory.
-* Vboxwrapper shares the slot directory with the VM.
-  For compatibility, still call it ```/root/shared``` in the VM
-* Vboxwrapper shares the project directory with the VM,
-which mounts it at /root/project
-* We supply a script ```boinc_resolve``` (in the VM) that converts a link file
-  (in /root/shared) to the path of the corresponding physical file (in /root/project).
+The second option is
+```
+<share_project_dir/>
+```
+If set, Vboxwrapper shares the project directory with the VM,
+with the name ```project```.
+
+The script ```vboxwrapper/boinc_resolve``` can be used (in the VM) to converts a link file
+(in /root/shared) to the path of the corresponding physical file (in /root/project).
 
 For example, if the VM runs a program ```prog``` that takes an input file
 and produces an output file, with logical names ```in``` and ```out```,
-the top-level script would look like
+the top-level script might look like
 ```
 #! /bin/sh
 cd /root/shared
