@@ -43,17 +43,19 @@ The above design is inefficient in terms of both time
 I propose the following alternative:
 
 * There's no 'shared' directory.
-* Vboxwrapper shares the slot directory with the VM (/root/slot)
-* Vboxwrapper shares the project directory with the VM (/root/project)
+* Vboxwrapper shares the slot directory with the VM.
+  For compatibility, still call it ```/root/shared``` in the VM
+* Vboxwrapper shares the project directory with the VM,
+which mounts it at /root/project
 * We supply a script ```boinc_resolve``` (in the VM) that converts a link file
-  (in /root/slot) to the path of the corresponding physical file (in /root/project).
+  (in /root/shared) to the path of the corresponding physical file (in /root/project).
 
 For example, if the VM runs a program ```prog``` that takes an input file
 and produces an output file, with logical names ```in``` and ```out```,
 the top-level script would look like
 ```
 #! /bin/sh
-cd /root/slot
+cd /root/shared
 inpath=`boinc_resolve in`
 outpath=`boinc_resolve out`
 prog $inpath $outpath
