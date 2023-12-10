@@ -39,13 +39,12 @@ from the shared directory to the project directory.
 
 The above design is inefficient in terms of both time
 (copying) and space (duplicate files).
-I propose the following alternative.
-The ```vbox_job.xml``` file has two new options:
+I propose that ```vbox_job.xml``` file have two new options:
 ```
 <share_slot_dir/>
 ```
 If set, Vboxwrapper shares the slot directory with the VM.
-For compatibility, still call it ```/root/shared``` in the VM.
+For compatibility, still call it ```shared``` in the VM.
 If this is set, the following are not allowed:
 ```
 <enable_shared_directory/>
