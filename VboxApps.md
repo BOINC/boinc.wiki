@@ -138,10 +138,12 @@ It has following structure:
 ```
 Required elements:
 
-```memory_size_mb```:
+```memory_size_mb```
+
 The amount of physical memory allocated to the VM, in megabytes.
 
-```os_name```:
+```os_name```
+
 The name of the guest OS as defined by VirtualBox,
    e.g. "Linux26", "Linux26_64", "Linux24", etc.
    To see a list of all available OS names, install VirtualBox on a system,
@@ -149,7 +151,8 @@ The name of the guest OS as defined by VirtualBox,
 
 Optional elements:
 
-```completion_trigger_file```:
+```completion_trigger_file```
+
 This provides a more bulletproof way for VM apps to exit;
 sometimes VMs fail to shut down, and the task hangs indefinitely.
 When the VM app is done, it writes a file of this name in the shared directory;
@@ -159,86 +162,105 @@ and stderr text (subsequent lines).
 If vboxwrapper finds this file,
 it cleans up the VM and exits with the given code (default 0).
 
-```copy_to_shared```:
+```copy_to_shared```
+
 Copy the given file from the slot directory to the shared directory before launch.
   For example, you can use to copy ```init_data.xml``` into the VM.
   This directive can be used more than once.
 
-```copy_cmdline_to_shared```:
+```copy_cmdline_to_shared```
+
 Write vboxwrapper's command line to a file ```shared/cmdline```.
   This lets you pass information into the VM without input files.
   The max size of the command line is on the order of 60KB.
 
-```enable_cache_disk```:
+```enable_cache_disk```
+
 Mount a virtual disk in the VM.
    The virtual disk is described by a VDI file in the app version
    with logical name ```vm_cache.vdi``` and the ```copy_file``` attribute.
 
-```enable_cern_dataformat```:
+```enable_cern_dataformat```
+
 If ```enable_floppyio``` is used (see below)
    initialize the floppy disk image to contain user and host ID and credit
    as name=value pairs.
 
-```enable_isocontextualization```:
+```enable_isocontextualization```
+
 The VM image is an ISO file named ```vm_isocontext.iso```,
    rather than a VDI file.
    Also, vboxwrapper will mount the host's guest additions ISO (VBoxGuestAdditions.iso)
    as a DVD in the VM.
 
-```enable_floppyio```:
+```enable_floppyio```
+
 Create a floppy disk image in the VM,
   containing the contents of init_data.xml.
 
-```enable_network```:
+```enable_network```
+
 If present, allow the VM to do network access.
 
-```enable_remotedesktop```:
+```enable_remotedesktop```
+
 If the Oracle VirtualBox Extension are installed, it'll enable
   the use of a remote desktop client to view the console of the VM.
 
-```enable_shared_directory```:
+```enable_shared_directory```
+
 If present, create a directory that is shared
    between the host OS and the guest OS.
    Must be set if your application has input or output files.
 
-```enable_graphics_support```:
+```enable_graphics_support```
+
 If present, creates and updates a [graphics status](BasicApi#GraphicsStatus) file.
    This is used by [HTMLGfx](HTMLGfx). (v26155+)
 
-```boot_iso```:
+```boot_iso```
+
 if both a disk and an ISO are specified to be attached to the VM, by default the VM will
    first attempt to boot from the disk. with ```boot_iso``` given, it will instead first boot from the ISO.
 
-```fraction_done_filename```:
+```fraction_done_filename```
+
 The name of a file to which the app will
   periodically write its fraction done (0 to 1).
   This is used by the wrapper to report overall fraction done.
 
-```intermediate_upload_file```:
+```intermediate_upload_file```
+
 Specifies the name of an output file that,
   when present, should be uploaded as soon as possible.
 
-```job_duration```:
+```job_duration```
+
 Specifies the maximum elapsed time of the job,
   after which vboxwrapper will kill the VM and exit normally.
 
-```minimum_checkpoint_interval```:
+```minimum_checkpoint_interval```
+
 Minimum number of seconds before a checkpoint/snapshot can be created.
   Defaults to 10 minutes. (v26086+)
 
-```multiattach_vdi_file```:
+```multiattach_vdi_file```
+
 Enables multiattach-mode/differencing vdi images to be used.
    The filename given here becomes the parent image. It is expected to be in the projects directory.
    The filename should have a version number to avoid conflicts when an app version gets updated.
 
-```network_bridged_mode```:
+```network_bridged_mode```
+
 If ```enable_network``` is set, use bridged mode; default is NAT mode.
 
-```pf_guest_port```:
+```pf_guest_port```
+
 Enable port forwarding to port N within the VM.
   This is assumed to be a web server providing application graphics.
 
-```port_forward```:
+```port_forward```
+
 Defines a port forwarding between the given host and guest ports.
     If ```nports``` is specified, N ports will be forwarded:
     H to G, H+1 to G+1, ... H+N-1 to G+N-1.
@@ -246,26 +268,32 @@ Defines a port forwarding between the given host and guest ports.
     otherwise they can be accessed only from processes on this computer.
    There may be more than one of these elements.
 
-```temporary_exit_trigger_file```:
+```temporary_exit_trigger_file```
+
 Specifies the name of a file that, if present,
    causes the wrapper to temporarily exit.
 
-```trickle_trigger_file```:
+```trickle_trigger_file```
+
 Provides a mechanism for the VM to send trickle-up messages.
    If a file of the given name appears in the shared directory,
    vboxwrapper sends a [trickle-up message](TrickleApi) whose variety is the filename
    and whose contents is the contents of the file, then deletes the file.
 
-```vm_disk_controller_model```:
+```vm_disk_controller_model```
+
 Which disk controller model to emulate. As of version 26204 vboxwrapper uses \<vm_disk_controller_model>IntelAHCI</vm_disk_controller_model> together with \<vm_disk_controller_type>sata</vm_disk_controller_type> as default setting.
 
-```vm_disk_controller_type```:
+```vm_disk_controller_type```
+
 Which disk controller type to emulate. As of version 26204 vboxwrapper uses \<vm_disk_controller_model>IntelAHCI</vm_disk_controller_model> together with \<vm_disk_controller_type>sata</vm_disk_controller_type> as default setting.
 
-```vm_graphics_controller_type```:
+```vm_graphics_controller_type```
+
 Which graphics controller type to emulate. For details see [VirtualBox manual](https://www.virtualbox.org/manual/ch03.html#settings-display). Vboxwrapper as of version 26204 uses VBoxVGA as default.
 
-```vram_size_mb```:
+```vram_size_mb```
+
 The amount of video memory allocated by the virtual graphics controller, in megabytes. VirtualBox allows it to be between 8 and 128 MB. For Linux VMs using VBoxVGA 16 MB is the recommended minimum. This value is used by default.
 
 ## Vboxwrapper command-line options
