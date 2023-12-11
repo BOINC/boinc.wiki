@@ -4,8 +4,8 @@
 
 BOINC supports "VM apps" - applications that run in VirtualBox virtual machines.
 This provides several benefits:
-* You don't need to build app versions for different platforms.
-   You can develop your app in your environment of choice (say, Debian Linux),
+* You don't need to build your app on different platforms.
+   You can develop it in your environment of choice (say, Debian Linux),
    and then bundle the resulting executable with
    a virtual machine image containing an appropriate runtime environment.
    The application can then be run on all platforms
@@ -26,27 +26,29 @@ VM apps have the following limitations:
 * Currently you can't run GPU applications in VirtualBox VMs.
 
 VM apps use a program called "vboxwrapper" that connects
-the BOINC client to VirtualBox).
+the BOINC client to VirtualBox.
 
-### Packaging options
+## Packaging options
 
 See also [Tutorial on deploying VM applications](Tutorial_DeployingVMApplications).
 
 There are two ways to package VM apps.
-NOTE: in the following, **application** and **application version```:
+NOTE: in the following, **application** and **application version**:
 have [BOINC-specific meanings](AppVersion);
 **executable** refers to the program that runs within the VM.
 
 * **Single-purpose app**:  Include the executable with the application version.
   Create a separate application for each executable you want to run.
 * **Multi-purpose app**: Include the executable in each workunit.
-  This allows you to use a single application for as many executables as you like.
-  In this case, consider making the executable file
-  [sticky](JobSubmission); that way, clients will download it only once.
+  This allows you to use a single application
+  for as many executables as you like.
+  In this case, consider making the executable file [sticky](JobSubmission);
+  that way, clients will download it only once.
 
 ## Creating app versions
 
-You must [create app versions](AppVersionNew) for each platform you want to support;
+You must [create app versions](AppVersionNew)
+for each platform you want to support;
 the app versions differ in which **vboxwrapper** executable they use.
 
 You must associate a [plan class](AppPlan) with each app version,
@@ -56,22 +58,28 @@ By default this will assign 2 threads (virtual cores) per VM task.
 
 For single-purpose apps, an app version includes the following files:
 
-* The VM image, in VirtualBox format.  See "Multiattach mode" below.  If you don't use this mode, the image:
+* The VM image, in VirtualBox format (.vdi).
+    See "Multiattach mode" below.  If you don't use this mode, the image:
   * Must have logical name "vm_image.vdi".
   * Must have the **copy_file** attribute.
   * Should have the **gzip** attribute for faster download to 7.0+ clients.
 * The application executable to be run in the VM image.
   * This may be a shell script or a binary program.
   * The logical name must be **shared/boinc_app**.
-* Other files needed by the application, all with logical names starting with **shared/**.
-* An XML **Vbox job description file** with logical name **vbox_job.xml** (see below)
-* **vboxwrapper**, compiled for the platform (executables are available below).
-* All scripts and executables must have the execute permission set.
+* Other files needed by the application,
+all with logical names starting with **shared/**.
+* An XML **Vbox job description file** with logical name **vbox_job.xml**
+(see below)
+* **vboxwrapper**, compiled for the platform
+(these are supplied by BOINC; see below).
+
+All scripts and executables must have the execute permission set.
 
 For multi-purpose apps, any of these files except **vboxwrapper** may
 be included in the workunit instead of the app version.
 
-Include **\<dont_throttle/>** in the [version.xml file](AppVersionNew#Theversiondescriptionfile);
+Include **\<dont_throttle/>** in the
+[version.xml file](AppVersionNew#Theversiondescriptionfile);
 VirtualBox does its own CPU throttling.
 
 Typically you can use the same VM image for multiple applications.
@@ -79,25 +87,36 @@ This reduces network traffic and client disk usage.
 
 ### Multiattach mode
 
-As of version 26204, **vboxwrapper** can deal with multiattach-mode/differencing disk images as described in the [VirtualBox manual](https://www.virtualbox.org/manual/ch05.html#diffimages).
-This avoids the need to copy a large "vm_image.vdi" file to the worker slot each time a task starts.
-Instead the vdi image remains in the project directory, is opened read-only and used for all tasks referring to it.
-VirtualBox transparently ensures that all disk **writes** go to a separate vdi file within the slot directory of a task.
+As of version 26204, **vboxwrapper** can deal with
+multiattach-mode/differencing disk images as described in the
+[VirtualBox manual](https://www.virtualbox.org/manual/ch05.html#diffimages).
+This avoids the need to copy a large "vm_image.vdi"
+file to the worker slot each time a task starts.
+Instead the .vdi image remains in the project directory,
+is opened read-only and used for all tasks referring to it.
+VirtualBox transparently ensures that all disk **writes**
+go to a separate .vdi file within the slot directory of a task.
 That "differencing image" is usually much smaller than the parent vdi image.
 
-To enable this mode add **\<multiattach_vdi_file>filename_version.vdi</multiattach_vdi_file>** to vbox_job.xml
-with filename_version.vdi being the name of the parent vdi image in the project directory.
-Compared to the setup above the app version needs to be configured slightly different:
+To enable this mode add
+```<multiattach_vdi_file>filename_version.vdi</multiattach_vdi_file>
+```
+to vbox_job.xml
+with filename_version.vdi being the name of the
+parent vdi image in the project directory.
+Compared to the setup above the app version
+needs to be configured slightly different:
 
 * The VM image, in VirtualBox format.
   * The logical name "vm_image.vdi" should not be set.
   * The copy_file attribute should **not** be set to avoid copying the vdi file to the slot directory.
   * Should have the sticky attribute set.
-* During contextualization/creation of the vdi image, multi-attach mode must not be used.
+* During contextualization/creation of the vdi image,
+multi-attach mode must not be used.
 
 ### The Vbox job description file
 
-The VBox job description file has logical name **vbox_job.xml```:
+The VBox job description file has logical name ```vbox_job.xml```:
 (its physical name should include a version number and other info).
 It has following structure:
 
@@ -345,12 +364,12 @@ They contain the example startup script.
 x64: [vmimage_x64.zip](https://boinc.berkeley.edu/dl/vmimage_x64.zip)
 
 In most cases, you can use these VM images with no modifications.
-The OS name (for vbox_job.xml) is 'Debian_64'.
+The OS name (for vbox_job.xml) is 'Linux26_64'.
 If your application uses libraries not on the VM images,
 you can add them as follows:
 
-* Run VirtualBox, and open the VM image
-* Hit CTRL-C when see "BOINC VM starting" in the console window
+* Run VirtualBox, and open the VM image.
+* Hit CTRL-C when see "BOINC VM starting" in the console window.
 * Install whatever you want (can use ```apt-get install``` to
    install Debian packages).
 * when you're done, type
@@ -380,12 +399,14 @@ To debug a VM within the BOINC/VboxWrapper framework:
 
 ### Debugging Guest VM scripts
 
-To debug what is going on within the guest VM you can use **vboxmonitor** which writes whatever
-is received in stdin to the VM guest log (VBox.log).
-This in turn is read and rewritten to stderr.txt in the slot directory by **vboxwrapper**.
+To debug what is going on within the guest VM you can use **vboxmonitor**
+which writes whatever is received in stdin to the VM guest log (VBox.log).
+This in turn is read and rewritten to stderr.txt in the slot directory
+by **vboxwrapper**.
 
 To use you must either use the premade vboxmonitor or build your own.
-Once on the guest VM you must execute setuid on it so that it runs with root permissions.
+Once on the guest VM you must execute setuid on it
+so that it runs with root permissions.
 
 Usage:
 ```
@@ -455,7 +476,8 @@ Log Output:
 
 The VM, when booted, must do the following:
 
-* If the applications has input or output files, mount the shared directory using
+* If the applications has input or output files,
+mount the shared directory using
 
 ```
 mount -t vboxsf shared /root/shared
@@ -472,6 +494,7 @@ mount -t vboxsf shared /root/shared
 These steps are typically done by a **startup script** in the VM image.
 An example startup script is given below.
 This script runs the application by doing the following:
+
 * cd into the shared directory
 * execute **boinc_app**, and wait for it to exit.
 
@@ -481,8 +504,10 @@ your application executable must have logical name ```share/boinc_app```.
 Doing things this way, the VM image is independent of the application.
 You can use the a single VM image for many applications.
 
-**Attention:** If your **boinc_app** is a bash or perl script you may get problems when the VM is restored from a snapshot.
-To circumvent this you have to change your startup script to copy the contents of the shared/ directory
+**Attention:** If your **boinc_app** is a bash or perl script
+you may get problems when the VM is restored from a snapshot.
+To circumvent this you have to change your startup script
+to copy the contents of the shared/ directory
 to another directory 'inside' the VM and execute it there.
 For example:
 ```
@@ -497,8 +522,10 @@ if [ -f /root/shared/boinc_app ]; then
     shutdown -hP 0
 else
 ```
-This way you can still reuse the VM for other applications but have to make sure
-that your ```boinc_app``` control script is copying the output files of the application to ´/root/shared/´ before exiting.
+This way you can still reuse the VM for other applications
+but have to make sure that your ```boinc_app``` control script
+copies the output files of the application to ´/root/shared/
+before exiting.
 This may take some time, so you should do something like:
 ```
 cp outfile1.zip /root/shared/out1.zip.tmp
@@ -565,8 +592,15 @@ Using the example startup script, the steps in running a vboxwrapper app are:
 
 #### Real Time Clock Setting
 
-On nearly all modern Non-Windows computer systems the CMOS Real Time Clock (RTC) is set to UTC and the OS ensures the correct local time is presented to users and processes. Windows traditionally expects the RTC to be set to local time but can be configured to also accept UTC.
-VirtualBox VMs can either be set to use UTC or local time for their virtual RTC. As of version 26204 vboxwrapper automatically forwards the host setting to the VMs.
+On nearly all modern Non-Windows computer systems
+the CMOS Real Time Clock (RTC) is set to UTC
+and the OS ensures the correct local time is presented to users and processes.
+Windows traditionally expects the RTC to be set to
+local time but can be configured to also accept UTC.
+VirtualBox VMs can either be set to use UTC or local time
+for their virtual RTC.
+As of version 26204 vboxwrapper automatically forwards
+the host setting to the VMs.
 
 ### Creating base VM images
 
@@ -580,26 +614,34 @@ In particular, it need not contain:
 Reducing the VM image size reduces the network load
 on your server and on volunteer hosts, and the disk usage on volunteer hosts.
 
-The easiest way to make a "small" Linux VM is to install the network install of Debian within the VM.
+The easiest way to make a "small" Linux VM is to install
+the network install of Debian within the VM.
 You can find the netinst images [here](http://www.debian.org/distrib/netinst).
 Such VMs have VirtualBox and guest additions installed by default.
 They have the runtime libraries needed to run C and C++ applications.
 
 #### Role Selection
 
-During install you'll be asked what role should this Linux machine be configured for.
+During install you'll be asked what role should this Linux machine
+be configured for.
 Make sure all roles are unselected before continuing.
 
 #### Cleaning the Debian VM
 
-First step is to remove non-critical packages that are essential ([source](https://wiki.debian.org/ReduceDebian)).
+First step is to remove non-critical packages that are essential
+([source](https://wiki.debian.org/ReduceDebian)).
 For Debian Wheezy 7.6 that are:
 ```
 acpi acpid busybox debconf-i18n eject groff-base iamerican ibritish info ispell laptop-detect logrotate installation-report manpages man-db net-tools os-prober rsyslog tasksel tasksel-data traceroute usbutils wamerican
 ```
-Use aptitude to also remove `linux-headers-*` packages but don't remove `dkms` or `virtualbox-guest-dkms`! Run `apt-get autoremove` after this to get rid of now unused packages. `apt-get autoclean` and `apt-get clean` should remove downloaded archives to free up space.
+Use aptitude to also remove `linux-headers-*` packages
+but don't remove `dkms` or `virtualbox-guest-dkms`!
+Run `apt-get autoremove` after this to get rid of now unused packages.
+`apt-get autoclean` and `apt-get clean` should remove downloaded archives
+to free up space.
 
-In order to really purge all files from previously removed packages this command is helpful
+In order to really purge all files from previously removed packages
+this command is helpful
 as it purges all configuration files from uninstalled packages:
 ```
 dpkg --purge `dpkg --get-selections | grep deinstall | cut -f1`
@@ -629,7 +671,8 @@ update-grub
 
 #### Updating Inittab
 
-To configure Linux for automatic login you'll need to install a different terminal handler.
+To configure Linux for automatic login you'll need to install 
+different terminal handler.
 mingetty works well for our purposes.
 
 To install mingetty:
@@ -637,7 +680,8 @@ To install mingetty:
 root@boinc-vm-image:/etc/default# apt-get install mingetty
 ```
 
-Next you'll need to change the terminal handler assigned to the first virtual terminal by modifying `/etc/inittab`.
+Next you'll need to change the terminal handler
+assigned to the first virtual terminal by modifying `/etc/inittab`.
 Change line:
 ```
 1:2345:respawn:/sbin/getty 38400 tty1
@@ -650,7 +694,11 @@ To:
 
 #### Disabling periodic fsck
 
-This will disable the periodic fsck run that occurs every 30 times the VM is turned on: `tune2fs -c -1 /dev/sda1`.
+This will disable the periodic fsck run that occurs every
+30 times the VM is turned on:
+```
+tune2fs -c -1 /dev/sda1
+```
 
 #### Compact the VDI container
 
@@ -686,8 +734,9 @@ It has following structure:
 ```
 Required elements:
 ```host_port```:
-The port, if configured for it, vboxwrapper has assigned to the task for WebAPI requests.
-(HTTP, XML-RPC, JSON)
+The port, if configured for it,
+vboxwrapper has assigned to the task for WebAPI requests
+(HTTP, XML-RPC, JSON).
 
 ### Remote Desktop state file
 
@@ -701,5 +750,5 @@ It has following structure:
 ```
 Required elements:
 ```host_port```:
-The port, if configured for it, vboxwrapper has assigned to the task for Remote Desktop requests. (RDP)
-
+The port, if configured for it,
+vboxwrapper has assigned to the task for Remote Desktop requests (RDP).
