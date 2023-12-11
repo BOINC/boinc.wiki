@@ -145,7 +145,7 @@ The amount of physical memory allocated to the VM, in megabytes.
 ```os_name```
 
 The name of the guest OS as defined by VirtualBox,
-   e.g. "Linux26", "Linux26_64", "Linux24", etc.
+   e.g. "Debian_64", "Linux26", "Linux26_64", "Linux24", etc.
    To see a list of all available OS names, install VirtualBox on a system,
    and type "vboxmanage list ostypes".
 
@@ -345,6 +345,7 @@ They contain the example startup script.
 x64: [vmimage_x64.zip](https://boinc.berkeley.edu/dl/vmimage_x64.zip)
 
 In most cases, you can use these VM images with no modifications.
+The OS name (for vbox_job.xml) is 'Debian_64'.
 If your application uses libraries not on the VM images,
 you can add them as follows:
 
