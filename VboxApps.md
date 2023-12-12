@@ -117,7 +117,7 @@ multi-attach mode must not be used.
 ### The Vbox job description file
 
 The VBox job description file has logical name ```vbox_job.xml```:
-(its physical name should include a version number and other info).
+(its physical name should include the application name and a version number).
 It has following structure:
 
 ```xml
