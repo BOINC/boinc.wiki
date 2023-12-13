@@ -47,10 +47,12 @@ A non-CPU-intensive application that uses 1% of a CPU
    (this will cause the BOINC client 6.7+ to run it at non-idle priority).
 ### **sse3**
 A CPU app that requires the SSE3 CPU feature.
-### **vbox32**
+### **vbox_32**
 An app that runs in a 32-bit [VirtualBox](VirtualBox) VM
-### **vbox64**
+### **vbox_64**
 An app that runs in a 64-bit [VirtualBox](VirtualBox) VM
+### **vbox_32_mt, vbox_64_mt**
+Multithread versions of the above.
 
 ### GPU plan classes
 
