@@ -361,7 +361,7 @@ These VM images were built using the above instructions for creating VM images.
 They contain Debian 4.0, without GCC or any build tools installed.
 They contain the example startup script.
 
-x64: [vmimage_x64.zip](https://boinc.berkeley.edu/dl/vmimage_x64.zip)
+x64: [vm_image_x64_1.zip](https://boinc.berkeley.edu/dl/vm_image_x64_1.zip)
 
 In most cases, you can use these VM images with no modifications.
 The OS name (for vbox_job.xml) is 'Linux26_64'.
