@@ -59,6 +59,13 @@ Download it
 [here](https://boinc.berkeley.edu/dl/vm_image_x64_1.vdi).
 Put it in, say, ```~boinc/```.
 
+## Download vboxwrapper for Windows
+
+BOINC supplies vboxwrapper executables for various platforms.
+Download the Windows/x64 version
+[here](https://boinc.berkeley.edu/dl/vboxwrapper_26207_windows_x86_64.exe).
+Put it in, say, ```~boind/```.
+
 ## Create the app
 
 Go to your project's admin web interface
@@ -88,17 +95,18 @@ cp ~/boinc/samples/vboxwrapper/boinc_resolve boinc_resolve_1
 cp ~/boinc/samples/worker/run_worker.sh run_worker_1.sh
 cp ~/boinc/samples/worker/vbox_job.xml vbox_job_worker_1.xml
 cp ~/boinc/samples/worker/vm_version.xml version.xml
-cp ~/boinc/samples/vboxwrapper/vboxwrapper_26207_windows_x86_64.exe .
 cp ~/boinc/samples/worker/worker_2_x86_64-pc-linux-gnu .
 ln -s ~/boinc/vm_image_x64_1.vdi .
+ln -s ~/boinc/vboxwrapper_26207_windows_x86_64.exe .
 ```
 We'll explain these files below.
 Note that:
 * We add a version number to the names of files
 that will be sent to the client.
 If we need to change them, we must increment the version number.
-* We create a symbolic link to the VM image, which is 1.1 GB.
-This saves disk space if we use it in other app versions.
+* We create a symbolic links to the VM image (which is 1.1 GB)
+and to the vboxwrapper executable.
+This saves disk space if we use them in other app versions.
 * The '__vbox_64' in the directory name means that
 the app version has plan class 'vbox_64'.
 This tells the BOINC will send it only to hosts
