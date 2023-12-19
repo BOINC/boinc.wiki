@@ -25,7 +25,7 @@ from both the host and guest systems.
 
 ## The example app
 
-We'll use a program called 'worker' that is part of the BOINC software distribution.
+We'll use a C++ program called 'worker' that is part of the BOINC software distribution.
 This program takes a text file, converts it to uppercase,
 and writes it to an output file.
 The names of the input and output files
