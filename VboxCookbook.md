@@ -153,7 +153,7 @@ The above creates an app version for Windows/x64.
 You can create versions for Mac OS and Linux in exactly the same way,
 but using the Mac and Linux versions of vboxwrapper.
 
-## How it works
+# How it works
 
 BOINC's framework for VM apps is a bit complex.
 You may need to understand some of the complexity
