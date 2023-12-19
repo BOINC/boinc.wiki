@@ -1,4 +1,4 @@
-# Deploying a VM app: cookbook
+# Deploying VM apps: a cookbook
 
 This document shows how to run an existing
 Linux/Intel application on BOINC.
@@ -8,9 +8,10 @@ the application to run on Windows and Mac hosts
 as well as Linux.
 
 We'll assume that
-1. You've [created a BOINC project](Create Project Cookbook) and
+1. You've [created a BOINC project](Creating-a-BOINC-server-on-Ubuntu) and
 1. The BOINC client is running on a Windows computer
-that can access the BOINC project.
+that can access the BOINC project,
+and that has Virtualbox installed.
 1. The BOINC client is attached to the project.
 
 One way to do this is
@@ -48,7 +49,8 @@ SOME MIXED-CASE TEXT
 Note that the name of the executable
 includes '2' (a version number)
 and 'x86_64_linux_gnu' (a platform name).
-This is because files are immutable in BOINC.
+Remember that files are immutable in BOINC;
+if you change the file, increment the version number.
 
 ## Download the VM image
 
@@ -70,7 +72,6 @@ cd projects/test/templates
 cp ~/boinc/samples/worker/worker_vm_in .
 cp ~/boinc/samples/worker/worker_vm_out .
 ```
-
 ## Set up app version directory and files
 
 We'll create an app version for Windows/x64.
@@ -81,9 +82,7 @@ cd ~/projects/test
 mkdir -p apps/worker_vm/1.0/windows_x86_64__vbox_64
 cd apps/worker_vm/1.0/windows_x86_64__vbox_64
 ```
-
 Copy various files into that directory:
-
 ```
 cp ~/boinc/samples/vboxwrapper/boinc_resolve boinc_resolve_1
 cp ~/boinc/samples/worker/run_worker.sh run_worker_1.sh
@@ -97,9 +96,13 @@ We'll explain these files below.
 Note that:
 * We add a version number to the names of files
 that will be sent to the client.
-If we need to change them, we can increment the version number.
-* We create a symbolic link.
-This saves disk space if we use it in lots of app versions.
+If we need to change them, we must increment the version number.
+* We create a symbolic link to the VM image, which is 1.1 GB.
+This saves disk space if we use it in other app versions.
+* The '__vbox_64' in the directory name means that
+the app version has plan class 'vbox_64'.
+This tells the BOINC will send it only to hosts
+that have VirtualBox installed.
 
 ## Create the app version
 
@@ -108,7 +111,6 @@ Do
 cd ~/projects/test
 ./update_versions
 ```
-
 ## Process a job
 
 In the server VM, do
@@ -122,7 +124,7 @@ bin/demo_submit worker_vm infile
 ```
 This will print a job name.
 
-Then, in the Windows system, go to the BOINC client,
+In the Windows system, go to the BOINC client,
 select the test project, and click Update.
 The client should download a task,
 run it, and upload the result;
@@ -130,12 +132,18 @@ this will take about a minute.
 
 Then go back to the BOINC server and do
 ```
-bin/demo_query
+bin/demo_query (jobname)
 ```
-It should say the job is completed and print its output:
+It should say that the job is completed and print its output:
 ```
 SOME TEXT
 ```
+
+## Other platforms
+
+The above creates an app version for Windows/x64.
+You can create versions for Mac OS and Linux in exactly the same way,
+but using the Mac and Linux versions of vboxwrapper.
 
 ## How it works
 
@@ -159,39 +167,44 @@ The slot directory contains "link files" that look like
 The process structure on the client looks like this:
 [img]
 
-To run a VM job, the client runs a program called vboxwrapper,
-which in turn runs a program called VBoxManage
+To run a VM job, the client runs a program called 'vboxwrapper',
+which in turn runs a program called 'VBoxManage'
 (part of the Virtualbox installation),
-giving it instructions to create/start/stop a VM
+giving it instructions to create, start, and stop a VM
 using the VM image you've provided.
-
 
 ## vm_image_x64_1.vdi
 
-It's a stripped-down Linux image, with
+This is a stripped-down Linux image, with
 no development tools (gcc etc.) or GUI software (X11 etc.).
 It has the Virtualbox guest extensions installed
 so that it can access 'shared directories'
 passed in from the host system.
 
+The VM is set up to do the following when it boots:
+
 * Mount the 'shared' directory at ```/root/shared```.
 * Run ```/root/shared/boinc_app```.
-* Shut down
+* Shut down.
 
 ## vboxwrapper_26207_windows_x86_64.exe
 
+The vboxwrapper program, compiledfor Windows/x64.
+
 ## worker_2_x86_64-pc-linux-gnu
+
+The 'worker' application, compiled for Linux/x64.
 
 ## boinc_resolve
 
 This script runs in the VM.
 It takes a link file and converts it to the path
-(in the VM) of the physical file,
+(in the VM) of the corresponding physical file,
 assuming that the project directory is mounted at ```root/project```.
 In the example above it would return ```/root/project/phys_filename```.
 
 It uses the Unix 'sed' program to convert the string,
-and the 'tr' program to remove the trailing newline.
+and the 'tr' program to remove the trailing newline:
 ```
 #! /bin/sh
 
@@ -200,7 +213,8 @@ sed 's/<soft_link>..\/..\/projects\///; s/[^\/]*\//\/root\/project\//; s/<\/soft
 
 ## run_worker.sh
 
-This is the top-level script run in the VM after it boots.
+This is the top-level script run (with the logical name ```boinc_app```)
+in the VM after it boots.
 The slot directory has already been mounted at ```root/shared```;
 this is the current directory.
 It also contains ```boinc_resolve```.
@@ -226,9 +240,9 @@ $execpath $inpath $outpath
 ## vbox_job.xml
 
 This contains instructions for Vboxwrapper:
-```
+```xml
 <vbox_job>
-    <memory_size_mb>4096</memory_size_mb>
+    <memory_size_mb>512</memory_size_mb>
     <os_name>Linux26_64</os_name>
     <share_slot_dir/>
     <share_project_dir/>
@@ -238,7 +252,7 @@ This contains instructions for Vboxwrapper:
 * ```memory_size_mb```: the amount of virtual memory to
 allocate to the VM.
 512 MB is the recommended minimum for Linux.
-Set it to this plus the working set size of your application.
+Set it to this plus the max working set size of your application.
 * ```os_name```: describes the OS in the VM image.
 * ```share_slot_dir```: share the slot directory as 'shared'.
 * ```share_project_dir```: share the project directory as 'project'.
@@ -247,7 +261,7 @@ by multiple simultaneous jobs.
 This eliminates the need to make a copy of the image for each job.
 
 ## vm_version.xml
-```
+```xml
 <version>
     <file>
         <physical_name>vboxwrapper_26207_windows_x86_64.exe</physical_name>
