@@ -8,7 +8,7 @@ the application to run on Windows and Mac hosts
 as well as Linux.
 
 We'll assume that
-1. You've [created a BOINC project](Creating-a-BOINC-server-on-Ubuntu) and
+1. You've [created a BOINC project](Creating-a-BOINC-server-on-Ubuntu).
 1. The BOINC client is running on a Windows computer
 that can access the BOINC project,
 and that has Virtualbox installed.
@@ -18,16 +18,15 @@ One way to do this is
 (as in the above cookbook) to create the project
 in a Virtualbox VM running on a Windows host,
 with the VM configured for 'Bridged Adapter' networking.
-In this case the VM will have an IP address
-like 192.168.42.17.
+In this case the VM will have an IP address like 192.168.42.17.
 You should be able to access the project web site at
 http://192.168.42.17/test/
 from both the host and guest systems.
 
 ## The example app
 
-We'll use an app called 'worker' that is included with BOINC.
-This takes a text file, converts it to uppercase,
+We'll use a program called 'worker' that is part of the BOINC software distribution.
+This program takes a text file, converts it to uppercase,
 and writes it to an output file.
 The names of the input and output files
 are passed as command-line arguments.
@@ -41,7 +40,7 @@ cat > infile
 Some Mixed-case Text
 ^D
 
-worker_2_x86_64-pc-linux-gnu infile outfile
+./worker_2_x86_64-pc-linux-gnu infile outfile
 
 cat outfile
 SOME MIXED-CASE TEXT
@@ -64,7 +63,7 @@ Put it in, say, ```~boinc/```.
 BOINC supplies vboxwrapper executables for various platforms.
 Download the Windows/x64 version
 [here](https://boinc.berkeley.edu/dl/vboxwrapper_26207_windows_x86_64.exe).
-Put it in, say, ```~boind/```.
+Put it in, say, ```~boinc/```.
 
 ## Create the app
 
@@ -200,7 +199,7 @@ The VM is set up to do the following when it boots:
 
 ## vboxwrapper_26207_windows_x86_64.exe
 
-The vboxwrapper program, compiledfor Windows/x64.
+The vboxwrapper program, compiled for Windows/x64.
 
 ## worker_2_x86_64-pc-linux-gnu
 
@@ -324,3 +323,44 @@ at normal process priority.
 * ```dont_throttle``` tells the BOINC client not
 to apply CPU throttling to the vboxwrapper process
 (VirtualBox has its own mechanism for CPU throttling).
+
+## Input/output templates
+```worker_vm_in```:
+```xml
+<input_template>
+    <file_info>
+    </file_info>
+    <workunit>
+        <file_ref>
+            <open_name>in</open_name>
+        </file_ref>
+        <rsc_disk_bound>4e9</rsc_disk_bound>
+        <rsc_memory_bound>4e9</rsc_memory_bound>
+    </workunit>
+</input_template>
+```
+
+The logical name of the input file is ```in```.
+The disk space used by the job (i.e. the contents of the slot directory) is limited ot 4 GB,
+as is the memory working-set size of the job.
+
+```worker_vm_out```:
+```xml
+<output_template>
+    <file_info>
+        <name><OUTFILE_0/></name>
+        <generated_locally/>
+        <upload_when_present/>
+        <max_nbytes>5000000</max_nbytes>
+        <url><UPLOAD_URL/></url>
+    </file_info>
+    <result>
+        <file_ref>
+            <file_name><OUTFILE_0/></file_name>
+            <open_name>out</open_name>
+        </file_ref>
+    </result>
+</output_template>
+```
+The logical name of the output file is ```out```,
+and its size is limited to 5 MB.
