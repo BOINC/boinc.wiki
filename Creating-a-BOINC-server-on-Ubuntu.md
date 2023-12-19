@@ -6,9 +6,14 @@ Everything else should be the same.
 
 ## Setting up an Ubuntu VM using VirtualBox
 
-For testing purposes, we suggest setting up a BOINC server inside Virtualbox.
-This will enable you to easily rollback changes in case something breaks and makes your server portable.
-All these instructions should work on bare metal just the same, so you can skip the Virtualbox portion if you'd like.
+We suggest setting up the BOINC server inside a Virtualbox VM.
+This way
+
+* you can create snapshots, and roll back changes if something goes wrong;
+* you can move the VM image to a different machine if needed.
+
+All these instructions should work on bare metal too,
+so you can skip the Virtualbox portion if you'd like.
 
 We're going to run Ubuntu 22.04 in a Virtualbox virtual machine.
 You can do this on a Windows, Mac, or Linux desktop system.
@@ -22,8 +27,43 @@ in that case, skip the following.
 Name it 'BOINC' or whatever you want.
 Give it at least 4 GB RAM, 1 CPU, and 25 GB disk.
 In the 'Create a user profile' dialog,
-reate an account named 'boincadm', with a password of your choice.
+create an account named 'boincadm', with a password of your choice.
 * Start the VM (this takes a few minutes)
+
+## Set up networking
+
+In the Virtualbox Manager:
+* Select the VM and click Settings
+* Click Network
+* Next to Attached to:, select 'Bridged Adapter'.
+
+Close the VM window ('X' in upper right corner), selecting Shutdown.
+
+In the Virtualbox Manager, start the VM.
+
+In the VM: log in, open a terminal window, and type
+```
+ip a
+```
+This will print something like
+```
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    link/ether 78:2b:cb:55:e1:30 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.42.17/24 brd 192.168.42.255 scope global dynamic noprefixroute enp0s3
+       valid_lft 86345sec preferred_lft 86345sec
+    ...
+```
+
+The ```192.168.42.17``` is the IP address of the VM;
+it's accessible from the guest system,
+the host system, and other hosts on the same LAN.
+
 
 ## Set up account
 
@@ -159,18 +199,18 @@ The compile will produce lots of compiler warnings; ignore them.
 To create a project:
 ```
 cd ~/boinc/tools
-./make_project --db_passwd foobar99 --url_base http://a.localhost test
+./make_project --db_passwd foobar99 --url_base http://192.168.42.17 test
 ```
-(if your DB password has a space, put single quotes around it).
+where 192.168.42.17 is the IP address of the VM (see above).
 
 This will show something like this:
 ```
 Creating project 'test' (short name 'test'):
    PROJECT_ROOT = /home/boincadm/projects/test/
    PROJECT_HOST = BOINC
-       URL_BASE = http://a.localhost/
-  HTML_USER_URL = http://a.localhost/test/
-   HTML_OPS_URL = http://a.localhost/test_ops/
+       URL_BASE = http://192.168.42.17/
+  HTML_USER_URL = http://192.168.42.17/test/
+   HTML_OPS_URL = http://192.168.42.17/test_ops/
         KEY_DIR = /home/boincadm/projects/test/keys/
         DB_NAME = test
         DB_HOST =
@@ -224,7 +264,7 @@ To enable it, set a password:
 cd ~/projects/test/html/ops
 htpasswd -c .htpasswd boincadm
 ```
-Check this by going to ```http://localhost/test_ops``` in Firefox.
+Check this by going to ```http://192.168.42.17/test_ops``` in Firefox.
 You'll need to enter user name 'boincadm' and the password.
 
 * Add web page content.
@@ -238,7 +278,7 @@ cd ~/projects/test/html/project
 vi project.inc
 ... replace text for PROJECT and COPYRIGHT_HOLDER
 ```
-Check this by going to ```http://localhost/test``` in Firefox.
+Check this by going to ```http://192.168.42.17/test``` in Firefox.
 
 Finally, start the project by typing
 ```
@@ -249,7 +289,7 @@ bin/start
 
 ## Make an account on your BOINC project
 
-Point Firefox to your project's web site at ```http://localhost/test/```.
+Point Firefox to your project's web site at ```http://192.168.42.17/test/```.
 Click 'Join'.
 Enter a name, email address, and password.
 
@@ -274,9 +314,7 @@ boinc
 
 Anyway: the BOINC Manager will bring up the Add Project dialog.
 
-* Enter ```http://a.localhost/test/```.
-(The 'a.' is needed because the manager
-won't accept URLs without a period.)
+* Enter ```http://192.168.42.17/test/```.
 * Enter the email address and password of the account you just created.
 
 Select View / Advanced View.
@@ -294,7 +332,7 @@ It also computes for 20 seconds.
 This application is supplied as part of BOINC,
 in ````/boinc/apps/uppercase.cpp```.
 
-In Firefox, go to the admin web page: ```http://localhost/test_ops```.
+In Firefox, go to the admin web page: ```http://192.168.42.17/test_ops```.
 Click 'Manage applications'.
 Add an application with name 'uppercase' and description 'Uppercase'
 (or whatever you want).

@@ -7,6 +7,22 @@ We'll use BOINC's
 the application to run on Windows and Mac hosts
 as well as Linux.
 
+We'll assume that
+1. You've [created a BOINC project](Create Project Cookbook) and
+1. The BOINC client is running on a Windows computer
+that can access the BOINC project.
+1. The BOINC client is attached to the project.
+
+One way to do this is
+(as in the above cookbook) to create the project
+in a Virtualbox VM running on a Windows host,
+with the VM configured for 'Bridged Adapter' networking.
+In this case the VM will have an IP address
+like 192.168.42.17.
+You should be able to access the project web site at
+http://192.168.42.17/test/
+from both the host and guest systems.
+
 ## The example app
 
 We'll use an app called 'worker' that is included with BOINC.
@@ -15,9 +31,7 @@ and writes it to an output file.
 The names of the input and output files
 are passed as command-line arguments.
 
-We'll assume you're on a Linux/Intel computer
-with the BOINC server software installed.
-You can run 'worker' manually:
+You can run 'worker' manually on the BOINC server:
 
 ```
 cd ~/boinc/samples/worker
@@ -38,13 +52,10 @@ This is because files are immutable in BOINC.
 
 ## Download the VM image
 
-BOINC supplies a VM image designed for
-use with VM apps.
-It's a stripped-down Linux image, with
-no development tools (gcc etc.) or GUI software (X11 etc.).
-It has the Virtualbox guest extensions installed
-so that it can access 'shared directories'
-passed in from the host system.
+BOINC supplies a VM image for use with VM apps.
+Download it
+[here](https://boinc.berkeley.edu/dl/vm_image_x64_1.vdi).
+Put it in, say, ```~boinc/```.
 
 ## Create the app
 
@@ -52,6 +63,13 @@ Go to your project's admin web interface
 and create an application named ```worker_vm```.
 
 ## Create in/out templates
+
+On the BOINC server:
+```
+cd projects/test/templates
+cp ~/boinc/samples/worker/worker_vm_in .
+cp ~/boinc/samples/worker/worker_vm_out .
+```
 
 ## Set up app version directory and files
 
@@ -64,22 +82,151 @@ mkdir -p apps/worker_vm/1.0/windows_x86_64__vbox_64
 cd apps/worker_vm/1.0/windows_x86_64__vbox_64
 ```
 
-Create the following files in that directory:
+Copy various files into that directory:
 
-* ```boinc_resolve_1```: copy this from ```~/boinc/samples/vboxwrapper/boinc_resolve_1```.
-* ```run_worker_1.sh```: this contains:
+```
+cp ~/boinc/samples/vboxwrapper/boinc_resolve boinc_resolve_1
+cp ~/boinc/samples/worker/run_worker.sh run_worker_1.sh
+cp ~/boinc/samples/worker/vbox_job.xml vbox_job_worker_1.xml
+cp ~/boinc/samples/worker/vm_version.xml version.xml
+cp ~/boinc/samples/vboxwrapper/vboxwrapper_26207_windows_x86_64.exe .
+cp ~/boinc/samples/worker/worker_2_x86_64-pc-linux-gnu .
+ln -s ~/boinc/vm_image_x64_1.vdi .
+```
+We'll explain these files below.
+Note that:
+* We add a version number to the names of files
+that will be sent to the client.
+If we need to change them, we can increment the version number.
+* We create a symbolic link.
+This saves disk space if we use it in lots of app versions.
+
+## Create the app version
+
+Do
+```
+cd ~/projects/test
+./update_versions
+```
+
+## Process a job
+
+In the server VM, do
+```
+cd ~/projects/test
+cat > infile
+Some Text
+^D
+
+bin/demo_submit worker_vm infile
+```
+This will print a job name.
+
+Then, in the Windows system, go to the BOINC client,
+select the test project, and click Update.
+The client should download a task,
+run it, and upload the result;
+this will take about a minute.
+
+Then go back to the BOINC server and do
+```
+bin/demo_query
+```
+It should say the job is completed and print its output:
+```
+SOME TEXT
+```
+
+## How it works
+
+BOINC's framework for VM apps is a bit complex.
+You may need to understand some of the complexity
+in order to handle more complex apps, or to debug apps.
+
+First, some background.
+The BOINC directory structure on the client looks like this:
+[img]
+
+The project directory contains the app version files
+(VM image, executables, XML files)
+and the job input files.
+
+The slot directory contains "link files" that look like
+```
+<soft_link>../../projects/project.url.edu/phys_filename</soft_link>
+```
+
+The process structure on the client looks like this:
+[img]
+
+To run a VM job, the client runs a program called vboxwrapper,
+which in turn runs a program called VBoxManage
+(part of the Virtualbox installation),
+giving it instructions to create/start/stop a VM
+using the VM image you've provided.
+
+
+## vm_image_x64_1.vdi
+
+It's a stripped-down Linux image, with
+no development tools (gcc etc.) or GUI software (X11 etc.).
+It has the Virtualbox guest extensions installed
+so that it can access 'shared directories'
+passed in from the host system.
+
+* Mount the 'shared' directory at ```/root/shared```.
+* Run ```/root/shared/boinc_app```.
+* Shut down
+
+## vboxwrapper_26207_windows_x86_64.exe
+
+## worker_2_x86_64-pc-linux-gnu
+
+## boinc_resolve
+
+This script runs in the VM.
+It takes a link file and converts it to the path
+(in the VM) of the physical file,
+assuming that the project directory is mounted at ```root/project```.
+In the example above it would return ```/root/project/phys_filename```.
+
+It uses the Unix 'sed' program to convert the string,
+and the 'tr' program to remove the trailing newline.
+```
+#! /bin/sh
+
+sed 's/<soft_link>..\/..\/projects\///; s/[^\/]*\//\/root\/project\//; s/<\/soft_link>//' $1 | tr -d '\r\n'
+```
+
+## run_worker.sh
+
+This is the top-level script run in the VM after it boots.
+The slot directory has already been mounted at ```root/shared```;
+this is the current directory.
+It also contains ```boinc_resolve```.
+
+The script mounts the project directory at ```/root/project```.
+It uses ```boinc_resolve``` to convert the
+executable filename and the input and output filenames
+from links to paths.
+Then it runs the executable,
+passing the input and output filenames as command-line arguments.
 ```
 #! /bin/sh
 
 mkdir /root/project
 mount -t vboxsf project /root/project
+execpath=`./boinc_resolve worker`
 inpath=`./boinc_resolve in`
 outpath=`./boinc_resolve out`
 
-./worker $inpath $outpath
+$execpath $inpath $outpath
 ```
-* vbox_job_worker_1.xml: contains
-```xml
+
+## vbox_job.xml
+
+This contains instructions for Vboxwrapper:
+```
 <vbox_job>
     <memory_size_mb>4096</memory_size_mb>
     <os_name>Linux26_64</os_name>
@@ -88,10 +235,19 @@ outpath=`./boinc_resolve out`
     <multiattach_vdi_file>vm_image_x64_1.vdi</multiattach_vdi_file>
 </vbox_job>
 ```
-* ```vboxwrapper_26207_windows_x86_64.exe```:
-copy this from ```~/boinc/samples/vboxwrapper/vboxwrapper_26207_windows_x86_64.exe```.
-* version.xml: contains
-```xml
+* ```memory_size_mb```: the amount of virtual memory to
+allocate to the VM.
+512 MB is the recommended minimum for Linux.
+Set it to this plus the working set size of your application.
+* ```os_name```: describes the OS in the VM image.
+* ```share_slot_dir```: share the slot directory as 'shared'.
+* ```share_project_dir```: share the project directory as 'project'.
+* ```multiattach_vdi_file```: allow the VM image to be used
+by multiple simultaneous jobs.
+This eliminates the need to make a copy of the image for each job.
+
+## vm_version.xml
+```
 <version>
     <file>
         <physical_name>vboxwrapper_26207_windows_x86_64.exe</physical_name>
@@ -100,37 +256,46 @@ copy this from ```~/boinc/samples/vboxwrapper/vboxwrapper_26207_windows_x86_64.e
     <file>
         <physical_name>worker_2_x86_64-pc-linux-gnu</physical_name>
         <logical_name>worker</logical_name>
-        <copy_file/>
     </file>
     <file>
-        <physical_name>run_worker_test4_4.sh</physical_name>
+        <physical_name>run_worker_1.sh</physical_name>
         <logical_name>boinc_app</logical_name>
         <copy_file/>
     </file>
     <file>
-        <physical_name>boinc_resolve_2</physical_name>
+        <physical_name>boinc_resolve_1</physical_name>
         <logical_name>boinc_resolve</logical_name>
         <copy_file/>
     </file>
     <file>
-        <physical_name>vbox_job_test4_3.xml</physical_name>
+        <physical_name>vbox_job_1.xml</physical_name>
         <logical_name>vbox_job.xml</logical_name>
     </file>
     <file>
         <physical_name>vm_image_x64_1.vdi</physical_name>
         <logical_name>vm_image.vdi</logical_name>
-        <copy_file/>
     </file>
     <dont_throttle/>
     <is_wrapper/>
 </version>
 ```
-* vm_image_x64_1.vdi
-* worker_2_x86_64-pc-linux-gnu
+The config file describing the app version.
 
-## What's going on under the hood
+Notes:
 
-* Mount the 'shared' directory at ```/root/shared```.
-* Run ```/root/shared/boinc_app```.
-* Shut down
-
+* ```main_program``` indicates that vboxwrapper is the
+main program; it's what the BOINC client runs.
+* Most of the files have physical names with version numbers,
+and logical names without version numbers.
+* Two of the files - boinc_resolve_1 and run_work_1.sh -
+have the ```copy_file``` attribute.
+This means the file itself - not a link - is copied
+to the slot directory.
+This is necessary because when run_work_1.sh is run,
+the project directory is not mounted,
+so we can't access files via links.
+* ```is_wrapper``` tells the BOINC client to run vboxwrapper
+at normal process priority.
+* ```dont_throttle``` tells the BOINC client not
+to apply CPU throttling to the vboxwrapper process
+(VirtualBox has its own mechanism for CPU throttling).
