@@ -108,7 +108,7 @@ and to the vboxwrapper executable.
 This saves disk space if we use them in other app versions.
 * The '__vbox_64' in the directory name means that
 the app version has plan class 'vbox_64'.
-This tells the BOINC will send it only to hosts
+This tells the BOINC server to send it only to client hosts
 that have VirtualBox installed.
 
 ## Create the app version
