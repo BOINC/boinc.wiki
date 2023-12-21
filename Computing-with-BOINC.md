@@ -17,7 +17,7 @@ For help, post to the
 ## Introductory docs
 
 * [Creating a BOINC server on Ubuntu](Creating-a-BOINC-server-on-Ubuntu)
-* [Deploying apps with VirtualBox[(VboxCookbook)
+* [Deploying apps with VirtualBox](VboxCookbook)
 
 ## Advanced docs
 
