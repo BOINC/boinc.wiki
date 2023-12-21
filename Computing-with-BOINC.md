@@ -11,14 +11,20 @@ The easiest way to use BOINC is [BOINC Central](https://boinc.berkeley.edu/centr
 This lets you submit batches of jobs for common applications (currently Autodock Vina)
 through a web interface.
 
-You can also create and operate a BOINC project:
-* [Creating a BOINC server on Ubuntu](Creating-a-BOINC-server-on-Ubuntu)
-* [Documentation index](ProjectMain)
-
 For help, post to the
 [BOINC projects email list](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects).
 
-Other (perhaps outdated) docs:
+## Introductory docs
+
+* [Creating a BOINC server on Ubuntu](Creating-a-BOINC-server-on-Ubuntu)
+* [Deploying apps with VirtualBox[(VboxCookbook)
+
+## Advanced docs
+
+* [Documentation index](ProjectMain)
+
+Old (largely outdated) docs:
+
 * [Create a BOINC server using a VM image with BOINC software pre-installed](CreateProjectCookbook).
 Note: this image is out of date.
 * [Create a BOINC server on AWS](QuickStart) using the same VM image.
