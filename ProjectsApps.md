@@ -1,20 +1,67 @@
-# Projects and applications
+# BOINC projects
 
-A **project** is a group of one or more distributed applications, run by a single organization, that use BOINC. Projects are independent; each one has its own applications, databases and servers, and is not affected by the status of other projects.
+A **BOINC project** is a server that distributes jobs.
+Each project has a [master URL](ServerComponents#ThemasterURL), which
 
-Each is identified by a [master URL](ServerComponents#ThemasterURL), which refers to a web page describing the project.
+* identifies a web site that describes the project and shows its status.
+* links to servers that distribute jobs and collect results.
 
-Creating projects is relatively easy. An organization can create projects to do Alpha and Beta testing of applications. Testers can register for these projects, in addition to or instead of the organization's public project.
+The BOINC client (which runs on worker nodes)
+can be "attached" to any number of projects.
 
-The server side of a project consists of two parts:
+Projects are independent; each one has its own applications,
+databases and servers,
+and is not affected by other projects.
 
-* A **project back end** that supplies applications and work units, and that handles the computational results.
-* A **BOINC server complex** that manages data distribution and collection.
+Creating projects is relatively easy.
+An organization can create multiple projects,
+e.g. for Alpha and Beta testing of applications.
 
-The BOINC server complex includes the following components:
+A project can run entirely on a single computer
+(in fact, a computer can host multiple projects).
+A project can also be spread across multiple computers,
+so that it can handle large numbers of attached clients.
 
-* One or more **scheduling servers** that communicate with participant hosts.
-* A relational database that stores information about work, results, and participants.
-* Utility programs and libraries that allow the project back end to interact with the server complex.
-* Web interfaces for participants and developers.
-* **Data servers** that distribute input files and collect output files. These are HTTP servers able to handle CGI programs with POST commands. These servers need not be owned or operated by the project. A project might, for example, recruit other organizations to donate network bandwidth by hosting data servers; data could be moved on tape between the project back end and the data servers.
+## The free-market model
+
+BOINC was originally based on the idea that there would
+be many projects,
+and that they would compute for computing power
+(i.e. for volunteers)
+by generating mass-media publicity
+and by creating an informative and compelling web site.
+We call this the 'free market model'.
+
+This worked well for well-supported projects like SETI@home,
+Einstein@home, and World Community Grid.
+But most scientists don't have the resources to do PR
+or create web sites;
+this has limited the adoption of BOINC.
+
+## Science United
+
+[Science United](https://scienceunited.org) is an
+[account manager](https://boinc.berkeley.edu/wiki/Account_managers).
+Volunteers can attach the BOINC client to
+Science United rather than to individual projects.
+They register (with Science United) the areas of science
+they want to support.
+Science United then dynamically directs their computing
+resources to projects in these areas.
+
+Science United eliminates the need for projects to do PR
+or create web sites.
+A new project working in an area (say, biomedicine)
+can register with Science United,
+and it will immediately get a share of the
+computing power of volunteers who support biomedicine.
+
+## BOINC Central
+
+[BOINC Central](https://boinc.berkeley.edu/central) lets scientists
+use volunteer computing without creating a BOINC project -
+or indeed knowing anything about BOINC.
+BOINC Central is a BOINC project that supports
+widely-used science applications (currently Autodock Vina).
+Academic researchers can submit batches of jobs
+to these applications via a web interface.

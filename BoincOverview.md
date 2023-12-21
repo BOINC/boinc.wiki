@@ -4,12 +4,13 @@ BOINC is a platform for distributed **high throughput computing**,
 i.e. large numbers of independent compute-intensive jobs,
 where there performance goal is high rate of job completion
 rather than low turnaround time of individual jobs.
-It also offers low-level mechanisms for distributed data storage.
+It also offers mechanisms for distributed data storage.
+
 BOINC has a client/server architecture:
 the **server** distributes jobs,
 while the **client** runs on worker nodes, which execute jobs.
 
-BOINC can be used in two ways, depending on where the worker nodes come from:
+BOINC can be used in two ways:
 
 * In [volunteer computing](VolunteerComputing),
   the worker nodes are consumer devices (desktop and laptop computers,
@@ -24,7 +25,7 @@ BOINC can be used in two ways, depending on where the worker nodes come from:
 * BOINC can also be used for [in-house computing](DesktopGrid) within an organization (e.g. a company).
   In this case case the worker nodes are
   cluster nodes or other organizational computers,
-  and they are attached to the organization's server.
+  and they are attached only to the organization's BOINC server.
 
 BOINC can run all existing HTC applications,
 including those that use GPUs and/or multiple CPU cores.
@@ -40,7 +41,7 @@ and can be used with applications that are not open-source.
 
 ## Cost comparison
 
-BOINC was created to provide scientists with big computing power at a small cost.
+BOINC was created to provide scientists with large computing power at a small cost.
 Suppose you need, say, 100 TeraFLOPS for 1 year.
 Here are some ways you can get it:
 
@@ -116,7 +117,7 @@ Examples include:
  The project is operated by a **science gateway**,
  i.e. a web site that serves a particular scientific community,
  and that provides HTC as well as other functions.
- An example (in progress) is nanoHUB.
+ An example is nanoHUB.
 
 * Institutional umbrella project.
  The project is operated by an organization (university or research lab),
@@ -130,7 +131,7 @@ Examples include:
  It processes the provider's HTC jobs
  (i.e. the jobs that don't actually need a supercomputer),
  and serves the provider's clients that have HTC workloads.
- An example (in progress) is Texas Advanced Computing Center (TACC).
+ An example is Texas Advanced Computing Center (TACC).
 
 There are several advantages in having BOINC projects that are high
 in the organizational hierarchy, and that serve many scientists:
