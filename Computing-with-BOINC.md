@@ -1,5 +1,5 @@
 BOINC is a platform for 'volunteer computing':
-using consumer devices (desktops, laptops, tables, phones)
+using lots and lots of consumer devices (desktops, laptops, tables, phones)
 to do scientific computing.
 The goal of BOINC is to give scientists large computing power at small cost.
 
@@ -8,9 +8,9 @@ The goal of BOINC is to give scientists large computing power at small cost.
 * [Features of BOINC](BoincIntro)
 
 You can use [BOINC Central](https://boinc.berkeley.edu/central)
-to process batches of jobs for common applications (currently Autodock Vina)
+to process batches of jobs for common science applications (currently Autodock Vina)
 through a web interface.
-You don't need to create a BOINC project or know anything at all about BOINC.
+You don't need to create a BOINC project (or know anything at all about BOINC).
 
 For help with BOINC, post to the
 [BOINC projects email list](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects).
