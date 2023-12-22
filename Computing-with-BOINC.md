@@ -24,6 +24,9 @@ For help with BOINC, post to the
 
 * [Documentation index](ProjectMain)
 
+
+***
+
 Old (largely outdated) docs:
 
 * [Create a BOINC server using a VM image with BOINC software pre-installed](CreateProjectCookbook).
