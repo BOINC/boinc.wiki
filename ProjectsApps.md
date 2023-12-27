@@ -4,53 +4,53 @@ A **BOINC project** is a server that distributes jobs.
 Each project has a [master URL](ServerComponents#ThemasterURL), which
 
 * identifies a web site that describes the project and shows its status.
-* links to servers that distribute jobs and collect results.
+* identifies servers that distribute jobs and collect results.
 
+Volunteers can create "accounts" on projects.
 The BOINC client (which runs on worker nodes)
-can be "attached" to any number of projects.
+can be "attached" to accounts on any number of projects.
+
+<img src=https://github.com/BOINC/boinc/blob/master/doc/attach.jpg width=600>
 
 Projects are independent; each one has its own applications,
 databases and servers,
 and is not affected by other projects.
 
+The BOINC project itself operates a web site, https://boinc.berkeley.edu.
+The BOINC client periodically contacts this server to obtain
+* A list of approved projects
+* News of updates to the client software.
+
 Creating projects is relatively easy.
 An organization can create multiple projects,
-e.g. for Alpha and Beta testing of applications.
-
+e.g. for testing new applications.
 A project can run entirely on a single computer
 (in fact, a computer can host multiple projects).
 A project can also be spread across multiple computers,
 so that it can handle large numbers of attached clients.
 
-## The free-market model
+## Account managers and Science United
 
-BOINC was originally based on the idea that there would
-be many projects,
-and that they would compute for computing power
-(i.e. for volunteers)
-by generating mass-media publicity
-and by creating an informative and compelling web site.
-We call this the 'free market model'.
+The original thinking was that there would be many projects,
+competing for computing power (i.e. volunteers) by generating
+mass-media publicity and creating compelling web sites.
+In practice, the need to attract volunteers has been a major
+obstacle to the creation of new projects.
 
-This worked well for well-supported projects like SETI@home,
-Einstein@home, and World Community Grid.
-But most scientists don't have the resources to do PR
-or create web sites;
-this has limited the adoption of BOINC.
+To remedy this, we created
+[Science United](https://scienceunited.org) (SU).
 
-## Science United
+<img src=https://github.com/BOINC/boinc/blob/master/doc/acct_mgr.jpg width=600>
 
-[Science United](https://scienceunited.org) is an
+SU is an example of an
 [account manager](https://boinc.berkeley.edu/wiki/Account_managers).
 Volunteers can attach the BOINC client to
-Science United rather than to individual projects.
-They register (with Science United) the areas of science
-they want to support.
-Science United then dynamically directs their computing
+SU rather than to individual projects.
+They register (with SU) the areas of science they want to support.
+SU then dynamically directs their computing
 resources to projects in these areas.
 
-Science United eliminates the need for projects to do PR
-or create web sites.
+SU eliminates the need for projects to do PR or create web sites.
 A new project working in an area (say, biomedicine)
 can register with Science United,
 and it will immediately get a share of the
@@ -58,8 +58,9 @@ computing power of volunteers who support biomedicine.
 
 ## BOINC Central
 
-[BOINC Central](https://boinc.berkeley.edu/central) lets scientists
-use volunteer computing without creating a BOINC project -
+[BOINC Central](https://boinc.berkeley.edu/central) takes this
+one step further.
+It lets scientists use volunteer computing without creating a BOINC project -
 or indeed knowing anything about BOINC.
 BOINC Central is a BOINC project that supports
 widely-used science applications (currently Autodock Vina).
