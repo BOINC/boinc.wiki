@@ -7,11 +7,6 @@ The goal of BOINC is to give scientists large computing power at small cost.
 * [BOINC projects](ProjectsApps)
 * [Features of BOINC](BoincIntro)
 
-You can use [BOINC Central](https://boinc.berkeley.edu/central)
-to process batches of jobs for common science applications (currently Autodock Vina)
-through a web interface.
-You don't need to create a BOINC project (or know anything at all about BOINC).
-
 For help with BOINC, post to the
 [BOINC projects email list](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects).
 
