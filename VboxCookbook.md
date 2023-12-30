@@ -8,14 +8,14 @@ the application to run on Windows and Mac hosts
 as well as Linux.
 
 We'll assume that
-1. You've [created a BOINC project](Creating-a-BOINC-server-on-Ubuntu).
+1. You've created a BOINC project.
 1. The BOINC client is running on a Windows computer
 that can access the BOINC project,
 and that has Virtualbox installed.
 1. The BOINC client is attached to the project.
 
-One way to do this is
-(as in the above cookbook) to create the project
+One way to do this
+(as described [here](Creating-a-BOINC-server-on-Ubuntu)) is to create the project
 in a Virtualbox VM running on a Windows host,
 with the VM configured for 'Bridged Adapter' networking.
 In this case the VM will have an IP address like 192.168.42.17.
