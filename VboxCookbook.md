@@ -387,12 +387,11 @@ and it lets you fiddle around inside the VM.
 Create the simulated slot directory, and populate it with files.
 In the case of the above example, these files are:
 
-* The main script, named ```boinc_app```.
-* The executable
-* The filename resolution script, named ```boinc_resolve```.
+* The main script; name it ```boinc_app```.
+* The filename resolution script; name it ```boinc_resolve```.
 * The ```vbox_job.xml``` from the above example.
 * The vbowrapper executable.
-* The VM image, ```vm_image.vdi```.
+* The VM image; name it ```vm_image.vdi```.
 * A file ```in``` containing
 ```
 <soft_link>../../projects/test/infile</soft_link>
@@ -408,19 +407,21 @@ In the case of the above example, these files are:
 * A subdirectory ```project```.
 * Within ```project```, a file ```infile``` containing text
     (this is the job's input file)
-* Within ```project```, the worker executable, named ```worker```.
+* Within ```project```, the worker executable; name it ```worker```.
 
-In the slot directory,
-run vboxwrapper (e.g. in Windows, double-click on it).
+In the slot directory, run vboxwrapper
+(e.g. in Windows, double-click on it).
 
 If the VM fails to start, look in ```stderr.txt```,
 which is the stderr output of vboxwrapper.
 
 If the VM starts up successfully, a VM console window will appear.
 There will be a 5 second pause.
-If you press ^C, you'll get a shell prompt in the VM.
+In the console window, type ^C a few times.
+You should get a shell prompt in the VM.
 You can then manually run your app:
 ```
+mount -t vboxsf shared /root/shared
 cd /root/shared
 ./boinc_app
 ```
@@ -428,6 +429,12 @@ and see what happens.
 If things work correctly,
 an output file named ```outfile``` should appear
 in the ```project``` directory.
+
+Notes:
+* You'll need to copy ```vm_image.vdi``` to the directory
+before each test; VirtualBox deletes it when the VM shuts down.
+* The mouse cursor may be stuck inside the VM console;
+press the right Ctrl key to release it.
 
 ### Testing with BOINC
 
