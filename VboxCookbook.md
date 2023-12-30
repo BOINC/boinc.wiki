@@ -364,3 +364,98 @@ as is the memory working-set size of the job.
 ```
 The logical name of the output file is ```out```,
 and its size is limited to 5 MB.
+
+## Debugging VM apps
+
+VM apps have a lot of moving parts,
+and jobs can fail in various ways:
+
+* The VM fails to start.
+* The app in the VM crashes.
+* The app can't access its input files.
+* The output files don't end up in the right place.
+
+Here are some techniques for troubleshooting VM apps.
+
+### Testing in isolation
+
+You can create a simulated slot directory,
+populate it with appropriate files, and run the VM manually.
+This lets you test the app without a BOINC client or server,
+and it lets you fiddle around inside the VM.
+
+Create the simulated slot directory, and populate it with files.
+In the case of the above example, these files are:
+
+* The main script, named ```boinc_app```.
+* The executable
+* The filename resolution script, named ```boinc_resolve```.
+* The ```vbox_job.xml``` from the above example.
+* The vbowrapper executable.
+* The VM image, ```vm_image.vdi```.
+* A file ```in``` containing
+```
+<soft_link>../../projects/test/infile</soft_link>
+```
+* A file ```out``` containing
+```
+<soft_link>../../projects/test/outfile</soft_link>
+```
+* A file ```worker``` containing
+```
+<soft_link>../../projects/test/worker</soft_link>
+```
+* A subdirectory ```project```.
+* Within ```project```, a file ```infile``` containing text
+    (this is the job's input file)
+* Within ```project```, the worker executable, named ```worker```.
+
+In the slot directory,
+run vboxwrapper (e.g. in Windows, double-click on it).
+
+If the VM fails to start, look in ```stderr.txt```,
+which is the stderr output of vboxwrapper.
+
+If the VM starts up successfully, a VM console window will appear.
+There will be a 5 second pause.
+If you press ^C, you'll get a shell prompt in the VM.
+You can then manually run your app:
+```
+cd /root/shared
+./boinc_app
+```
+and see what happens.
+If things work correctly,
+an output file named ```outfile``` should appear
+in the ```project``` directory.
+
+### Testing with BOINC
+
+Once your app works in isolation,
+you can test it under BOINC.
+Create the app and app version as described above.
+
+The BOINC client normally deletes the slot directory after each job.
+When you run a VM job in the BOINC client,
+it can be useful to see the contents of the slot and project directories
+immediately before the job starts,
+and immediately after the job ends.
+
+There are two ways to do this:
+
+* Run the BOINC client with the ```---exit_before_start```
+and/or ```exit_after_finish``` command-line options.
+On Windows, you can do this by making a shortcut to the client.
+* Build the BOINC client from source,
+run it under a debugger (e.g. Visual Studio on Windows)
+and place breakpoints at either
+```
+app_start.cpp:ACTIVE_TASK::start()
+```
+just before the ```#ifdef _WIN32``` around line 700,
+or
+```
+app_control.cpp:ACTIVE_TASK::handle_exited_app()
+```
+When the client breaks or exits,
+you can inspect the slot and project directories.
