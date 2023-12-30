@@ -436,18 +436,17 @@ before each test; VirtualBox deletes it when the VM shuts down.
 * The mouse cursor may be stuck inside the VM console;
 press the right Ctrl key to release it.
 
-### Testing with BOINC
+### Testing under BOINC
 
 Once your app works in isolation,
 you can test it under BOINC.
-Create the app and app version as described above.
+In your BOINC project, create the app and app version as described above.
 
 The BOINC client normally deletes the slot directory after each job.
 When you run a VM job in the BOINC client,
 it can be useful to see the contents of the slot and project directories
 immediately before the job starts,
 and immediately after the job ends.
-
 There are two ways to do this:
 
 * Run the BOINC client with the ```---exit_before_start```
@@ -455,12 +454,12 @@ and/or ```exit_after_finish``` command-line options.
 On Windows, you can do this by making a shortcut to the client.
 * Build the BOINC client from source,
 run it under a debugger (e.g. Visual Studio on Windows)
-and place breakpoints at either
+and place breakpoints at
 ```
 app_start.cpp:ACTIVE_TASK::start()
 ```
 just before the ```#ifdef _WIN32``` around line 700,
-or
+and/or
 ```
 app_control.cpp:ACTIVE_TASK::handle_exited_app()
 ```
