@@ -1,5 +1,3 @@
-# Deploying VM apps: a cookbook
-
 This document shows how to run an existing
 Linux/Intel application on BOINC.
 We'll use BOINC's
