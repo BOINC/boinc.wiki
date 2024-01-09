@@ -4,8 +4,7 @@ This document shows how to run an existing
 Linux/Intel application on BOINC.
 We'll use BOINC's
 [Virtualbox wrapper](VboxApps) to allow
-the application to run on Windows and Mac hosts
-as well as Linux.
+the application to run on Windows and Mac hosts as well as Linux.
 
 We'll assume that
 1. You've created a BOINC project.
@@ -25,7 +24,8 @@ from both the host and guest systems.
 
 ## The example app
 
-We'll use a C++ program called 'worker' that is part of the BOINC software distribution.
+We'll use a C++ program called 'worker' that's in
+the BOINC software distribution.
 This program takes a text file, converts it to uppercase,
 and writes it to an output file.
 The names of the input and output files
@@ -70,14 +70,6 @@ Put it in, say, ```~boinc/```.
 Go to your project's admin web interface
 and create an application named ```worker_vm```.
 
-## Create in/out templates
-
-On the BOINC server:
-```
-cd projects/test/templates
-cp ~/boinc/samples/worker/worker_vm_in .
-cp ~/boinc/samples/worker/worker_vm_out .
-```
 ## Set up app version directory and files
 
 We'll create an app version for Windows/x64.
@@ -118,6 +110,40 @@ Do
 cd ~/projects/test
 ./update_versions
 ```
+## Create in/out templates
+
+On the BOINC server:
+```
+cd projects/test/templates
+cp ~/boinc/samples/worker/worker_vm_in .
+cp ~/boinc/samples/worker/worker_vm_out .
+```
+
+## Add handlers for completed jobs
+
+Add the following to ```~/projects/test/config.xml```,
+within the ```<daemons>``` section:
+```xml
+    <daemon>
+      <cmd>sample_trivial_validator --app worker_vm </cmd>
+      <output>validator_worker_vm.out</output>
+      <pid_file>validator_worker_vm.pid</pid_file>
+      <disabled>0</disabled>
+    </daemon>
+    <daemon>
+      <cmd>sample_assimilator --app worker_vm</cmd>
+      <output>assimilator_worker_vm.out</output>
+      <pid_file>assimilator_worker_vm.pid</pid_file>
+      <disabled>0</disabled>
+    </daemon>
+```
+Then restart the project:
+```
+cd ~/projects/test
+bin/stop
+bin/start
+```
+
 ## Process a job
 
 In the server VM, do
@@ -155,7 +181,7 @@ but using the Mac and Linux versions of vboxwrapper.
 # How it works
 
 BOINC's framework for VM apps is a bit complex.
-You may need to understand some of the complexity
+You may need to understand some of the details
 in order to handle more complex apps, or to debug apps.
 
 First, some background.
