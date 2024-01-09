@@ -1,17 +1,16 @@
 BOINC is a platform for 'volunteer computing':
-using lots and lots of consumer devices (desktops, laptops, tables, phones)
+using lots of consumer devices (desktops, laptops, tables, phones)
 to do scientific computing.
-The goal of BOINC is to give scientists large computing power at small cost.
-
-* [BOINC overview](BoincOverview)
-* [BOINC projects](ProjectsApps)
-* [Features of BOINC](BoincIntro)
+The goal of BOINC is to provide large computing power at small cost.
 
 For help with BOINC, post to the
 [BOINC projects email list](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects).
 
 ## Introductory docs
 
+* [BOINC overview](BoincOverview)
+* [BOINC projects](ProjectsApps)
+* [Features of BOINC](BoincIntro)
 * [Creating a BOINC server on Ubuntu](Creating-a-BOINC-server-on-Ubuntu)
 * [Deploying apps with VirtualBox](Deploying-VM-apps-‐-a-cookbook)
 
@@ -22,7 +21,7 @@ For help with BOINC, post to the
 
 ***
 
-Old (largely outdated) docs:
+Old (mostly outdated) docs:
 
 * [Create a BOINC server using a VM image with BOINC software pre-installed](CreateProjectCookbook).
 Note: this image is out of date.
