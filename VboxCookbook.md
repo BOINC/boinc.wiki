@@ -128,13 +128,11 @@ within the ```<daemons>``` section:
       <cmd>sample_trivial_validator --app worker_vm </cmd>
       <output>validator_worker_vm.out</output>
       <pid_file>validator_worker_vm.pid</pid_file>
-      <disabled>0</disabled>
     </daemon>
     <daemon>
       <cmd>sample_assimilator --app worker_vm</cmd>
       <output>assimilator_worker_vm.out</output>
       <pid_file>assimilator_worker_vm.pid</pid_file>
-      <disabled>0</disabled>
     </daemon>
 ```
 Then restart the project:
