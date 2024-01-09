@@ -1,6 +1,6 @@
 ## [Scientists](Computing-with-boinc)
 
-Use volunteer computing to get lots of computing power at little cost
+Use volunteer computing to get big computing power at little cost
 
 ## [Volunteers](Volunteer)
 
