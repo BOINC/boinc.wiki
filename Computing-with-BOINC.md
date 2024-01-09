@@ -13,7 +13,7 @@ For help with BOINC, post to the
 ## Introductory docs
 
 * [Creating a BOINC server on Ubuntu](Creating-a-BOINC-server-on-Ubuntu)
-* [Deploying apps with VirtualBox](Deploying-VM-apps:-a-cookbook)
+* [Deploying apps with VirtualBox](wiki:Deploying-VM-apps:-a-cookbook)
 
 ## Advanced docs
 
