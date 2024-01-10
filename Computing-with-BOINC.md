@@ -12,7 +12,7 @@ For help with BOINC, post to the
 * [BOINC projects](ProjectsApps)
 * [Features of BOINC](BoincIntro)
 * [Create a BOINC server (cookbook)](Create-a-BOINC-server-(cookbook))
-* [Deploying apps with VirtualBox](Deploying-VM-apps-‐-a-cookbook)
+* [Deploy Linux apps using VirtualBox](Deploy-Linux-apps-using-VirtualBox-(cookbook))
 
 ## Advanced docs
 
