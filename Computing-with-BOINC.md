@@ -12,7 +12,9 @@ For help with BOINC, post to the
 * [BOINC projects](ProjectsApps)
 * [Features of BOINC](BoincIntro)
 * [Create a BOINC server (cookbook)](Create-a-BOINC-server-(cookbook))
+* [BOINC apps (introduction)](Boinc-apps-(introduction))
 * [Deploy Linux apps using VirtualBox (cookbook)](Deploy-Linux-apps-using-VirtualBox-(cookbook))
+* [Job processing (introduction)](Job-processing-(introduction))
 * [Job processing (cookbook)](Job-processing-(cookbook))
 
 ## Advanced docs
