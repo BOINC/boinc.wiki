@@ -1,8 +1,11 @@
 This is a cookbook for creating a BOINC server on Ubuntu 22.04.
 
-Note: you can use Xubuntu instead of Ubuntu;
+You can use Xubuntu instead of Ubuntu;
 it uses less memory.
 Everything else should be the same.
+You can also use other versions of Ubuntu,
+or other Linux distributions,
+but you may need to resolve some glitches.
 
 ## Setting up an Ubuntu VM using VirtualBox
 
