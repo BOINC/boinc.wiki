@@ -1,8 +1,7 @@
 This is a cookbook for creating a BOINC server on Ubuntu 22.04.
 
-You can use Xubuntu instead of Ubuntu;
-it uses less memory.
-Everything else should be the same.
+You can use Xubuntu (which uses less memory) instead of Ubuntu;
+everything should work.
 You can also use other versions of Ubuntu,
 or other Linux distributions,
 but you may need to resolve some glitches.
