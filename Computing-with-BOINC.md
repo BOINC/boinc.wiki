@@ -11,7 +11,7 @@ For help with BOINC, post to the
 * [BOINC overview](BoincOverview)
 * [BOINC projects](ProjectsApps)
 * [Features of BOINC](BoincIntro)
-* [Creating a BOINC server on Ubuntu](Creating-a-BOINC-server-on-Ubuntu)
+* [Creating a BOINC server on Ubuntu](wiki/Cookbook:-create-a-BOINC-server-on-Ubuntu)
 * [Deploying apps with VirtualBox](Deploying-VM-apps-‐-a-cookbook)
 
 ## Advanced docs
