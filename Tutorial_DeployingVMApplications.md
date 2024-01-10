@@ -106,18 +106,20 @@ NOTES: Make sure the linefeeds conform to the UNIX standard otherwise bash will 
 
 ### Premade BOINC VM Wrapper
 #### Windows
-x86: [vboxwrapper_6.20_windows_intelx86.exe.gz](https://boinc.berkeley.edu/dl/vboxwrapper_6.20_windows_intelx86.exe.gz)
+x86: [vboxwrapper_26202](https://boinc.berkeley.edu/dl/vboxwrapper_26202_windows_intelx86.zip)
 
-x64: [vboxwrapper_6.20_windows_x86_64.exe.gz](https://boinc.berkeley.edu/dl/vboxwrapper_6.20_windows_x86_64.exe.gz)
+x64: [vboxwrapper_26207](https://boinc.berkeley.edu/dl/vboxwrapper_26207_windows_x86_64.exe)
 
 #### Mac
-TBD
-#### Linux
-TBD
-### Premade Linux VM Images
-x86: [vmimagex86.vdi.gz](https://boinc.berkeley.edu/dl/vmimagex86.vdi.gz)
+x64: [vboxwrapper_26206](https://boinc.berkeley.edu/dl/vboxwrapper_26206_x86_64-apple-darwin.zip)
 
-x64: [vmimagex64.vdi.gz](https://boinc.berkeley.edu/dl/vmimagex64.vdi.gz)
+#### Linux
+x64: [vboxwrapper_26207](https://boinc.berkeley.edu/dl/vboxwrapper_26207_x86_64-pc-linux-gnu)
+
+### Premade Linux VM Images
+x86: [vmimage_x86](https://boinc.berkeley.edu/dl/vmimage_x86.zip)
+
+x64: [vmimage_x64](https://boinc.berkeley.edu/dl/vm_image_x64_1.zip)
 
 ### Hand-build VM Image
 
