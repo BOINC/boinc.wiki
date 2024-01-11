@@ -127,7 +127,7 @@ most of it is for advanced features that you probably won't need.
 * [Handling completed jobs (assimilation)](Assimilation-introduction)
   * [Standard assimilators](Standard-assimilators)
   * [Assimilators in scripting languages](Assimilators-in-scripting-languages)
-  * [Assimilators in C++ (high level)](AssimilateIntro)
+  * [Assimilators in C](Assimilators-in-c)
   * [Assimilators in C++ (low level)](Assimilators-in-C++-(low_level))
 * [Canceling jobs](CancelJobs)
 * [APIs for job-processing programs](BackendUtilities)
