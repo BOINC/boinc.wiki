@@ -13,8 +13,8 @@ or to test for hardware or software features.
 
 Broadcast jobs are executed exactly once on a given host.
 If the job fails for any reason, it is not retried.
-Broadcast jobs are not handled by a [validator](ValidationIntro)
-or [assimilator](AssimilateIntro).
+Broadcast jobs are not handled by a [validator](Validators)
+or [assimilator](Assimilation-introduction).
 You must develop your own daemon that processes completed broadcast jobs.
 
 To enable broadcast jobs, add

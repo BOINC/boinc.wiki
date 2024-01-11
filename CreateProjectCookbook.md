@@ -83,8 +83,8 @@ Troubleshooting: check the log files of all daemon processes.
 ## Develop back end components
 
 * Write a [work generator](WorkGeneration).
-* Write a [validator](ValidationIntro) if needed.
-* Write an [assimilator](AssimilateIntro).
+* Write a [validator](Validators) if needed.
+* Write an [assimilator](Assimilation-introduction).
 * Edit the [configuration file](ProjectConfigFile) to add these daemons.
 
 Visible result: client executes a stream of workunits; a stream of completed results is handled by the assimilator.

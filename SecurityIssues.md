@@ -15,7 +15,7 @@ BOINC provides mechanisms to reduce the likelihood of some of these attacks.
 
 ## Result and credit falsification
 
-These can be reduced using [replication or other result validation methods](ValidationSummary).
+These can be reduced using [replication or other result validation methods](Job-replication).
 
 ## Malicious executable distribution
 

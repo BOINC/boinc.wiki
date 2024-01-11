@@ -84,7 +84,7 @@
 * [Job size matching](JobSizeMatching)
 * [Multi-user project features](MultiUser)
 * [APIs for remote job submission](RemoteJobs)
-* [Homogeneous app version](HomogeneousAppVersion)
+* [Homogeneous app version](Homogeneous-App-Version)
 * [job runtime estimation](RuntimeEstimation)
 * [The BOINC database](DataBase)
 * [Backend state transitions](BackendState)
@@ -93,7 +93,7 @@
 * [Notes on BOINC server security](ServerSecurity)
 * [Export statistics for 3rd-party sites](DbDump)
 * [Single-job submission](SingleJobImpl)
-* [Adaptive replication](AdaptiveReplication)
+* [Adaptive replication](Adaptive-Replication)
 * [Low-level validator framework](ValidationLowLevel)
 
 ### Server: scheduler

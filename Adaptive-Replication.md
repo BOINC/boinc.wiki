@@ -26,7 +26,7 @@ The adaptive replication policy is as follows.
 * If we decide to trust the host, preferentially send it unreplicated jobs.
 * Otherwise, preferentially send it replicated jobs.
    If we have to send it an unreplicated job, mark it as replicated and create new instances accordingly.
-* The result of an unreplicated job can be marked as suspicious (inconclusive) in the [validator](ValidationSimple) if a second result should be generated after inspecting the first result.
+* The result of an unreplicated job can be marked as suspicious (inconclusive) in the [validator](Validators-in-c) if a second result should be generated after inspecting the first result.
 
 ## Using adaptive replication
 

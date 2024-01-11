@@ -123,7 +123,7 @@ There is a [script](ToolUpgrade) that makes it fast and easy to upgrade.
 | 7/2/08 | [15543] | | Fix problem were clients with malformed global prefs get perpetual "Incomplete request" errors; fix bug that broke create_work |
 | 6/13/08 | [15398] | | Handle quotes and slashes correctly in profiles and forums; fix bugs in team foundership transfer mechanism |
 | 6/5/08 | [15363] | | Add support for missing optional files in validator/assimilator framework |
-| 6/4/08 | [15357] | yes | Add support for [adaptive replication](AdaptiveReplication) |
+| 6/4/08 | [15357] | yes | Add support for [adaptive replication](Adaptive-Replication) |
 | 5/23/08 | [15281] | | Add support for [matchmaker scheduling](SchedMatch) |
 | 5/21/08 | [15270] | | Don't send work if client has bad code sign key |
 | 5/15/08 | [15232] | | Don't erroneously clear client's team name, venue, etc. |

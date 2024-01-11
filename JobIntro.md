@@ -18,8 +18,8 @@ in which jobs are processed in a pipeline consisting of the following steps:
 * You submit jobs.
 * The jobs are executed on remote hosts.
     In some cases, jobs may be "replicated", i.e. executed on multiple hosts.
-* A [**validator**](ValidationIntro) examines replicas and selects one of them as 'canonical', or correct.
-* An [**assimilator**](AssimilateIntro) handles validated results, storing them in an archive or database.
+* A [**validator**](Validators) examines replicas and selects one of them as 'canonical', or correct.
+* An [**assimilator**](Assimilation-introduction) handles validated results, storing them in an archive or database.
 
 Typically validators and assimilators are application-specific,
 and you'll need to develop them (usually in C++) using

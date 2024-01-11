@@ -63,7 +63,7 @@ Set the [pre-assigned credit](CreditOptions) for this job.
 ### --delay_bound x
 default 1 week
 ### --hr_class N
-[homogeneous redundancy](HomogeneousRedundancy) class
+[homogeneous redundancy](Homogeneous-Redundancy) class
 ### --min_quorum x
 default 2
 ### --target_nresults x
