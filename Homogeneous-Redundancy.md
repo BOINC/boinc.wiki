@@ -1,4 +1,4 @@
-# Dealing with numerical discrepancies
+## Dealing with numerical discrepancies
 
 Most numerical applications produce different outcomes for a given workunit
 depending on the machine architecture, operating system, compiler, and compiler flags.
