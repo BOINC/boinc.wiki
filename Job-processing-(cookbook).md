@@ -1,4 +1,4 @@
-This cookbook shows how to create job processing components
+This cookbook shows how to create job processing programs
 (work generator, validator, and assimilator) in Python.
 
 We'll use the same example application as in the previous cookbooks:
@@ -111,7 +111,7 @@ This marks the batch as 'in progress'.
 ## Validator
 
 Our validator will consist of two Python scripts.
-The first one checks whether a file is uppercase
+The first one, ```validate_init.py```, checks whether a file is uppercase
 and exits 0 or 1 accordingly.
 ```python
 def is_uc(path):
@@ -121,7 +121,7 @@ def is_uc(path):
 
 exit(0 if is_uc(sys.argv[1]) else 1)
 ```
-The second one checks whether 2 files are identical:
+The second one, ```validate_compare.py```, checks whether 2 files are identical:
 ```python
 def read(path):
     with open(path) as f:
