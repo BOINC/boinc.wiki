@@ -1,5 +1,3 @@
-# Adaptive replication
-
 BOINC's default replication policy replicates a job even if
 one of the hosts is known to be highly reliable.
 The overhead of replication is high - at least 50% of total CPU time
