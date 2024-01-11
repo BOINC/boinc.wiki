@@ -12,3 +12,55 @@ Validating a completed job has 2 parts:
 Validators grant credit for valid results.
 By default, this uses the mechanism described [here](CreditNew).
 There are several [alternative ways of granting credit](CreditAlt).
+
+BOINC comes with several 'standard' validators,
+and you can develop application-specific validators
+in either C++ or scripting languages.
+
+## Command-line arguments
+
+A validator (either standard or custom) has the following command-line arguments:
+
+### --app appname
+Name of the application
+### [ -d N ]
+Sets the log verbosity level. 1=low ... 4=high.
+### [ --sleep_interval n ]
+Sleep n secs if there was nothing to do within the last pass
+### [ --one_pass_N_WU N ]
+Validate at most N WUs, then exit
+### [ --one_pass ]
+Make one pass through WU table, then exit
+### [ --dry_run ]
+Don't update db, just write logs (for debugging)
+### [ --mod n i ]
+Process only WUs with (id mod n) == i. This option lets you run multiple instances of the validator for increased performance.
+### [ --max_wu_id n ]
+Process only WUs with id <= n
+### [ --min_wu_id n ]
+Process only WUs with id >= n
+### [ --max_granted_credit X ]
+Grant no more than this amount of credit to a job.
+### [ --update_credited_job ]
+For each valid result, create an entry in the credited_job database table.
+  This lets you keep track of which user contributed to each WU, even if you use [db_purge](DbPurge).
+### [ --wu_id N ]
+Process the WU with the given ID (for debugging).
+
+Options related to credit.
+**Don't use these options in general.  With no options,
+validators will grant credit in a fair way.**
+
+### [ --no_credit ]
+Don't grant credit (use this if you [grant credit via trickle messages](CreditAlt)).
+### [ --credit_from_runtime ]
+Grant credit proportional to (runtime * CPU FLOPS).
+  Use this if:
+* the app has only single-threaded CPU versions, and
+* the app's jobs do different amounts of computation on different hosts,
+   e.g. if they exit after a fixed amount of time.
+* [Details](CreditAlt).
+### [ --credit_from_wu ]
+Grant credits written in WU template. See [CreditAlt](CreditAlt) and [JobSubmission](JobSubmission).
+### [ --check_punitive]
+This will run the validator for failed tasks (Compute error) so the validator can check for known host issues and set the max number of jobs per day to one to avoid that host getting more tasks.
