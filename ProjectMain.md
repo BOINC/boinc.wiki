@@ -118,12 +118,14 @@ most of it is for advanced features that you probably won't need.
 * Managing multiple job submitters
   * [Access control and quotas](MultiUser)
   * [Prioritizing jobs](MultiUserPriority)
-* [Validation](ValidationSummary)
-  * [Standard validators](ValidationIntro)
-  * [Custom validators](ValidationSimple)
+* [Replication](ValidationSummary)
   * [Homogeneous redundancy](HomogeneousRedundancy)
   * [Homogeneous App Version](HomogeneousAppVersion)
   * [Adaptive replication ](AdaptiveReplication)
+* Validators
+  * [Standard validators](ValidationIntro)
+  * [Validators in scripting languages](Validators-in-scripting-languages)
+  * [Validators in C](ValidationSimple)
 * [Handling completed jobs (assimilation)](Assimilation-introduction)
   * [Standard assimilators](Standard-assimilators)
   * [Assimilators in scripting languages](Assimilators-in-scripting-languages)
