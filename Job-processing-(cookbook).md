@@ -25,7 +25,7 @@ to handle real applications.
 ## Set up user permissions
 
 * If you haven't already done so, create an account on the BOINC project.
-  Make a not of your user ID (an integer, shown on your user page).
+  Make a note of your user ID (an integer, shown on your user page).
 * Go to the project's admin web page.
 * Click `User job submission privileges`.
 * Click 'Add user'.
