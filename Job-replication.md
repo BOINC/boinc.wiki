@@ -1,5 +1,3 @@
-# Validation and replication
-
 The results of a job cannot be trusted, because:
 
 * Some hosts have consistent or sporadic hardware problems, typically causing errors in floating-point computation.
@@ -9,14 +7,6 @@ BOINC offers several mechanisms for validating results.
 However, there is no "one size fits all" solution.
 The choice depends on your requirements, and on the nature of your applications
 (you can use different mechanisms for different applications).
-
-For each of your applications,
-you must supply two server-side programs:
-* A "validator", which decides whether results are correct;
-* An "assimilator", which handles validated results
-
-BOINC provides examples of each of these,
-as well as a framework that makes it easy to develop your own.
 
 ## No replication
 
