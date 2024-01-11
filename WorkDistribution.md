@@ -23,7 +23,7 @@ Work distribution is constrained by a number of rules:
 * A result is not sent if the project has specified a [one result per user per workunit](ProjectOptions#Schedulingoptionsandparameters) flag, and a result of the same workunit has already been sent to a host belonging to the same user.
 * A result is not sent if the project has specified a [daily result quota per host](ProjectOptions#Schedulingoptionsandparameters), and the host has already been sent that many results.
 * A project can specify a limit on the [number of results sent per RPC](ProjectOptions#Schedulingoptionsandparameters).
-* A result is not sent if [homogeneous redundancy](HomogeneousRedundancy) is enabled and another result of the same workunit has been sent to a different type of host.
+* A result is not sent if [homogeneous redundancy](Homogeneous-Redundancy) is enabled and another result of the same workunit has been sent to a different type of host.
 
 In general, the BOINC scheduler responds to a work request by enumerating unsent results from the database,
 filtering them by the above criteria, sending them to the host,

@@ -207,7 +207,7 @@ Possibly limit the number of GPU processors used by BOINC apps - is this possibl
 As with CPUs, different GPU models, vendors,
 and language systems can potentially compute different results
 for a given job.
-Generalize the [homogeneous redundancy mechanism](HomogeneousRedundancy)
+Generalize the [homogeneous redundancy mechanism](Homogeneous-Redundancy)
 to handle GPU and multithread applications.
 
 ## Microjobs

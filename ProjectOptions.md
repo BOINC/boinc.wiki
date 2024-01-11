@@ -241,7 +241,7 @@ e.g. for universal apps that lump together a lot of actual applications.
 ```xml
 <homogeneous_redundancy>N</homogeneous_redundancy>
 ```
-If zero (default) don't use the [homogeneous redundancy](HomogeneousRedundancy) mechanism.
+If zero (default) don't use the [homogeneous redundancy](Homogeneous-Redundancy) mechanism.
 Otherwise, specifies the granularity of host classification (1=fine, 2=coarse).
 (Note: you may also specify this on a per-application basis).
 
@@ -250,7 +250,7 @@ Otherwise, specifies the granularity of host classification (1=fine, 2=coarse).
 ```
 If set, allocate job-cache slots to homogeneous redundancy (HR) classes.
 Use this if your job cache
-[is getting clogged with jobs committed to a particular HR class](HomogeneousRedundancy#Schedulingconsiderations).
+[is getting clogged with jobs committed to a particular HR class](Homogeneous-Redundancy#Schedulingconsiderations).
 
 ```xml
 <hr_class_static>0|1</hr_class_static>

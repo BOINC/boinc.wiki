@@ -164,7 +164,7 @@ There is a [script](ToolUpgrade) that makes it fast and easy to upgrade.
 | 07/19/07 | [13193] | | Add 'suspend_if_no_recent_input' preference (let hosts power down) |
 | 07/18/07 | [13182] | | Add 'mark all threads as read' feature (forums) |
 | 07/09/07 | [13127] | | Improved feeder query; may fix DB performance problems |
-| 07/06/07 | [13113] | | Major revisions to the [homogeneous redundancy mechanism](HomogeneousRedundancy) |
+| 07/06/07 | [13113] | | Major revisions to the [homogeneous redundancy mechanism](Homogeneous-Redundancy) |
 | 07/05/07 | [13104] | | Fix translation of top-users page |
 | 06/27/07 | [13045] | | Relax restrictions on merging hosts |
 | 06/12/07 | [12912] | | Add \<no_darwin_6>, \<no_amd_k6> options |
