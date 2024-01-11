@@ -123,7 +123,7 @@ most of it is for advanced features that you probably won't need.
   * [Homogeneous App Version](HomogeneousAppVersion)
   * [Adaptive replication ](AdaptiveReplication)
 * [Validators](Validators)
-  * [Standard validators](ValidationIntro)
+  * [Standard validators](Standard-validators)
   * [Validators in scripting languages](Validators-in-scripting-languages)
   * [Validators in C](ValidationSimple)
 * [Handling completed jobs (assimilation)](Assimilation-introduction)
