@@ -125,7 +125,7 @@ most of it is for advanced features that you probably won't need.
 * [Validators](Validators)
   * [Standard validators](Standard-validators)
   * [Validators in scripting languages](Validators-in-scripting-languages)
-  * [Validators in C](ValidationSimple)
+  * [Validators in C](Validators-in-c)
 * [Handling completed jobs (assimilation)](Assimilation-introduction)
   * [Standard assimilators](Standard-assimilators)
   * [Assimilators in scripting languages](Assimilators-in-scripting-languages)
