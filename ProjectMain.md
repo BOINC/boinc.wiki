@@ -124,7 +124,7 @@ most of it is for advanced features that you probably won't need.
   * [Homogeneous redundancy](HomogeneousRedundancy)
   * [Homogeneous App Version](HomogeneousAppVersion)
   * [Adaptive replication ](AdaptiveReplication)
-* Handling completed jobs (assimilation)
+* [Handling completed jobs (assimilation)](Assimilation-introduction)
   * [Standard assimilators](Standard-assimilators)
   * [Assimilators in scripting languages](Assimilators-in-scripting-languages)
   * [Assimilators in C++ (high level)](AssimilateIntro)
