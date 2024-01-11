@@ -1,6 +1,4 @@
-# Homogeneous app version
-
-BOINC's [homogeneous redundancy](HomogeneousRedundancy) (HR) mechanism lets you
+BOINC's [homogeneous redundancy](Homogeneous-Redundancy) (HR) mechanism lets you
 specify that multiple instances of a job must be run on hosts
 whose CPU and OS type are similar,
 to ensure that correct results are identical or sufficiently similar to compare.
