@@ -22,7 +22,7 @@ This is, of course, a toy example.
 But it should be straightforward to use the mechanisms
 to handle real applications.
 
-## Set up permissions
+## Set up user permissions
 
 * If you haven't already done so, create an account on the BOINC project.
   Make a not of your user ID (an integer, shown on your user page).
@@ -147,11 +147,65 @@ in the ```<daemons>``` section:
 ```
 ## Assimilator
 
+The assimilator moves the output file
+of the canonical job instance to a directory ```sample_result/batch_id/```:
+
+```python
+batch_id = sys.argv[1]
+outfile_path = sys.argv[2]
+fname = os.path.basename(outfile_path)
+outdir = 'sample_results/%s'%(batch_id)
+os.system('mkdir -p %s'%(outdir))
+os.system('mv %s %s/%s'%(outfile_path, outdir, fname))
+
+```
+
+This script in the BOINC source code tree,
+in ```samples/worker```.
+Copy it to ```~/projects/test/bin```.
+
+Add the following to ```~/projects/test/config.xml```,
+in the ```<daemons>``` section:
+
+```xml
+<daemon>
+   <cmd>script_assimilator --app worker --script "assimilate.py batch_id files"</cmd>
+   <output>assimilator_worker.out</output>
+   <pid_file>assimilator_worker.pid</pid_file>
+</daemon>
+```
+
 ## Processing a batch of jobs
-In the BOINC server:
+
+In the BOINC server, restart the project
+and make a director for input files:
 ```
 cd ~/projects/test
+bin/stop
+bin/start
 mkdir infiles
 ```
-Then put some text files into ```infiles/```.
+Put some text files into ```infiles/```.
 As many as you want; long, short, doesn't matter.
+
+Use the work generator to submit a batch of jobs:
+```
+bin/demo_submit_batch worker infiles
+```
+
+This will submit the jobs, one per input file
+
+To monitor the progress of these jobs,
+go to the project web site.
+The 'Computing' menu will now contain a 'Job submission' item.
+Select that.
+
+You'll see a list of batches you've submitted.
+The one you just submitted will probably still be in progress.
+You can see the status of its jobs.
+
+Reload the page.
+When all the jobs are completed the batch will
+move to 'Completed batches'.
+At that point the output files will be on
+the server in ```~/projects/test/sample_results/batchid```.
