@@ -118,7 +118,7 @@ most of it is for advanced features that you probably won't need.
 * Managing multiple job submitters
   * [Access control and quotas](MultiUser)
   * [Prioritizing jobs](MultiUserPriority)
-* [Replication](ValidationSummary)
+* [Job replication](Job-replication)
   * [Homogeneous redundancy](HomogeneousRedundancy)
   * [Homogeneous App Version](HomogeneousAppVersion)
   * [Adaptive replication ](AdaptiveReplication)
