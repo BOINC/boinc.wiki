@@ -108,16 +108,43 @@ see [details](CreateWork).
 
 This marks the batch as 'in progress'.
 
-
-
-
-
-
-
-
-
 ## Validator
 
+Our validator will consist of two Python scripts.
+The first one checks whether a file is uppercase
+and exits 0 or 1 accordingly.
+```python
+def is_uc(path):
+    with open(path) as f:
+        data = f.read()
+    return data == data.upper()
+
+exit(0 if is_uc(sys.argv[1]) else 1)
+```
+The second one checks whether 2 files are identical:
+```python
+def read(path):
+    with open(path) as f:
+        data = f.read()
+    return data
+
+exit(0 if read(sys.argv[1])==read(sys.argv[2]) else 1)
+```
+
+These scripts are in the BOINC source code tree,
+in ```samples/worker```.
+Copy them to ```~/projects/test/bin```.
+
+Add the following to ```~/projects/test/config.xml```,
+in the ```<daemons>``` section:
+
+```xml
+<daemon>
+   <cmd>script_validator --app worker --init_script "validate_init.py" --compare_script "validate_compare.py" </cmd>
+   <output>validator_worker.out</output>
+   <pid_file>validator_worker.pid</pid_file>
+</daemon>
+```
 ## Assimilator
 
 ## Processing a batch of jobs
