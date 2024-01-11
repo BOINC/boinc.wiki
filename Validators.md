@@ -13,8 +13,12 @@ Validators grant credit for valid results.
 By default, this uses the mechanism described [here](CreditNew).
 There are several [alternative ways of granting credit](CreditAlt).
 
-BOINC comes with several 'standard' validators,
-and you can develop application-specific validators
+BOINC comes with several 'standard' validators.
+For a particular application,
+you may want to define your own syntax check for output files,
+or your own notion of "equivalence"
+(for example, regarding floating-point numbers as equivalent if they agree within some tolerance).
+In such cases, you can develop application-specific validators
 in either C++ or scripting languages.
 
 ## Command-line arguments
