@@ -48,7 +48,7 @@ mass-media publicity and creating compelling web sites.
 In practice, the need to attract volunteers has been a major
 obstacle to the creation of new projects.
 
-To remedy this, we created
+To address this, we created
 [Science United](https://scienceunited.org) (SU).
 
 <img src=https://github.com/BOINC/boinc/blob/master/doc/acct_mgr.jpg width=600>
