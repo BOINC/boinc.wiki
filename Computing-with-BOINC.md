@@ -8,9 +8,8 @@ For help with BOINC, post to the
 
 ## Introductory docs
 
-* [BOINC overview](BoincOverview)
-* [BOINC projects](ProjectsApps)
-* [Features of BOINC](BoincIntro)
+* [BOINC overview](BOINC-overview)
+* [BOINC projects](BOINC-projects)
 * [Create a BOINC server (cookbook)](Create-a-BOINC-server-(cookbook))
 * [BOINC apps (introduction)](Boinc-apps-(introduction))
 * [Deploy Linux apps using VirtualBox (cookbook)](Deploy-Linux-apps-using-VirtualBox-(cookbook))

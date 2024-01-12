@@ -47,12 +47,12 @@ doc big picture
 Intro docs
     (base-case examples w/ cookbooks; pictures; videos where feasible)
 
-    Introduction to BOINC
+    Overview
         What BOINC is; why use it; volunteer computing
         client/server: projects, worker nodes
         role of UCB
         features
-    The structure of BOINC
+    Projects
         projects, attachments, account managers
         Science United, BOINC Central
         role of UCB
@@ -114,10 +114,3 @@ Intro docs
             content
             forums
             spam control
------------------------------
-detailed docs
-Handling completed jobs (assimilation)
-    Standard assimilators
-    Assimilators in scripting languages (Python, PHP, etc.)
-    Assimilators in C++
-

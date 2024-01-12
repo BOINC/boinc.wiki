@@ -1,10 +1,9 @@
-# BOINC projects
-
-A **BOINC project** is a server that distributes jobs.
-Each project has a [master URL](ServerComponents#ThemasterURL), which
-
-* identifies a web site that describes the project and shows its status.
-* identifies servers that distribute jobs and collect results.
+A 'BOINC project' is essentially a server that distributes jobs.
+Each project has a [master URL](ServerComponents#ThemasterURL),
+which exports RPCs directing the BOINC client
+to servers that distribute jobs and files.
+The master URL can also provide
+a public web site that describes the project and shows its status.
 
 Volunteers can create "accounts" on projects.
 The BOINC client (which runs on worker nodes)
@@ -12,16 +11,10 @@ can be "attached" to accounts on any number of projects.
 
 <img src=https://github.com/BOINC/boinc/blob/master/doc/attach.jpg width=600>
 
-Projects are independent; each one has its own applications,
-databases and servers,
-and is not affected by other projects.
+Projects are independent; each one has its own applications, accounts,
+databases and servers.
 
-The BOINC project itself operates a web site, https://boinc.berkeley.edu.
-The BOINC client periodically contacts this server to obtain
-* A list of approved projects
-* News of updates to the client software.
-
-Creating projects is relatively easy.
+Creating a project is relatively easy.
 An organization can create multiple projects,
 e.g. for testing new applications.
 A project can run entirely on a single computer
@@ -29,9 +22,27 @@ A project can run entirely on a single computer
 A project can also be spread across multiple computers,
 so that it can handle large numbers of attached clients.
 
+## The role of UC Berkeley
+
+BOINC itself is based at UC Berkeley.
+Projects can ask to be 'vetted' by BOINC.
+It operates a server at https://boinc.berkeley.edu.
+This has several functions:
+
+* It provides a web site explaining what BOINC is,
+and showing a list of vetted projects.
+* It provides downloads of the BOINC client for all supported platforms.
+These installers are 'signed' by UC Berkeley.
+* It exports the list of vetted projects.
+The BOINC client periodically fetches this list
+and uses it in the 'add projects' GUI dialog.
+* It exports a list of the current client versions.
+This is used by the BOINC client to notify volunteers
+when a new version is available.
+
 ## Account managers and Science United
 
-The original thinking was that there would be many projects,
+The original assumption was that there would be many projects,
 competing for computing power (i.e. volunteers) by generating
 mass-media publicity and creating compelling web sites.
 In practice, the need to attract volunteers has been a major
