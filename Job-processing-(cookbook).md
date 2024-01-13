@@ -1,11 +1,15 @@
 This cookbook shows how to create job processing programs
-(work generator, validator, and assimilator) in Python.
+(work generator, validator, and assimilator).
+We'll write these in Python,
+using C++ programs (supplied by BOINC) to do the low-level work.
+We could work directly in C++;
+that would be more efficient but more complex.
 
 We'll use the same example application as in the previous cookbooks:
 it takes a text file and converts it to uppercase.
 We'll assume that you've already created a project
 and deployed this app (perhaps using VirtualBox),
-and that the app name is ```worker```.
+and that the app name is ```worker_vm```.
 
 In this example, you can create a directory
 containing input files - potentially thousands of them.
@@ -41,8 +45,9 @@ bin/demo_submit_batch user_id app_name infile_dir
 ```
 It creates a batch of jobs for the given app,
 owned by the given user.
-It creates one job for each file in the given directory
-(the app is assumed to take one input file).
+It creates one job for each file in the given directory.
+It can be used with any app that takes a single input file;
+in this case we'll use it with ```worker```.
 
 The source for ```demo_submit_batch``` is [here](https://github.com/BOINC/boinc/blob/master/tools/demo_submit_batch).
 Let's look at how it works, so that you can adapt it to your own apps.
@@ -54,7 +59,7 @@ Let's look at how it works, so that you can adapt it to your own apps.
             raise Exception('not file')
         files.append(entry.name)
 ```
-This scans the input file directory and makes a list of the files it contains.
+This makes a list of the files in the input file directory.
 
 ```python
     cmd = [
@@ -95,7 +100,7 @@ to the project's download hierarchy.
 ```
 This creates the jobs using a BOINC-supplied program ```create_work```.
 The ```--stdin``` tells ```create_work``` that job descriptions will be passed via stdin, one per line.
-In this case the job description is just the name of the input file.
+In this case each job description is just the name of the input file.
 It could also include command-line parameters;
 see [details](CreateWork).
 
@@ -106,12 +111,13 @@ see [details](CreateWork).
         raise Exception('enable batch failed (%d): %s'%(ret.returncode, ret.stdout))
 ```
 
-This marks the batch as 'in progress'.
+This marks the batch as in progress.
 
 ## Validator
 
-Our validator will consist of two Python scripts.
-The first one, ```validate_init.py```, checks whether a file is uppercase
+Our validator will use two Python scripts.
+The first one, ```validate_init.py```, checks whether an output
+file is valid - in this case, whether it's all uppercase -
 and exits 0 or 1 accordingly.
 ```python
 def is_uc(path):
@@ -121,7 +127,8 @@ def is_uc(path):
 
 exit(0 if is_uc(sys.argv[1]) else 1)
 ```
-The second one, ```validate_compare.py```, checks whether 2 files are identical:
+The second one, ```validate_compare.py```,
+checks whether 2 output files are identical:
 ```python
 def read(path):
     with open(path) as f:
@@ -131,7 +138,7 @@ def read(path):
 exit(0 if read(sys.argv[1])==read(sys.argv[2]) else 1)
 ```
 
-These scripts are in the BOINC source code tree,
+These scripts are in the BOINC source tree,
 in ```samples/worker```.
 Copy them to ```~/projects/test/bin```.
 
@@ -148,7 +155,7 @@ in the ```<daemons>``` section:
 ## Assimilator
 
 The assimilator moves the output file
-of the canonical job instance to a directory ```sample_result/batch_id/```:
+of the canonical job instance to a directory ```sample_result/<batch_id>/```:
 
 ```python
 batch_id = sys.argv[1]
@@ -160,7 +167,7 @@ os.system('mv %s %s/%s'%(outfile_path, outdir, fname))
 
 ```
 
-This script in the BOINC source code tree,
+This script is in the BOINC source tree,
 in ```samples/worker```.
 Copy it to ```~/projects/test/bin```.
 
@@ -188,14 +195,16 @@ mkdir infiles
 Put some text files into ```infiles/```.
 As many as you want; long, short, doesn't matter.
 
-Use the work generator to submit a batch of jobs:
+Submit a batch of jobs:
 ```
 bin/demo_submit_batch worker infiles
 ```
 
-This will submit the jobs, one per input file
+This will submit the jobs, one per input file.
+Go to your BOINC client and update the test project;
+it should start downloading and processing the jobs.
 
-To monitor the progress of these jobs,
+To monitor the progress of the jobs,
 go to the project web site.
 The 'Computing' menu will now contain a 'Job submission' item.
 Select that.
