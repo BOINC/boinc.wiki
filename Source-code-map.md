@@ -1,6 +1,6 @@
 The BOINC software consists of a number of parts:
 
-## Client-side programs
+## Client-side software
 
 * Client
 * Manager (desktop GUI)
@@ -10,7 +10,7 @@ The BOINC software consists of a number of parts:
 * Demo applications
 * boinctray (Windows program to detect user input)
 
-## Server-side programs
+## Server-side software
 
 * CGI programs (scheduler, file upload handler)
 * Daemons (feeder, validators, assimilators)
