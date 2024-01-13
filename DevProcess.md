@@ -9,7 +9,6 @@ in such contributions to The Regents of the University of California,
 who may then use the code for any purpose that it desires.
 
 * [The BOINC Github repository](https://github.com/BOINC/boinc/)
-* [Development Workflow](https://github.com/BOINC/boinc-policy/blob/master/Development_Documents/Development_Workflow.md)
 * [boinc_dev](EmailLists), an email list for BOINC developers
 * [Coding style](CodingStyle)
 * [Debugging the client on Windows](DebugClientWin)
