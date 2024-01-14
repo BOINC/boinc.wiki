@@ -9,7 +9,7 @@ Volunteers can create "accounts" on projects.
 The BOINC client (which runs on worker nodes)
 can be "attached" to accounts on any number of projects.
 
-<img src=https://github.com/BOINC/boinc/blob/master/doc/attach.jpg width=600>
+[[images/projects.svg|width=600px]]
 
 Projects are independent; each one has its own applications, accounts,
 databases and servers.
@@ -51,7 +51,7 @@ obstacle to the creation of new projects.
 To address this, we created
 [Science United](https://scienceunited.org) (SU).
 
-<img src=https://github.com/BOINC/boinc/blob/master/doc/acct_mgr.jpg width=600>
+[[images/acct_mgr.svg|width=600px]]
 
 SU is an example of an
 [account manager](https://boinc.berkeley.edu/wiki/Account_managers).
