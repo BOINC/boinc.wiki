@@ -126,6 +126,9 @@ The library also provides API functions for
 converting logical names to physical names
 (i.e. for parsing link files)
 and for initialization and finalization.
+
+[[images/app_library.svg|width=600px]]
+
 Every BOINC app must use the library.
 There are several ways to do this:
 
