@@ -104,7 +104,7 @@ Link files look like
 
 Thus, the client directory structure looks like this:
 
-<img src="https://github.com/BOINC/boinc/blob/master/doc/client_dirs.jpg" alt="directory structure" width="600"/>
+[[images/client_dirs.svg|width=690px]]
 
 In some cases (if indicated by a ```<copy/>``` tag the job or app version config file)
 the client copies the file to the slot directory,
