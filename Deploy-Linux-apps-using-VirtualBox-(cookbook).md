@@ -197,7 +197,7 @@ The slot directory contains "link files" that look like
 
 The process structure on the client looks like this:
 
-<img src="https://github.com/BOINC/boinc/blob/master/doc/vbox.jpg" alt="vbox processes" width="600"/>
+[[images/vbox.svg|width=600px]]
 
 To run a VM job, the client runs a program called 'vboxwrapper',
 which in turn runs a program called 'VBoxManage'
