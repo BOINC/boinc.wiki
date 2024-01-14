@@ -180,11 +180,10 @@ BOINC's framework for VM apps is a bit complex.
 You may need to understand some of the details
 in order to handle more complex apps, or to debug apps.
 
-First, some background.
-The BOINC directory structure on the client looks like this:
+Recall that
+the BOINC directory structure on the client looks like this:
 
-<img src="https://github.com/BOINC/boinc/blob/master/doc/client_dirs.jpg" alt="directory structure" width="600"/>
-
+[[images/client_dirs.svg|width=690px]]
 
 The project directory contains the app version files
 (VM image, executables, XML files)
@@ -197,7 +196,7 @@ The slot directory contains "link files" that look like
 
 The process structure on the client looks like this:
 
-[[images/vbox.svg|width=600px]]
+[[images/vboxwrapper.svg|width=600px]]
 
 To run a VM job, the client runs a program called 'vboxwrapper',
 which in turn runs a program called 'VBoxManage'
