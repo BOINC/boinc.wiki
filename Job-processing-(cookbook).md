@@ -16,9 +16,7 @@ containing input files - potentially thousands of them.
 Then - with one command - you can create a batch of jobs,
 one per input file.
 
-The validator will make sure that output files are uppercase.
-We'll use two-fold replication, and will accept results
-only if the two instances produce the same result.
+
 
 The assimilator will put the output files into a new directory.
 
@@ -113,45 +111,7 @@ see [details](CreateWork).
 
 This marks the batch as in progress.
 
-## Validator
 
-Our validator will use two Python scripts.
-The first one, ```validate_init.py```, checks whether an output
-file is valid - in this case, whether it's all uppercase -
-and exits 0 or 1 accordingly.
-```python
-def is_uc(path):
-    with open(path) as f:
-        data = f.read()
-    return data == data.upper()
-
-exit(0 if is_uc(sys.argv[1]) else 1)
-```
-The second one, ```validate_compare.py```,
-checks whether 2 output files are identical:
-```python
-def read(path):
-    with open(path) as f:
-        data = f.read()
-    return data
-
-exit(0 if read(sys.argv[1])==read(sys.argv[2]) else 1)
-```
-
-These scripts are in the BOINC source tree,
-in ```samples/worker```.
-Copy them to ```~/projects/test/bin```.
-
-Add the following to ```~/projects/test/config.xml```,
-in the ```<daemons>``` section:
-
-```xml
-<daemon>
-   <cmd>script_validator --app worker --init_script "validate_init.py" --compare_script "validate_compare.py" </cmd>
-   <output>validator_worker.out</output>
-   <pid_file>validator_worker.pid</pid_file>
-</daemon>
-```
 ## Assimilator
 
 The assimilator moves the output file
