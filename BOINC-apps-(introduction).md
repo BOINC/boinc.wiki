@@ -28,7 +28,7 @@ on a particular host.
 For example:
 
 * The executable is compiled to use instructions (like SSE3)
-that exist on some Intel-type processors but not others.
+that exist on some Intel-compatible processors but not others.
 * The program uses a GPU and requires a particular
 range of GPU models and video driver versions.
 * The program requires that virtualization software
