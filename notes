@@ -66,9 +66,7 @@ Intro docs
         packaging options
             native, wrapper, VM
     cookbook: vbox app
-    Introduction to job processing
-        failures and errors
-        replication
+    job processing (intro)
         files
             upload/download hierarchies
             file checksums
@@ -89,18 +87,22 @@ Intro docs
                 web interface
             remote
                 Python binding
-    cookbook: job processing
+    job processing (cookbook)
         python scripts:
         work generator
             makes a job for each file in a dir
             use create_work
             makes a batch
+        web interface for batch status
+    Error handling (intro)
+        failures and errors
+        replication
+    Error handling (cookbook)
         validator (use script_validator)
             make sure file is UC
             compare 2 files
         assimilator (use script_assimilator)
             move output file to a dir
-        web interface for batch status
     Making a production BOINC server
         domain name
         SSL
