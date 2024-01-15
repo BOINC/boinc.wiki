@@ -15,12 +15,13 @@ For help with BOINC, post to the
 * [Deploy Linux apps using VirtualBox (cookbook)](Deploy-Linux-apps-using-VirtualBox-(cookbook))
 * [Job processing (introduction)](Job-processing-(introduction))
 * [Job processing (cookbook)](Job-processing-(cookbook))
+* [Error handling (introduction)](Error-handling-(introduction))
+* [Error handling (cookbook)](Error-handling-(cookbook))
 * [Going public](Going-public)
 
 ## Advanced docs
 
 * [Documentation index](ProjectMain)
-
 
 ***
 
