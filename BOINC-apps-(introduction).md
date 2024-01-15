@@ -136,17 +136,17 @@ There are several ways to do this:
 
 There are several ways to 'package' an application for use with BOINC:
 
-* ""Native app**: add API calls to the program source code,
+* **Native app**: add [BOINC API](BasicApi) calls to the program source code,
 then compile it (for a given platform) and link it to the BOINC runtime library.
-* Wrapper: use a BOINC-supplied program ('wrapper') that interfaces
+* Wrapper: use a BOINC-supplied program ([wrapper](WrapperApp)) that interfaces
 between the BOINC client and an unmodified executable.
 This removes the need to change your program's source code,
 but you still need to build it for different platforms (e.g. Windows).
 * VM apps: your app runs inside a virtual machine (typically Linux).
-A BOINC-supplied program called vboxwrapper interfaces
+A BOINC-supplied program called [vboxwrapper](VboxApps) interfaces
 between the BOINC client, VirtualBox, and the VM.
 
 Each approach has pros and cons.
 The VM approach is most convenient - you don't have to
-develop on Windows or Mac - but it has a performance overhead,
+build on Windows or Mac - but it has a performance overhead,
 and (currently) you can't use GPUs.
