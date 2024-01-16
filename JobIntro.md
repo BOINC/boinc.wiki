@@ -1,14 +1,8 @@
 # Introduction to job processing
 
-In conventional distributed processing systems a job consists of
-an executable and some input files.
-The system runs the job on a remote computer and
-gives you the output files when it's done.
+BOINC is designed for situations where
 
-You can do this type of [single job submission](SingleJob) in BOINC.
-However, BOINC is designed for situations where
-
-* You need to process thousands or millions of jobs, using only a few applications.
+* You need to process thousands or millions of jobs, using a few applications.
 * You want jobs to be **platform-independent**, i.e. you don't have to specify what kind of computer to use.
 * You don't trust remote computers, so you want to "validate" their results.
 

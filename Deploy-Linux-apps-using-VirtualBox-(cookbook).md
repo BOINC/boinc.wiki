@@ -66,7 +66,7 @@ Put it in, say, ```~boinc/```.
 ## Create the app
 
 Go to your project's admin web interface
-and create an application named ```worker_vm```.
+and create an application named ```worker```.
 
 ## Set up app version directory and files
 
@@ -75,14 +75,14 @@ Create the directory structure:
 
 ```
 cd ~/projects/test
-mkdir -p apps/worker_vm/1.0/windows_x86_64__vbox_64
-cd apps/worker_vm/1.0/windows_x86_64__vbox_64
+mkdir -p apps/worker/1.0/windows_x86_64__vbox_64
+cd apps/worker/1.0/windows_x86_64__vbox_64
 ```
 Copy various files into that directory:
 ```
-cp ~/boinc/samples/vboxwrapper/boinc_resolve boinc_resolve_1
-cp ~/boinc/samples/worker/run_worker.sh run_worker_1.sh
-cp ~/boinc/samples/worker/vbox_job.xml vbox_job_worker_1.xml
+cp ~/boinc/samples/vboxwrapper/boinc_resolve_1 .
+cp ~/boinc/samples/worker/run_worker_1.sh .
+cp ~/boinc/samples/worker/vbox_job_worker_1.xml .
 cp ~/boinc/samples/worker/vm_version.xml version.xml
 cp ~/boinc/samples/worker/worker_2_x86_64-pc-linux-gnu .
 ln -s ~/boinc/vm_image_x64_1.vdi .
@@ -92,7 +92,7 @@ We'll explain these files below.
 Note that:
 * We add a version number to the names of files
 that will be sent to the client.
-If we need to change them, we must increment the version number.
+If we change the files, we must increment the version number.
 * We create a symbolic links to the VM image (which is 1.1 GB)
 and to the vboxwrapper executable.
 This saves disk space if we use them in other app versions.
@@ -113,8 +113,8 @@ cd ~/projects/test
 On the BOINC server:
 ```
 cd projects/test/templates
-cp ~/boinc/samples/worker/worker_vm_in .
-cp ~/boinc/samples/worker/worker_vm_out .
+cp ~/boinc/samples/worker/worker_in .
+cp ~/boinc/samples/worker/worker_out .
 ```
 
 ## Add handlers for completed jobs
@@ -123,14 +123,14 @@ Add the following to ```~/projects/test/config.xml```,
 within the ```<daemons>``` section:
 ```xml
     <daemon>
-      <cmd>sample_trivial_validator --app worker_vm </cmd>
-      <output>validator_worker_vm.out</output>
-      <pid_file>validator_worker_vm.pid</pid_file>
+      <cmd>sample_trivial_validator --app worker </cmd>
+      <output>validator_worker.out</output>
+      <pid_file>validator_worker.pid</pid_file>
     </daemon>
     <daemon>
-      <cmd>sample_assimilator --app worker_vm</cmd>
-      <output>assimilator_worker_vm.out</output>
-      <pid_file>assimilator_worker_vm.pid</pid_file>
+      <cmd>sample_assimilator --app worker</cmd>
+      <output>assimilator_worker.out</output>
+      <pid_file>assimilator_worker.pid</pid_file>
     </daemon>
 ```
 Then restart the project:
@@ -149,7 +149,7 @@ cat > infile
 Some Text
 ^D
 
-bin/demo_submit worker_vm infile
+bin/demo_submit worker infile
 ```
 This will print a job name.
 
@@ -346,7 +346,7 @@ to apply CPU throttling to the vboxwrapper process
 (VirtualBox has its own mechanism for CPU throttling).
 
 ## Input/output templates
-```worker_vm_in```:
+```worker_in```:
 ```xml
 <input_template>
     <file_info>
@@ -365,7 +365,7 @@ The logical name of the input file is ```in```.
 The disk space used by the job (i.e. the contents of the slot directory) is limited ot 4 GB,
 as is the memory working-set size of the job.
 
-```worker_vm_out```:
+```worker_out```:
 ```xml
 <output_template>
     <file_info>

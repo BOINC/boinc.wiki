@@ -1,3 +1,20 @@
+## Staging input and output files
+
+## Batches
+
+## Pipeline components
+
+work generator
+validator
+assimilator
+
+## Job submission (and file management)
+
+local
+remote via RPC
+    python bindings
+remote via web interface
+
 ## Failures and retries
 
 A job can fail on a BOINC worker node for a variety of reasons:
@@ -18,19 +35,3 @@ and no further instances are created.
 
 
 
-## Staging input and output files
-
-## Batches
-
-## Pipeline components
-
-work generator
-validator
-assimilator
-
-## Job submission (and file management)
-
-local
-remote via RPC
-    python bindings
-remote via web interface

@@ -1,23 +1,22 @@
-This cookbook shows how to create job processing programs
-(work generator, validator, and assimilator).
+This cookbook shows how to process large numbers of jobs with BOINC.
+We'll make programs that create jobs (work generator)
+and handle their output (assimilator).
 We'll write these in Python,
 using C++ programs (supplied by BOINC) to do the low-level work.
 We could work directly in C++;
 that would be more efficient but more complex.
 
-We'll use the same example application as in the previous cookbooks:
-it takes a text file and converts it to uppercase.
-We'll assume that you've already created a project
-and deployed this app (perhaps using VirtualBox),
-and that the app name is ```worker_vm```.
+We'll build on the previous cookbooks.
+We'll assume that you've
+[created a BOINC project](Deploy-Linux-apps-using-VirtualBox-(cookbook))
+and [created an example application(Deploy-Linux-apps-using-VirtualBox-(cookbook)).
+This application (named 'worker')
+takes a text file and converts it to uppercase.
 
-In this example, you can create a directory
+In this example, you'll create a directory
 containing input files - potentially thousands of them.
-Then - with one command - you can create a batch of jobs,
+Then - with one command - you'll create a batch of jobs,
 one per input file.
-
-
-
 The assimilator will put the output files into a new directory.
 
 This is, of course, a toy example.
@@ -50,6 +49,8 @@ in this case we'll use it with ```worker```.
 The source for ```demo_submit_batch``` is [here](https://github.com/BOINC/boinc/blob/master/tools/demo_submit_batch).
 Let's look at how it works, so that you can adapt it to your own apps.
 
+First we make a list of the files in the input file directory:
+
 ```python
     files = []
     for entry in os.scandir(dir):
@@ -57,7 +58,9 @@ Let's look at how it works, so that you can adapt it to your own apps.
             raise Exception('not file')
         files.append(entry.name)
 ```
-This makes a list of the files in the input file directory.
+
+Then we create a batch by running a BOINC-supplied program, ```create_batch```.
+We parse the batch ID written by this program.
 
 ```python
     cmd = [
@@ -72,8 +75,11 @@ This makes a list of the files in the input file directory.
         raise Exception('create_batch failed (%d): %s'%(ret.returncode, ret.stdout))
     batch_id = int(ret.stdout)
 ```
-This creates a batch by running a BOINC-supplied program, ```create_batch```.
-It parses the batch ID written by this program.
+
+Then we 'stage' the input files, copying them from the input file directory
+to the project's download hierarchy.
+We use a BOINC-supplied program '''stage_file''' to do this;
+it stages all the files in the given directory.
 
 ```python
     cmd = ['bin/stage_file', '--copy', dir]
@@ -81,8 +87,8 @@ It parses the batch ID written by this program.
     if ret.returncode:
         raise Exception('stage_file failed (%d): %s'%(ret.returncode, ret.stdout))
 ```
-This stages the input files, copying them from the input file directory
-to the project's download hierarchy.
+
+Then we create the jobs using a BOINC-supplied program ```create_work```.
 
 ```python
     fstr = '\n'.join(files)
@@ -96,11 +102,12 @@ to the project's download hierarchy.
     if ret.returncode:
         raise Exception('create_work failed (%d): %s'%(ret.returncode, ret.stdout))
 ```
-This creates the jobs using a BOINC-supplied program ```create_work```.
 The ```--stdin``` tells ```create_work``` that job descriptions will be passed via stdin, one per line.
 In this case each job description is just the name of the input file.
 It could also include command-line parameters;
 see [details](CreateWork).
+
+Finally, we mark the batch as in progress.
 
 ```python
     cmd = ['bin/create_work', '--enable', str(batch_id)]
@@ -109,12 +116,10 @@ see [details](CreateWork).
         raise Exception('enable batch failed (%d): %s'%(ret.returncode, ret.stdout))
 ```
 
-This marks the batch as in progress.
+## Handling completed jobs
 
-
-## Assimilator
-
-The assimilator moves the output file
+We'll use a program to handle completed jobs.
+This program moves the output file
 of the canonical job instance to a directory ```sample_result/<batch_id>/```:
 
 ```python
@@ -128,15 +133,16 @@ os.system('mv %s %s/%s'%(outfile_path, outdir, fname))
 ```
 
 This script is in the BOINC source tree,
-in ```samples/worker```.
+in ```tools/sample_assimilate.py```.
 Copy it to ```~/projects/test/bin```.
 
-Add the following to ```~/projects/test/config.xml```,
-in the ```<daemons>``` section:
+Edit ```~/projects/test/config.xml```.
+In the ```<daemons>``` section,
+delete the ```sample_assimilator``` entry, and add:
 
 ```xml
 <daemon>
-   <cmd>script_assimilator --app worker --script "assimilate.py batch_id files"</cmd>
+   <cmd>script_assimilator --app worker --script "sample_assimilate.py batch_id files"</cmd>
    <output>assimilator_worker.out</output>
    <pid_file>assimilator_worker.pid</pid_file>
 </daemon>
@@ -145,7 +151,7 @@ in the ```<daemons>``` section:
 ## Processing a batch of jobs
 
 In the BOINC server, restart the project
-and make a director for input files:
+and make a directory for input files:
 ```
 cd ~/projects/test
 bin/stop
@@ -164,17 +170,15 @@ This will submit the jobs, one per input file.
 Go to your BOINC client and update the test project;
 it should start downloading and processing the jobs.
 
-To monitor the progress of the jobs,
-go to the project web site.
-The 'Computing' menu will now contain a 'Job submission' item.
+To monitor the progress of the jobs, log in to the project web site.
+The 'Computing' menu will contain a 'Job submission' item.
 Select that.
 
 You'll see a list of batches you've submitted.
 The one you just submitted will probably still be in progress.
 You can see the status of its jobs.
 
-Reload the page.
-When all the jobs are completed the batch will
-move to 'Completed batches'.
+Reload the page occasionally.
+When all the jobs are completed, the batch will move to 'Completed batches'.
 At that point the output files will be on
 the server in ```~/projects/test/sample_results/batchid```.
