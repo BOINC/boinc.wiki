@@ -35,7 +35,8 @@ to handle real applications.
 
 ## Work generator
 
-We'll use an existing script called ```demo_submit_batch```
+To create jobs,
+we'll use an existing script called ```demo_submit_batch```
 which is used as follows:
 ```
 bin/demo_submit_batch user_id app_name infile_dir
@@ -49,7 +50,7 @@ in this case we'll use it with ```worker```.
 The source for ```demo_submit_batch``` is [here](https://github.com/BOINC/boinc/blob/master/tools/demo_submit_batch).
 Let's look at how it works, so that you can adapt it to your own apps.
 
-First we make a list of the files in the input file directory:
+First it gets a list of the files in the input file directory:
 
 ```python
     files = []
@@ -59,8 +60,8 @@ First we make a list of the files in the input file directory:
         files.append(entry.name)
 ```
 
-Then we create a batch by running a BOINC-supplied program, ```create_batch```.
-We parse the batch ID written by this program.
+Then it creates a batch by running a BOINC-supplied program, ```create_batch```.
+It parses the batch ID written by this program.
 
 ```python
     cmd = [
@@ -76,10 +77,10 @@ We parse the batch ID written by this program.
     batch_id = int(ret.stdout)
 ```
 
-Then we 'stage' the input files, copying them from the input file directory
+Then it 'stages' the input files, copying them from the input file directory
 to the project's download hierarchy.
-We use a BOINC-supplied program '''stage_file''' to do this;
-it stages all the files in the given directory.
+It uses a BOINC-supplied program '''stage_file''' to do this;
+this program stages all the files in the given directory.
 
 ```python
     cmd = ['bin/stage_file', '--copy', dir]
@@ -88,7 +89,7 @@ it stages all the files in the given directory.
         raise Exception('stage_file failed (%d): %s'%(ret.returncode, ret.stdout))
 ```
 
-Then we create the jobs using a BOINC-supplied program ```create_work```.
+Then it creates the jobs using a BOINC-supplied program ```create_work```.
 
 ```python
     fstr = '\n'.join(files)
@@ -107,7 +108,7 @@ In this case each job description is just the name of the input file.
 It could also include command-line parameters;
 see [details](CreateWork).
 
-Finally, we mark the batch as in progress.
+Finally, it marks the batch as in progress.
 
 ```python
     cmd = ['bin/create_work', '--enable', str(batch_id)]
@@ -120,7 +121,7 @@ Finally, we mark the batch as in progress.
 
 We'll use a program to handle completed jobs.
 This program moves the output file
-of the canonical job instance to a directory ```sample_result/<batch_id>/```:
+of the canonical job instance to a directory ```sample_results/<batch_id>/```:
 
 ```python
 batch_id = sys.argv[1]
@@ -150,8 +151,7 @@ delete the ```sample_assimilator``` entry, and add:
 
 ## Processing a batch of jobs
 
-In the BOINC server, restart the project
-and make a directory for input files:
+On the BOINC server, restart the project and make a directory for input files:
 ```
 cd ~/projects/test
 bin/stop
