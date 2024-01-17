@@ -9,6 +9,8 @@ Jobs move through a software pipeline:
 
 <p style="text-align: center;">The job-processing pipeline.  Application-specific components are in heavy boxes.</p>
 
+***
+
 The pipeline stages:
 
 * A **work generator** creates jobs
