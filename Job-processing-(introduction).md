@@ -4,8 +4,10 @@ BOINC is designed for processing large numbers of jobs -
 possibly millions per project per day.
 Jobs move through a software pipeline:
 
-picture:
-    WG->DB->scheduler->client->app->validator->assimilator
+
+[[images/pipeline.svg|width=690px]]
+
+<p style="text-align: center;">The job-processing pipeline.  Application-specific components are in heavy boxes.</p>
 
 The pipeline stages:
 
