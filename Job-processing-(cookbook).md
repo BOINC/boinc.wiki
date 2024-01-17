@@ -182,3 +182,18 @@ Reload the page occasionally.
 When all the jobs are completed, the batch will move to 'Completed batches'.
 At that point the output files will be on
 the server in ```~/projects/test/sample_results/batchid```.
+
+## Retrying failed jobs
+
+You may find that some jobs fail
+(VirtualBox occasionally fails for no apparent reason).
+
+You can tell BOINC to retry failed jobs, up to a limit.
+To do so add the following to ```test/templates/worker_in```,
+inside the ```<workunit>``` element:
+
+```xml
+    <max_error_results>3</max_error_results>
+    <max_total_results>4</max_total_results>
+```
+This will retry a job up to 3 times.

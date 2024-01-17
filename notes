@@ -60,7 +60,7 @@ Intro docs
     Introduction to BOINC applications
         apps and app versions
         plan classes
-        files; dir structure
+        files; client dir structure
         process structure
             BOINC API, communication
         packaging options

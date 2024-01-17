@@ -62,26 +62,6 @@ If a file is change, even by a single byte,
 it becomes a new file and must be given a different name.
 This can be done, e.g., by including a version number in the file name.
 
-### Server directory structure
-
-On a BOINC server, files are stored in 2-level
-directory hierarchies,
-one for uploads, one for downloads.
-Each of these has 1024 subdirectories
-(named '0' to '3ff').
-A file is placed in a subdirectory based
-on the MD5 has of its filename.
-This was done because projects can have large numbers (millions)
-of files at a given time,
-and some filesystems become extremely slow
-when a single directory contains that many files.
-
-When a job is submitted, its input files are 'staged'
-by moving or copying them to the appropriate place in
-the download hierarchy.
-When a client completes a job, it uploads the output files
-to the appropriate place in the upload hierarchy.
-
 ### Client directory structure
 
 Input and output files have, in addition to their
