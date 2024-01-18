@@ -190,7 +190,7 @@ Build it:
 ```
 cd boinc
 ./_autosetup
-./configure --disable-client --disable-manager
+./configure --disable-client --disable-manager --enable-apps
 make
 ```
 Note that we're building just the server, not the client.
