@@ -63,23 +63,31 @@ or copied to the download staging area.
 When a client completes a job, it uploads the output files
 to the appropriate place in the upload staging area.
 
-## Batches
-
-For convenience, jobs may be collected into **batches**.
-Batches may be monitored and controlled as a unit.
-
-## Ownership of jobs and batches
+## Identity of job submitters
 
 In projects with multiple job submitters,
 job submitters are identified by their user account on the project
 (the same kind of accounts as volunteers;
 job submitters can also act as resource providers).
-A batch is associated with the user ID of its submitters.
+
+The administrator of a BOINC project can grant
+(using the admin web interface)
+job-submission privileges to users,
+either for particular apps or for all apps.
+Job submitters can be given different 'resource shares'
+(e.g. one user gets 50% of the project's computing,
+another 20%, another 30%)
+and the scheduler enforces these shares.
+
+## Batches
+
+For convenience, jobs may be collected into **batches**.
+Batches may be monitored and controlled as a unit.
+A batch is associated with the user ID of its submitter.
 
 ## Interfaces for job submission and file management
 
-There are three general ways to submit jobs
-and manage the associated files:
+There are three general ways to submit jobs and manage the associated files:
 
 ### Server-level
 
@@ -92,8 +100,8 @@ by running command-line programs.
 BOINC provides a set of XML/HTTP RPCs for managing
 files and submitting jobs.
 These RPCs have Python bindings.
-This lets you create systems that allow scientists
-to process job without logging into the BOINC server.
+This makes it possible create systems that allow scientists
+to process jobs without logging into the BOINC server.
 
 ### Remote via web interface
 
@@ -111,10 +119,12 @@ A job can fail on a BOINC worker node for a variety of reasons:
 * The job exceeds its memory or disk space limits.
 * The job times out.
 
-In some cases the job would succeed on a different node.
+In some cases the job would succeed if
+it were run on a different node.
 
 By default jobs are not retried.
-But you can configure an app so that
+But you can
+[configure an app](Job-processing-(cookbook)#retrying-failed-jobs) so that
 jobs are retried up to some limit:
 if a job fails on a node, a second copy (or 'instance')
 of the job is sent to a different node.
@@ -122,6 +132,3 @@ This is repeated until an instance succeeds,
 or until the limit is reached,
 in which case the job is marked as failing
 and no further instances are created.
-
-
-
