@@ -2,60 +2,43 @@
 
 We encourage you to enable SSL on your project's web servers.
 If you do this, and follow the instructions below,
-the following communication will be protected from man-in-the-middle attacks:
+the following communication will be encrypted
+and thus protected from man-in-the-middle attacks:
 
 * The web RPCs used for account creation, which carry volunteer email addresses.
-* HTTP requests that carry volunteer email addresses and passwords, such as the login form.
+* HTTP requests that carry volunteer email addresses and passwords,
+such as the login form.
+* scheduler requests, which carry account authenticators,
+which can be used to log in to accounts.
 
-If, in addition, you use HTTPS for your scheduler URLs,
-scheduler requests (which carry account authenticators, which can be used to
-log in to accounts) will be encrypted.
-
-To use SSL, you'll need to buy an SSL certificate.
+To use SSL, you'll need to get an SSL certificate,
+e.g. from [Let's Encrypt](https://letsencrypt.org)..
 Self-signed certificates can't be used.
-You'll then need to change your Apache configuration to enable SSL.
+You'll then need to change some configuration files.
 
 ## BOINC configuration
 
-Add the following line to your **html/project/project.inc** file:
-
-```php
-define("SECURE_URL_BASE", "https://your_url/");
+In your project directory, edit the files
 ```
-
-where the URL is that of your HTTPS server
-(typically your project's master URL with "https://" at the start).
+config.xml
+html/user/schedulers.txt
+```
+In each of these files, change all **http://** to **https://**.
 
 ## Apache configuration
 
-Use the Linux "wget" program to test your HTTPS;
-it uses libcurl, same as the BOINC client.
-
-If you use virtual hosts your Apache config file
-will need an entry like the following:
+Edit the project's Apache config file
+(```/etc/apache2/sites-enabled/<project-name>.conf```)
+to contain
 ```
 <VirtualHost *:443>
-ServerName setiathome.berkeley.edu
-DocumentRoot ... path to your /html/user
-SSLEngine On
-SSLCertificateFile /etc/pki/tls/certs/setiathome.berkeley.edu.SAN.cert
-SSLCertificateKeyFile /etc/pki/tls/private/setiathome.berkeley.edu.SAN.key
-SSLCertificateChainFile /etc/httpd/conf/ssl.crt/in_common.crt
-</VirtualHost>
-```
+...
+SSLEngine on
+SSLProtocol -all +TLSv1.2
+Include /etc/letsencrypt/options-ssl-apache.conf
+SSLCertificateFile /etc/letsencrypt/live/isaac.ssl.berkeley.edu/fullchain.pem
+SSLCertificateKeyFile /etc/letsencrypt/live/isaac.ssl.berkeley.edu/privkey.pem
 
-## Intermediate CA file
-
-Depending on where you get your SSL certificate,
-you may also need to get an "intermediate CA file" (also called a "chain file")
-from your certificate issuer.
-Then add a line of the form
 ```
-SSLCACertificateFile /etc/apache2/path/to/chain/file
-```
-to your Apache config file.
-For more info see https://degreesofzero.com/article/how-to-fix-missing-intermediate-ssl-certificate-errors-in-apache.html
-
-Apparently Android handles SSL more strictly than desktop browsers.
-If you're seeing SSL problems only on Android,
-it could be due to the above issue.
+Use the Linux "wget" program to test your HTTPS;
+it uses libcurl, same as the BOINC client.
