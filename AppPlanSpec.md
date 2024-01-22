@@ -59,11 +59,11 @@ send only to hosts whose operating system version matches the given regular expr
 send only to hosts with at least this OS version, represented as an integer as follows:
    
 * Mac OS: the version is represented as MMmmRR,
-where MM is the Darwin major version, mm is the minor version, and RR is the release.
+where MM is the Darwin major version, mm is the Darwin minor version, and RR is the Darwin release.
 The correspondence between Mac OS versions and Darwin versions
-is given [here](https://en.wikipedia.org/wiki/MacOS_version_history).
-For example, Mac is version 13.6.3 is represented as 220603
-(Mac OS version 13 is Darwin version 22).
+is given [here](https://en.wikipedia.org/wiki/Darwin_(operating_system)) (click on Show).
+For example, Mac OS version 13.5 is Darwin version 22.6.3,  which is represented as 220603
+
 * Windows: Windows 7 SP1 is reported as "(Microsoft Windows 7 ..., Service Pack 1, (06.01.7601.00))";
     the numerical version is 601760100.
     More information is [here](http://en.wikipedia.org/wiki/Comparison_of_Microsoft_Windows_versions).
