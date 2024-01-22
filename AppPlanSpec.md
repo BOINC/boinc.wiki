@@ -56,9 +56,14 @@ send only to hosts whose operating system version matches the given regular expr
 ```xml
 <min_os_version>x</min_os_version>
 ```
-send only to hosts with at least this numerical OS version.
-   Numerical OS version derived from the host's os_version string as follows:.
-* Mac OS X: Version 10.x is reported as (x+4).y.z.  For example, 10.7.0 is reported as "11.00.00"; the numerical version is 110000.
+send only to hosts with at least this OS version, represented as an integer as follows:
+   
+* Mac OS: the version is represented as MMmmRR,
+where MM is the Darwin major version, mm is the minor version, and RR is the release.
+The correspondence between Mac OS versions and Darwin versions
+is given [here](https://en.wikipedia.org/wiki/MacOS_version_history).
+For example, Mac is version 13.6.3 is represented as 220603
+(Mac OS version 13 is Darwin version 22).
 * Windows: Windows 7 SP1 is reported as "(Microsoft Windows 7 ..., Service Pack 1, (06.01.7601.00))";
     the numerical version is 601760100.
     More information is [here](http://en.wikipedia.org/wiki/Comparison_of_Microsoft_Windows_versions).
