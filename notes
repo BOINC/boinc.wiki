@@ -117,7 +117,25 @@ Intro docs
             forums
             spam control
 =============
-images for wiki
+WSL
 
-put in wiki repo
-(don't put in main repo)
+Windows Features:
+    enable
+        Virtual Machine Platform
+        Win Subsystem for Linux
+Windows store
+    Ubuntu 20.04.3 LTS: download, install
+
+WSL may not coexist with VBox (if use nested VMs?)
+
+NOTE: wsl --install does all the above?
+    or wsl --install -d distroname
+
+see
+Bombal video:
+https://www.youtube.com/watch?v=_fntjriRe48
+
+https://devblogs.microsoft.com/commandline/install-wsl-with-a-single-command-now-available-in-windows-10-version-2004-and-higher/
+(Craig Loewen can help?)
+
+https://learn.microsoft.com/en-us/windows/wsl/basic-commands

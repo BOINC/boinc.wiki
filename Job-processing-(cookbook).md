@@ -8,8 +8,8 @@ that would be more efficient but more complex.
 
 We'll build on the previous cookbooks.
 We'll assume that you've
-[created a BOINC project](Deploy-Linux-apps-using-VirtualBox-(cookbook))
-and [created an example application(Deploy-Linux-apps-using-VirtualBox-(cookbook)).
+[created a BOINC project](Create-a-BOINC-server-(cookbook))
+and [created an example application](Deploy-Linux-apps-using-VirtualBox-(cookbook)).
 This application (named 'worker')
 takes a text file and converts it to uppercase.
 

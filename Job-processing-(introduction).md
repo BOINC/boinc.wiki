@@ -19,8 +19,8 @@ from which they can be accessed via HTTP by worker nodes.
 Work generators are application specific.
 They may work by creating batches of jobs,
 or by 'streaming' jobs into the pipeline
-in a way that keeps it full but no overflowing.
-* A **scheduler** (part of BOINC)
+in a way that keeps it full but not overflowing.
+* The **scheduler** (part of BOINC)
 dispatches jobs to clients.
 * The client downloads input files as needed,
 runs the application program,
@@ -49,9 +49,9 @@ BOINC stores input and output files in
 which can be accessed via HTTP by clients.
 These area are 2-level directory hierarchies,
 one for uploads, one for downloads.
-Each hierarcy has 1024 subdirectories (named '0' to '3ff').
+Each hierarchy has 1024 subdirectories (named '0' to '3ff').
 A file is placed in a subdirectory based
-on the MD5 has of its filename.
+on the MD5 hash of its filename.
 
 This was done because projects can have large numbers (millions)
 of files at a given time,
