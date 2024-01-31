@@ -81,7 +81,7 @@ and a PR disaster for volunteer computing.
 You can prevent this by code-signing your executables
 on a secure, unconnected machine, as described [here](CodeSigning).
 
-## Get vetted
+## Get listed
 [Contact us](ProjectPeople) and ask to have your project listed by BOINC.
 You'll be asked to demonstrate that
 your project is doing what you claim it is,
