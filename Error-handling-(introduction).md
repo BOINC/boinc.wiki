@@ -6,9 +6,8 @@ but produce incorrect output files:
 * The host's CPU or GPU malfunctions.
 This is rare, but it can happen on hosts that
 are overclocked and/or overheated.
-* The user 'cheats' and runs a program that,
-masquerading as a BOINC client,
-returns job results without doing any computation.
+* The user 'cheats' and runs a program that, masquerading as a BOINC client,
+returns job results without doing any computing.
 This can happen in a system
 (like Gridcoin) that gives monetary rewards for computing.
 * A particular app version (say, a GPU version) may have
@@ -30,7 +29,7 @@ If the check fails, the job is retried (up to a limit).
 
 ## Replication
 
-But cheaters can potentially evade single-result checks.
+Cheaters can potentially evade single-result checks.
 So BOINC provides another (optional) mechanism: replication.
 When this is used, each job is run on two different worker nodes.
 If the results agree, they are deemed to be correct,
@@ -48,8 +47,8 @@ Two equally correct results can have different numbers.
 The comparison of replicated jobs for such applications
 must be 'fuzzy'.
 Typically this means that corresponding numbers are allowed
-to differ by some (application-specific) amount.
+to differ by some (application-specific) factor.
 
 If you use replication, your validator must also
 (in addition to checking single results)
-compare the results of two instances of the same job.
+do a (possibly fuzzy) comparison of two instances of the same job.

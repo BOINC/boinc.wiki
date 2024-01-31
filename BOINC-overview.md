@@ -1,14 +1,15 @@
 BOINC is a platform for distributed computing.
-It is designed to support 'high throughput computing':
+It's designed to support 'high throughput computing',
+in which there are
 large numbers of independent compute-intensive jobs,
-and the performance goal of high rate of job completion
+and the performance goal is high rate of job completion
 rather than low turnaround time of individual jobs.
-It also has features to support [distributed data storage](VolunteerStorage)
+It also supports [distributed data storage](VolunteerStorage)
 and [distributed parallel computing](Sporadic-applications).
 
 BOINC has a client/server architecture.
-The 'server' distributes jobs,
-while the 'client' runs on worker nodes, and execute jobs.
+The server distributes jobs,
+while the client runs on 'worker nodes', and execute jobs.
 BOINC can use worker nodes that are:
 
 * Heterogeneous: they have different processor and GPU types
@@ -33,7 +34,7 @@ including those that use GPUs and/or multiple CPU cores.
 It can use virtual machines to run unmodified Linux applications
 on Windows and Mac worker nodes.
 It efficiently supports applications that use large data files,
-or that required large amounts of memory.
+or that require large amounts of memory.
 
 BOINC can be used as a 'back' end for existing
 job-submission systems such as HTCondor; details are [here](GridIntegration).
@@ -55,7 +56,7 @@ This includes power and air-conditioning infrastructure, network hardware, compu
 This is based on the average throughput and budget of several
 volunteer computing projects.
 
-It takes (very roughly) three man-months to create a volunteer computing
+It takes roughly three man-months to create a volunteer computing
 project using BOINC:
 one month of an experienced sys admin, one month of a programmer,
 and one month of a web developer.
