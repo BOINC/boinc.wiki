@@ -111,28 +111,28 @@ The BOINC server software provides a web site for your project.
 This site lets volunteers create accounts, log in,
 set preferences, view their computers, and so on.
 You can modify and extend it in various ways:
-<ul>
-<li> Edit ```<project_dir>/html/project/forum.inc```.
+
+* Edit ```<project_dir>/html/project/forum.inc```.
 Here you can
-    <ul>
-    <li> Set the project name and copyright holder constants.
-    <li> Add a CSS file.
-    <li> Define functions that generate page headers
+
+    * Set the project name and copyright holder constants.
+    * Add a CSS file.
+    * Define functions that generate page headers
         (```project_banner()```) and footers (```project_footer```).
-    <li> Enable/disable various features such as user profiles.
-    <li> Make the site dark mode.
-    </ul>
-<li> Edit the front page: ```<project_dir>/html/user/index.php```.
+    * Enable/disable various features such as user profiles.
+   * Make the site dark mode.
+
+* Edit the front page: ```<project_dir>/html/user/index.php```.
 E.g., create a logo for your project and use it as the top image.
-<li> Add a page ```<project_dir>/html/user/about.php```
+* Add a page ```<project_dir>/html/user/about.php```
 describing your project (see below).
 
-<li> Enable forums, as described [here](WebForum).
+* Enable forums, as described [here](WebForum).
 You'll also want to create accounts for yourself
 and other project staff, and give them access rights
 to moderate the forums and post to the News forum.
 
-<li> Make news items.
+* Make news items.
 There's a special forum called Project News.
 Only staff can create new threads there,
 and by default recent items are shown on the front page.
@@ -140,7 +140,7 @@ This is the easiest way to post news about your project,
 e.g. its research accomplishments.
 Scientists can post stories without having to
 edit files or know HTML or PHP.
-<li> Add web pages.
+*  Add web pages.
 You can add whatever pages you want,
 linking from from the front page or the project banner.
 These are PHP files in ```<project-dir>/html/user```.
@@ -156,7 +156,6 @@ echo "
 page_tail();
 ?>
 ```
-</ul>
 
 ## Recruit volunteers
 
