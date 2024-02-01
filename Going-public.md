@@ -1,5 +1,5 @@
-Suppose you've created a BOINC server and
-have your apps ported to BOINC.
+You've created a BOINC server and
+ported your apps to BOINC.
 A few more steps are required before you can do large-scale computing.
 
 The steps depend on the type of your project:
@@ -7,7 +7,7 @@ The steps depend on the type of your project:
 * **In-house project**: you're going to use only in-house resources,
 like the desktop computers in a company.
 In this case, install the BOINC client on your worker nodes and you're done.
-This is detailed [here](DesktopGrid).
+Details are [here](DesktopGrid).
 * **Semi-public project**: you're going to use volunteered resources,
 but you're not going to publicize your project.
 Instead, you're going to use Science United to get resources.
@@ -18,8 +18,8 @@ to get volunteers (as well as possibly using Science United).
 
 ## Get a good domain name
 
-Your project's master URL should use a domain name,
-not an IP address.
+Your server might move,
+so your project's master URL should use a domain name, not an IP address.
 
 If you change your project's master URL,
 all your volunteers will have to manually detach from
@@ -28,19 +28,18 @@ You don't want this to happen.
 So pick a URL that will last.
 For example, if you're based at a university
 but there's a chance that your project will someday move elsewhere,
-don't use the university's domain.
+don't use the university's domain; buy your own.
 
 ## Server software upgrades
 
 The BOINC server software evolves over time.
-It's important to use the latest released version,
-since many of the changes are security fixes.
+Many of the changes are security fixes,
+so it's important to use the latest released version.
 
 Subscribe to the `boinc_projects` email list to learn of new releases.
 
 To upgrade server software,
-check out the latest version from github,
-stop the project, then
+check out the latest version from github, stop the project, then
 ```
 cd ~/boinc/tools
 upgrade <project-name>
@@ -76,7 +75,7 @@ If hackers break into your server, and your code-signing private key
 is there, they could in theory use your project to
 distribute malware all your volunteers.
 That would be the end of your project,
-and a PR disaster for volunteer computing.
+and a PR disaster for BOINC and volunteer computing.
 
 You can prevent this by code-signing your executables
 on a secure, unconnected machine, as described [here](CodeSigning).
@@ -86,9 +85,11 @@ on a secure, unconnected machine, as described [here](CodeSigning).
 You'll be asked to demonstrate that
 your project is doing what you claim it is,
 and that you're following a set of security practices.
-Your project will then a) be announced on the BOINC web site news column,
-b) be listed on the BOINC web site, and
-c) appear in the list of projects shown in the BOINC client GUI.
+Your project will then
+
+* be announced on the BOINC web site news column
+* be listed on the BOINC web site
+* appear in the list of projects shown in the BOINC Manager.
 
 ## Register with Science United
 [Contact us](ProjectPeople) and ask to have your project
@@ -180,11 +181,9 @@ and respond to posts where appropriate.
 Post news occasionally.
 
 Unforunately, allowing volunteer content on your web site
-(e.g. forums and profiles)
-opens the door to spammers.
-You'll see profiles with links to web sites
+(e.g. forums and profiles) opens the door to spammers.
+You'll see forum posts and profiles with links to web sites
 that offer porn or sell Viagra.
-BOINC offers [various tools](ProtectionFromSpam)
-for dealing with this -
+BOINC offers [various tools](ProtectionFromSpam) for dealing with this -
 e.g. by allowing posts only by volunteers
-who've done a certain amount of computing.
+who have done a certain amount of computing.
