@@ -207,7 +207,7 @@ Required:
 ```xml
 <gpu_type>X</gpu_type>
 ```
-the GPU type (generally **nvidia**, **amd**, or **intel**)
+the GPU type (generally **nvidia**, **amd**, **intel**, or **apple_gpu**)
 
 Optional:
 ```xml
@@ -246,15 +246,8 @@ NVIDIA driver versions are represented as MMMmm.
 ```
 maximum display driver version
 ```xml
-<cuda/>
-```
-CUDA application (NVIDIA)
-```xml
-<cal/>
-```
-CAL application (AMD)
-```xml
 <gpu_utilization_tag>x</gpu_utilization_tag>
+```
 you can use a project-specific preferences to let users
 scale the # of GPUs used.
 This is the tag name.
@@ -273,6 +266,10 @@ use only GPUs with peak speed <= X
 
 ## AMD/ATI GPU apps
 
+```xml
+<cal/>
+```
+Requires CAL libraries
 ```xml
 <need_ati_libs/>
 ```
@@ -332,6 +329,10 @@ maximum compute capability
 ## CUDA apps
 
 ```xml
+<cuda/>
+```
+Requires CUDA libraries
+```xml
 <min_cuda_version>MMmmm</min_cuda_version>
 ```
 minimum CUDA version
@@ -368,6 +369,16 @@ minimum OpenCL driver revision
 <max_opencl_driver_revision>MMmmrr</max_opencl_driver_revision>
 ```
 maximum OpenCL driver revision
+
+## Apple Silicon GPUs with Metal ##
+```xml
+<metal/>
+```
+Requires Metal libraries.
+```xml
+<min_metal_support>n</min_metal_support>
+```
+Minimum Metal version.
 
 ## [VirtualBox](VirtualBox) apps
 
