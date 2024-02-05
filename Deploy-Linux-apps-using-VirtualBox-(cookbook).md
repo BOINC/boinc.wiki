@@ -12,7 +12,7 @@ and that has Virtualbox installed.
 1. The BOINC client is attached to the project.
 
 One way to do this
-(as described [here](Creating-a-BOINC-server-on-Ubuntu)) is to create the project
+(as described [here](Create-a-BOINC-server-(cookbook))) is to create the project
 in a Virtualbox VM running on a Windows host,
 with the VM configured for 'Bridged Adapter' networking.
 In this case the VM will have an IP address like 192.168.42.17.
@@ -59,9 +59,11 @@ Put it in, say, ```~boinc/```.
 ## Download vboxwrapper for Windows
 
 BOINC supplies vboxwrapper executables for various platforms.
-Download the Windows/x64 version
-[here](https://boinc.berkeley.edu/dl/vboxwrapper_26207_windows_x86_64.exe).
-Put it in, say, ```~boinc/```.
+Download the Windows/x64 version:
+```
+cd ~/boinc
+wget https://boinc.berkeley.edu/dl/vboxwrapper_26207_windows_x86_64.exe
+```
 
 ## Create the app
 
@@ -106,13 +108,13 @@ that have VirtualBox installed.
 Do
 ```
 cd ~/projects/test
-./update_versions
+bin/update_versions
 ```
 ## Create in/out templates
 
 On the BOINC server:
 ```
-cd projects/test/templates
+cd ~/projects/test/templates
 cp ~/boinc/samples/worker/worker_in .
 cp ~/boinc/samples/worker/worker_out .
 ```
