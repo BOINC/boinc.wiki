@@ -10,7 +10,7 @@ For help with BOINC, post to the
 
 * [BOINC overview](BOINC-overview)
 * [BOINC projects](BOINC-projects)
-* [Create a BOINC server (cookbook)](Create-a-BOINC-server-(cookbook)) [<img src=" https://github.com/BOINC/boinc/wiki/images/video-icon-8040.png" width=30px valign=bottom>](https://www.youtube.com/watch?v=mbAM-T09Tkk)
+* [Create a BOINC server (cookbook)](Create-a-BOINC-server-(cookbook)) [<img src=" https://github.com/BOINC/boinc/wiki/images/video-icon-8040.png" width=30px valign=bottom title="Watch video">](https://www.youtube.com/watch?v=mbAM-T09Tkk)
 * [BOINC apps (introduction)](BOINC-apps-(introduction))
 * [Deploy Linux apps using VirtualBox (cookbook)](Deploy-Linux-apps-using-VirtualBox-(cookbook))
 * Job processing
