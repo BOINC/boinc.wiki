@@ -69,7 +69,7 @@ most of it is for advanced features that you probably won't need.
 * [Debugging applications](AppDebug)
   * [Windows](AppDebugWin)
   * [Android](AppDebugAndroid)
-* [Testing applications](BetaTest)
+* [Beta-testing applications](BetaTest)
 
 ## Creating a BOINC project
 
