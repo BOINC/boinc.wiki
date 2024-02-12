@@ -139,3 +139,22 @@ https://devblogs.microsoft.com/commandline/install-wsl-with-a-single-command-now
 (Craig Loewen can help?)
 
 https://learn.microsoft.com/en-us/windows/wsl/basic-commands
+===============
+
+building native apps
+
+1) CPU app
+    C++ app, e.g. worker
+    add BOINC calls: boinc_init(), boinc_resolve() etc.
+    build on
+        Linux: gcc/make
+        Win: visual studio
+        Mac: xcode
+
+2) GPU app
+    C++ app that e.g. adds 2 matrices
+    versions:
+        CUDA
+        OpenCL
+        Metal
+    build on above platforms
