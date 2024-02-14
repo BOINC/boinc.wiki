@@ -49,19 +49,17 @@ and 'x86_64_linux_gnu' (a platform name).
 Remember that files are immutable in BOINC;
 if you change the file, increment the version number.
 
-## Download the VM image
+## Download files
 
-BOINC supplies a VM image for use with VM apps.
-Download it
-[here](https://boinc.berkeley.edu/dl/vm_image_x64_1.vdi).
-Put it in, say, ```~boinc/```.
+BOINC supplies
+* a VM image for use with VM apps
+* a vboxwrapper executable for Windows/x64.
 
-## Download vboxwrapper for Windows
+Download them into ```~/boinc/```:
 
-BOINC supplies vboxwrapper executables for various platforms.
-Download the Windows/x64 version:
 ```
 cd ~/boinc
+wget https://boinc.berkeley.edu/dl/vm_image_x64_1.vdi
 wget https://boinc.berkeley.edu/dl/vboxwrapper_26207_windows_x86_64.exe
 ```
 
