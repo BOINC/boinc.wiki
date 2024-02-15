@@ -7,7 +7,7 @@ The purpose of this page is to show the last version of BOINC available for ever
 | Supported | Version | Codename | End of support | GLIBC version | Stable | Alpha | Nightly |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ✔️ | 10 | buster | June 2024 | 2.28 | [-](https://boinc.berkeley.edu/dl/linux/stable/buster/) | [7.24.3](https://boinc.berkeley.edu/dl/linux/alpha/buster/) | [7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/buster/) |
-| ✔️ | 11 | bullseye | July 2024 | 2.31 | [-](https://boinc.berkeley.edu/dl/linux/stable/bullseye/) | [7.24.3](https://boinc.berkeley.edu/dl/linux/alpha/bullseye/) | [7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/bullseye/) |
+| ✔️ | 11 | bullseye | June 2026 | 2.31 | [-](https://boinc.berkeley.edu/dl/linux/stable/bullseye/) | [7.24.3](https://boinc.berkeley.edu/dl/linux/alpha/bullseye/) | [7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/bullseye/) |
 
 ## Ubuntu
 
