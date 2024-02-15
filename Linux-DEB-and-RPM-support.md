@@ -8,6 +8,7 @@ The purpose of this page is to show the last version of BOINC available for ever
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ✔️ | 10 | buster | June 2024 | 2.28 | [-](https://boinc.berkeley.edu/dl/linux/stable/buster/) | [7.24.3](https://boinc.berkeley.edu/dl/linux/alpha/buster/) | [7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/buster/) |
 | ✔️ | 11 | bullseye | June 2026 | 2.31 | [-](https://boinc.berkeley.edu/dl/linux/stable/bullseye/) | [7.24.3](https://boinc.berkeley.edu/dl/linux/alpha/bullseye/) | [7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/bullseye/) |
+| ✔️ | 12 | bookworm | June 2028 | 2.36 | [-](https://boinc.berkeley.edu/dl/linux/stable/bookworm/) | [-](https://boinc.berkeley.edu/dl/linux/alpha/bookworm/) | [-](https://boinc.berkeley.edu/dl/linux/nightly/bookworm/) |
 
 ## Ubuntu
 
@@ -28,6 +29,7 @@ The purpose of this page is to show the last version of BOINC available for ever
 | --- | --- | --- | --- | --- | --- | --- |
 | ✔️ | 37 | November 2023 | 2.36 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc37/) | [7.24.3](https://boinc.berkeley.edu/dl/linux/alpha/fc37/) |[7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/fc37/) |
 | ✔️ | 38 | May 2024 | 2.37 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc38/) | [7.24.3](https://boinc.berkeley.edu/dl/linux/alpha/fc38/) | [7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/fc38/) |
+| ✔️ | 39 | November 2024 | 2.38 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc39/) | [-](https://boinc.berkeley.edu/dl/linux/alpha/fc39/) | [-](https://boinc.berkeley.edu/dl/linux/nightly/fc39/) |
 
 ## openSUSE
 
@@ -35,3 +37,4 @@ The purpose of this page is to show the last version of BOINC available for ever
 | --- | --- | --- | --- | --- | --- | --- |
 | ✔️ | 15.4 | December 2023 | 2.31 | [-](https://boinc.berkeley.edu/dl/linux/stable/suse15_4/) | [7.24.3](https://boinc.berkeley.edu/dl/linux/alpha/suse15_4/) | [7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/suse15_4/) |
 | ✔️ | 15.5 | December 2024 | 2.37 | [-](https://boinc.berkeley.edu/dl/linux/stable/suse15_5/) | [7.24.3](https://boinc.berkeley.edu/dl/linux/alpha/suse15_5/) | [7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/suse15_5/) |
+| ✔️ | 15.6 | December 2025 | 2.37 | [-](https://boinc.berkeley.edu/dl/linux/stable/suse15_6/) | [-](https://boinc.berkeley.edu/dl/linux/alpha/suse15_6/) | [-](https://boinc.berkeley.edu/dl/linux/nightly/suse15_6/) |
