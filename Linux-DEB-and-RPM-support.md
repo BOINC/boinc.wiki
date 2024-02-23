@@ -33,6 +33,13 @@ The purpose of this page is to show the last version of BOINC available for ever
 | ✔️ | 38 | May 2024 | 2.37 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc38/) | [7.24.3](https://boinc.berkeley.edu/dl/linux/alpha/fc38/) | [7.25.0](https://boinc.berkeley.edu/dl/linux/nightly/fc38/) |
 | ✔️ | 39 | November 2024 | 2.38 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc39/) | [-](https://boinc.berkeley.edu/dl/linux/alpha/fc39/) | [-](https://boinc.berkeley.edu/dl/linux/nightly/fc39/) |
 
+### Installation:
+1. `sudo dnf install dnf-plugins-core`
+2. `sudo dnf config-manager --add-repo https://boinc.berkeley.edu/dl/linux/[stable][alpha][nightly]/[fc37][fc38][fc39]`
+3. `sudo dnf config-manager --set-enabled boinc-[stable][alpha][nightly]-[fc37][fc38][fc39]`
+4. `sudo yum install boinc-client boinc-manager`
+5. `sudo systemctl enable --now boinc-client`
+
 ## openSUSE
 
 | Supported | Version | End of vendor support | GLIBC version | Stable | Alpha | Nightly |
