@@ -21,7 +21,6 @@ The purpose of this page is to show the last version of BOINC available for ever
 1. `sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 40254C9B29853EA6`
 2. `sudo apt-add-repository deb https://boinc.berkeley.edu/dl/linux/[stable][alpha][nightly]/[Codename] [Codename] main`
 3. `sudo apt install boinc-client boinc-manager`
-4. `sudo systemctl enable --now boinc-client`
 
 # RPM-based OSs
 
@@ -38,7 +37,6 @@ The purpose of this page is to show the last version of BOINC available for ever
 2. `sudo dnf config-manager --add-repo https://boinc.berkeley.edu/dl/linux/[stable][alpha][nightly]/[fc37][fc38][fc39]`
 3. `sudo dnf config-manager --set-enabled boinc-[stable][alpha][nightly]-[fc37][fc38][fc39]`
 4. `sudo yum install boinc-client boinc-manager`
-5. `sudo systemctl enable --now boinc-client`
 
 ## openSUSE
 
@@ -51,4 +49,3 @@ The purpose of this page is to show the last version of BOINC available for ever
 ### Installation:
 1. `sudo zypper ar -f https://boinc.berkeley.edu/dl/linux/[stable][alpha][nightly]/[suse15_4][suse15_5][suse15_6] official-boinc-repo`
 2. `sudo zypper install boinc-client boinc-manager`
-3. `sudo systemctl enable --now boinc-client`
