@@ -26,7 +26,7 @@ in that case, skip the following.
 * Install VirtualBox 7.0 from virtualbox.org
 * Download the Ubuntu 22.04 .iso from ubuntu.com
 * Create a VM; instructions are [here](https://ubuntu.com/tutorials/how-to-run-ubuntu-desktop-on-a-virtual-machine-using-virtualbox#2-create-a-new-virtual-machine).
-Name it 'BOINC' or whatever you want.
+Name it 'BOINC' or whatever you want.  NOTE: only alphanumerics, - and . are allowed in the hostname.
 Give it at least 4 GB RAM, 1 CPU, and 25 GB disk.
 In the 'Create a user profile' dialog,
 create an account named 'boincadm', with a password of your choice.
