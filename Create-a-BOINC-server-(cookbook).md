@@ -36,12 +36,12 @@ and select Guest Additions.
 ## Set up networking
 
 In the Virtualbox Manager:
-* Select the VM and click Settings
+* Right-click on the VM and click Settings
 * Click Network
 * Next to Attached to:, select 'Bridged Adapter'.
 * Click OK
 
-Close the VM window ('X' in upper right corner), selecting Send the shutdown signal.
+Close the VM window ('X' in upper right corner), selecting Power Off.
 
 In the Virtualbox Manager, start the VM.
 
