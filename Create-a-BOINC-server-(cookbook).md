@@ -23,13 +23,14 @@ You can do this on a Windows, Mac, or Linux desktop system.
 You can also run Ubuntu on a cloud node or on bare hardware;
 in that case, skip the following.
 
-* Install VirtualBox 7.0 from virtualbox.org
+* Install VirtualBox 7.0 from virtualbox.org, and download the Guest Additions.
 * Download the Ubuntu 22.04 .iso from ubuntu.com
 * Create a VM; instructions are [here](https://ubuntu.com/tutorials/how-to-run-ubuntu-desktop-on-a-virtual-machine-using-virtualbox#2-create-a-new-virtual-machine).
 Name it 'BOINC' or whatever you want.  NOTE: only alphanumerics, - and . are allowed in the hostname.
 Give it at least 4 GB RAM, 1 CPU, and 25 GB disk.
-In the 'Create a user profile' dialog,
-create an account named 'boincadm', with a password of your choice.
+In the 'Unattended Guest OS Install Setup' dialog,
+create an account named 'boincadm', with a password of your choice,
+and select Guest Additions.
 * Start the VM (this takes a few minutes)
 
 ## Set up networking
