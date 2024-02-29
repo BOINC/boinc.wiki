@@ -98,6 +98,9 @@ You can use any other editor (like nano) instead.
 
 Go to Settings / Power and set Screen Blank to Never to avoid annoying screen blanking.
 
+Open Firefox and navigate to this page.
+That will let you copy and paste the commands below.
+
 ## Install packages
 
 Update apt:
