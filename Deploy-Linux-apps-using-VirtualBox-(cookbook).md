@@ -108,6 +108,8 @@ Do
 cd ~/projects/test
 bin/update_versions
 ```
+This will display some warnings.  Enter y and y.
+
 ## Create in/out templates
 
 On the BOINC server:
