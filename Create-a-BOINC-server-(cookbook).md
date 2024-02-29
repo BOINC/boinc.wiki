@@ -48,7 +48,7 @@ In the Virtualbox Manager, start the VM.
 In the VM: log in, open a terminal window
 (click on the icon at lower left, click Terminal), and type
 ```
-ip ai
+ip address
 ```
 This will print something like
 ```
