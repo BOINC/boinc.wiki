@@ -39,14 +39,16 @@ In the Virtualbox Manager:
 * Select the VM and click Settings
 * Click Network
 * Next to Attached to:, select 'Bridged Adapter'.
+* Click OK
 
-Close the VM window ('X' in upper right corner), selecting Shutdown.
+Close the VM window ('X' in upper right corner), selecting Send the shutdown signal.
 
 In the Virtualbox Manager, start the VM.
 
-In the VM: log in, open a terminal window, and type
+In the VM: log in, open a terminal window
+(click on the icon at lower left, click Terminal), and type
 ```
-ip a
+ip ai
 ```
 This will print something like
 ```
