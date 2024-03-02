@@ -1,3 +1,5 @@
+Release notes for the [BOINC wrapper](WrapperApp).
+
 ## Version 26018 (TBD)
 
 * Add option for wrapping sporadic apps.
