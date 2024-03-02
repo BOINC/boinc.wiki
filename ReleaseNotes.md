@@ -1,3 +1,5 @@
+DEPRECATED
+
 # Release notes
 
 * [What's new in 5.10](VersionHistory#Version5.10)
