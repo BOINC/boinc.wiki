@@ -1,3 +1,5 @@
+Download client software [here](https://boinc.berkeley.edu/download.php).
+
 Release notes for the BOINC Client:
 ## Changes in 7.24.2 (MacOS)
 * Screensaver: fixed bug that caused is to not exit correctly.
