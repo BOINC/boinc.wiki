@@ -1,4 +1,4 @@
-## future
+## version 1.4.3 (TBD)
 
 * Support Apple GPUs
 
