@@ -23,6 +23,12 @@ Release management, packaging, and other processes
 
 Email lists, workshops, papers
 
+## Release notes
+* [Client](Client-release-notes)
+* [Server](Server-release-notes)
+* [Wrapper](Wrapper-release-notes)
+* [Vboxwrapper](Vboxwrapper-release-notes)
+
 ---
 ## Status
 
