@@ -1,6 +1,7 @@
 ## version 26207 (Dec. 2023)
 
 * Add options for sharing slot and project directories.
+* Add option for wrapping sporadic app
 
 ## version 26206 (Nov. 2022)
 
