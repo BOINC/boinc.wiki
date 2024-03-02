@@ -1,3 +1,11 @@
+# VM images
+
+[Version 1](https://boinc.berkeley.edu/dl/vm_image_x64_1.zip): an old (2013) minimal Debian 4.0 image.
+NOTE: this has an old version of libc and executables compiled on newer systems won't run on it.
+We're working on a new image.
+
+
+# Vboxwrapper
 Release notes for the [Vbox wrapper](VboxApps).
 
 ## version 26207 (Dec. 2023)
