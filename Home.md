@@ -28,6 +28,7 @@ Email lists, workshops, papers
 * [Server](Server-release-notes)
 * [Wrapper](Wrapper-release-notes)
 * [Vboxwrapper](Vboxwrapper-release-notes)
+* [Worker](Worker-release-notes)
 
 ---
 ## Status
