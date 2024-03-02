@@ -8,7 +8,7 @@ Release notes for the [Vbox wrapper](VboxApps).
 Downloads:
 
 * [Win/x64](https://boinc.berkeley.edu/dl/vboxwrapper_26207_windows_x86_64.exe)
-* [Linux/x64](https://boinc.berkeley.edu/dl/vboxwrapper_26207_x86_64-pc-linux-gnu)
+* [Linux/x64](https://boinc.berkeley.edu/dl/vboxwrapper_26207_x86_64-pc-linux-gnu)  (build with old libc; will work on old systems).
 
 ## version 26206 (Nov. 2022)
 
