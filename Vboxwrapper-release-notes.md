@@ -1,12 +1,25 @@
+Release notes for the [Vbox wrapper](VboxApps).
+
 ## version 26207 (Dec. 2023)
 
 * Add options for sharing slot and project directories.
 * Add option for wrapping sporadic app
 
+Downloads:
+
+* [Win/x64](https://boinc.berkeley.edu/dl/vboxwrapper_26207_windows_x86_64.exe)
+* [Linux/x64](https://boinc.berkeley.edu/dl/vboxwrapper_26207_x86_64-pc-linux-gnu)
+
 ## version 26206 (Nov. 2022)
 
 * "list hdds" is replaced with "showhdinfo ..." to avoid race condition.
 * minor security fixes
+
+Downloads:
+
+* [Win/x64](https://boinc.berkeley.edu/dl/vboxwrapper_26206_windows_x86_64.exe.zip)
+* [Linux/x64](https://boinc.berkeley.edu/dl/vboxwrapper_26206_x86_64-pc-linux-gnu)
+* [Mac OS](https://boinc.berkeley.edu/dl/vboxwrapper_26206_x86_64-apple-darwin.zip)
 
 ## version 26204 (June 2022)
 
