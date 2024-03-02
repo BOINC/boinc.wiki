@@ -1,8 +1,7 @@
-## Version 26018 (-)
+## Version 26018 (TBD)
 
 * Add option for wrapping sporadic apps.
 * Linux: use SIGSTOP instead of SIGTSTP
-
 
 ## Version 26017 (Aug 2022)
 
