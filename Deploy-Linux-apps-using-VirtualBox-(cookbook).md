@@ -52,8 +52,11 @@ if you change the file, increment the version number.
 ## Download files
 
 BOINC supplies
-* a VM image for use with VM apps
+* a VM image for use with VM apps.
+  Note: this has an old version of libc so it
+  can only run executables built on old Linuxes.
 * a vboxwrapper executable for Windows/x64.
+* a test application for Linux/x64, built on an old Linux.
 
 Download them into ```~/boinc/```:
 
@@ -61,6 +64,7 @@ Download them into ```~/boinc/```:
 cd ~/boinc
 wget https://boinc.berkeley.edu/dl/vm_image_x64_1.vdi
 wget https://boinc.berkeley.edu/dl/vboxwrapper_26207_windows_x86_64.exe
+wget https://boinc.berkeley.edu/dl/worker_2_x86_64-pc-linux-gnu
 ```
 
 ## Create the app
@@ -84,7 +88,7 @@ cp ~/boinc/samples/vboxwrapper/boinc_resolve_1 .
 cp ~/boinc/samples/worker/run_worker_1.sh .
 cp ~/boinc/samples/worker/vbox_job_worker_1.xml .
 cp ~/boinc/samples/worker/vm_version.xml version.xml
-cp ~/boinc/samples/worker/worker_2_x86_64-pc-linux-gnu .
+cp ~/boinc/worker_2_x86_64-pc-linux-gnu .
 ln -s ~/boinc/vm_image_x64_1.vdi .
 ln -s ~/boinc/vboxwrapper_26207_windows_x86_64.exe .
 ```
