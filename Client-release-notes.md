@@ -3,7 +3,7 @@ Download client software [here](https://boinc.berkeley.edu/download.php).
 Release notes for the BOINC Client:
 
 ## Changes in 8.0.0
-All:
+All platforms:
 * Support [sporadic applications](Sporadic-Applications).
 * Show correct disk data when connect to new host
 * Show message if another Manager already running
