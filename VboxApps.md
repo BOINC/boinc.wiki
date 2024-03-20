@@ -99,7 +99,8 @@ go to a separate .vdi file within the slot directory of a task.
 That "differencing image" is usually much smaller than the parent vdi image.
 
 To enable this mode add
-```<multiattach_vdi_file>filename_version.vdi</multiattach_vdi_file>
+```
+<multiattach_vdi_file>filename_version.vdi</multiattach_vdi_file>
 ```
 to vbox_job.xml
 with filename_version.vdi being the name of the
