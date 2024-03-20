@@ -1,6 +1,43 @@
 Download client software [here](https://boinc.berkeley.edu/download.php).
 
 Release notes for the BOINC Client:
+
+## Changes in 8.0.0
+All:
+* Support [sporadic applications](Sporadic-Applications).
+* Show correct disk data when connect to new host
+* Show message if another Manager already running
+* Finish sleep before kill descendants
+* Detect ss32 on Ryzen 7950x
+
+Windows:
+
+* Add AVX-512 detection
+* Add missing Windows SKUs (IoT Enterprise, Azure, etc)
+
+Linux:
+* Provide installer packages for common distros
+* Don't stop client when exit manager
+* Delete lockfile correctly
+* Allow manager to start client as service
+* Fix blank windows in skinned simple view
+* Correctly detect CPU words when cpuset cgroup is used
+
+MacOS:
+
+* Add Apple GPU as official GPU type
+* Update macOS menu bar item
+* Fix Automatic language detection
+
+Android:
+
+* Use device protection (fingerprint, face ID) when show or edit password
+* show battery optimization page on request
+* Don't stay in memory all the time
+* Reduce notifications
+* Detect Mali and Adreno GPU
+* Stop on Android 13
+
 ## Changes in 7.24.2 (MacOS)
 * Screensaver: fixed bug that caused is to not exit correctly.
 * Screensaver: it can't show app graphics because of recent OS changes; say this.
