@@ -10,19 +10,6 @@ and pick specific projects.
 
 * For more info, see the [BOINC User Manual](https://boinc.berkeley.edu/wiki/User_manual) and [Web resources](WebResources)
 
-## Programming
-
-Help develop, maintain, and debug BOINC.
-Various technical skills (C++, PHP, CSS, SQL, WxWidgets) are required
-for different parts of BOINC; details are [here](DevProjects).
-
-Use the [boinc_dev](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_dev) email list
-for general discussion,
-and Github issues for specific bugs and feature requests.
-
-Some BOINC projects may also need technical help;
-contact them using the [boinc_projects](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects) email list
-
 ## Report bugs
 
 Instructions for reporting bugs are [here](ReportBugs).
@@ -38,6 +25,20 @@ The boinc_alpha list is where new versions (for testing) are announced.
 
 The best way to contribute is by [joining the BOINC Alpha Test project](https://boinc.berkeley.edu/alpha/).
 You can also submit bug reports on Github.
+
+## Software development
+
+You can help develop, maintain, and debug BOINC.
+Various technical skills (C++, PHP, CSS, SQL, WxWidgets) are required
+for different parts of BOINC; details are [here](DevProjects).
+
+Use the [boinc_dev](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_dev) email list
+for general discussion,
+and Github issues for specific bugs and feature requests.
+
+Some BOINC projects may also need technical help;
+contact them using the [boinc_projects](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects) email list
+
 
 ## Documentation
 
