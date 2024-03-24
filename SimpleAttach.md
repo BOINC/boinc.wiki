@@ -52,8 +52,8 @@ No user interaction with the Manager is needed.
 
 In summary, the new-user process is:
 
- 1. Visit project or account manager web site, click on **Join".
- 1. Enter email/passwd, click OK
+ 1. Visit project or account manager web site, click on "Join".
+ 1. Enter email/password, click OK
  1. Click Download
  1. Click on installer, choose defaults
 
