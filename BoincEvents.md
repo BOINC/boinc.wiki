@@ -1,4 +1,13 @@
 # Events
+* The 2023 BOINC Workshop, March 1/8 (online)
+  * [Day 1](https://www.youtube.com/watch?v=P35CCFBdLfk&list=PL53-FdJ6NUueo7dqoaOowU2ZnYaELFpyT&pp=iAQB)
+  * [Day 2](https://www.youtube.com/watch?v=pSgdmpjf3dw&list=PL53-FdJ6NUufFyFhB04dcc2baox2a9xet&pp=iAQB)
+
+* The 2021 BOINC Workshop, April 14/21/28 (online)
+  * [Day 1](https://www.youtube.com/watch?v=e5R3qbSckOI&list=PL53-FdJ6NUueHqfipxZ2W4QnTbHlTi5HN&pp=iAQB)
+  * [Day 2](https://www.youtube.com/watch?v=giAojw7uGPg&list=PL53-FdJ6NUueTHsM9SdL5Eyz6mUwPTjoM&pp=iAQB)
+  * [Day 3](https://www.youtube.com/watch?v=kllV07s2LAg&list=PL53-FdJ6NUufYw2OrCXeR0K6H2uihKUZV&pp=iAQB)
+
 * The 2019 BOINC Workshop, July 9-12 at IBM in Chicago, USA
   * [Announcement](https://boinc.worldcommunitygrid.org)
   * [Proceedings](WorkShop19)
