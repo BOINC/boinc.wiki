@@ -52,7 +52,7 @@
 * [Volunteer Computing for Africa](https://boinc.berkeley.edu/images/africa_at_home_workshop.pdf) — an intensive one‐week workshop on BOINC and volunteer computing, held 16–22 July 2007 in Capetown. Teachers are from Cern, the Niels Bohr Institute, and the Swiss Tropical Institute. The workshop is sponsored by Africa@home, a partnership funded by the Geneva International Academic Network (GIAN).
 
 * The 2nd Pan‐Galactic BOINC Workshop     (20–21 September 2006, University of Geneva, Switzerland)
-  * [Announcement](https://boinc.berkeley.edu/workshop_06.php)
+  * [Announcement](https://web.archive.org/web/20120804081501/http://boinc.berkeley.edu:80/workshop_06.php)
   * [Proceedings](https://web.archive.org/web/20120718205031/http://boinc.berkeley.edu/ws_06.php)
 
 * The 1st Pan‐Galactic BOINC Workshop     (11–12 July 2005, CERN)
