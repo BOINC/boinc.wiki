@@ -56,4 +56,4 @@
   * [Proceedings](https://web.archive.org/web/20120718205031/http://boinc.berkeley.edu/ws_06.php)
 
 * The 1st Pan‐Galactic BOINC Workshop     (11–12 July 2005, CERN)
-  * [Proceedings](https://boinc.berkeley.edu/cern_workshop.php)
+  * [Proceedings](https://web.archive.org/web/20120804081501/http://boinc.berkeley.edu:80/workshop_06.php)
