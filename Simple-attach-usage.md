@@ -26,6 +26,8 @@ To use Simple Attach, a project must:
 * Make a minor modification to the home page (index.php).
   Namely: make a Join button that links to signup.php.
 
+If you have any problems, post to the boinc_projects email list or contact David Anderson.
+
 ## Projects using Simple Attach
 
 * Asteroids@home
