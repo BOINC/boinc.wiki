@@ -149,7 +149,7 @@
 * [BOINC on Phones](BOINConPhones)
 * [Extended logging](LogExtension)
 * [Power management](PowerManagement)
-* [Prefs presers](PrefsPresets)
+* [Prefs presets](PrefsPresets)
 
 ## Historical
 Design docs for old versions, or for ideas that never happened.
