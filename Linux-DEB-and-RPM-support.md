@@ -31,7 +31,7 @@ The purpose of this page is to show the last version of BOINC available for ever
 | ✔️ | 37 | November 2023 | 2.36 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc37/) | [8.0.1](https://boinc.berkeley.edu/dl/linux/alpha/fc37/) |[8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/fc37/) |
 | ✔️ | 38 | May 2024 | 2.37 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc38/) | [8.0.1](https://boinc.berkeley.edu/dl/linux/alpha/fc38/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/fc38/) |
 | ✔️ | 39 | November 2024 | 2.38 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc39/) | [8.0.1](https://boinc.berkeley.edu/dl/linux/alpha/fc39/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/fc39/) |
-| ❌ | 40 | May 2025 | 2.39 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc40/) | [-](https://boinc.berkeley.edu/dl/linux/alpha/fc40/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/fc40/) |
+| ✔️ | 40 | May 2025 | 2.39 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc40/) | [-](https://boinc.berkeley.edu/dl/linux/alpha/fc40/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/fc40/) |
 
 
 ### Installation:
