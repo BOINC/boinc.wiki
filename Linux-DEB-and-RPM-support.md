@@ -6,16 +6,16 @@ The purpose of this page is to show the last version of BOINC available for ever
 
 | Supported | Version | Codename | End of vendor support | GLIBC version | Stable | Alpha | Nightly |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ✔️ | 10 | buster | June 2024 | 2.28 | [-](https://boinc.berkeley.edu/dl/linux/stable/buster/) | [8.0.1](https://boinc.berkeley.edu/dl/linux/alpha/buster/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/buster/) |
-| ✔️ | 11 | bullseye | June 2026 | 2.31 | [-](https://boinc.berkeley.edu/dl/linux/stable/bullseye/) | [8.0.1](https://boinc.berkeley.edu/dl/linux/alpha/bullseye/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/bullseye/) |
-| ✔️ | 12 | bookworm | June 2028 | 2.36 | [-](https://boinc.berkeley.edu/dl/linux/stable/bookworm/) | [8.0.1](https://boinc.berkeley.edu/dl/linux/alpha/bookworm/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/bookworm/) |
+| ✔️ | 10 | buster | June 2024 | 2.28 | [-](https://boinc.berkeley.edu/dl/linux/stable/buster/) | [8.0.2](https://boinc.berkeley.edu/dl/linux/alpha/buster/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/buster/) |
+| ✔️ | 11 | bullseye | June 2026 | 2.31 | [-](https://boinc.berkeley.edu/dl/linux/stable/bullseye/) | [8.0.2](https://boinc.berkeley.edu/dl/linux/alpha/bullseye/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/bullseye/) |
+| ✔️ | 12 | bookworm | June 2028 | 2.36 | [-](https://boinc.berkeley.edu/dl/linux/stable/bookworm/) | [8.0.2](https://boinc.berkeley.edu/dl/linux/alpha/bookworm/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/bookworm/) |
 
 ## Ubuntu
 
 | Supported | Version | Codename | End of vendor support | GLIBC version | Stable | Alpha | Nightly |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ✔️ | 20.04 | focal | April 2025 | 2.31 | [-](https://boinc.berkeley.edu/dl/linux/stable/focal/) | [8.0.1](https://boinc.berkeley.edu/dl/linux/alpha/focal/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/focal/) |
-| ✔️ | 22.04 | jammy | April 2027 | 2.35 | [-](https://boinc.berkeley.edu/dl/linux/stable/jammy/) | [8.0.1](https://boinc.berkeley.edu/dl/linux/alpha/jammy/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/jammy/) |
+| ✔️ | 20.04 | focal | April 2025 | 2.31 | [-](https://boinc.berkeley.edu/dl/linux/stable/focal/) | [8.0.2](https://boinc.berkeley.edu/dl/linux/alpha/focal/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/focal/) |
+| ✔️ | 22.04 | jammy | April 2027 | 2.35 | [-](https://boinc.berkeley.edu/dl/linux/stable/jammy/) | [8.0.2](https://boinc.berkeley.edu/dl/linux/alpha/jammy/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/jammy/) |
 
 ### Installation:
 1. `sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 40254C9B29853EA6`
@@ -28,9 +28,9 @@ The purpose of this page is to show the last version of BOINC available for ever
 
 | Supported | Version | End of vendor support | GLIBC version | Stable | Alpha | Nightly |
 | --- | --- | --- | --- | --- | --- | --- |
-| ✔️ | 37 | November 2023 | 2.36 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc37/) | [8.0.1](https://boinc.berkeley.edu/dl/linux/alpha/fc37/) |[8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/fc37/) |
-| ✔️ | 38 | May 2024 | 2.37 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc38/) | [8.0.1](https://boinc.berkeley.edu/dl/linux/alpha/fc38/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/fc38/) |
-| ✔️ | 39 | November 2024 | 2.38 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc39/) | [8.0.1](https://boinc.berkeley.edu/dl/linux/alpha/fc39/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/fc39/) |
+| ✔️ | 37 | November 2023 | 2.36 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc37/) | [8.0.2](https://boinc.berkeley.edu/dl/linux/alpha/fc37/) |[8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/fc37/) |
+| ✔️ | 38 | May 2024 | 2.37 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc38/) | [8.0.2](https://boinc.berkeley.edu/dl/linux/alpha/fc38/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/fc38/) |
+| ✔️ | 39 | November 2024 | 2.38 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc39/) | [8.0.2](https://boinc.berkeley.edu/dl/linux/alpha/fc39/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/fc39/) |
 | ✔️ | 40 | May 2025 | 2.39 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc40/) | [-](https://boinc.berkeley.edu/dl/linux/alpha/fc40/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/fc40/) |
 
 
@@ -45,8 +45,8 @@ The purpose of this page is to show the last version of BOINC available for ever
 
 | Supported | Version | End of vendor support | GLIBC version | Stable | Alpha | Nightly |
 | --- | --- | --- | --- | --- | --- | --- |
-| ✔️ | 15.4 | December 2023 | 2.31 | [-](https://boinc.berkeley.edu/dl/linux/stable/suse15_4/) | [8.0.1](https://boinc.berkeley.edu/dl/linux/alpha/suse15_4/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/suse15_4/) |
-| ✔️ | 15.5 | December 2024 | 2.37 | [-](https://boinc.berkeley.edu/dl/linux/stable/suse15_5/) | [8.0.1](https://boinc.berkeley.edu/dl/linux/alpha/suse15_5/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/suse15_5/) |
+| ✔️ | 15.4 | December 2023 | 2.31 | [-](https://boinc.berkeley.edu/dl/linux/stable/suse15_4/) | [8.0.2](https://boinc.berkeley.edu/dl/linux/alpha/suse15_4/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/suse15_4/) |
+| ✔️ | 15.5 | December 2024 | 2.37 | [-](https://boinc.berkeley.edu/dl/linux/stable/suse15_5/) | [8.0.2](https://boinc.berkeley.edu/dl/linux/alpha/suse15_5/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/suse15_5/) |
 | ❌  | 15.6 | December 2025 | 2.37 | [-](https://boinc.berkeley.edu/dl/linux/stable/suse15_6/) | [-](https://boinc.berkeley.edu/dl/linux/alpha/suse15_6/) | [-](https://boinc.berkeley.edu/dl/linux/nightly/suse15_6/) |
 
 ### Installation:
