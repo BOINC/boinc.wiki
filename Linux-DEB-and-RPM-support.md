@@ -16,6 +16,7 @@ The purpose of this page is to show the last version of BOINC available for ever
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ✔️ | 20.04 | focal | April 2025 | 2.31 | [-](https://boinc.berkeley.edu/dl/linux/stable/focal/) | [8.0.2](https://boinc.berkeley.edu/dl/linux/alpha/focal/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/focal/) |
 | ✔️ | 22.04 | jammy | April 2027 | 2.35 | [-](https://boinc.berkeley.edu/dl/linux/stable/jammy/) | [8.0.2](https://boinc.berkeley.edu/dl/linux/alpha/jammy/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/jammy/) |
+| ✔️ | 24.04 | noble | April 2034 | 2.39 | [-](https://boinc.berkeley.edu/dl/linux/stable/noble/) | [-](https://boinc.berkeley.edu/dl/linux/alpha/noble/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/noble/) |
 
 ### Installation:
 1. `sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 40254C9B29853EA6`
