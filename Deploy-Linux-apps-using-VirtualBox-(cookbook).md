@@ -70,7 +70,9 @@ wget https://boinc.berkeley.edu/dl/worker_2_x86_64-pc-linux-gnu
 
 We need to change the UUID of the VDI file (virtualbox disk image). Otherwise, if your project uses the same VDI file as another project, you may get an error that the VDI file already exists when the BOINC client tries to run it. 
 
-`VBoxManage internalcommands sethduuid vm_image_x64_1.vdi`
+```
+VBoxManage internalcommands sethduuid vm_image_x64_1.vdi
+```
 
 ## Create the app
 
