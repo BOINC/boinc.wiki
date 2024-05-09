@@ -10,6 +10,7 @@ We'll assume that
 that can access the BOINC project,
 and that has Virtualbox installed.
 1. The BOINC client is attached to the project.
+1. Virtualbox is installed on your server
 
 One way to do this
 (as described [here](Create-a-BOINC-server-(cookbook))) is to create the project
@@ -66,6 +67,10 @@ wget https://boinc.berkeley.edu/dl/vm_image_x64_1.vdi
 wget https://boinc.berkeley.edu/dl/vboxwrapper_26207_windows_x86_64.exe
 wget https://boinc.berkeley.edu/dl/worker_2_x86_64-pc-linux-gnu
 ```
+
+We need to change the UUID of the VDI file (virtualbox disk image). Otherwise, if your project uses the same VDI file as another project, you may get an error that the VDI file already exists when the BOINC client tries to run it. 
+
+`VBoxManage internalcommands sethduuid vm_image_x64_1.vdi`
 
 ## Create the app
 
