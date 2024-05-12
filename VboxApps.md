@@ -14,7 +14,7 @@ This provides several benefits:
 * Virtual machines provide the strongest available security sandbox;
    a VM app cannot access or modify the host system.
    This makes it feasible to deploy untrusted applications.
-* VM apps don't need to have their own checkpoint/restart mechanism;
+* VM apps don't need their own checkpoint/restart mechanism;
    BOINC provides one.
 
 VM apps have the following limitations:
@@ -65,9 +65,8 @@ For single-purpose apps, an app version includes the following files:
   * Should have the **gzip** attribute for faster download to 7.0+ clients.
 * The application executable to be run in the VM image.
   * This may be a shell script or a binary program.
-  * The logical name must be **shared/boinc_app**.
-* Other files needed by the application,
-all with logical names starting with **shared/**.
+  * The logical name must be **boinc_app**.
+* Other files needed by the application.
 * An XML **Vbox job description file** with logical name **vbox_job.xml**
 (see below)
 * **vboxwrapper**, compiled for the platform
@@ -356,17 +355,16 @@ Linux:
 
 x64: [vboxwrapper_26206_x86_64-pc-linux-gnu](https://boinc.berkeley.edu/dl/vboxwrapper_26206_x86_64-pc-linux-gnu)
 
-## Premade Linux VM Images
+## Premade Linux VM Image
 
-These VM images were built using the above instructions for creating VM images.
-They contain Debian 4.0, without GCC or any build tools installed.
-They contain the example startup script.
+This VM images was built using the above instructions for creating VM images.
+It contains Debian 12.5, without GCC or any build tools installed.
 
-x64: [vm_image_x64_1.zip](https://boinc.berkeley.edu/dl/vm_image_x64_1.zip)
+x64: [vm_image_x64_4.vdi](https://boinc.berkeley.edu/dl/vm_image_x64_4.vdi)
 
-In most cases, you can use these VM images with no modifications.
+In most cases, you can use this VM images with no modifications.
 The OS name (for vbox_job.xml) is 'Linux26_64'.
-If your application uses libraries not on the VM images,
+If your application uses libraries not in the VM image,
 you can add them as follows:
 
 * Run VirtualBox, and open the VM image.

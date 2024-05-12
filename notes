@@ -158,3 +158,13 @@ building native apps
         OpenCL
         Metal
     build on above platforms
+
+3) graphics app
+    communicate with app via files or shmem
+
+SCI bounties:
+make cookbooks for the above, on all platforms
+    - on github?
+    - on local VMs, like other cookbooks?
+
+fix the Win screensaver

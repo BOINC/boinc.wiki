@@ -13,8 +13,8 @@ and that has Virtualbox installed.
 1. Virtualbox is installed on your server
 
 One way to do this
-(as described [here](Create-a-BOINC-server-(cookbook))) is to create the project
-in a Virtualbox VM running on a Windows host,
+(as described [here](Create-a-BOINC-server-(cookbook)))
+is to create the project in a Virtualbox VM running on a Windows host,
 with the VM configured for 'Bridged Adapter' networking.
 In this case the VM will have an IP address like 192.168.42.17.
 You should be able to access the project web site at
@@ -54,24 +54,24 @@ if you change the file, increment the version number.
 
 BOINC supplies
 * a VM image for use with VM apps.
-  Note: this has an old version of libc so it
-  can only run executables built on old Linuxes.
-* a vboxwrapper executable for Windows/x64.
-* a test application for Linux/x64, built on an old Linux.
+* a vboxwrapper executable for Windows/x64
+(built with an old version of glibc so it should run
+on most Linux systems).
 
 Download them into ```~/boinc/```:
 
 ```
 cd ~/boinc
-wget https://boinc.berkeley.edu/dl/vm_image_x64_1.vdi
+wget https://boinc.berkeley.edu/dl/vm_image_x64_4.vdi
 wget https://boinc.berkeley.edu/dl/vboxwrapper_26207_windows_x86_64.exe
-wget https://boinc.berkeley.edu/dl/worker_2_x86_64-pc-linux-gnu
 ```
 
-We need to change the UUID of the VDI file (virtualbox disk image). Otherwise, if your project uses the same VDI file as another project, you may get an error that the VDI file already exists when the BOINC client tries to run it. 
+Change the UUID of the VM image
+(otherwise, if your project uses the same VDI file as another project,
+jobs will fail with an error that the VDI file already exists).
 
 ```
-VBoxManage internalcommands sethduuid vm_image_x64_1.vdi
+VBoxManage internalcommands sethduuid vm_image_x64_4.vdi
 ```
 
 ## Create the app
@@ -92,11 +92,12 @@ cd apps/worker/1.0/windows_x86_64__vbox_64
 Copy various files into that directory:
 ```
 cp ~/boinc/samples/vboxwrapper/boinc_resolve_1 .
+cp ~/boinc/samples/worker/worker_2_x86_64-pc-linux-gnu .
 cp ~/boinc/samples/worker/run_worker_1.sh .
 cp ~/boinc/samples/worker/vbox_job_worker_1.xml .
 cp ~/boinc/samples/worker/vm_version.xml version.xml
 cp ~/boinc/worker_2_x86_64-pc-linux-gnu .
-ln -s ~/boinc/vm_image_x64_1.vdi .
+ln -s ~/boinc/vm_image_x64_4.vdi .
 ln -s ~/boinc/vboxwrapper_26207_windows_x86_64.exe .
 ```
 We'll explain these files below.
@@ -104,7 +105,7 @@ Note that:
 * We add a version number to the names of files
 that will be sent to the client.
 If we change the files, we must increment the version number.
-* We create a symbolic links to the VM image (which is 1.1 GB)
+* We create a symbolic links to the VM image (which is 1.9 GB)
 and to the vboxwrapper executable.
 This saves disk space if we use them in other app versions.
 * The '__vbox_64' in the directory name means that
@@ -217,7 +218,7 @@ which in turn runs a program called 'VBoxManage'
 giving it instructions to create, start, and stop a VM
 using the VM image you've provided.
 
-## vm_image_x64_1.vdi
+## vm_image_x64_4.vdi
 
 This is a stripped-down Linux image, with
 no development tools (gcc etc.) or GUI software (X11 etc.).
@@ -290,7 +291,7 @@ This contains instructions for Vboxwrapper:
     <os_name>Linux26_64</os_name>
     <share_slot_dir/>
     <share_project_dir/>
-    <multiattach_vdi_file>vm_image_x64_1.vdi</multiattach_vdi_file>
+    <multiattach_vdi_file>vm_image_x64_4.vdi</multiattach_vdi_file>
 </vbox_job>
 ```
 * ```memory_size_mb```: the amount of virtual memory to
@@ -330,7 +331,7 @@ This eliminates the need to make a copy of the image for each job.
         <logical_name>vbox_job.xml</logical_name>
     </file>
     <file>
-        <physical_name>vm_image_x64_1.vdi</physical_name>
+        <physical_name>vm_image_x64_4.vdi</physical_name>
         <logical_name>vm_image.vdi</logical_name>
     </file>
     <dont_throttle/>
