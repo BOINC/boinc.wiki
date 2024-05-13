@@ -110,8 +110,6 @@ The following need to be evaluated:
  1. Integrate BitTorrent (or [libtorrent](http://www.rasterbar.com/products/libtorrent/))
    with the core client.
  1. Log result start/ends (for use by 3rd-party software like BoincView).
- 1. Vista: if get 'about to shut down' msg from OS,
-   stop apps immediately (don't tell them to checkpoint). Investigate.
 
 ### Installer
  1. Check if host is configured to go into Standby mode after X idle minutes.
@@ -156,9 +154,9 @@ This model has a number of drawbacks on machines with multiple different GPUs.
 Change the model so that each GPU is treated separately.
 This will require extensive changes to the client, scheduler, and RPC protocol.
 
-### Eliminate O(n!^2) algorithms
+### Eliminate O(n^2) algorithms
 
-The client's job scheduler has several O(N!^2) algorithms,
+The client's job scheduler has several O(N^2) algorithms,
 where N is the number of jobs queued on the client.
 These cause the client to use lots of CPU when N is large (1,000).
 Change these to Nlog(N).
