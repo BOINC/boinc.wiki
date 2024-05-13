@@ -87,14 +87,12 @@ The following need to be evaluated:
 
  1. Change prefs from "if CPU load > X, suspend works"
    to "if CPU load is X, use N-X CPUs".
+  Or equivalentaly, the client monitors total CPU usage, limits its own CPU usage so that total is < 100%.
  1. Let use specify an airport code.
     Fetch weather data from METAR for that airport.
     Suspend computing if temperature goes above X.
- 1. Do Whetstone benchmarks in a way that uses processor features such as SSE3 if available.
-    This is done for Android (Neon, VFP); do it for x86 also.
  1. Keep track of the statistics of how long it takes to upload files, and to report results.
    Use that info to improve compute deadlines (e.g., subtract the 2 sigma point for both).
- 1. Client monitors total CPU usage, limits its own CPU usage so that total is < 100%.
  1. Monitor working-set size of non-BOINC apps; don't allow total to exceed physical RAM.
    This could eliminate the need for memory-usage preferences.
    Note: this might be tricky because parts of a process's working set is shared with other processes.
