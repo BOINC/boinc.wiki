@@ -184,7 +184,7 @@ computing platform BOINC](https://boinc.berkeley.edu/TESI%20pub%20en.pdf).  Mast
 * Derrick Kondo, Artur Andrzejak, and David P. Anderson.
  On Correlated Availability in Internet-Distributed Systems.
  9th IEEE/ACM International Conference on Grid Computing (Grid 2008), Tsukuba, Japan, Sept 29 - Oct 1 2008.
-* Anderson D.P., Reed K. Celebrating diversity in volunteer computing.
+* Anderson D.P., Reed K. [Celebrating diversity in volunteer computing](https://boinc.berkeley.edu/boinc_papers/hicss_08/hicss_08.pdf).
  HICSS-42 Conference; Waikoloa, Big Island, HI. 2009.
 * Eric Heien, Derrick Kondo, David P. Anderson.
  A Correlated Resource Model of Internet End Hosts.
@@ -274,8 +274,7 @@ computing platform BOINC](https://boinc.berkeley.edu/TESI%20pub%20en.pdf).  Mast
  [wrapper](multi-hypervisor).
 * D. L. González, F. F. de Vega, L. Trujillo, G. Olague, M. Cárdenas, L. Araujo, P. Castillo, K. Sharman, A. Silva.
  [Interpreted applications within BOINC infrastructure](http://nlp.uned.es/~lurdes/araujo/ibergrid08.pdf),
- IBERGRID 2nd Iberian Grid Infrastructure Conference Proceedings,
- 2008.
+ IBERGRID 2nd Iberian Grid Infrastructure Conference Proceedings, 2008.
  [VMs to run R, Matlab in BOINC](use)
 *  Gary A. McGilvary, Adam Barker, Ashley Lloyd, Malcolm Atkinson.
  V-BOINC: The Virtualization of BOINC.
