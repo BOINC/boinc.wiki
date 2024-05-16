@@ -374,8 +374,8 @@
 * Alejandro J. M. Repetto.  [Hybrid Architecture for Constructive Interactive Simulation: Evaluation and Outcomes](https://boinc.berkeley.edu/2010-IITSEC-10216.pdf).
  Interservice/Industry Training, Simulation, and Education Conference (I/ITSEC) 2010.
 * Christian Benjamin Ries and Christian Schröder, COMSOL Multiphysics Conference,
-  ComsolGrid - A framework for performing large-scale parameter studies using
-  [Comsol Multiphysics and Berkeley Open Infrastructure for Network Computing (BOINC)](http://christianbenjaminries.de/research/PAPER-COMSOL_Conference_2010-Ries-Schroeder.pdf)
+  [ComsolGrid - A framework for performing large-scale parameter studies using
+  Comsol Multiphysics and Berkeley Open Infrastructure for Network Computing (BOINC)](https://www.comsol.com/paper/comsolgrid-a-framework-for-performing-large-scale-parameter-studies-using-comsol-8288)
   Proceedings of the COMSOL Conference, ISBN: 978-0-9825697-6-4, France, Paris, 2010
 * Christian Benjamin Ries, Thomas Hilbig, and Christian Schröder,
   [A Modeling Language Approach for the Abstraction of the Berkeley Open Infrastructure for Network Computing (BOINC) Framework](http://www.christianbenjaminries.de/research/Ries-IMCSIT2010.pdf),
