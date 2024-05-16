@@ -19,8 +19,7 @@
 * João Nuno Silva ; Luís Veiga ; Paulo Ferreira.
   nuBOINC: BOINC Extensions for Community Cycle Sharing.
   2008 Second IEEE International Conference on Self-Adaptive and Self-Organizing Systems Workshops. Venice, Italy (2008).
-* Antonio Cerrato.  [The democratization of science: Analysis of the voluntary distributed
-computing platform BOINC](https://boinc.berkeley.edu/TESI%20pub%20en.pdf).  Masters thesis from Università degli Studi di Milano, 2023.
+* Antonio Cerrato.  [The democratization of science: Analysis of the voluntary distributed computing platform BOINC](https://boinc.berkeley.edu/TESI%20pub%20en.pdf).  Masters thesis from Università degli Studi di Milano, 2023.
 
 ### Runtime system
 * David P. Anderson, Carl Christensen and Bruce Allen.
@@ -37,11 +36,11 @@ computing platform BOINC](https://boinc.berkeley.edu/TESI%20pub%20en.pdf).  Mast
 
 * David P. Anderson. [Emulating Volunteer Computing Scheduling Policies](https://boinc.berkeley.edu/boinc_papers/pcgrid_11/p2.pdf).
  Fifth Workshop on Desktop Grids and Volunteer Computing Systems (PCGrid 2011),
- Anchorage (Alaska), May 20, 2011. [emulator](Client)
+ Anchorage (Alaska), May 20, 2011. (Client emulator)
 * Trilce Estrada, Michela Taufer, Kevin Reed.
  [Modeling Job Lifespan Delays in Volunteer Computing Projects](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.524.5754&rep=rep1&type=pdf).
  9th IEEE/ACM International Symposium on Cluster Computing and the Grid, 2009.
- [runtime estimation](job)
+ (Job runtime estimation)
 * Adam L. Bazinet, Michael P. Cummings.
  [Subdividing Long-Running, Variable-Length Analyses Into Short, Fixed-Length BOINC Workunits](http://link.springer.com/article/10.1007/s10723-015-9348-5).
  Journal of Grid Computing, September 2015.
@@ -60,13 +59,13 @@ computing platform BOINC](https://boinc.berkeley.edu/TESI%20pub%20en.pdf).  Mast
 * Derrick Kondo, David P. Anderson and John McLeod VII.
   [Performance Evaluation of Scheduling Policies for Volunteer Computing](https://boinc.berkeley.edu/boinc_papers/client_sch_eval/client_sch_eval.pdf).
   3rd IEEE International Conference on e-Science and Grid Computing.
-  Banagalore, India, December 10-13 2007. [policies and metrics; simulation](client)
+  Banagalore, India, December 10-13 2007. (Client policies and metrics; simulation)
 * David P. Anderson and John McLeod VII.
   [Local Scheduling for Volunteer Computing](https://boinc.berkeley.edu/boinc_papers/sched/paper.pdf).
   Workshop on Large-Scale, Volatile Desktop Grids (PCGrid 2007)
   held in conjunction with the IEEE International Parallel & Distributed Processing Symposium (IPDPS),
   March 30, 2007, Long Beach.
-  [description of client policies at that point](detailed)
+  (Detailed description of client policies at that point)
 * Trilce Estrada, David A. Flores, Michela Taufer, Patricia J. Teller, Andre Kerstens, David P. Anderson.
   [The Effectiveness of Threshold-Based Scheduling Policies in BOINC Projects](http://gcl.cis.udel.edu/publications/conferences/006escience_testrada.pdf).
   Second IEEE International Conference on e-Science and Grid Computing (e-Science'06), p. 88.
@@ -101,7 +100,7 @@ computing platform BOINC](https://boinc.berkeley.edu/TESI%20pub%20en.pdf).  Mast
 *  Norzatul Natrah Binti ; M. Nordin Bin Zakaria ; Izzatdin Bin Abdul Aziz ; Nazleeni Samiha Binti .
  Optimizing BOINC scheduling using genetic algorithm based on thermal profile.
  2014 International Conference on Computer and Information Sciences (ICCOINS).
- [that minimizes air-condition costs in campus grid](scheduling).
+ (Scheduling that minimizes air-condition costs in campus grids).
 
 ### Integration with Grid and other systems
 
@@ -142,7 +141,7 @@ computing platform BOINC](https://boinc.berkeley.edu/TESI%20pub%20en.pdf).  Mast
 * Peter Kacsuk.
  How to Make BOINC-Based Desktop Grids Even More Popular?
  2011 IEEE International Symposium on Parallel and Distributed Processing.
- [VC from grids; use VC from gateways; use cloud nodes from VC](use)
+ (Use VC from grids; use VC from gateways; use cloud nodes from VC)
 * P. Kacsuk, J. Kovacs, Farkas, A. Cs. Marosi, Z. Balaton.
  Towards a Powerful European DCI Based on Desktop Grids.
  Journal of Grid Computing. June 2011, Volume 9, Issue 2, pp 219–239
@@ -235,7 +234,7 @@ computing platform BOINC](https://boinc.berkeley.edu/TESI%20pub%20en.pdf).  Mast
 * V. I. Tishchenko, A. L. Prochko.
  Russian participants in BOINC-based volunteer computing projects. The activity statistics.
  Computer Research and Modeling, 2015, Volume 7, Issue 3, Pages 727–734.
- [a lot of participation in Russia](not)
+ (Not a lot of participation in Russia)
 
 ### MPI emulation
 * Nagarajan Kanna, Jaspal Subhlok, Edgar Gabriel, Eshwar Rohit and David Anderson.
@@ -271,11 +270,11 @@ computing platform BOINC](https://boinc.berkeley.edu/TESI%20pub%20en.pdf).  Mast
  [libboincexec: A Generic Virtualization Approach for the BOINC Middleware](https://eden.dei.uc.pt/~filipius/arquivo/2011/pcgrid2011v2.pdf).
  2011 IEEE International Symposium on Parallel and Distributed Processing Workshops and PhD Forum (IPDPSW),
  Anchorage, Alaska USA, 2011, pp. 1903-1908.
- [wrapper](multi-hypervisor).
+ (multi-hypervisor wrapper).
 * D. L. González, F. F. de Vega, L. Trujillo, G. Olague, M. Cárdenas, L. Araujo, P. Castillo, K. Sharman, A. Silva.
  [Interpreted applications within BOINC infrastructure](http://nlp.uned.es/~lurdes/araujo/ibergrid08.pdf),
  IBERGRID 2nd Iberian Grid Infrastructure Conference Proceedings, 2008.
- [VMs to run R, Matlab in BOINC](use)
+ (Use VMs to run R, Matlab in BOINC)
 *  Gary A. McGilvary, Adam Barker, Ashley Lloyd, Malcolm Atkinson.
  V-BOINC: The Virtualization of BOINC.
  13th IEEE/ACM International Symposium on Cluster, Cloud, and Grid Computing, 2013.
@@ -314,7 +313,7 @@ computing platform BOINC](https://boinc.berkeley.edu/TESI%20pub%20en.pdf).  Mast
 * E. McIntosh, F. Schmidt and F. d. Dinechin,
  "Massive Tracking on Heterogeneous Platforms,"
  in Proc. of 9th International Computational Accelerator Physics Conference, 2006.
- [to do bitwise identical FP](how)
+(How to compile programs to get bitwise identical FP results)
 * Costa F., Veiga L., Ferreira P.
  [BOINC-MR: MapReduce in a Volunteer Environment](https://link.springer.com/chapter/10.1007%2F978-3-642-33606-5_26).
  In: Meersman R. et al. (eds) On the Move to Meaningful Internet Systems: OTM 2012. OTM 2012. Lecture Notes in Computer Science, vol 7565.
@@ -324,11 +323,11 @@ computing platform BOINC](https://boinc.berkeley.edu/TESI%20pub%20en.pdf).  Mast
 * Schlitter, N., Laessig, J., Fischer, S., Mierswa, I.
  [Distributed data analytics using RapidMiner and BOINC](https://www.researchgate.net/publication/259461196_Distributed_Data_Analytics_using_RapidMiner_and_BOINC).
  In: Proceedings of the 4th RapidMiner Community Meeting and Conference (RCOMM 2013), pp. 81–95 (2013)
- [analytics and machine learning](data)
+ (data analytics and machine learning)
 * Nikitina N., Ivashko E., Tchernykh A.
  [Congestion Game Scheduling Implementation for High-Throughput Virtual Drug Screening Using BOINC-Based Desktop Grid](https://link.springer.com/chapter/10.1007/978-3-319-62932-2_46).
  In: Malyshkin V. (eds) Parallel Computing Technologies. PaCT 2017. Lecture Notes in Computer Science, vol 10421. (2017). 480-491.
- [diversity of results, game theory](maximize)
+ (Maximize diversity of results; game theory)
 * Travis Desell.
  Large scale evolution of convolutional neural networks using volunteer computing.
  Proceedings of the Genetic and Evolutionary Computation Conference Companion.
@@ -339,18 +338,18 @@ computing platform BOINC](https://boinc.berkeley.edu/TESI%20pub%20en.pdf).  Mast
 * T. Desell, R. Bergman, K. Goehner, R. Marsh, R. VanderClute and S. Ellis-Felege,
  "Wildlife@Home: Combining Crowd Sourcing and Volunteer Computing to Analyze Avian Nesting Video,"
  2013 IEEE 9th International Conference on eScience (eScience)(E-SCIENCE), Beijing, 2014, pp. 107-115.
- [approach to video analysis](hybrid)
+ (Hybrid approach to video analysis)
 * J Ďurech, J Hanuš, R Vančo.
  Asteroids@ home — A BOINC distributed computing project for asteroid shape reconstruction.
  Astronomy and computing, 2015.
 * Ivashko E., Golovin A.
  Partition Algorithm for Association Rules Mining in BOINC–based Enterprise Desktop Grid.
  In: Malyshkin V. (eds) Parallel Computing Technologies. PaCT 2015. Lecture Notes in Computer Science, vol 9251.
- [learning](machine)
+ (Machine learning)
 * Vega-Rodríguez M.A., Vega-Pérez D., Gómez-Pulido J.A., Sánchez-Pérez J.M.
  [Radio Network Design Using Population-Based Incremental Learning and Grid Computing with BOINC](https://link.springer.com/chapter/10.1007%2F978-3-540-71805-5_10).
  In: Giacobini M. (eds) Applications of Evolutionary Computing. EvoWorkshops 2007. Lecture Notes in Computer Science, vol 4448.
- [learning](machine)
+ (Machine learning)
 * Malek Smaoui Feki, Viet Huy Nguyen, Marc Garbey.
  [Genetic Algorithm Implementation for BOINC](https://pdfs.semanticscholar.org/a836/52ba9997091cf315fa6197812205245f94a2.pdf).
  In: Advances in Parallel Computing.
@@ -409,7 +408,7 @@ computing platform BOINC](https://boinc.berkeley.edu/TESI%20pub%20en.pdf).  Mast
 ### Simulation
 
 *  Bruno Donassolo, Henri Casanova, Arnaud Legrand, Pedro Velho.
- [and scalable simulation of volunteer computing systems using SimGrid](https://dl.acm.org/citation.cfm?doid=1851476.1851565Fast).
+ [Fast and Scalable simulation of volunteer computing systems using SimGrid](https://dl.acm.org/citation.cfm?doid=1851476.1851565)
  Proceedings of the 19th ACM International Symposium on High Performance Distributed Computing, Chicago, 2010
 
 ### Result validation
@@ -439,7 +438,7 @@ computing platform BOINC](https://boinc.berkeley.edu/TESI%20pub%20en.pdf).  Mast
 * Fernández Anta A, Georgiou C, Mosteiro MA, Pareja D.
  Algorithmic Mechanisms for Reliable Crowdsourcing Computation under Collusion.
  PLoS ONE 10(3), 2015.
- [theoretic](game)
+ (Game theoretic)
 
 ### Other systems
 
