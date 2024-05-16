@@ -374,9 +374,8 @@
 * Alejandro J. M. Repetto.  [Hybrid Architecture for Constructive Interactive Simulation: Evaluation and Outcomes](https://boinc.berkeley.edu/2010-IITSEC-10216.pdf).
  Interservice/Industry Training, Simulation, and Education Conference (I/ITSEC) 2010.
 * Christian Benjamin Ries and Christian Schröder, COMSOL Multiphysics Conference,
-  [http://christianbenjaminries.de/research/PAPER-COMSOL_Conference_2010-Ries-Schroeder.pdf
   ComsolGrid - A framework for performing large-scale parameter studies using
-  Comsol Multiphysics and Berkeley Open Infrastructure for Network Computing (BOINC)].
+  [Comsol Multiphysics and Berkeley Open Infrastructure for Network Computing (BOINC)](http://christianbenjaminries.de/research/PAPER-COMSOL_Conference_2010-Ries-Schroeder.pdf)
   Proceedings of the COMSOL Conference, ISBN: 978-0-9825697-6-4, France, Paris, 2010
 * Christian Benjamin Ries, Thomas Hilbig, and Christian Schröder,
   [A Modeling Language Approach for the Abstraction of the Berkeley Open Infrastructure for Network Computing (BOINC) Framework](http://www.christianbenjaminries.de/research/Ries-IMCSIT2010.pdf),
@@ -393,7 +392,7 @@
 * [The Challenge of Volunteer Computing With Lengthy Climate Model Simulations](http://www.climateprediction.net/science/pubs/cpdn-computing.pdf). Carl Christensen, Tolu Aina and David Stainforth. First IEEE International Conference on e-Science and Grid Technologies. 5-8 December 2005, Melbourne
 * [Reporting@Home:  Delivering Dynamic Graphical Feedback to Participants in Community Computing Projects](http://research.microsoft.com/research/pubs/view.aspx?msr_tr_id=MSR-TR-2007-17). Stuart Ozer, David E. Kim, David Baker (Microsoft Research Technical report MSR-TR-2007-17).
 
-## Other papers on volunteer computing
+## Other papers related to volunteer computing (not BOINC-specific)
 
 ### Overview
 
@@ -440,7 +439,7 @@
  PLoS ONE 10(3), 2015.
  (Game theoretic)
 
-### Other systems
+### Other volunteer computing systems
 
 * Beberg, A. L. ; Ensign, D. L. ; Jayachandran, G. ; Khaliq, S. ; Pande, V. S. Folding@home: Lessons From
  Eight Years of Volunteer Distributed Computing. 2009 IEEE International Symposium on Parallel & Distributed Processing.
