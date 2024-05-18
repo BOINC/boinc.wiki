@@ -301,6 +301,12 @@
   [Generation of an Integrated Development Environment (IDE) for Berkeley Open Infrastructure for Network Computing (BOINC)](http://www.christianbenjaminries.de/research/SEIN2011.pdf),
   in Proc. Seventh Collaborative Research Symposium on Security,
   E-learning, Internet and Networking (SEIN 2011), Germany, Furtwangen,  October, 2011
+
+1. Christian Benjamin Ries, Thomas Hilbig, and Christian Schröder,
+  [A Modeling Language Approach for the Abstraction of the Berkeley Open Infrastructure for Network Computing (BOINC) Framework](http://www.christianbenjaminries.de/research/Ries-IMCSIT2010.pdf),
+  in Proc. IEEE International Multiconference on Computer Science and Information Technology (IMCSIT),
+  Poland, Wisla, October, 2010
+
 1. Marcin Cieslak.
   [BOINC on JXTA](https://boinc.berkeley.edu/cieslak.pdf)
   (Thesis from Technical University of Wroclaw, Poland).
@@ -370,10 +376,6 @@ DOI 10.1109/IPDPS.2011.345
   Comsol Multiphysics and Berkeley Open Infrastructure for Network Computing (BOINC)](https://www.comsol.com/paper/comsolgrid-a-framework-for-performing-large-scale-parameter-studies-using-comsol-8288)
   Proceedings of the COMSOL Conference, ISBN: 978-0-9825697-6-4, France, Paris, 2010
 
-1. Christian Benjamin Ries, Thomas Hilbig, and Christian Schröder,
-  [A Modeling Language Approach for the Abstraction of the Berkeley Open Infrastructure for Network Computing (BOINC) Framework](http://www.christianbenjaminries.de/research/Ries-IMCSIT2010.pdf),
-  in Proc. IEEE International Multiconference on Computer Science and Information Technology (IMCSIT),
-  Poland, Wisla, October, 2010
 
 1. Ignacio J. General, Eliana K. Asciutto and Jeffry D. Madura.
 Science@Duquesne:
