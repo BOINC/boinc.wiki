@@ -358,7 +358,7 @@ DOI 10.1109/IPDPS.2011.345
  2010 IEEE Congress on Evolutionary Computation. July 18-23 2010, Barcelona.
 
 1. Stephen Pellicer, Yi Pan and Minyi Guo.
- Distributed MD4 Password Hashing with Grid Computing Package BOINC.
+ [Distributed MD4 Password Hashing with Grid Computing Package BOINC](https://link.springer.com/chapter/10.1007/978-3-540-30208-7_91).
  Grid and Cooperative Computing – GCC 2004.
  Third International Conference Wuhan, China, October 21-24, 2004 Proceedings.
 
