@@ -310,56 +310,44 @@
 * Herr, Werner ; Kaltchev, D I ; McIntosh, E ; Schmidt, F.
  [Large scale beam-beam simulations for the CERN LHC using distributed computing resources](http://accelconf.web.cern.ch/accelconf/e06/papers/mopls001.pdf).
  10th European Particle Accelerator Conference, Edinburgh, UK, 26 - 30 Jun 2006, pp.526
+
 * E. McIntosh, F. Schmidt and F. d. Dinechin,
  "Massive Tracking on Heterogeneous Platforms,"
  in Proc. of 9th International Computational Accelerator Physics Conference, 2006.
 (How to compile programs to get bitwise identical FP results)
+
 * Costa F., Veiga L., Ferreira P.
  [BOINC-MR: MapReduce in a Volunteer Environment](https://link.springer.com/chapter/10.1007%2F978-3-642-33606-5_26).
  In: Meersman R. et al. (eds) On the Move to Meaningful Internet Systems: OTM 2012. OTM 2012. Lecture Notes in Computer Science, vol 7565.
+
+* Costa, F.,
+Silva, L.,
+Dahlin, M.
+[Volunteer Cloud Computing: MapReduce over the Internet](https://www.researchgate.net/publication/224257279_Volunteer_Cloud_Computing_MapReduce_over_the_Internet).
+IEEE International Symposium on Parallel and Distributed Processing Workshops and Phd Forum.
+2011/06/20
+1855-1862.
+DOI 10.1109/IPDPS.2011.345
+
 * Elizabeth S. Cochran, Jesse F. Lawrence, Carl Christensen, Ravi S. Jakka;
  The Quake-Catcher Network: Citizen Science Expanding Seismic Horizons.
  Seismological Research Letters ; 80 (1): 26–30.  2009.
+
 * Schlitter, N., Laessig, J., Fischer, S., Mierswa, I.
  [Distributed data analytics using RapidMiner and BOINC](https://www.researchgate.net/publication/259461196_Distributed_Data_Analytics_using_RapidMiner_and_BOINC).
  In: Proceedings of the 4th RapidMiner Community Meeting and Conference (RCOMM 2013), pp. 81–95 (2013)
  (data analytics and machine learning)
+
 * Nikitina N., Ivashko E., Tchernykh A.
  [Congestion Game Scheduling Implementation for High-Throughput Virtual Drug Screening Using BOINC-Based Desktop Grid](https://link.springer.com/chapter/10.1007/978-3-319-62932-2_46).
  In: Malyshkin V. (eds) Parallel Computing Technologies. PaCT 2017. Lecture Notes in Computer Science, vol 10421. (2017). 480-491.
  (Maximize diversity of results; game theory)
+
 * Travis Desell.
  Large scale evolution of convolutional neural networks using volunteer computing.
  Proceedings of the Genetic and Evolutionary Computation Conference Companion.
  Berlin, Germany — July 15 - 19, 2017.
-* Travis Desell, Malik Magdon-Ismail, Boleslaw Szymanski, Carlos A. Varela, Benjamin A. Willett, Matthew Arsenault, Heidi Newberg.
- Evolving N-Body Simulations to Determine the Origin and Structure of the Milky Way Galaxy's Halo Using Volunteer Computing.
- 2011 IEEE International Symposium on Parallel and Distributed Processing Workshops and Phd Forum, 2011.
-* T. Desell, R. Bergman, K. Goehner, R. Marsh, R. VanderClute and S. Ellis-Felege,
- "Wildlife@Home: Combining Crowd Sourcing and Volunteer Computing to Analyze Avian Nesting Video,"
- 2013 IEEE 9th International Conference on eScience (eScience)(E-SCIENCE), Beijing, 2014, pp. 107-115.
- (Hybrid approach to video analysis)
-* J Ďurech, J Hanuš, R Vančo.
- Asteroids@ home — A BOINC distributed computing project for asteroid shape reconstruction.
- Astronomy and computing, 2015.
-* Ivashko E., Golovin A.
- Partition Algorithm for Association Rules Mining in BOINC–based Enterprise Desktop Grid.
- In: Malyshkin V. (eds) Parallel Computing Technologies. PaCT 2015. Lecture Notes in Computer Science, vol 9251.
- (Machine learning)
-* Vega-Rodríguez M.A., Vega-Pérez D., Gómez-Pulido J.A., Sánchez-Pérez J.M.
- [Radio Network Design Using Population-Based Incremental Learning and Grid Computing with BOINC](https://link.springer.com/chapter/10.1007%2F978-3-540-71805-5_10).
- In: Giacobini M. (eds) Applications of Evolutionary Computing. EvoWorkshops 2007. Lecture Notes in Computer Science, vol 4448.
- (Machine learning)
-* Malek Smaoui Feki, Viet Huy Nguyen, Marc Garbey.
- [Genetic Algorithm Implementation for BOINC](https://pdfs.semanticscholar.org/a836/52ba9997091cf315fa6197812205245f94a2.pdf).
- In: Advances in Parallel Computing.
- Volume 19: Parallel Computing: From Multicores and GPU's to Petascale.  2010.
-*  Nate Cole, Travis Desell, Daniel Lombraña González, Francisco Fernández de Vega, Malik Magdon-Ismail, Heidi Newberg, Boleslaw Szymanski, Carlos Varela.
- [Evolutionary Algorithms on Volunteer Computing Platforms: The MilkyWay@Home Project](https://www.researchgate.net/publication/225752183_Evolutionary_Algorithms_on_Volunteer_Computing_Platforms_The_MilkyWayHome_Project).
- In: de Vega F.F., Cantú-Paz E. (eds) Parallel and Distributed Computational Intelligence. Studies in Computational Intelligence, vol 269. 2010.
-* Barranco, J., Cai, Y., Cameron, D., et al.
-  LHC@Home: a BOINC-based volunteer computing infrastructure for physics studies at CERN.
-  Open Engineering, Volume 7, Issue 1, 2017, Pages 379–393.
+
 * Travis Desell, Malik Magdon-Ismail, Boleslaw Szymanski, Carlos Varela, Heidi Newberg, and David Anderson.
  Validating Evolutionary Algorithms on Volunteer Computing Grids.
  The 10th IFIP international conference on Distributed Applications and Interoperable Systems,
