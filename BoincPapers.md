@@ -352,33 +352,47 @@ DOI 10.1109/IPDPS.2011.345
  Validating Evolutionary Algorithms on Volunteer Computing Grids.
  The 10th IFIP international conference on Distributed Applications and Interoperable Systems,
  June 7-10 2010, Amsterdam.
+
 * Travis Desell, David Anderson, Malik Magdon-Ismail, Heidi Newberg, Boleslaw Szymanski and Carlos Varela.
  An Analysis of Massively Distributed Evolutionary Algorithms.
  2010 IEEE Congress on Evolutionary Computation. July 18-23 2010, Barcelona.
+
 * Stephen Pellicer, Yi Pan and Minyi Guo.
  Distributed MD4 Password Hashing with Grid Computing Package BOINC.
  Grid and Cooperative Computing – GCC 2004.
  Third International Conference Wuhan, China, October 21-24, 2004 Proceedings.
+
 * Alejandro J. M. Repetto.  [Hybrid Architecture for Constructive Interactive Simulation: Evaluation and Outcomes](https://boinc.berkeley.edu/2010-IITSEC-10216.pdf).
  Interservice/Industry Training, Simulation, and Education Conference (I/ITSEC) 2010.
-* Christian Benjamin Ries and Christian Schröder, COMSOL Multiphysics Conference,
+
+* Christian Benjamin Ries and Christian Schröder.
   [ComsolGrid - A framework for performing large-scale parameter studies using
   Comsol Multiphysics and Berkeley Open Infrastructure for Network Computing (BOINC)](https://www.comsol.com/paper/comsolgrid-a-framework-for-performing-large-scale-parameter-studies-using-comsol-8288)
   Proceedings of the COMSOL Conference, ISBN: 978-0-9825697-6-4, France, Paris, 2010
+
 * Christian Benjamin Ries, Thomas Hilbig, and Christian Schröder,
   [A Modeling Language Approach for the Abstraction of the Berkeley Open Infrastructure for Network Computing (BOINC) Framework](http://www.christianbenjaminries.de/research/Ries-IMCSIT2010.pdf),
   in Proc. IEEE International Multiconference on Computer Science and Information Technology (IMCSIT),
   Poland, Wisla, October, 2010
+
 * Ignacio J. General, Eliana K. Asciutto and Jeffry D. Madura.
-  Science@Duquesne:
-  [Structure of Aqueous Sodium Perchlorate Solutions](http://dx.doi.org/10.1021%2Fjp806269w),
-  J. Phys. Chem. B, 2008, 112 (48), pp 15417–15425.
+Science@Duquesne:
+[Structure of Aqueous Sodium Perchlorate Solutions](http://dx.doi.org/10.1021%2Fjp806269w),
+J. Phys. Chem. B, 2008, 112 (48), pp 15417–15425.
+
 * Stephen Pellicer, Nova Ahmed, Yi Pan, and Yao Zheng.
-  [Gene Sequence Alignment on a Public Computing Platform](https://boinc.berkeley.edu/Pellicer2005.pdf).
-  Proceedings of the 2005 International Conference on Parallel Processing Workshops
-  (ICPP@'05), 2005.
-* [The Challenge of Volunteer Computing With Lengthy Climate Model Simulations](http://www.climateprediction.net/science/pubs/cpdn-computing.pdf). Carl Christensen, Tolu Aina and David Stainforth. First IEEE International Conference on e-Science and Grid Technologies. 5-8 December 2005, Melbourne
-* [Reporting@Home:  Delivering Dynamic Graphical Feedback to Participants in Community Computing Projects](http://research.microsoft.com/research/pubs/view.aspx?msr_tr_id=MSR-TR-2007-17). Stuart Ozer, David E. Kim, David Baker (Microsoft Research Technical report MSR-TR-2007-17).
+[Gene Sequence Alignment on a Public Computing Platform](https://boinc.berkeley.edu/Pellicer2005.pdf).
+Proceedings of the 2005 International Conference on Parallel Processing Workshops
+(ICPP@'05), 2005.
+
+* Carl Christensen, Tolu Aina and David Stainforth.
+[The Challenge of Volunteer Computing With Lengthy Climate Model Simulations](http://www.climateprediction.net/science/pubs/cpdn-computing.pdf).
+First IEEE International Conference on e-Science and Grid Technologies.
+5-8 December 2005, Melbourne.
+
+* Stuart Ozer, David E. Kim, David Baker.
+[Reporting@Home:  Delivering Dynamic Graphical Feedback to Participants in Community Computing Projects](http://research.microsoft.com/research/pubs/view.aspx?msr_tr_id=MSR-TR-2007-17).
+Microsoft Research Technical report MSR-TR-2007-17.
 
 ## Other papers related to volunteer computing (not BOINC-specific)
 
