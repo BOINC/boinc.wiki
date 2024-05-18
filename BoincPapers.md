@@ -393,7 +393,7 @@ First IEEE International Conference on e-Science and Grid Technologies.
 5-8 December 2005, Melbourne.
 
 1. Stuart Ozer, David E. Kim, David Baker.
-[Reporting@Home:  Delivering Dynamic Graphical Feedback to Participants in Community Computing Projects](http://research.microsoft.com/research/pubs/view.aspx?msr_tr_id=MSR-TR-2007-17).
+[Reporting@Home:  Delivering Dynamic Graphical Feedback to Participants in Community Computing Projects](https://www.microsoft.com/en-us/research/publication/reportinghome-delivering-dynamic-graphical-feedback-to-participants-and-researchers-in-community-computing-projects/).
 Microsoft Research Technical report MSR-TR-2007-17.
 
 ## Other papers related to volunteer computing (not BOINC-specific)
