@@ -378,9 +378,9 @@ DOI 10.1109/IPDPS.2011.345
 
 
 1. Ignacio J. General, Eliana K. Asciutto and Jeffry D. Madura.
-Science@Duquesne:
-[Structure of Aqueous Sodium Perchlorate Solutions](http://dx.doi.org/10.1021%2Fjp806269w),
+[Structure of Aqueous Sodium Perchlorate Solutions](https://www.researchgate.net/publication/23458568_Structure_of_Aqueous_Sodium_Perchlorate_Solutions),
 J. Phys. Chem. B, 2008, 112 (48), pp 15417–15425.
+(Science@Duquesne)
 
 1. Stephen Pellicer, Nova Ahmed, Yi Pan, and Yao Zheng.
 [Gene Sequence Alignment on a Public Computing Platform](https://boinc.berkeley.edu/Pellicer2005.pdf).
