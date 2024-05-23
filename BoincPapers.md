@@ -313,6 +313,9 @@
 
 ## Project-specific papers
 
+Note: this list is out of date and incomplete.
+A better list is [here](https://boinc.berkeley.edu/pubs.php).
+
 1. Herr, Werner ; Kaltchev, D I ; McIntosh, E ; Schmidt, F.
  [Large scale beam-beam simulations for the CERN LHC using distributed computing resources](http://accelconf.web.cern.ch/accelconf/e06/papers/mopls001.pdf).
  10th European Particle Accelerator Conference, Edinburgh, UK, 26 - 30 Jun 2006, pp.526
