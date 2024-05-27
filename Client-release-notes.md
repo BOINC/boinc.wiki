@@ -2,6 +2,15 @@ Download client software [here](https://boinc.berkeley.edu/download.php).
 
 Release notes for the BOINC Client:
 
+## Changes in 8.0.2
+Linux:
+- Fixed upgrade from the previous version of BOINC
+- fix the check if BOINC client is configured to run as daemon
+
+MacOS:
+- if GPU is missing, discard app versions and results that refer to it.
+- fix screensaver of MacOS 14
+
 ## Changes in 8.0.0
 All platforms:
 * Support [sporadic applications](Sporadic-Applications).
