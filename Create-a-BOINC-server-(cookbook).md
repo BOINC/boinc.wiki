@@ -6,6 +6,10 @@ You can also use other versions of Ubuntu,
 or other Linux distributions,
 but you may need to resolve some glitches.
 
+Alternatively to this you can watch the video tutorial:
+
+[![Watch video tutorial](https://img.youtube.com/vi/mbAM-T09Tkk/0.jpg)](https://www.youtube.com/watch?v=mbAM-T09Tkk)
+
 ## Setting up an Ubuntu VM using VirtualBox
 
 We suggest setting up the BOINC server inside a Virtualbox VM.
