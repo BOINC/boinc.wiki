@@ -48,7 +48,7 @@ The purpose of this page is to show the last version of BOINC available for ever
 | --- | --- | --- | --- | --- | --- | --- |
 | ✔️ | 15.4 | December 2023 | 2.31 | [-](https://boinc.berkeley.edu/dl/linux/stable/suse15_4/) | [8.0.2](https://boinc.berkeley.edu/dl/linux/alpha/suse15_4/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/suse15_4/) |
 | ✔️ | 15.5 | December 2024 | 2.37 | [-](https://boinc.berkeley.edu/dl/linux/stable/suse15_5/) | [8.0.2](https://boinc.berkeley.edu/dl/linux/alpha/suse15_5/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/suse15_5/) |
-| ❌  | 15.6 | December 2025 | 2.37 | [-](https://boinc.berkeley.edu/dl/linux/stable/suse15_6/) | [-](https://boinc.berkeley.edu/dl/linux/alpha/suse15_6/) | [-](https://boinc.berkeley.edu/dl/linux/nightly/suse15_6/) |
+| ✔️  | 15.6 | December 2025 | 2.37 | [-](https://boinc.berkeley.edu/dl/linux/stable/suse15_6/) | [-](https://boinc.berkeley.edu/dl/linux/alpha/suse15_6/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/suse15_6/) |
 
 ### Installation:
 1. `sudo zypper ar -f https://boinc.berkeley.edu/dl/linux/[stable][alpha][nightly]/[suse15_4][suse15_5][suse15_6] official-boinc-repo`
