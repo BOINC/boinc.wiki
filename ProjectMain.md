@@ -30,7 +30,7 @@ most of it is for advanced features that you probably won't need.
   * [Cross-platform utility functions](AppDev)
 * Special types of applications
   * [Multicore applications](AppMultiThread)
-    * [OpenCL CPU applications](OpenclCpu)
+    * [OpenCL CPU applications](OpenCL-cpu-applications)
   * [Applications that use GPUs](AppCoprocessor)
     * [CUDA applications](CudaApps)
     * [OpenCL applications](OpenCL-Applications)
