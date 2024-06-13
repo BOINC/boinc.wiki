@@ -33,7 +33,7 @@ most of it is for advanced features that you probably won't need.
     * [OpenCL CPU applications](OpenclCpu)
   * [Applications that use GPUs](AppCoprocessor)
     * [CUDA applications](CudaApps)
-    * [OpenCL applications](OpenclApps)
+    * [OpenCL applications](OpenCL_Applications)
   * [Non-CPU-intensive applications](NonCpuIntensive)
   * [MPI applications](MpiApps)
   * [Sporadic applications](Sporadic-Applications)
