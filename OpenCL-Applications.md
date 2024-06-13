@@ -1,5 +1,3 @@
-# OpenCL Applications
-
 You can run OpenCL applications under BOINC.
 
 ## Application requirements
