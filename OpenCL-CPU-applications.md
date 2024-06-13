@@ -1,5 +1,3 @@
-# OpenCL CPU applications
-
 OpenCL, which is used for GPU applications, can also be used for multicore CPU applications.
 
 Depending on what drivers are installed on a client computer,
