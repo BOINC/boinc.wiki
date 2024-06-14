@@ -1,0 +1,12 @@
+To build BOINC from source on FreeBSD:
+
+1.  go to /usr/ports/net/boinc-client/, open the Makefile in a text editor
+1.  change the <code>CONFIGURE_ARGS=--disable-server</code> as follows: 
+1. # on 32 bit FreeBSD change it to<br><code>CONFIGURE_ARGS=--disable-server --with-boinc-platform=i686-pc-freebsd --with-boinc-alt-platform=i686-pc-linux-gnu</code>
+1. # on 64 bit FreeBSD change it to<BR><code>CONFIGURE_ARGS=--disable-server --with-boinc-platform=x86_64-pc-freebsd --with-boinc-alt-platform=i686-pc-linux-gnu</code>
+1.  do make install clean
+1.  if you receive an error like "ELF 0 ....", make sure you have installed
+1. # /usr/ports/emulators/linux_base-fc4 or higher
+1. # sysctl kern.elf32.fallback_brand=3
+
+There is [additional information](http://people.freebsd.org/~pav/boinc.html) on installing, configuring and running BOINC on FreeBSD.

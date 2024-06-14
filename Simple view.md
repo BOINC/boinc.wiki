@@ -1,9 +1,9 @@
 
-The **Simple View** window is the default interface of [The BOINC Manager](The_BOINC_Manager).
+The **Simple View** window is the default interface of the [BOINC Manager](BOINC_Manager).
 It provides a simple set of controls and is designed for non-technical users.
 More control is provided by the [Advanced view](Advanced_view). 
 
-The Simple View window can be opened from the [BOINC icon](The_BOINC_Manager) in the notification area (Windows) or Dock (Mac OS X).
+The Simple View window can be opened from the [BOINC icon](BOINC_Manager) in the notification area (Windows) or Dock (Mac OS X).
 
 This page describes the current BOINC 7.6 client software.
 If you are using an older version, [please upgrade now](http://boinc.berkeley.edu/download.php).
