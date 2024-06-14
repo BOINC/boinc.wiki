@@ -9,7 +9,6 @@ view what the drwxrwxr-x string means. That string is called "the permission bit
 ##Files and directories
 
 Files contain stuff.  Stuff like text, encoded video, program instructions, picture data, etc. Directories are just special files that contain a list of the files in the directory.  Since directories are vital, we use special commands like mkdir to create them and other commands to modify them rather than using a text editor.  Thus we distinguish between directories and regular files.  Music, text and binary (executable) files all fall into the category we will call "regular files" or "normal files" for the purposes of this discussion.
-    
 ##Owners and groups
 
 Linux is a multi-user system.  That means at any given time there can be more than 1 user logged on and using the computer.  Users can be either human or system users.  As much as possible, users are kept separate so they cannot interfere with each other.  System users are not human, they are simply identities the operating system creates for various reasons such as to prevent the human users from messing around with things they don't need to access and to prevent one failing part of the system from taking down all the other parts of the system.  Thus you own your own files while other users own theirs.  Often you do not want other users to be able to access your files at all.  Sometimes you want others to be able to read your files but not be able to write to (modify) your files.
@@ -57,8 +56,6 @@ Since owner and others both start with letter o, we refer to the owner as user s
 
 Now we can show the relationship between the triads and the people this way: 
 
-    u   g   o
-    d|---|---|---
 
 
 Each triad designates 3 permissions in the following order from left to right:

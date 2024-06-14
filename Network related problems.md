@@ -6,9 +6,6 @@ Typically, this becomes a problem when you have BOINC configured to start at boo
 ###The behavior
 You will, in relatively short time, see all of the following error messages: 
 
-    Project communication failed: attempting access to reference site
-    Access to reference site failed - check network connection or proxy configuration.
-    Scheduler request failed: Couldn't resolve host name
 
 You will see the 3 messages in the above list every time BOINC client tries to contact a project to initiate a scheduler request.  It will be unable to contact any of your projects.
 

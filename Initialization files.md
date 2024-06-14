@@ -8,31 +8,34 @@ to control the behavior of the resulting clients.
 
 ## Files 
 
-<dl><dt>
+; [Account files](ClientFiles): Each one describes an attached project.<dl><dt>
 
-[[ClientFiles|Account files]]
+[Account files](ClientFiles)
 </dt>
 <dd>
 Each one describes an attached project.
 </dd>
 </dl>
-<dl><dt>
 
-[[#acct_mgr_url.xml|**acct_mgr_url.xml**]]
+; [**acct_mgr_url.xml**](#acct_mgr_url.xml): Contains the name and URL of an account manager. <dl><dt>
+
+[**acct_mgr_url.xml**](#acct_mgr_url.xml)
 </dt>
 <dd>
 Contains the name and URL of an account manager.
 </dd>
 </dl>
-<dl><dt>
 
-[[#acct_mgr_login.xml|**acct_mgr_login.xml**]]
+; [**acct_mgr_login.xml**](#acct_mgr_login.xml): Contains credentials (name/password) for the account manager identified in acct_mgr_url.xml.<dl><dt>
+
+[**acct_mgr_login.xml**](#acct_mgr_login.xml)
 </dt>
 <dd>
 Contains credentials (name/password) for the account manager identified in acct_mgr_url.xml.
 </dd>
 </dl>
-<dl><dt>
+
+; **client_brand.txt**: Contains a client brand, e.g. "HTC Power to Give".  Reported to and stored on servers.<dl><dt>
 
 **client_brand.txt**
 </dt>
@@ -40,14 +43,16 @@ Contains credentials (name/password) for the account manager identified in acct_
 Contains a client brand, e.g. "HTC Power to Give".  Reported to and stored on servers.
 </dd>
 </dl>
-<dl><dt>
 
-[[#project_init.xml|**project_init.xml**]]
+; [**project_init.xml**](#project_init.xml): Specifies a project and optionally an account.<dl><dt>
+
+[**project_init.xml**](#project_init.xml)
 </dt>
 <dd>
 Specifies a project and optionally an account.
 </dd>
 </dl>
+
 
 ## Semantics 
 
@@ -74,9 +79,6 @@ If neither the acct_mgr_url.xml or project_init.xml files exist the attach to pr
 ## File formats 
 
 ### project_init.xml 
-    <url>PROJECT_URL</url>
-    <name>PROJECT_NAME</name>
-    [ <account_key>KEY</account_key> ]
 Note: you should use the [weak account key](weak_account_key) to protect access to the account.
 
 ### acct_mgr_url.xml 
@@ -84,10 +86,6 @@ This file identifies the account manager.
 It is typically included in an installer package.
 Its format is:
 
-    <name>Name of BOINC account management system</name>
-    <url>http://acctmgr.com/</url>
-    [ <send_gui_rpc_info/> ]
-    <signing_key>
 1024
 ae843acebd4c7250b0fa575d14971b17a56a386a6bb1733d98f4b00460c26159
 c8b3217e6cdff938ec0454330c70553fbe3d1f0d0184d8c628db2e093121ee98
@@ -98,7 +96,6 @@ c8b3217e6cdff938ec0454330c70553fbe3d1f0d0184d8c628db2e093121ee98
 0000000000000000000000000000000000000000000000000000000000000000
 0000000000000000000000000000000000000000000000000000000000010001
 .
-    </signing_key>
 The URL is that of the account manager's web site.
 
 Note: the easiest way to generate this file to attach to the project manager,
@@ -106,8 +103,6 @@ and copy the resulting file in the BOINC data directory.
 
 ### acct_mgr_login.xml 
 This file contains meta-account information. Its format is:
-    <login>name</login>
-    <password_hash>xxx</password_hash>
 
 The easiest way to create this file is to attach a client to the project manager,
 and use the resulting file in the BOINC data directory.

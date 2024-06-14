@@ -1,6 +1,3 @@
-    {| align="right"
-    | __TOC__
-    |}
 
 This page describes how to customize the appearance of the [BOINC Manager](BOINC_Manager).
 
@@ -16,15 +13,6 @@ A skin.xml file should be contained within its own directory under the 'skins' d
 
 An example would look like this:
 
-    + /BOINC
-    |
-    +---+ /skins
-    |
-    +---+ /Skin_Name
-    |
-    +---+ skin.xml
-    |
-    +---+ <skin resources>
 
 ###Versions
 
@@ -39,11 +27,6 @@ Version 1 is now considered obsolete.  This document describes only version 2.
 
 The skin.xml file is described as follows:
 
-    <en>
-    <simple />
-    [ <advanced /> ]
-    [ <wizards /> ]
-    </en>
 Both the advanced and wizards collections are optional.
 
 Even though localization is no longer handled in the skin.xml file, the 'en' locale tag is still needed for backward compatibility; any data for other locales is ignored.
@@ -164,11 +147,6 @@ If conflicting tags appear for the same image, the later one will be honored.
 
 
 The Simple collection is described as follows:
-    <background_image>
-    [background image details go here]
-    </background_image>
-    <static_line_color>30:45:59</static_line_color>
-    ...
 
 ###Advanced
 The Advanced collection contains all the elements needed to construct the Advanced GUI.
@@ -277,29 +255,21 @@ See Manager Help System? for further details.
 
 The Advanced collection is described as follows:
 
-    application_name>MyCustomBOINCName</application_name>
-    <application_short_name>MyBOINC</application_short_name>
-    ...
 
 ###Wizards
 The Wizards collection consists of two elements which are broken out into the attach to project wizard and the attach to account manager wizard.
 
 The attach to project element is described like this:
-    <title>Attach to Project</title>
 
 The title is displayed in the wizard's title bar.
 
 The attach to account manager element is described like this:
 
-    <account_info_message></account_info_message>
 
 The account_info_message is text that is displayed when the user is asked for username/email address and password information for the account manager.
 
 The Wizards collection is described as follows:
 
-    <attach_to_project />
-    <attach_to_account_manager />
-    ...
 
 ##Skin Basic Elements
 ###Image
@@ -308,8 +278,6 @@ Images are used for backgrounds and miscellaneous visual elements.
 
 Images are described as follows:
 
-    <imagesrc>image.jpg</imagesrc>
-    [ <background_color>255:0:255</background_color> ]
 
 imagesrc describes the name and location of the image in question. Images can be any of the following types: PNG, JPG, GIF, and BMP. The image location should be specified as a path relative to the skin.xml description file. The path separator should be a '/' for all platforms.
 
@@ -319,12 +287,6 @@ background_color is optional and describes the background color that should be p
 
 Here is an example of a background image for the main Simple View window, with the top right corner of the image anchored to the top right corner of the window, and painting a solid magenta color over any areas not covered by the image:
 
-    <background_image>
-    <imagesrc>main_background_image.png</imagesrc>
-    <background_color>255:0:255</background_color>
-    <anchor_vertical_top>
-    <anchor_horizontal_right>
-    </background_image>
 
 The background_color and anchor tags are optional, but we recommended that you always specify an appropriate background_color for the <background_image> and <dialog_background_image> tags,
 
@@ -334,8 +296,6 @@ These elements are used to describe the taskbar icons in various states.
 
 Icons are described as follows:
 
-    <imagesrc>my_icon_image.jpg</imagesrc>
-    <transparency_mask>255:0:255</transparency_mask>
 
 imagesrc describes the name and location of the image in question. Images can be any of the following types: PNG, JPG, GIF, and BMP. The image location should be specified as a path relative to the skin.xml description file. The path separator should be a '/' for all platforms.
 
@@ -347,8 +307,6 @@ The BOINC Manager has a built-in debugging feature which you can use to list any
 To enable these messages (as of BOINC 6.6.4), launch the BOINC Manager from the command line with the **-c** option. On Windows, run the Command Prompt utility (from the start menu:
 ''start->All Programs->Accessories->Command Prompt'').
 Then (assuming BONC is installed in its default location) type the following and press the Enter key:
-    "C:\Program Files\BOINC\boincmgr.exe" -c
 On a Macintosh, run the Terminal application at ''/Applications/Utilities/Terminal'', then type the following and press the return key:
-    "/Applications/BOINCManager.app/Contents/MacOS/BOINCManager -c"
 
 It is best to test with different platforms (Windows, Mac, Linux) and different languages.

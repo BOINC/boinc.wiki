@@ -1,5 +1,4 @@
 
-    
 ## How do I participate? 
 
 Download the BOINC app [here](https://boinc.berkeley.edu/download_all.php).

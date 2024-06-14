@@ -21,7 +21,6 @@ By default, BOINC Manager starts up automatically when each user logs in.  You  
 
 An easy way to create this file is to type the following in terminal, then edit the file to remove unwanted entries:
 
-    ls /Users > "/Library/Application Support/BOINC Data/nologinitems.txt"
 
 After creating this file, run the installer. The installer will delete the Login Item for each user listed in the file. Entries which are not names of actual users are ignored (e.g., Shared, Deleted Users.)
 
@@ -46,7 +45,6 @@ Here are instructions for moving both the application and the data (you can move
 Copy the BOINC Data directory from the "/Library/Application Support/" directory to the desired drive.  Rename the original BOINC Data directory or move it to a different directory on your boot drive as a backup safety measure.  In any case, you must now **not** have a "/Library/Application Support/BOINC Data" directory before the next step.
 
 3) Create a symbolic link to the new BOINC Data directory in place of the old one.  Enter the following in the Terminal application:
-    sudo ln -fhs "{newDataPath}/BOINC Data" "/Library/Application Support/BOINC Data"
 Substituting your new path for ''{newDataPath}''; for example: ''"/Volumes/newDrive/myData"''.  
 
 4) If you only want to move the BOINC Data, skip to step 5.
@@ -54,7 +52,6 @@ Substituting your new path for ''{newDataPath}''; for example: ''"/Volumes/newDr
 Copy BOINCManager.app from "/Applications/BOINCManager.app" to the desired drive, and move the original into the trash.  (The Finder may not show the filename extension ".app").
 
 Create a symbolic link to the new copy in place of the old one.  Enter the following in the Terminal application:
-    sudo ln -fhs "{newAppPath}/BOINCManager.app" "/Applications/BOINCManager.app"
 Substituting your new path for ''{newAppPath}''; for example: ''"/Volumes/newDrive/myApps"''
 
 5) IMPORTANT: you **must** create symbolic links. Macintosh aliases created with the Finder will **not** work!
@@ -64,14 +61,11 @@ Substituting your new path for ''{newAppPath}''; for example: ''"/Volumes/newDri
 a) In Finder, Get Info for the target drive (command-i). At the bottom of the Info window, ensure that "Ignore ownership on this volume" is **not** checked. OR
 
 b) In the Terminal application, enter:
-    sudo /usr/sbin/vsdbutil -a "/Volumes/{name_of_drive}"
 substituting the name of the drive's volume for {name_of_drive}
 
 You can check whether Owners are enabled or disabled for a volume by selecting the volume in the Disk Utility application
 
 6) Run the [Mac_SA_Secure.sh script](https://boinc.berkeley.edu/dl/Fix_Mac_Permissions.zip) to set up proper permissions at the new locations.  Enter the following in the Terminal application:
-    cd "{newDataPath}/BOINC Data"
-    sudo sh "{path}/Mac_SA_Secure.sh"
 where ''{newDataPath}'' is as above and ''{path}'' is the path to the Mac_SA_Secure.sh script.  (As before, you can drag the Mac_SA_Secure.sh file from a Finder window onto the Terminal window instead of typing its path.)
 
 7) Relaunch BOINC.
@@ -87,16 +81,13 @@ As of BOINC 6.10.5, the BOINC installer asks whether or not you wish to add all 
 If you need more selective control over which users should be in group boinc_master, you can use the command-line tool [AddRemoveUser](http://boinc.berkeley.edu/dl/AddRemoveUser.dmg).  
 
 To add user1, user2 and user3 to group boinc_master, enter the following in the Terminal application:
-    sudo {path}/AddRemoveUser -a user1 user2 user3
 where ''{path}'' is the path to the AddRemoveUser application.
 This also sets a login item for each specified user so that BOINC Manager will start automatically when that user logs in.
 
 You can also use: 
-    sudo {path}/AddRemoveUser -s user1 user2 user3
 This is the same as the -an option and also sets BOINC as the screensaver for the specified users.
 
 To remove user1, user2 and user3 from group boinc_master, enter the following in the Terminal application:
-    sudo {path}/AddRemoveUser -r user1 user2 user3
 This also removes the BOINCManager login item for each specified user.  If any of the specified users had BOINC set as their screensaver, it will change their screensaver to Flurry.
 
 ## Installing BOINC on a Mac using the command line 
@@ -104,7 +95,6 @@ This also removes the BOINCManager login item for each specified user.  If any o
 In some situations, such as remote or automated installs, it is more convenient to install BOINC Manager via the command line instead of the GUI. But there is no way to respond to dialogs during a command-line install.
 
 Apple's command-line installer sets the following environment variable: 
-    COMMAND_LINE_INSTALL=1
 The postinstall script, postupgrade script, and this Postinstall.app  detect this environment variable and do the following:
 * Redirect the Postinstall.app log output to a file ''/tmp/BOINCInstallLog.txt''.
 * Suppress the 2 dialogs (asking whether to allow non-admin users to manage BOINC and whether to use the BOINC screensaver.)
@@ -112,10 +102,5 @@ The postinstall script, postupgrade script, and this Postinstall.app  detect thi
 * test for the existence of a file ''/tmp/setboincsaver.txt''; if the  file exists, set BOINC as the screensaver for all BOINC users. 
 
 The BOINC installer package to be used for command line installs can be found embedded inside the GUI BOINC Installer application at:
-    "..../BOINC Installer.app/Contents/Resources/BOINC.pkg"
 Example: To install on a remote Mac from the command line, allowing non-admin users to run the BOINC Manager and setting BOINC as the screensaver:
 First SCP the "BOINC Installer.app" to the remote Mac's /tmp directory, then SSh into the remote Mac and enter the following:
-    $ touch /tmp/nonadminusersok.txt
-    $ touch /tmp/setboincsaver.txt
-    $ sudo installer -pkg "/tmp/BOINC Installer.app/Contents/Resources/BOINC.pkg" -tgt /Applications
-    $ sudo reboot

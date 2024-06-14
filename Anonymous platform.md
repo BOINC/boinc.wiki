@@ -48,33 +48,6 @@ It has elements describing the files that make up the application,
 and describing the attributes of the application.
 The format is as follows:
 
-    <name>setiathome_enhanced</name>
-    <name>setiathome_6.6_windows_intelx86.exe</name>
-    <executable/>
-    <name>setiathome_graphics_6.6_windows_intelx86.exe</name>
-    <executable/>
-    <app_name>setiathome_enhanced</app_name>
-    <version_num>660</version_num>
-    <api_version>6.1.0</api_version>
-    [
-    <coproc>
-    <type>CUDA</type>
-    <count>1</count>
-    </coproc>
-    ]
-    [ <plan_class>cuda</plan_class> ]
-    [ <flops>X</flops> ]
-    [ <avg_ncpus>X</avg_ncpus> ]
-    [ <max_ncpus>X</max_ncpus> ]
-    [ <cmdline>args</cmdline> ]
-    <file_ref>
-    <file_name>setiathome_6.6_windows_intelx86.exe</file_name>
-    <main_program/>
-    </file_ref>
-    <file_ref>
-    <file_name>setiathome_graphics_6.6_windows_intelx86.exe</file_name>
-    <open_name>graphics_app</open_name>
-    </file_ref>
 
 The elements include:
 

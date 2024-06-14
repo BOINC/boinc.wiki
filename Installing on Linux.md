@@ -30,13 +30,9 @@ After downloading the file, you'll need to be in the directory where you downloa
 
 Here is an example.  The archive is downloaded to the desktop. It is then moved to the home directory.
 Finally BOINC is unpacked and installed.  All of this can be done within a regular user account.  Root privileges are not needed.
-    $ cd Desktop
-    $ mv boinc_6.2.14_i686-pc-linux-gnu.sh $HOME
-    $ cd
-    $ sh boinc_6.2.14_i686-pc-linux-gnu.sh
 
 This creates a directory called <tt>BOINC/</tt> under the home directory containing the following files:
-<dl><dt>
+; boinc : The BOINC core client.<dl><dt>
 
 boinc
 </dt>
@@ -44,23 +40,26 @@ boinc
 The BOINC core client.
 </dd>
 </dl>
-<dl><dt>
+
+; boincmgr : The [BOINC Manager](BOINC_Manager).<dl><dt>
 
 boincmgr
 </dt>
 <dd>
-The [[BOINC Manager]].
+The [BOINC Manager](BOINC_Manager).
 </dd>
 </dl>
-<dl><dt>
+
+; boinccmd :  A [command line tool](boinccmd_tool) for controlling a running core client.<dl><dt>
 
 boinccmd
 </dt>
 <dd>
-A [[boinccmd tool|command line tool]] for controlling a running core client.
+A [command line tool](boinccmd_tool) for controlling a running core client.
 </dd>
 </dl>
-<dl><dt>
+
+; run_client : A script that cd's into the BOINC directory and runs the core client.<dl><dt>
 
 run_client
 </dt>
@@ -68,7 +67,8 @@ run_client
 A script that cd's into the BOINC directory and runs the core client.
 </dd>
 </dl>
-<dl><dt>
+
+; run_manager : A script that cd's into the BOINC directory and runs the manager.<dl><dt>
 
 run_manager
 </dt>
@@ -77,8 +77,8 @@ A script that cd's into the BOINC directory and runs the manager.
 </dd>
 </dl>
 
+
 You may want to [automatically start the core client at boot time](Starting_BOINC_on_boot_(Unix)).  If you do not want to auto-start BOINC and prefer a manual start method then in a terminal enter
-    ./run_client --daemon; ./run_manager
 
 ## Flatpak 
 

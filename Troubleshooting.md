@@ -27,15 +27,10 @@ If you get a **Network communication failure**, it means BOINC can't do any comm
 * If BOINC applications are repeatedly crashing on your computer, it's possible that you need to [upgrade to the latest version of DirectX](http://www.microsoft.com/downloads/details.aspx?FamilyId=2DA43D38-DB71-4C1B-BC6A-9B6652CD92A3&displaylang=en) (9.0c or later).  You can [check your DirectX version](http://www.webcamsoft.com/en/directx.html).
 * If you repeatedly see
 
-    **Can't delete previous state file; Access is denied.**
 
 in your message log, you're probably running a program that is accessing files and keeping them locked for long periods. Try using Microsoft's [FileMon](http://www.microsoft.com/technet/sysinternals/FileAndDisk/Filemon.mspx) utility to discover what the offending program is, then configure it to not access files in the BOINC directory. Known problems: TSVNCache (part of TortoiseSVN).
 * (Vista) If BOINC applications fail each time you shut down your computer, copy the following text and paste it into the Notepad window, called !WaitToKill.reg:
 
-    Windows Registry Editor Version 5.00
-    
-    [HKEY_LOCAL_MACHINESYSTEMCurrentControlSetControl]
-    "WaitToKillServiceTimeout"="20000"
 
 
 The 20000 is 20 seconds. Increase/decrease to your liking. To add this to the registry double-click the file. The UAC will come up, press continue, press Yes on the next window and OK on the one thereafter. You need to reboot to make the changes have effect.
@@ -45,17 +40,14 @@ On 20 December 2006 we investigated a problem with the following symptoms:
 
 * The BOINC client connects to some projects but scheduler requests return an error message saying
 
-    Project encountered internal error: shared memory
 
 * The BOINC client fails to attach to other projects, giving the error message:
 
-    The URL you supplied is not that of a BOINC-based project.
 
 We believe that this problem only affects people connected to the Internet using AOL, and that it is caused by the AOL software.
 We were able to work around the problem as follows:
 * Reinstall BOINC. When asked what directory to install in, select
 
-    C:\Program Files\BOINC2
 
 (or any name other than BOINC). 
 
@@ -65,7 +57,6 @@ We were able to work around the problem as follows:
 * If the web site buttons in the Manager don't work, make sure your $BROWSER environment variable is set.
 * If BOINC produces an error message of the form
 
-    boinc_client: /lib/libc.so.6: version 'GLIBC_2.2' not found (required by ./boinc_client)
 
 then you need to install a newer version of libc.
 
@@ -78,13 +69,8 @@ then you need to install a newer version of libc.
 * If you have a problem with a particular project, go to the 'Questions and Answers' area of the project's web site. You may find the solution to your problem. If not, post it there, and you'll get help from other users. If the problem persists, use the BOINC Manager to 'reset' that project. This will erase any jobs in progress and start from scratch. 
 * If you see an error like 
 
-    2007-06-08 14:33:56 [---] Can't delete previous state file; The file or directory is corrupted and unreadable. (0x570)
 
 then back up your BOINC directory and run chkdsk (Windows) or fsck (Unix) on the drive containing it.  If files are irretrievably lost, create a new BOINC directory and reattach all projects.
 * If you get a sequence of error messages similar to the following:
 
-    Project communication failed: attempting access to reference site
-    Access to reference site failed - check network connection or proxy configuration.
-    Scheduler request failed: Couldn't resolve host name
-    
 please read [Network related problems](Network_related_problems) for more information.

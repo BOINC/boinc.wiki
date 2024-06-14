@@ -1,7 +1,6 @@
 ##Basic installation
 Installs BOINC Client as a daemon (autostarts the BOINC client at boot time) and puts a BOINC Manager icon on the applications menu.
 To install it, open a terminal, enter:
-    sudo yum install boinc-client boinc-manager
 Give the root password when prompted and be patient while the BOINC package downloads and installs.
 
 Alternately, fetch the <code>boinc-client</code> and <code>boinc-manager</code> rpm packages (using for instance <code>rpm.pbone.net</code>), and open them with the Package Installer. You'll be prompted for the root password as appropriate.
@@ -57,9 +56,7 @@ If you don't want to put the password every time you run the BOINC manager, you 
 
 ##Cuda
 If you want to use Cuda, install it as described here: https://fedoraproject.org/wiki/Cuda , and install **xorg-x11-drv-nvidia-libs** (to avoid <code>libcuda.so.1: cannot open shared object file</code> error message) with this:
-    su -c 'yum install xorg-x11-drv-nvidia-libs'
 You will also need to disable SELinux:
-    su -c 'setenforce 0'
 
 ##Optional setup hints
 ''For more information about configuring BOINC in Linux, see [Linux file permissions](Linux_file_permissions).''
@@ -68,7 +65,6 @@ You will also need to disable SELinux:
 
 ##Uninstallation
 In a terminal, enter:
-    su -c 'yum remove boinc-client boinc-manager'
 
 ##Known problems
 

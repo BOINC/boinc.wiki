@@ -1,6 +1,4 @@
 {| align="right"
-    | __TOC__
-    |}
 
 You can customize the BOINC installer in various ways, such as:
 
@@ -23,15 +21,12 @@ Appendix B contains examples of launching the installer from the command line an
 
 BOINC supports the administrative install functionality which allows you to unpack the installer package and customize it based on your preferences.
 
-    boinc_7.8.3_windows_intelx86.exe /a
 
 If BOINC is already running on the workstation used for this procedure, use this alternative command line to avoid corrupting the BOINC registry keys:
 
-    cmd /min /C "set __COMPAT_LAYER=RUNASINVOKER && start "" boinc_7.8.3_windows_x86_64.exe /V /a"
 
 You’ll want to choose a path that all computers you are going to deploy to have access too. An example would be:
 
-    \\server\appdist\BOINC6214
 
 From here on out we’ll refer to this path as BOINCROOT.
 
@@ -49,11 +44,9 @@ These are the steps to customize the BOINC client install:
 * Save the new .msi file. 
 * Run the executable MsiTran.exe. (It comes with the Microsoft Platform SDK.) 
 
-    MsiTran.exe -g "%BOINCROOT%\originalboinc.msi" "%BOINCROOT%\backupboinc.msi" "%BOINCROOT%\boinctransform.mst"
 
 Now you can apply the transform on the command line as follow: 
 
-    msiexec /i "%BOINCROOT%\boinc.msi" TRANSFORMS="%BOINCROOT%\boinctransform.mst"
 
 Or it can be applied through the modification tab in the Group Policy using Active Directory.
 
@@ -214,15 +207,12 @@ Version 5 Properties:
 You can control certain aspects on the installation process by launching the BOINC installer with certain command line options.
 For instance to generate a log file during installation you can execute:
 
-    boinc_6.2.14_windows_intelx86.exe /v"/l*v c:\boincsetup.log"
 
 To do an unattended install you can execute:
 
-    boinc_6.2.14_windows_intelx86.exe /v"/qn INSTALLDIR=”C:\Program Files\BOINC" DATADIR="C:\Documents and Settings\All Users\Application Data\BOINC""
 
 To do a silent install with automated attach you can execute:
 
-    boinc_6.10.36_windows_intelx86.exe /S /v"/qn PROJINIT_URL=https://www.worldcommunitygrid.org PROJINIT_AUTH=abcdef1234567890abcdef012345678"
 
 Note - at this time the manager doesn't launch at the end automatically but it should after a reboot.
 
@@ -266,41 +256,22 @@ Move /Applications/Boinc.app/Contents/Resources/boinc to /Library/Application Su
 
 Download Mac_SA_Insecure.sh from [Tools_for_MacOS](Tools_for_MacOS)
 
-    sudo mv /Library/Application Support/BOINC Data /opt/BOINC
 
 Move Mac_SA_Insecure.sh to /opt/BOINC
 
-    cd /opt/BOINC
-    chmod 755 Mac_SA_Insecure.sh
-    sudo ./Mac_SA_Insecure.sh condor condor
 
 Move client_state.xml out of the BOINC Data folder (to desktop or similar) to prevent transferring the same tasks to the remote computers
 
 Copy /opt/BOINC folder to all target computers
 
 Run Mac_SA_Insecure.sh on all target computers to ensure permissions
-    sudo chmod 755 /opt/BOINC/Mac_SA_Insecure.sh
-    cd /opt/BOINC
-    sudo ./Mac_SA_Insecure.sh condor wheel
 For this, I customized the Mac_SA_Insecure script to be non-interactive
 
 Add these lines to condor_config.local (you may want to change these values to fit your specific environment and may want to tweak the HighLoad variable as well, depending on performance)
 
-    echo "ENABLE_BACKFILL = TRUE" |sudo tee -a /opt/condor/etc/condor_config.local
-    echo "BACKFILL_SYSTEM = BOINC" |sudo tee -a /opt/condor/etc/condor_config.local
-    echo "START_BACKFILL = \$(StateTimer) > (3 * \$(MINUTE))" |sudo tee -a /opt/condor/etc/condor_config.local
-    echo "EVICT_BACKFILL = \$(MachineBusy)" |sudo tee -a /opt/condor/etc/condor_config.local
-    echo "BOINC_Executable = /opt/BOINC/boinc" |sudo tee -a /opt/condor/etc/condor_config.local
-    echo "BOINC_InitialDir = /opt/BOINC/" |sudo tee -a /opt/condor/etc/condor_config.local
-    echo "BOINC_Universe = vanilla" |sudo tee -a /opt/condor/etc/condor_config.local
-    echo "BOINC_Owner = condor" |sudo tee -a /opt/condor/etc/condor_config.local
-    echo "BOINC_Arguments = -insecure" |sudo tee -a /opt/condor/etc/condor_config.local
-    echo "BOINC_Output = /opt/BOINC/boinc.out" |sudo tee -a /opt/condor/etc/condor_config.local
-    echo "BOINC_Error = /opt/BOINC/boinc.err" |sudo tee -a /opt/condor/etc/condor_config.local
 
 Reconfigure Condor. Some machines required a reboot before backfilling.
 
-    sudo /opt/condor/sbin/condor_reconfig
 
 When you are done deploying to the network, restore your client_state.xml back into the BOINC Data folder
 

@@ -49,12 +49,9 @@ All the above can be done by: (sudo) gpasswd -a <username> boinc
 
 ##Uninstallation
 As root, in a terminal, enter 
-    emerge -C sci-misc/boinc
 
 ##Troubleshooting
 In case you get <code> SSL connection error</code>, this can be solved by re-emerging curl with gnutls USE flag disabled:
-    echo "net-misc/curl -gnutls" >> /etc/portage/package.use
-    emerge -1 net-misc/curl
 
 ## Links 
 

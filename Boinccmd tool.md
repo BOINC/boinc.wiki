@@ -6,7 +6,6 @@ This is an alternative to the BOINC Manager, e.g. on systems with no graphics di
 
 The usage of <tt>boinccmd</tt> is:
 
-    boinccmd [--host hostname] [--passwd passwd] command
 
 If you run boinccmd in the same directory as the BOINC client,
 you don't need to supply either a host name or a password.
@@ -22,7 +21,7 @@ you can specify it as **hostname:port**, **IPv4_addr:port**, or **IPv6_addr:port
 If you use the bash shell, you may find this [command completion script](BashCommandCompletion) useful.
 
 ## Account query and attach 
-<dl><dt>
+; --lookup_account URL email password: Look up account on the given project, and if present print the account key.<dl><dt>
 
 --lookup_account URL email password
 </dt>
@@ -30,7 +29,8 @@ If you use the bash shell, you may find this [command completion script](BashCom
 Look up account on the given project, and if present print the account key.
 </dd>
 </dl>
-<dl><dt>
+
+; --create_account URL email password name: Create account with the given email address, password, and user name.<dl><dt>
 
 --create_account URL email password name
 </dt>
@@ -38,7 +38,8 @@ Look up account on the given project, and if present print the account key.
 Create account with the given email address, password, and user name.
 </dd>
 </dl>
-<dl><dt>
+
+; --project_attach URL account_key: Attach to an account<dl><dt>
 
 --project_attach URL account_key
 </dt>
@@ -47,8 +48,9 @@ Attach to an account
 </dd>
 </dl>
 
+
 ## Account manager operations 
-<dl><dt>
+; --acct_mgr info: show current account manager info. {{New in|7.10}}<dl><dt>
 
 --acct_mgr info
 </dt>
@@ -56,7 +58,8 @@ Attach to an account
 show current account manager info. {{New in|7.10}}
 </dd>
 </dl>
-<dl><dt>
+
+; --acct_mgr attach URL email password: attach to an account manager. {{New in|7.10}}<dl><dt>
 
 --acct_mgr attach URL email password
 </dt>
@@ -64,7 +67,8 @@ show current account manager info. {{New in|7.10}}
 attach to an account manager. {{New in|7.10}}
 </dd>
 </dl>
-<dl><dt>
+
+; --acct_mgr sync: synchronize with (via an RPC) the current account manager. {{New in|7.10}}<dl><dt>
 
 --acct_mgr sync
 </dt>
@@ -72,7 +76,8 @@ attach to an account manager. {{New in|7.10}}
 synchronize with (via an RPC) the current account manager. {{New in|7.10}}
 </dd>
 </dl>
-<dl><dt>
+
+; --acct_mgr detach: detach from the current account manager. {{New in|7.10}}<dl><dt>
 
 --acct_mgr detach
 </dt>
@@ -80,7 +85,8 @@ synchronize with (via an RPC) the current account manager. {{New in|7.10}}
 detach from the current account manager. {{New in|7.10}}
 </dd>
 </dl>
-<dl><dt>
+
+; --join_acct_mgr URL name password: same as "--acct_mgr attach".<dl><dt>
 
 --join_acct_mgr URL name password
 </dt>
@@ -88,7 +94,8 @@ detach from the current account manager. {{New in|7.10}}
 same as "--acct_mgr attach".
 </dd>
 </dl>
-<dl><dt>
+
+; --quit_acct_mgr: same as "--acct_mgr detach".<dl><dt>
 
 --quit_acct_mgr
 </dt>
@@ -97,8 +104,9 @@ same as "--acct_mgr detach".
 </dd>
 </dl>
 
+
 ## State queries 
-<dl><dt>
+; --get_cc_status:          Show CPU/GPU/network run modes and network connection status (version 6.12+)<dl><dt>
 
 --get_cc_status
 </dt>
@@ -106,7 +114,8 @@ same as "--acct_mgr detach".
 Show CPU/GPU/network run modes and network connection status (version 6.12+)
 </dd>
 </dl>
-<dl><dt>
+
+; --get_state:              Show complete client state<dl><dt>
 
 --get_state
 </dt>
@@ -114,7 +123,8 @@ Show CPU/GPU/network run modes and network connection status (version 6.12+)
 Show complete client state
 </dd>
 </dl>
-<dl><dt>
+
+; --get_tasks:              Show tasks<dl><dt>
 
 --get_tasks
 </dt>
@@ -122,7 +132,8 @@ Show complete client state
 Show tasks
 </dd>
 </dl>
-<dl><dt>
+
+; --get_task_summary {pcedsrw}: Show tasks (1 task per line). Options: {{New in|7.24}}<dl><dt>
 
 --get_task_summary {pcedsrw}
 </dt>
@@ -130,6 +141,7 @@ Show tasks
 Show tasks (1 task per line). Options: {{New in|7.24}}
 </dd>
 </dl>
+
 * <tt>p</tt>: project name
 * <tt>c</tt>: completion %
 * <tt>e</tt>: elapsed time
@@ -137,7 +149,7 @@ Show tasks (1 task per line). Options: {{New in|7.24}}
 * <tt>s</tt>: status
 * <tt>r</tt>: resource usage
 * <tt>w</tt>: WU name
-<dl><dt>
+; --get_old_tasks:          Show reported tasks from last 1 hour (not 24 hours as shown in online help)<dl><dt>
 
 --get_old_tasks
 </dt>
@@ -145,7 +157,8 @@ Show tasks (1 task per line). Options: {{New in|7.24}}
 Show reported tasks from last 1 hour (not 24 hours as shown in online help)
 </dd>
 </dl>
-<dl><dt>
+
+; --get_simple_gui_info:    Show projects and active tasks<dl><dt>
 
 --get_simple_gui_info
 </dt>
@@ -153,7 +166,8 @@ Show reported tasks from last 1 hour (not 24 hours as shown in online help)
 Show projects and active tasks
 </dd>
 </dl>
-<dl><dt>
+
+; --get_file_transfers:     Show file transfers<dl><dt>
 
 --get_file_transfers
 </dt>
@@ -161,7 +175,8 @@ Show projects and active tasks
 Show file transfers
 </dd>
 </dl>
-<dl><dt>
+
+; --get_project_status:     Show status of all projects<dl><dt>
 
 --get_project_status
 </dt>
@@ -169,7 +184,8 @@ Show file transfers
 Show status of all projects
 </dd>
 </dl>
-<dl><dt>
+
+; --get_project_urls:       List URLs of attached projects, one per line<dl><dt>
 
 --get_project_urls
 </dt>
@@ -177,7 +193,8 @@ Show status of all projects
 List URLs of attached projects, one per line
 </dd>
 </dl>
-<dl><dt>
+
+; --get_disk_usage:         Show disk usage by project<dl><dt>
 
 --get_disk_usage
 </dt>
@@ -185,7 +202,8 @@ List URLs of attached projects, one per line
 Show disk usage by project
 </dd>
 </dl>
-<dl><dt>
+
+; --get_proxy_settings:     Get proxy settings<dl><dt>
 
 --get_proxy_settings
 </dt>
@@ -193,7 +211,8 @@ Show disk usage by project
 Get proxy settings
 </dd>
 </dl>
-<dl><dt>
+
+; --get_messages seqno:     Show messages with sequence numbers beyond the given <tt>seqno</tt><dl><dt>
 
 --get_messages seqno
 </dt>
@@ -201,7 +220,8 @@ Get proxy settings
 Show messages with sequence numbers beyond the given <tt>seqno</tt>
 </dd>
 </dl>
-<dl><dt>
+
+; --get_host_info:          Show host info<dl><dt>
 
 --get_host_info
 </dt>
@@ -209,7 +229,8 @@ Show messages with sequence numbers beyond the given <tt>seqno</tt>
 Show host info
 </dd>
 </dl>
-<dl><dt>
+
+; --version, -V:            Show core client version<dl><dt>
 
 --version, -V
 </dt>
@@ -218,8 +239,9 @@ Show core client version
 </dd>
 </dl>
 
+
 ## Control operations 
-<dl><dt>
+; --task URL task_name operation {--window_station ws} {--desktop dt} {--display dp}: Do operation on a task, identified by the project master URL and the task name.  operations:<dl><dt>
 
 --task URL task_name operation {--window_station ws} {--desktop dt} {--display dp}
 </dt>
@@ -227,13 +249,14 @@ Show core client version
 Do operation on a task, identified by the project master URL and the task name.  operations:
 </dd>
 </dl>
+
 * <tt>suspend</tt>: temporarily stop work on task
 * <tt>resume</tt>: allow work on task
 * <tt>abort</tt>: permanently stop work on task
 * <tt>graphics_window</tt>: open graphics in a window. The optional <tt>desktop</tt>/<tt>window_station</tt> (Windows) or <tt>display</tt> (X11) arguments specify the display.
 * <tt>graphics_fullscreen</tt>: open graphics fullscreen
 
-<dl><dt>
+; --project URL operation: Do operation on a project, identified by its master URL.  Operations:<dl><dt>
 
 --project URL operation
 </dt>
@@ -241,6 +264,7 @@ Do operation on a task, identified by the project master URL and the task name. 
 Do operation on a project, identified by its master URL.  Operations:
 </dd>
 </dl>
+
 * <tt>reset</tt>: delete current work and get more;
 * <tt>detach</tt>: delete current work and don't get more;
 * <tt>update</tt>: contact scheduling server;
@@ -250,7 +274,7 @@ Do operation on a project, identified by its master URL.  Operations:
 * <tt>allowmorework</tt>: undo nomorework
 * <tt>detach_when_done</tt>: detach project
 
-<dl><dt>
+; --file_transfer URL filename {retry | abort}: Do operation on a file transfer<dl><dt>
 
 --file_transfer URL filename {retry | abort}
 </dt>
@@ -259,38 +283,42 @@ Do operation on a file transfer
 </dd>
 </dl>
 
-<dl><dt>
 
---set_run_mode {always | auto | never} [ duration ]
+; --set_run_mode {always | auto | never} [duration]():  Set run mode.<dl><dt>
+
+--set_run_mode {always | auto | never} [duration]()
 </dt>
 <dd>
 Set run mode.
 </dd>
 </dl>
+
 * <tt>always</tt>: do CPU work always
 * <tt>auto</tt>: do work only when allowed by preferences
 * <tt>never</tt>: don't do work
 If duration is zero or absent, this mode is permanent. Otherwise, after 'duration' seconds elapse, revert to last permanent mode.
 
-<dl><dt>
+; --set_gpu_mode {always | auto | never} [duration]():  Set GPU mode.  Like set_run_mode but applies to GPU computation.<dl><dt>
 
---set_gpu_mode {always | auto | never} [ duration ]
+--set_gpu_mode {always | auto | never} [duration]()
 </dt>
 <dd>
 Set GPU mode.  Like set_run_mode but applies to GPU computation.
 </dd>
 </dl>
 
-<dl><dt>
 
---set_network_mode {always | auto | never} [ duration ]
+; --set_network_mode {always | auto | never} [duration](): Set network mode. Like set_run_mode but applies to network transfers<dl><dt>
+
+--set_network_mode {always | auto | never} [duration]()
 </dt>
 <dd>
 Set network mode. Like set_run_mode but applies to network transfers
 </dd>
 </dl>
 
-<dl><dt>
+
+; --set_proxy_settings http_server_name http_server_port http_user_name http_user_passwd socks_server_name socks_server_port socks_version socks5_user_name socks5_user_passwd: Set proxy settings (all fields are mandatory). {{New in|6.6.12}} (exists but doesn't work before 6.6.12).<dl><dt>
 
 --set_proxy_settings http_server_name http_server_port http_user_name http_user_passwd socks_server_name socks_server_port socks_version socks5_user_name socks5_user_passwd
 </dt>
@@ -299,7 +327,8 @@ Set proxy settings (all fields are mandatory). {{New in|6.6.12}} (exists but doe
 </dd>
 </dl>
 
-<dl><dt>
+
+; --run_benchmarks:  Run CPU benchmarks<dl><dt>
 
 --run_benchmarks
 </dt>
@@ -308,7 +337,8 @@ Run CPU benchmarks
 </dd>
 </dl>
 
-<dl><dt>
+
+; --set_screensaver_mode on|off blank_time {--desktop desktop} {--window_station window_station} {--display display}: Tell the core client to start or stop doing fullscreen graphics, and going to black after blank_time seconds. The optional arguments specify which desktop/windows_station (Windows) or display (X11) to use.<dl><dt>
 
 --set_screensaver_mode on|off blank_time {--desktop desktop} {--window_station window_station} {--display display}
 </dt>
@@ -317,16 +347,18 @@ Tell the core client to start or stop doing fullscreen graphics, and going to bl
 </dd>
 </dl>
 
-<dl><dt>
+
+; --read_global_prefs_override: Tell the core client to read the [global_prefs_override.xml](PrefsOverride) file, and incorporate any global preferences indicated there.<dl><dt>
 
 --read_global_prefs_override
 </dt>
 <dd>
-Tell the core client to read the [PrefsOverride global_prefs_override.xml] file, and incorporate any global preferences indicated there.
+Tell the core client to read the [global_prefs_override.xml](PrefsOverride) file, and incorporate any global preferences indicated there.
 </dd>
 </dl>
 
-<dl><dt>
+
+; --quit: Tell the core client to quit<dl><dt>
 
 --quit
 </dt>
@@ -335,18 +367,20 @@ Tell the core client to quit
 </dd>
 </dl>
 
-<dl><dt>
+
+; --read_cc_config: Reread the configuration files, to include any app_config.xml existing in the project folders. ([cc_config.xml](Client_configuration)).<dl><dt>
 
 --read_cc_config
 </dt>
 <dd>
-Reread the configuration files, to include any app_config.xml existing in the project folders. ([[Client configuration|cc_config.xml]]).
+Reread the configuration files, to include any app_config.xml existing in the project folders. ([cc_config.xml](Client_configuration)).
 </dd>
 </dl>
 
+
 ## Miscellaneous 
 
-<dl><dt>
+; --help, -h: Show options and commands<dl><dt>
 
 --help, -h
 </dt>
@@ -355,21 +389,19 @@ Show options and commands
 </dd>
 </dl>
 
+
 ## Examples 
 
 It's not hard to write useful scripts based on <code>boinccmd</code>, as long as you know your way around Unix tools.
 Here's one to run 'update' on all attached projects on your client:
 
 for url in $(boinccmd --get_project_status | sed -n 's/\s*master URL: //p'); do
-    boinccmd --project ${url} update;
 done
 
 If you have [remote RPCs](Controlling_BOINC_remotely) set up on your clients,
 you can attach a project on all 50 machines by looping over a list of IPs:
 
 for num in $(seq 2 50); do
-    boinccmd --host 192.168.42.${num} --passwd 1234 \
-    --project_attach http://project_url/ a84dc0bec631cbf81e25e6e7cd9ca826;
 done;
 
 That will connect to the machines 192.168.42.2 - 192.168.42.50 using the [RPC password](Controlling_BOINC_remotely) '1234'
