@@ -1,4 +1,4 @@
-# VirtualBox
+(Old planning doc; deprecated)
 
 VirtualBox looks certainly promising.
 
