@@ -9,6 +9,7 @@ to control the behavior of the resulting clients.
 ## Files 
 
 <dl><dt>
+
 [[ClientFiles|Account files]]
 </dt>
 <dd>
@@ -16,6 +17,7 @@ Each one describes an attached project.
 </dd>
 </dl>
 <dl><dt>
+
 [[#acct_mgr_url.xml|**acct_mgr_url.xml**]]
 </dt>
 <dd>
@@ -23,6 +25,7 @@ Contains the name and URL of an account manager.
 </dd>
 </dl>
 <dl><dt>
+
 [[#acct_mgr_login.xml|**acct_mgr_login.xml**]]
 </dt>
 <dd>
@@ -30,6 +33,7 @@ Contains credentials (name/password) for the account manager identified in acct_
 </dd>
 </dl>
 <dl><dt>
+
 **client_brand.txt**
 </dt>
 <dd>
@@ -37,6 +41,7 @@ Contains a client brand, e.g. "HTC Power to Give".  Reported to and stored on se
 </dd>
 </dl>
 <dl><dt>
+
 [[#project_init.xml|**project_init.xml**]]
 </dt>
 <dd>

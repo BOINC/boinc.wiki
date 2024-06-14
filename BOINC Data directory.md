@@ -3,6 +3,7 @@ in a "Data directory".
 The location varies with operating system:
 
 <dl><dt>
+
 Window
 </dt>
 <dd>
@@ -15,6 +16,7 @@ Windows
 This directory may be hidden.  If so, paste the path into the path bar in Windows Explorer and press Enter.
 
 <dl><dt>
+
 Macintosh
 </dt>
 <dd>
@@ -25,6 +27,7 @@ Macintosh
     /Library/Application Support/BOINC Data/
 
 <dl><dt>
+
 Linu
 </dt>
 <dd>

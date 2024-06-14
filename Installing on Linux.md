@@ -37,6 +37,7 @@ Finally BOINC is unpacked and installed.  All of this can be done within a regul
 
 This creates a directory called <tt>BOINC/</tt> under the home directory containing the following files:
 <dl><dt>
+
 boinc
 </dt>
 <dd>
@@ -44,6 +45,7 @@ The BOINC core client.
 </dd>
 </dl>
 <dl><dt>
+
 boincmgr
 </dt>
 <dd>
@@ -51,6 +53,7 @@ The [[BOINC Manager]].
 </dd>
 </dl>
 <dl><dt>
+
 boinccmd
 </dt>
 <dd>
@@ -58,6 +61,7 @@ A [[boinccmd tool|command line tool]] for controlling a running core client.
 </dd>
 </dl>
 <dl><dt>
+
 run_client
 </dt>
 <dd>
@@ -65,6 +69,7 @@ A script that cd's into the BOINC directory and runs the core client.
 </dd>
 </dl>
 <dl><dt>
+
 run_manager
 </dt>
 <dd>
