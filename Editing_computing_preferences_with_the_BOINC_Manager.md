@@ -3,8 +3,8 @@ To edit computing preferences in the BOINC Manager, select ''Computing preferenc
 
 The dialog shows at the top whether preferences you are using prefs from a project, and if so, which one.
 
-[[images/Using_local_prefs.jpg|width=400px]](Using local preferences.)
-[[images/Using_web_prefs.jpg|width=400px]](Using local preferences.)
+<img src="https://github.com/BOINC/boinc/wiki/images/Using_local_prefs.jpg" width="400px" title="Using local preferences.">
+<img src="https://github.com/BOINC/boinc/wiki/images/Using_web_prefs.jpg" width="400px" title="Using local preferences.">
 
 Clicking on **Use web prefs**: restores web-based preferences and closes the dialog. 
 
@@ -12,7 +12,7 @@ Clicking on **Use web prefs**: restores web-based preferences and closes the dia
 
 The simple view dialog lets you control only a subset of preferences:
 
-[[images/7.6.new_simple_preferences.jpg|width=300px]](Simple View local preferences.)
+<img src="https://github.com/BOINC/boinc/wiki/images/7.6.new_simple_preferences.jpg" width="300px" title="Simple View local preferences.">
   * **Suspend when computer is on battery**: Check this to suspend computing on portables when running on battery power.
   * **Suspend when computer is in use**: Check this to suspend computing and file transfers when you're using the computer.
   * **'In use' means mouse/keyboard input in last N minutes**: This determines when the computer is considered 'in use'.
@@ -28,19 +28,19 @@ It has 4 tabs:
 
 * Control [computing preferences](Preferences#Computing).
 
-[[images/7.6.Computing_tab.jpg|width=300px]](Advanced View local preferences, processor usage tab.)
+<img src="https://github.com/BOINC/boinc/wiki/images/7.6.Computing_tab.jpg" width="300px" title="Advanced View local preferences, processor usage tab.">
 
 * Control [network preferences](Preferences#Network).
 
-[[images/7.6.Network_tab.jpg|width=300px]](Advanced View local preferences, network usage tab.)
+<img src="https://github.com/BOINC/boinc/wiki/images/7.6.Network_tab.jpg" width="300px" title="Advanced View local preferences, network usage tab.">
 
 * Control [disk and memory preferences](Preferences#Memory).
 
-[[images/7.6.Disk_and_Memory_tab.jpg|width=300px]](Advanced View local preferences, Disk and memory usage tab.)
+<img src="https://github.com/BOINC/boinc/wiki/images/7.6.Disk_and_Memory_tab.jpg" width="300px" title="Advanced View local preferences, Disk and memory usage tab.">
 
 * Control scheduling of computing and communication.
 
-[[images/7.6.Daily_schedules_tab.jpg|width=300px]](Advanced View local preferences, Daily schedules tab.)
+<img src="https://github.com/BOINC/boinc/wiki/images/7.6.Daily_schedules_tab.jpg" width="300px" title="Advanced View local preferences, Daily schedules tab.">
 
 This lets you specify time ranges during which BOINC can compute and communicate,
 and lets you override this on specific days of the week.

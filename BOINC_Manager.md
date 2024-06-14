@@ -6,7 +6,7 @@ The **BOINC Manager** is a 'control panel' for BOINC.  It provides a graphical i
 The ''Manager'' is a separate program and does not have to run all the time.   The BOINC Manager can also be used for remote control of a BOINC Client running on another computer (if the client on that computer allows that).
 
 Newer installations of BOINC start the BOINC Manager in the [Simple view](Simple_view). Advanced users can switch to the [Advanced view](Advanced_view) to access additional functionality by using the "View" pull-down menu, as shown here:
-[[images/FromSimpletoAdvanced2.png|width=750px]](Showing how to go from Simple View to Advanced View.)
+<img src="https://github.com/BOINC/boinc/wiki/images/FromSimpletoAdvanced2.png" width="750px" title="Showing how to go from Simple View to Advanced View.">
 
 ## Starting the BOINC Manager 
 The BOINC Manager can be launched like any other program, from the Start menu in Windows. If you chose the installation option to start BOINC automatically, then the Manager will already be running. You can access it through the icon in the notification area or Dock.
@@ -23,15 +23,15 @@ The icon menu choices are:
 On Windows, the Manager is represented by an icon in the notification area.
 * Double-click on the icon to open the BOINC Manager window.
 * Right-click on the icon to access its menu (as shown here). 
-[[images/Icon_menu_on_Win7.png|width=200px]](Right-click on the icon to access its menu.)
+<img src="https://github.com/BOINC/boinc/wiki/images/Icon_menu_on_Win7.png" width="200px" title="Right-click on the icon to access its menu.">
 Hovering over the BOINC icon will display a status balloon which tells if CPU computing, GPU computing and the network activity are enabled (Windows only).
-[[images/Boinc_icon_balloon_win7.png|width=200px]](Hover mouse over the icon to see the BOINC status.)
+<img src="https://github.com/BOINC/boinc/wiki/images/Boinc_icon_balloon_win7.png" width="200px" title="Hover mouse over the icon to see the BOINC status.">
 
 ### Mac OS X 
 On Mac OS X, the Manager is represented by icons in both the menubar and the Dock.
 
 * Click on the icon in the menubar or control-click on the icon in the Dock and hold the button down until the menu appears. 
-[[images/Mac-menu-dock.png]](BOINC icon in the Dock.)
+<img src="https://github.com/BOINC/boinc/wiki/images/Mac-menu-dock.png" title="BOINC icon in the Dock.">
 
 ## Visually handicapped 
 Since BOINC 7.4.15 BOINC Manager supports the ability to increase the text size through the Operating System's DPI settings. Just set the DPI to what you want and BOINC Manager, both Simple View and Advanced View, will increase in size. All menus in BOINC will also increase in size. 

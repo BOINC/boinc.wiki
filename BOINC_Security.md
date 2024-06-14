@@ -108,7 +108,7 @@ the BOINC installers with malware?
 On Windows, you are protected from this by another form of code signing.
 When you run the BOINC installer on Windows, the first thing you should see is:
 
-[[images/Win_code_sign.png]]
+<img src="https://github.com/BOINC/boinc/wiki/images/Win_code_sign.png">
 
 (Note: the version number may be different).
 This verifies that the installer is valid.
