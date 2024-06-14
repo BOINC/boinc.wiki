@@ -21,7 +21,7 @@ you can specify it as **hostname:port**, **IPv4_addr:port**, or **IPv6_addr:port
 If you use the bash shell, you may find this [command completion script](BashCommandCompletion) useful.
 
 ## Account query and attach 
-; --lookup_account URL email password: Look up account on the given project, and if present print the account key.<dl><dt>
+<dl><dt>
 
 --lookup_account URL email password
 </dt>
@@ -30,7 +30,7 @@ Look up account on the given project, and if present print the account key.
 </dd>
 </dl>
 
-; --create_account URL email password name: Create account with the given email address, password, and user name.<dl><dt>
+<dl><dt>
 
 --create_account URL email password name
 </dt>
@@ -39,7 +39,7 @@ Create account with the given email address, password, and user name.
 </dd>
 </dl>
 
-; --project_attach URL account_key: Attach to an account<dl><dt>
+<dl><dt>
 
 --project_attach URL account_key
 </dt>
@@ -50,7 +50,7 @@ Attach to an account
 
 
 ## Account manager operations 
-; --acct_mgr info: show current account manager info. {{New in|7.10}}<dl><dt>
+<dl><dt>
 
 --acct_mgr info
 </dt>
@@ -59,7 +59,7 @@ show current account manager info. {{New in|7.10}}
 </dd>
 </dl>
 
-; --acct_mgr attach URL email password: attach to an account manager. {{New in|7.10}}<dl><dt>
+<dl><dt>
 
 --acct_mgr attach URL email password
 </dt>
@@ -68,7 +68,7 @@ attach to an account manager. {{New in|7.10}}
 </dd>
 </dl>
 
-; --acct_mgr sync: synchronize with (via an RPC) the current account manager. {{New in|7.10}}<dl><dt>
+<dl><dt>
 
 --acct_mgr sync
 </dt>
@@ -77,7 +77,7 @@ synchronize with (via an RPC) the current account manager. {{New in|7.10}}
 </dd>
 </dl>
 
-; --acct_mgr detach: detach from the current account manager. {{New in|7.10}}<dl><dt>
+<dl><dt>
 
 --acct_mgr detach
 </dt>
@@ -86,7 +86,7 @@ detach from the current account manager. {{New in|7.10}}
 </dd>
 </dl>
 
-; --join_acct_mgr URL name password: same as "--acct_mgr attach".<dl><dt>
+<dl><dt>
 
 --join_acct_mgr URL name password
 </dt>
@@ -95,7 +95,7 @@ same as "--acct_mgr attach".
 </dd>
 </dl>
 
-; --quit_acct_mgr: same as "--acct_mgr detach".<dl><dt>
+<dl><dt>
 
 --quit_acct_mgr
 </dt>
@@ -106,7 +106,7 @@ same as "--acct_mgr detach".
 
 
 ## State queries 
-; --get_cc_status:          Show CPU/GPU/network run modes and network connection status (version 6.12+)<dl><dt>
+<dl><dt>
 
 --get_cc_status
 </dt>
@@ -115,7 +115,7 @@ Show CPU/GPU/network run modes and network connection status (version 6.12+)
 </dd>
 </dl>
 
-; --get_state:              Show complete client state<dl><dt>
+<dl><dt>
 
 --get_state
 </dt>
@@ -124,7 +124,7 @@ Show complete client state
 </dd>
 </dl>
 
-; --get_tasks:              Show tasks<dl><dt>
+<dl><dt>
 
 --get_tasks
 </dt>
@@ -133,7 +133,7 @@ Show tasks
 </dd>
 </dl>
 
-; --get_task_summary {pcedsrw}: Show tasks (1 task per line). Options: {{New in|7.24}}<dl><dt>
+<dl><dt>
 
 --get_task_summary {pcedsrw}
 </dt>
@@ -149,7 +149,7 @@ Show tasks (1 task per line). Options: {{New in|7.24}}
 * <tt>s</tt>: status
 * <tt>r</tt>: resource usage
 * <tt>w</tt>: WU name
-; --get_old_tasks:          Show reported tasks from last 1 hour (not 24 hours as shown in online help)<dl><dt>
+<dl><dt>
 
 --get_old_tasks
 </dt>
@@ -158,7 +158,7 @@ Show reported tasks from last 1 hour (not 24 hours as shown in online help)
 </dd>
 </dl>
 
-; --get_simple_gui_info:    Show projects and active tasks<dl><dt>
+<dl><dt>
 
 --get_simple_gui_info
 </dt>
@@ -167,7 +167,7 @@ Show projects and active tasks
 </dd>
 </dl>
 
-; --get_file_transfers:     Show file transfers<dl><dt>
+<dl><dt>
 
 --get_file_transfers
 </dt>
@@ -176,7 +176,7 @@ Show file transfers
 </dd>
 </dl>
 
-; --get_project_status:     Show status of all projects<dl><dt>
+<dl><dt>
 
 --get_project_status
 </dt>
@@ -185,7 +185,7 @@ Show status of all projects
 </dd>
 </dl>
 
-; --get_project_urls:       List URLs of attached projects, one per line<dl><dt>
+<dl><dt>
 
 --get_project_urls
 </dt>
@@ -194,7 +194,7 @@ List URLs of attached projects, one per line
 </dd>
 </dl>
 
-; --get_disk_usage:         Show disk usage by project<dl><dt>
+<dl><dt>
 
 --get_disk_usage
 </dt>
@@ -203,7 +203,7 @@ Show disk usage by project
 </dd>
 </dl>
 
-; --get_proxy_settings:     Get proxy settings<dl><dt>
+<dl><dt>
 
 --get_proxy_settings
 </dt>
@@ -212,7 +212,7 @@ Get proxy settings
 </dd>
 </dl>
 
-; --get_messages seqno:     Show messages with sequence numbers beyond the given <tt>seqno</tt><dl><dt>
+<dl><dt>
 
 --get_messages seqno
 </dt>
@@ -221,7 +221,7 @@ Show messages with sequence numbers beyond the given <tt>seqno</tt>
 </dd>
 </dl>
 
-; --get_host_info:          Show host info<dl><dt>
+<dl><dt>
 
 --get_host_info
 </dt>
@@ -230,7 +230,7 @@ Show host info
 </dd>
 </dl>
 
-; --version, -V:            Show core client version<dl><dt>
+<dl><dt>
 
 --version, -V
 </dt>
@@ -241,7 +241,7 @@ Show core client version
 
 
 ## Control operations 
-; --task URL task_name operation {--window_station ws} {--desktop dt} {--display dp}: Do operation on a task, identified by the project master URL and the task name.  operations:<dl><dt>
+<dl><dt>
 
 --task URL task_name operation {--window_station ws} {--desktop dt} {--display dp}
 </dt>
@@ -256,7 +256,7 @@ Do operation on a task, identified by the project master URL and the task name. 
 * <tt>graphics_window</tt>: open graphics in a window. The optional <tt>desktop</tt>/<tt>window_station</tt> (Windows) or <tt>display</tt> (X11) arguments specify the display.
 * <tt>graphics_fullscreen</tt>: open graphics fullscreen
 
-; --project URL operation: Do operation on a project, identified by its master URL.  Operations:<dl><dt>
+<dl><dt>
 
 --project URL operation
 </dt>
@@ -274,7 +274,7 @@ Do operation on a project, identified by its master URL.  Operations:
 * <tt>allowmorework</tt>: undo nomorework
 * <tt>detach_when_done</tt>: detach project
 
-; --file_transfer URL filename {retry | abort}: Do operation on a file transfer<dl><dt>
+<dl><dt>
 
 --file_transfer URL filename {retry | abort}
 </dt>
@@ -284,7 +284,7 @@ Do operation on a file transfer
 </dl>
 
 
-; --set_run_mode {always | auto | never} [duration]():  Set run mode.<dl><dt>
+<dl><dt>
 
 --set_run_mode {always | auto | never} [duration]()
 </dt>
@@ -298,7 +298,7 @@ Set run mode.
 * <tt>never</tt>: don't do work
 If duration is zero or absent, this mode is permanent. Otherwise, after 'duration' seconds elapse, revert to last permanent mode.
 
-; --set_gpu_mode {always | auto | never} [duration]():  Set GPU mode.  Like set_run_mode but applies to GPU computation.<dl><dt>
+<dl><dt>
 
 --set_gpu_mode {always | auto | never} [duration]()
 </dt>
@@ -308,7 +308,7 @@ Set GPU mode.  Like set_run_mode but applies to GPU computation.
 </dl>
 
 
-; --set_network_mode {always | auto | never} [duration](): Set network mode. Like set_run_mode but applies to network transfers<dl><dt>
+<dl><dt>
 
 --set_network_mode {always | auto | never} [duration]()
 </dt>
@@ -318,7 +318,7 @@ Set network mode. Like set_run_mode but applies to network transfers
 </dl>
 
 
-; --set_proxy_settings http_server_name http_server_port http_user_name http_user_passwd socks_server_name socks_server_port socks_version socks5_user_name socks5_user_passwd: Set proxy settings (all fields are mandatory). {{New in|6.6.12}} (exists but doesn't work before 6.6.12).<dl><dt>
+<dl><dt>
 
 --set_proxy_settings http_server_name http_server_port http_user_name http_user_passwd socks_server_name socks_server_port socks_version socks5_user_name socks5_user_passwd
 </dt>
@@ -328,7 +328,7 @@ Set proxy settings (all fields are mandatory). {{New in|6.6.12}} (exists but doe
 </dl>
 
 
-; --run_benchmarks:  Run CPU benchmarks<dl><dt>
+<dl><dt>
 
 --run_benchmarks
 </dt>
@@ -338,7 +338,7 @@ Run CPU benchmarks
 </dl>
 
 
-; --set_screensaver_mode on|off blank_time {--desktop desktop} {--window_station window_station} {--display display}: Tell the core client to start or stop doing fullscreen graphics, and going to black after blank_time seconds. The optional arguments specify which desktop/windows_station (Windows) or display (X11) to use.<dl><dt>
+<dl><dt>
 
 --set_screensaver_mode on|off blank_time {--desktop desktop} {--window_station window_station} {--display display}
 </dt>
@@ -348,7 +348,7 @@ Tell the core client to start or stop doing fullscreen graphics, and going to bl
 </dl>
 
 
-; --read_global_prefs_override: Tell the core client to read the [global_prefs_override.xml](PrefsOverride) file, and incorporate any global preferences indicated there.<dl><dt>
+<dl><dt>
 
 --read_global_prefs_override
 </dt>
@@ -358,7 +358,7 @@ Tell the core client to read the [global_prefs_override.xml](PrefsOverride) file
 </dl>
 
 
-; --quit: Tell the core client to quit<dl><dt>
+<dl><dt>
 
 --quit
 </dt>
@@ -368,7 +368,7 @@ Tell the core client to quit
 </dl>
 
 
-; --read_cc_config: Reread the configuration files, to include any app_config.xml existing in the project folders. ([cc_config.xml](Client_configuration)).<dl><dt>
+<dl><dt>
 
 --read_cc_config
 </dt>
@@ -380,7 +380,7 @@ Reread the configuration files, to include any app_config.xml existing in the pr
 
 ## Miscellaneous 
 
-; --help, -h: Show options and commands<dl><dt>
+<dl><dt>
 
 --help, -h
 </dt>

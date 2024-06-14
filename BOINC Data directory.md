@@ -2,7 +2,7 @@ BOINC stores its files (configuration files, job input/output files, etc.)
 in a "Data directory".
 The location varies with operating system:
 
-;Windows<dl><dt>
+<dl><dt>
 
 Windows
 </dt>
@@ -12,7 +12,7 @@ Windows
 
 This directory may be hidden.  If so, paste the path into the path bar in Windows Explorer and press Enter.
 
-;Macintosh <dl><dt>
+<dl><dt>
 
 Macintosh
 </dt>
@@ -20,7 +20,7 @@ Macintosh
 
 
 
-;Linux<dl><dt>
+<dl><dt>
 
 Linux
 </dt>

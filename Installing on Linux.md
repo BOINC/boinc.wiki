@@ -32,7 +32,7 @@ Here is an example.  The archive is downloaded to the desktop. It is then moved 
 Finally BOINC is unpacked and installed.  All of this can be done within a regular user account.  Root privileges are not needed.
 
 This creates a directory called <tt>BOINC/</tt> under the home directory containing the following files:
-; boinc : The BOINC core client.<dl><dt>
+<dl><dt>
 
 boinc
 </dt>
@@ -41,7 +41,7 @@ The BOINC core client.
 </dd>
 </dl>
 
-; boincmgr : The [BOINC Manager](BOINC_Manager).<dl><dt>
+<dl><dt>
 
 boincmgr
 </dt>
@@ -50,7 +50,7 @@ The [BOINC Manager](BOINC_Manager).
 </dd>
 </dl>
 
-; boinccmd :  A [command line tool](boinccmd_tool) for controlling a running core client.<dl><dt>
+<dl><dt>
 
 boinccmd
 </dt>
@@ -59,7 +59,7 @@ A [command line tool](boinccmd_tool) for controlling a running core client.
 </dd>
 </dl>
 
-; run_client : A script that cd's into the BOINC directory and runs the core client.<dl><dt>
+<dl><dt>
 
 run_client
 </dt>
@@ -68,7 +68,7 @@ A script that cd's into the BOINC directory and runs the core client.
 </dd>
 </dl>
 
-; run_manager : A script that cd's into the BOINC directory and runs the manager.<dl><dt>
+<dl><dt>
 
 run_manager
 </dt>

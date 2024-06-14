@@ -8,7 +8,7 @@ to control the behavior of the resulting clients.
 
 ## Files 
 
-; [Account files](ClientFiles): Each one describes an attached project.<dl><dt>
+<dl><dt>
 
 [Account files](ClientFiles)
 </dt>
@@ -17,7 +17,7 @@ Each one describes an attached project.
 </dd>
 </dl>
 
-; [**acct_mgr_url.xml**](#acct_mgr_url.xml): Contains the name and URL of an account manager. <dl><dt>
+<dl><dt>
 
 [**acct_mgr_url.xml**](#acct_mgr_url.xml)
 </dt>
@@ -26,7 +26,7 @@ Contains the name and URL of an account manager.
 </dd>
 </dl>
 
-; [**acct_mgr_login.xml**](#acct_mgr_login.xml): Contains credentials (name/password) for the account manager identified in acct_mgr_url.xml.<dl><dt>
+<dl><dt>
 
 [**acct_mgr_login.xml**](#acct_mgr_login.xml)
 </dt>
@@ -35,7 +35,7 @@ Contains credentials (name/password) for the account manager identified in acct_
 </dd>
 </dl>
 
-; **client_brand.txt**: Contains a client brand, e.g. "HTC Power to Give".  Reported to and stored on servers.<dl><dt>
+<dl><dt>
 
 **client_brand.txt**
 </dt>
@@ -44,7 +44,7 @@ Contains a client brand, e.g. "HTC Power to Give".  Reported to and stored on se
 </dd>
 </dl>
 
-; [**project_init.xml**](#project_init.xml): Specifies a project and optionally an account.<dl><dt>
+<dl><dt>
 
 [**project_init.xml**](#project_init.xml)
 </dt>
