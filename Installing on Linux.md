@@ -36,11 +36,41 @@ Finally BOINC is unpacked and installed.  All of this can be done within a regul
     $ sh boinc_6.2.14_i686-pc-linux-gnu.sh
 
 This creates a directory called <tt>BOINC/</tt> under the home directory containing the following files:
-; boinc : The BOINC core client.
-; boincmgr : The [BOINC Manager](BOINC_Manager).
-; boinccmd :  A [command line tool](boinccmd_tool) for controlling a running core client.
-; run_client : A script that cd's into the BOINC directory and runs the core client.
-; run_manager : A script that cd's into the BOINC directory and runs the manager.
+<dl><dt>
+boinc
+</dt>
+<dd>
+The BOINC core client.
+</dd>
+</dl>
+<dl><dt>
+boincmgr
+</dt>
+<dd>
+The [[BOINC Manager]].
+</dd>
+</dl>
+<dl><dt>
+boinccmd
+</dt>
+<dd>
+A [[boinccmd tool|command line tool]] for controlling a running core client.
+</dd>
+</dl>
+<dl><dt>
+run_client
+</dt>
+<dd>
+A script that cd's into the BOINC directory and runs the core client.
+</dd>
+</dl>
+<dl><dt>
+run_manager
+</dt>
+<dd>
+A script that cd's into the BOINC directory and runs the manager.
+</dd>
+</dl>
 
 You may want to [automatically start the core client at boot time](Starting_BOINC_on_boot_(Unix)).  If you do not want to auto-start BOINC and prefer a manual start method then in a terminal enter
     ./run_client --daemon; ./run_manager

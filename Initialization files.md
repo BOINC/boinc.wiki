@@ -8,11 +8,41 @@ to control the behavior of the resulting clients.
 
 ## Files 
 
-; [Account files](http://boinc.berkeley.edu/trac/wiki/ClientFiles): Each one describes an attached project.
-; [**acct_mgr_url.xml**](#acct_mgr_url.xml): Contains the name and URL of an account manager. 
-; [**acct_mgr_login.xml**](#acct_mgr_login.xml): Contains credentials (name/password) for the account manager identified in acct_mgr_url.xml.
-; **client_brand.txt**: Contains a client brand, e.g. "HTC Power to Give".  Reported to and stored on servers.
-; [**project_init.xml**](#project_init.xml): Specifies a project and optionally an account.
+<dl><dt>
+[[ClientFiles|Account files]]
+</dt>
+<dd>
+Each one describes an attached project.
+</dd>
+</dl>
+<dl><dt>
+[[#acct_mgr_url.xml|**acct_mgr_url.xml**]]
+</dt>
+<dd>
+Contains the name and URL of an account manager.
+</dd>
+</dl>
+<dl><dt>
+[[#acct_mgr_login.xml|**acct_mgr_login.xml**]]
+</dt>
+<dd>
+Contains credentials (name/password) for the account manager identified in acct_mgr_url.xml.
+</dd>
+</dl>
+<dl><dt>
+**client_brand.txt**
+</dt>
+<dd>
+Contains a client brand, e.g. "HTC Power to Give".  Reported to and stored on servers.
+</dd>
+</dl>
+<dl><dt>
+[[#project_init.xml|**project_init.xml**]]
+</dt>
+<dd>
+Specifies a project and optionally an account.
+</dd>
+</dl>
 
 ## Semantics 
 

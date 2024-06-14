@@ -4,7 +4,7 @@ If you run BOINC on a computer with an Internet connection that's not always on 
 * **Manual**: BOINC notifies you when it needs to connect to the Internet. This mode is useful when a phone line is used for both modem and regular phone calls. It eliminates the situation where BOINC starts dialing in the middle of a conversation.
 
 ## Automatic connection 
-**Note: this mode is currently available only on Windows**. To use automatic connection:
+  *Note: this mode is currently available only on Windows**. To use automatic connection:
 
 * Select a default connection using the BOINC Manager
   * Click the 'Advanced' menu and click 'Options'.
@@ -27,7 +27,7 @@ When BOINC Manager is minimized to the system tray (no open window), and BOINC n
 
 ### Default connection 
 
-**This mode is currently available only on Windows**. If you've selected a default connection (see above) and your 'confirm before connection' preference is set to Yes, then when BOINC needs to communicate you'll see a Confirm Yes/No dialog. Click Yes to connect. BOINC will use your default connection. You may need to type in a user name and password depending on how this connection is configured.
+  *This mode is currently available only on Windows**. If you've selected a default connection (see above) and your 'confirm before connection' preference is set to Yes, then when BOINC needs to communicate you'll see a Confirm Yes/No dialog. Click Yes to connect. BOINC will use your default connection. You may need to type in a user name and password depending on how this connection is configured.
 
 ### No default connection 
 If you don't have a default connection and BOINC needs to communicate, the BOINC Manager will open a dialog asking you to open an Internet connection. You can then open a connection by whatever method you normally use, and click OK in the dialog when you're done.

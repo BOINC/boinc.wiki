@@ -39,7 +39,7 @@ This AM gives you units of a virtual currency (GridCoin) for doing BOINC computi
 It's like BitCoin except instead of doing meaningless computing (hash functions)
 you're doing something useful.
 
-The [AM framework](https://boinc.berkeley.edu/trac/wiki/AccountManagement) is open;
+The [AM framework](AccountManagement) is open;
 in the future there may be other AMs,
 with other ways of expressing preferences.
 

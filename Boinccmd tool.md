@@ -15,30 +15,108 @@ Otherwise you need to supply (as password) the string stored in the file
 If you run boinccmd remotely you also need to
 [configure the client to accept remote control](Controlling_BOINC_remotely).
 
-**hostname** can be a domain name, an IPv4 address, or an IPv6 address.
+  *hostname** can be a domain name, an IPv4 address, or an IPv6 address.
 If the client uses a non-default GUI RPC port,
 you can specify it as **hostname:port**, **IPv4_addr:port**, or **IPv6_addr:port**.
 
 If you use the bash shell, you may find this [command completion script](BashCommandCompletion) useful.
 
 ## Account query and attach 
-; --lookup_account URL email password: Look up account on the given project, and if present print the account key.
-; --create_account URL email password name: Create account with the given email address, password, and user name.
-; --project_attach URL account_key: Attach to an account
+<dl><dt>
+--lookup_account URL email password
+</dt>
+<dd>
+Look up account on the given project, and if present print the account key.
+</dd>
+</dl>
+<dl><dt>
+--create_account URL email password name
+</dt>
+<dd>
+Create account with the given email address, password, and user name.
+</dd>
+</dl>
+<dl><dt>
+--project_attach URL account_key
+</dt>
+<dd>
+Attach to an account
+</dd>
+</dl>
 
 ## Account manager operations 
-; --acct_mgr info: show current account manager info. {{New in|7.10}}
-; --acct_mgr attach URL email password: attach to an account manager. {{New in|7.10}}
-; --acct_mgr sync: synchronize with (via an RPC) the current account manager. {{New in|7.10}}
-; --acct_mgr detach: detach from the current account manager. {{New in|7.10}}
-; --join_acct_mgr URL name password: same as "--acct_mgr attach".
-; --quit_acct_mgr: same as "--acct_mgr detach".
+<dl><dt>
+--acct_mgr info
+</dt>
+<dd>
+show current account manager info. {{New in|7.10}}
+</dd>
+</dl>
+<dl><dt>
+--acct_mgr attach URL email password
+</dt>
+<dd>
+attach to an account manager. {{New in|7.10}}
+</dd>
+</dl>
+<dl><dt>
+--acct_mgr sync
+</dt>
+<dd>
+synchronize with (via an RPC) the current account manager. {{New in|7.10}}
+</dd>
+</dl>
+<dl><dt>
+--acct_mgr detach
+</dt>
+<dd>
+detach from the current account manager. {{New in|7.10}}
+</dd>
+</dl>
+<dl><dt>
+--join_acct_mgr URL name password
+</dt>
+<dd>
+same as "--acct_mgr attach".
+</dd>
+</dl>
+<dl><dt>
+--quit_acct_mgr
+</dt>
+<dd>
+same as "--acct_mgr detach".
+</dd>
+</dl>
 
 ## State queries 
-; --get_cc_status:          Show CPU/GPU/network run modes and network connection status (version 6.12+)
-; --get_state:              Show complete client state
-; --get_tasks:              Show tasks
-; --get_task_summary {pcedsrw}: Show tasks (1 task per line). Options: {{New in|7.24}}
+<dl><dt>
+--get_cc_status
+</dt>
+<dd>
+Show CPU/GPU/network run modes and network connection status (version 6.12+)
+</dd>
+</dl>
+<dl><dt>
+--get_state
+</dt>
+<dd>
+Show complete client state
+</dd>
+</dl>
+<dl><dt>
+--get_tasks
+</dt>
+<dd>
+Show tasks
+</dd>
+</dl>
+<dl><dt>
+--get_task_summary {pcedsrw}
+</dt>
+<dd>
+Show tasks (1 task per line). Options: {{New in|7.24}}
+</dd>
+</dl>
 * <tt>p</tt>: project name
 * <tt>c</tt>: completion %
 * <tt>e</tt>: elapsed time
@@ -46,26 +124,98 @@ If you use the bash shell, you may find this [command completion script](BashCom
 * <tt>s</tt>: status
 * <tt>r</tt>: resource usage
 * <tt>w</tt>: WU name
-; --get_old_tasks:          Show reported tasks from last 1 hour (not 24 hours as shown in online help)
-; --get_simple_gui_info:    Show projects and active tasks
-; --get_file_transfers:     Show file transfers
-; --get_project_status:     Show status of all projects
-; --get_project_urls:       List URLs of attached projects, one per line
-; --get_disk_usage:         Show disk usage by project
-; --get_proxy_settings:     Get proxy settings
-; --get_messages seqno:     Show messages with sequence numbers beyond the given <tt>seqno</tt>
-; --get_host_info:          Show host info
-; --version, -V:            Show core client version
+<dl><dt>
+--get_old_tasks
+</dt>
+<dd>
+Show reported tasks from last 1 hour (not 24 hours as shown in online help)
+</dd>
+</dl>
+<dl><dt>
+--get_simple_gui_info
+</dt>
+<dd>
+Show projects and active tasks
+</dd>
+</dl>
+<dl><dt>
+--get_file_transfers
+</dt>
+<dd>
+Show file transfers
+</dd>
+</dl>
+<dl><dt>
+--get_project_status
+</dt>
+<dd>
+Show status of all projects
+</dd>
+</dl>
+<dl><dt>
+--get_project_urls
+</dt>
+<dd>
+List URLs of attached projects, one per line
+</dd>
+</dl>
+<dl><dt>
+--get_disk_usage
+</dt>
+<dd>
+Show disk usage by project
+</dd>
+</dl>
+<dl><dt>
+--get_proxy_settings
+</dt>
+<dd>
+Get proxy settings
+</dd>
+</dl>
+<dl><dt>
+--get_messages seqno
+</dt>
+<dd>
+Show messages with sequence numbers beyond the given <tt>seqno</tt>
+</dd>
+</dl>
+<dl><dt>
+--get_host_info
+</dt>
+<dd>
+Show host info
+</dd>
+</dl>
+<dl><dt>
+--version, -V
+</dt>
+<dd>
+Show core client version
+</dd>
+</dl>
 
 ## Control operations 
-; --task URL task_name operation {--window_station ws} {--desktop dt} {--display dp}: Do operation on a task, identified by the project master URL and the task name.  operations:
+<dl><dt>
+--task URL task_name operation {--window_station ws} {--desktop dt} {--display dp}
+</dt>
+<dd>
+Do operation on a task, identified by the project master URL and the task name.  operations:
+</dd>
+</dl>
 * <tt>suspend</tt>: temporarily stop work on task
 * <tt>resume</tt>: allow work on task
 * <tt>abort</tt>: permanently stop work on task
 * <tt>graphics_window</tt>: open graphics in a window. The optional <tt>desktop</tt>/<tt>window_station</tt> (Windows) or <tt>display</tt> (X11) arguments specify the display.
 * <tt>graphics_fullscreen</tt>: open graphics fullscreen
 
-; --project URL operation: Do operation on a project, identified by its master URL.  Operations:
+<dl><dt>
+--project URL operation
+</dt>
+<dd>
+Do operation on a project, identified by its master URL.  Operations:
+</dd>
+</dl>
 * <tt>reset</tt>: delete current work and get more;
 * <tt>detach</tt>: delete current work and don't get more;
 * <tt>update</tt>: contact scheduling server;
@@ -75,33 +225,99 @@ If you use the bash shell, you may find this [command completion script](BashCom
 * <tt>allowmorework</tt>: undo nomorework
 * <tt>detach_when_done</tt>: detach project
 
-; --file_transfer URL filename {retry | abort}: Do operation on a file transfer
+<dl><dt>
+--file_transfer URL filename {retry | abort}
+</dt>
+<dd>
+Do operation on a file transfer
+</dd>
+</dl>
 
-; --set_run_mode {always | auto | never} [duration]():  Set run mode.
+<dl><dt>
+--set_run_mode {always | auto | never} [ duration ]
+</dt>
+<dd>
+Set run mode.
+</dd>
+</dl>
 * <tt>always</tt>: do CPU work always
 * <tt>auto</tt>: do work only when allowed by preferences
 * <tt>never</tt>: don't do work
 If duration is zero or absent, this mode is permanent. Otherwise, after 'duration' seconds elapse, revert to last permanent mode.
 
-; --set_gpu_mode {always | auto | never} [duration]():  Set GPU mode.  Like set_run_mode but applies to GPU computation.
+<dl><dt>
+--set_gpu_mode {always | auto | never} [ duration ]
+</dt>
+<dd>
+Set GPU mode.  Like set_run_mode but applies to GPU computation.
+</dd>
+</dl>
 
-; --set_network_mode {always | auto | never} [duration](): Set network mode. Like set_run_mode but applies to network transfers
+<dl><dt>
+--set_network_mode {always | auto | never} [ duration ]
+</dt>
+<dd>
+Set network mode. Like set_run_mode but applies to network transfers
+</dd>
+</dl>
 
-; --set_proxy_settings http_server_name http_server_port http_user_name http_user_passwd socks_server_name socks_server_port socks_version socks5_user_name socks5_user_passwd: Set proxy settings (all fields are mandatory). {{New in|6.6.12}} (exists but doesn't work before 6.6.12).
+<dl><dt>
+--set_proxy_settings http_server_name http_server_port http_user_name http_user_passwd socks_server_name socks_server_port socks_version socks5_user_name socks5_user_passwd
+</dt>
+<dd>
+Set proxy settings (all fields are mandatory). {{New in|6.6.12}} (exists but doesn't work before 6.6.12).
+</dd>
+</dl>
 
-; --run_benchmarks:  Run CPU benchmarks
+<dl><dt>
+--run_benchmarks
+</dt>
+<dd>
+Run CPU benchmarks
+</dd>
+</dl>
 
-; --set_screensaver_mode on|off blank_time {--desktop desktop} {--window_station window_station} {--display display}: Tell the core client to start or stop doing fullscreen graphics, and going to black after blank_time seconds. The optional arguments specify which desktop/windows_station (Windows) or display (X11) to use.
+<dl><dt>
+--set_screensaver_mode on|off blank_time {--desktop desktop} {--window_station window_station} {--display display}
+</dt>
+<dd>
+Tell the core client to start or stop doing fullscreen graphics, and going to black after blank_time seconds. The optional arguments specify which desktop/windows_station (Windows) or display (X11) to use.
+</dd>
+</dl>
 
-; --read_global_prefs_override: Tell the core client to read the [global_prefs_override.xml](PrefsOverride) file, and incorporate any global preferences indicated there.
+<dl><dt>
+--read_global_prefs_override
+</dt>
+<dd>
+Tell the core client to read the [PrefsOverride global_prefs_override.xml] file, and incorporate any global preferences indicated there.
+</dd>
+</dl>
 
-; --quit: Tell the core client to quit
+<dl><dt>
+--quit
+</dt>
+<dd>
+Tell the core client to quit
+</dd>
+</dl>
 
-; --read_cc_config: Reread the configuration files, to include any app_config.xml existing in the project folders. ([cc_config.xml](Client_configuration)).
+<dl><dt>
+--read_cc_config
+</dt>
+<dd>
+Reread the configuration files, to include any app_config.xml existing in the project folders. ([[Client configuration|cc_config.xml]]).
+</dd>
+</dl>
 
 ## Miscellaneous 
 
-; --help, -h: Show options and commands
+<dl><dt>
+--help, -h
+</dt>
+<dd>
+Show options and commands
+</dd>
+</dl>
 
 ## Examples 
 

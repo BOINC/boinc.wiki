@@ -37,7 +37,7 @@ It is possible to run BOINC on the Mac with the BOINC Manager application or the
 
 Here are instructions for moving both the application and the data (you can move either or both):
 
-''Shortcut: instead of typing a path in the Terminal application, you can drag a folder or file from a Finder window onto the Terminal window.  **If you do this, omit the quotation marks around the path!**''
+''Shortcut: instead of typing a path in the Terminal application, you can drag a folder or file from a Finder window onto the Terminal window.  **If you do this, omit the quotation marks around the path!** ''
 
 1) Quit BOINC.
 
@@ -59,7 +59,7 @@ Substituting your new path for ''{newAppPath}''; for example: ''"/Volumes/newDri
 
 5) IMPORTANT: you **must** create symbolic links. Macintosh aliases created with the Finder will **not** work!
 
-**Note:** according to  [this discussion](http://boinc.berkeley.edu/dev/forum_thread.php?id=9751), the target drive must have "Owners Enabled" set. This must be set before running the Mac_SA_Secure.sh script; otherwise the script won't be able to set proper ownership of BOINC's files. Here are two different ways to do this:
+  *Note:** according to  [this discussion](http://boinc.berkeley.edu/dev/forum_thread.php?id=9751), the target drive must have "Owners Enabled" set. This must be set before running the Mac_SA_Secure.sh script; otherwise the script won't be able to set proper ownership of BOINC's files. Here are two different ways to do this:
 
 a) In Finder, Get Info for the target drive (command-i). At the bottom of the Info window, ensure that "Ignore ownership on this volume" is **not** checked. OR
 

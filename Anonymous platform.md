@@ -20,7 +20,7 @@ This can be used only for projects that make their source code available.
 As an example, see the [instructions for SETI@home](http://setiweb.ssl.berkeley.edu/sah_porting.php).
 
 If the BOINC client is not available for your platform,
-you must [build it yourself](http://boinc.berkeley.edu/trac/wiki/BuildSystem).
+you must [build it yourself](BuildSystem).
 
 To use the anonymous platform mechanism for a particular project:
 
@@ -78,17 +78,17 @@ The format is as follows:
 
 The elements include:
 
-**<version_num>**: the application's version number.
+  *<version_num>**: the application's version number.
 
-**<api_version>**: the BOINC version number of the API the app uses.
+  *<api_version>**: the BOINC version number of the API the app uses.
 
-**<coproc>**: describes a coprocessor requirement.  The **type** element can refer to [a GPU type specified in cc_config.xml](Client_configuration#Options).
+  *<coproc>**: describes a coprocessor requirement.  The **type** element can refer to [a GPU type specified in cc_config.xml](Client_configuration#Options).
 
-**<flops>**: the expected FLOPS of the application (for multi-thread and coprocessor apps).
+  *<flops>**: the expected FLOPS of the application (for multi-thread and coprocessor apps).
 
-**<avg_ncpus>**: the average number of CPUs used by the app.
+  *<avg_ncpus>**: the average number of CPUs used by the app.
 
-**<max_ncpus>**: the max number of CPUs used by the app.
+  *<max_ncpus>**: the max number of CPUs used by the app.
 
 Generally this should match the corresponding elements in a scheduler reply message (sched_reply_URL.xml),
 except that the <platform> element should be removed.

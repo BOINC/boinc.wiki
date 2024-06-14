@@ -1,6 +1,6 @@
 ## What is virtualization? 
 
-**Virtualization** is a software technique that allows a computer to run
+  *Virtualization** is a software technique that allows a computer to run
 a different operating system within a self-contained "virtual machine" (VM).
 For example, this allows a Windows computer to run Linux,
 with no need to install Linux separately on the hard drive,

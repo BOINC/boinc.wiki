@@ -2,17 +2,35 @@ BOINC stores its files (configuration files, job input/output files, etc.)
 in a "Data directory".
 The location varies with operating system:
 
-;Windows
+<dl><dt>
+Window
+</dt>
+<dd>
+Windows
+</dd>
+</dl>
 
     C:\ProgramData\BOINC\
 
 This directory may be hidden.  If so, paste the path into the path bar in Windows Explorer and press Enter.
 
-;Macintosh 
+<dl><dt>
+Macintosh
+</dt>
+<dd>
+Macintosh
+</dd>
+</dl>
 
     /Library/Application Support/BOINC Data/
 
-;Linux
+<dl><dt>
+Linu
+</dt>
+<dd>
+Linux
+</dd>
+</dl>
 Depends on how you installed BOINC.  Try
 
     /var/lib/boinc

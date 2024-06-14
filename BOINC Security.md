@@ -128,8 +128,8 @@ On Linux, code signing is not used.
 For the ultimate in security, you can build everything yourself.
 
 BOINC is open source software.
-You can [download the source code](http://boinc.berkeley.edu/trac/wiki/SourceCodeGit),
-inspect it, then [build it for your computer](http://boinc.berkeley.edu/trac/wiki/CompileClient).
+You can [download the source code](SourceCodeGit),
+inspect it, then [build it for your computer](CompileClient).
 
 In addition, many BOINC-based projects make their application source code available.
 You can download and inspect the source code from their web site,

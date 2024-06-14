@@ -27,7 +27,7 @@ If you get a **Network communication failure**, it means BOINC can't do any comm
 * If BOINC applications are repeatedly crashing on your computer, it's possible that you need to [upgrade to the latest version of DirectX](http://www.microsoft.com/downloads/details.aspx?FamilyId=2DA43D38-DB71-4C1B-BC6A-9B6652CD92A3&displaylang=en) (9.0c or later).  You can [check your DirectX version](http://www.webcamsoft.com/en/directx.html).
 * If you repeatedly see
 
-    '''Can't delete previous state file; Access is denied.'''
+    **Can't delete previous state file; Access is denied.**
 
 in your message log, you're probably running a program that is accessing files and keeping them locked for long periods. Try using Microsoft's [FileMon](http://www.microsoft.com/technet/sysinternals/FileAndDisk/Filemon.mspx) utility to discover what the offending program is, then configure it to not access files in the BOINC directory. Known problems: TSVNCache (part of TortoiseSVN).
 * (Vista) If BOINC applications fail each time you shut down your computer, copy the following text and paste it into the Notepad window, called !WaitToKill.reg:
@@ -59,7 +59,7 @@ We were able to work around the problem as follows:
 
 (or any name other than BOINC). 
 
-**Note:** you must install to a new directory. It doesn't work to rename BOINC to BOINC2, then install.
+  *Note:** you must install to a new directory. It doesn't work to rename BOINC to BOINC2, then install.
 
 ## Problems while running BOINC (Linux) 
 * If the web site buttons in the Manager don't work, make sure your $BROWSER environment variable is set.

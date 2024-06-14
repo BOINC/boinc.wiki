@@ -27,7 +27,7 @@ The **Projects** tab shows information about the projects in which this computer
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Projects.jpg" title="The projects tab.">
 
 
-**Note**: The columns [can be reordered](http://boinc.berkeley.edu/wiki/File:7.6.Tasks_colums_switched.jpg) under Windows. You can use [the Columns selection window](http://boinc.berkeley.edu/wiki/File:7.6.Columns_selection.jpg) to choose which columns you want to show in the different tabs.
+  *Note**: The columns [can be reordered](http://boinc.berkeley.edu/wiki/File:7.6.Tasks_colums_switched.jpg) under Windows. You can use [the Columns selection window](http://boinc.berkeley.edu/wiki/File:7.6.Columns_selection.jpg) to choose which columns you want to show in the different tabs.
 
 ### Status messages ### 
 
@@ -37,7 +37,7 @@ The **Projects** tab shows information about the projects in which this computer
 
 ### Commands 
 
-**Note**: When you click on a project name this will enable the following additional buttons to the left of the list of projects:
+  *Note**: When you click on a project name this will enable the following additional buttons to the left of the list of projects:
 
 * **Update**: Connect to the project; report all completed results, get more work if necessary, and get your latest preferences.
 * **Suspend** / **Resume**: Suspends any further processing of this project and resumes processing of a previously suspended project. The button shows the option you have, not the state that it's in.
@@ -58,7 +58,7 @@ Shows the tasks currently on your computer.
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Tasks.jpg" title="The Tasks tab.">
 
 
-**Note**: The columns [can be reordered](http://boinc.berkeley.edu/wiki/File:7.6.Tasks_colums_switched.jpg) under Windows. You can use [the Columns selection window](http://boinc.berkeley.edu/wiki/File:7.6.Columns_selection.jpg) to choose which columns you want to show in the different tabs.
+  *Note**: The columns [can be reordered](http://boinc.berkeley.edu/wiki/File:7.6.Tasks_colums_switched.jpg) under Windows. You can use [the Columns selection window](http://boinc.berkeley.edu/wiki/File:7.6.Columns_selection.jpg) to choose which columns you want to show in the different tabs.
 
 ### Status messages ### 
 
@@ -76,12 +76,12 @@ Shows the tasks currently on your computer.
 * **Project suspended by user**: Project has been suspended by user. Use the 'Resume' button on the Projects tab to resume the project.
 * **Suspended - time of day**: BOINC is suspended due to time-of-day preferences. 
 
-**Deadline:**
+  *Deadline:**
 * This column specifies when each task is due to be completed. If a deadline is missed, you will continue work on the task, but the task will also be assigned to another user.
 
 ### Commands 
 
-**Note**: Click on a result name to enable the following buttons:
+  *Note**: Click on a result name to enable the following buttons:
 * **Show active tasks** / **Show all tasks**: Pressing this button will switch between showing all tasks in cache and only those running or waiting to run. Refreshing the window with lots of tasks showing may crash the manager. The button shows the option you have, not the state that it's in.
 * **Show graphics**: Open a window showing application graphics. (Only available if that application has graphics, ''and'' when the Status of the selected task is 'running'.)
 * **Suspend** / **Resume**: Suspends any further processing of this task and resumes processing of a previously suspended task. This applies only to tasks with status ''Suspended by user''. The button shows the option you have, not the state that it's in.
@@ -103,7 +103,7 @@ Shows file transfers (uploads and downloads). These may be ready to start, in pr
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Transfers_up.jpg" title="The Transfers tab.">
 
 
-**Note**: The columns [can be reordered](http://boinc.berkeley.edu/wiki/File:7.6.Tasks_colums_switched.jpg) under Windows. You can use [the Columns selection window](http://boinc.berkeley.edu/wiki/File:7.6.Columns_selection.jpg) to choose which columns you want to show in the different tabs.
+  *Note**: The columns [can be reordered](http://boinc.berkeley.edu/wiki/File:7.6.Tasks_colums_switched.jpg) under Windows. You can use [the Columns selection window](http://boinc.berkeley.edu/wiki/File:7.6.Columns_selection.jpg) to choose which columns you want to show in the different tabs.
 
 ### Status messages ### 
 
@@ -116,7 +116,7 @@ Shows file transfers (uploads and downloads). These may be ready to start, in pr
 
 ### Commands 
 
-**Note:** Click on a file name to enable the following buttons:
+  *Note:** Click on a file name to enable the following buttons:
 * **Retry Now**: Retry the file transfer now.
 * **Abort Transfer**: Abort the file transfer. NOTE: This will prevent you from receiving credit for any tasks in upload status.
 
@@ -165,7 +165,7 @@ For the single-graph views, i.e. "One project" and "All projects (sum)":
 * Right-click to reset the graph
 * Right-click-drag to pan the graph
 
-**On Macintosh**, use control-click instead of right-click.
+  *On Macintosh**, use control-click instead of right-click.
 
 ## The Disk tab ## 
 
@@ -264,7 +264,7 @@ Shows status and error messages. You can [control what messages are shown](Clien
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Event_Log.jpg" title="The BOINC Manager Event Log window.">
 
 
-**Note**: The columns [can be reordered](http://boinc.berkeley.edu/wiki/File:7.6.Tasks_colums_switched.jpg) under Windows. You can use [the Columns selection window](http://boinc.berkeley.edu/wiki/File:7.6.Columns_selection.jpg) to choose which columns you want to show in the different tabs.<br>
+  *Note**: The columns [can be reordered](http://boinc.berkeley.edu/wiki/File:7.6.Tasks_colums_switched.jpg) under Windows. You can use [the Columns selection window](http://boinc.berkeley.edu/wiki/File:7.6.Columns_selection.jpg) to choose which columns you want to show in the different tabs.<br>
 
 Click on one or more messages to enable the following additional buttons:
 

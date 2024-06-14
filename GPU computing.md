@@ -5,7 +5,7 @@ The computing power of GPUs has increased rapidly,
 and they are now often much faster than the computer's main processor, or CPU.
 
 Some BOINC-based projects have applications that run on GPUs.
-**These applications run from 10X to 200X faster than the CPU-only version depending on the application, CPU and GPU in question.
+  *These applications run from 10X to 200X faster than the CPU-only version depending on the application, CPU and GPU in question.
 We urge BOINC participants to use them if possible.**
 Just follow these instructions:
 
@@ -25,7 +25,7 @@ Just follow these instructions:
 ## Get the latest BOINC software 
 
 * [Download and install](http://boinc.berkeley.edu/download.php) the latest version of the BOINC software. <br>
-**Warning:** On Windows do not install BOINC in Protected Access Execution (PAE) mode aka service mode (6.4.5 - 7.0.28) or Service Install mode (7.0.64 and above).  If you do, BOINC will not be able to detect or use your GPU. <br>BOINC can correctly detect and use GPUs on Macs when running as a service or daemon.<br>On Linux you can install BOINC as a service daemon and on certain distros configure X-server to allow BOINC access to the GPU.
+  *Warning:** On Windows do not install BOINC in Protected Access Execution (PAE) mode aka service mode (6.4.5 - 7.0.28) or Service Install mode (7.0.64 and above).  If you do, BOINC will not be able to detect or use your GPU. <br>BOINC can correctly detect and use GPUs on Macs when running as a service or daemon.<br>On Linux you can install BOINC as a service daemon and on certain distros configure X-server to allow BOINC access to the GPU.
 
 ##  Get the latest driver 
 
