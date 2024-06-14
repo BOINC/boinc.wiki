@@ -61,7 +61,13 @@ To use an AM:
 
 The BOINC client will then synchronize with the AM.
 
-<img src="https://github.com/BOINC/boinc/wiki/images/7.6.Tools_menu.jpg" width="250px" title="left"><img src="https://github.com/BOINC/boinc/wiki/images/7.6.Account_Manager_choices.jpg" title="250px"><img src="https://github.com/BOINC/boinc/wiki/images/7.6.Account.jpg" title="250px">
+
+<img src="https://github.com/BOINC/boinc/wiki/images/7.6.Tools_menu.jpg" width="250px" title="left">
+
+<img src="https://github.com/BOINC/boinc/wiki/images/7.6.Account_Manager_choices.jpg" title="250px">
+
+<img src="https://github.com/BOINC/boinc/wiki/images/7.6.Account.jpg" title="250px">
+
 
 ### Attaching from the Command-line interface 
 

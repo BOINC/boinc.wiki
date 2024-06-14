@@ -34,7 +34,9 @@ To get the full list, use the [Advanced view](Advanced_view).
 
 You can edit preferences on the web site of any of the projects in which you participate.
 Go to your Account page and click on "Computing preferences".
+
 <img src="https://github.com/BOINC/boinc/wiki/images/Computing_prefs.jpg" width="400px" title="Computing preferences">
+
 To change preferences, click the "Edit preferences" link at the bottom.
 Using this approach:
 
@@ -74,7 +76,9 @@ Go to your Account page and click on the link next to "Preferences for this proj
 (Note: the wording and links may be different on some projects.)
 
 This will show you the Project Preferences page
+
 <img src="https://github.com/BOINC/boinc/wiki/images/Project_prefs.jpg" width="400px" title="Project preferences">
+
 
 If you want to change anything, click **Edit preferences** at the bottom of the page
 

@@ -2,18 +2,24 @@
 The [BOINC client](BOINC_Client) typically is controlled by the [BOINC Manager](BOINC_Manager)
 or the [Boinccmd tool](Boinccmd_tool) running on the same machine:
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/Gui_auth.png">
+
 
 The two programs communicate over a local connection, using 'GUI RPC'
 (Graphical User Interface Remote Procedure Call).
 It's also possible to use the BOINC Manager to control a client on a different host:
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/Gui_auth2.png">
+
 
 You can use [add-on programs](http://boinc.berkeley.edu/addons.php)
 such as BoincTasks or BOINCView to control many BOINC clients at once:
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/Gui_auth3.png">
+
 
 ## Access control for GUI RPC 
 

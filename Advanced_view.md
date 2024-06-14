@@ -15,13 +15,17 @@ Images below are of BOINC 7.6.2 run under Windows 7, they may differ when run un
 ## The Notices tab 
 The **Notices** tab shows project News items, images, videos, simple problems you can fix in BOINC and information from the project (such as when private messages arrive).
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Notices.jpg" width="800px" title="The Notices tab.">
+
 
 ## The Projects tab ## 
 
 The **Projects** tab shows information about the projects in which this computer is participating.
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Projects.jpg" title="The projects tab.">
+
 
 **Note**: The columns [can be reordered](http://boinc.berkeley.edu/wiki/File:7.6.Tasks_colums_switched.jpg) under Windows. You can use [the Columns selection window](http://boinc.berkeley.edu/wiki/File:7.6.Columns_selection.jpg) to choose which columns you want to show in the different tabs.
 
@@ -50,7 +54,9 @@ Underneath the "Commands" buttons for the project you may find additional button
 
 Shows the tasks currently on your computer.
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Tasks.jpg" title="The Tasks tab.">
+
 
 **Note**: The columns [can be reordered](http://boinc.berkeley.edu/wiki/File:7.6.Tasks_colums_switched.jpg) under Windows. You can use [the Columns selection window](http://boinc.berkeley.edu/wiki/File:7.6.Columns_selection.jpg) to choose which columns you want to show in the different tabs.
 
@@ -90,8 +96,12 @@ Project administrators can add buttons to the manager to quickly navigate the pr
 
 Shows file transfers (uploads and downloads). These may be ready to start, in progress, and completed.
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Transfers_down.jpg" title="The Transfers tab.">
+
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Transfers_up.jpg" title="The Transfers tab.">
+
 
 **Note**: The columns [can be reordered](http://boinc.berkeley.edu/wiki/File:7.6.Tasks_colums_switched.jpg) under Windows. You can use [the Columns selection window](http://boinc.berkeley.edu/wiki/File:7.6.Columns_selection.jpg) to choose which columns you want to show in the different tabs.
 
@@ -114,7 +124,9 @@ Shows file transfers (uploads and downloads). These may be ready to start, in pr
 
 Shows some simple charts and graphs about your and your host's progress.
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Statistics.jpg" title="The Statistics tab.">
+
 
 This feature requires at least three connections to each project scheduler on three different days before it starts working properly.
 
@@ -159,20 +171,26 @@ For the single-graph views, i.e. "One project" and "All projects (sum)":
 
 This shows how much disk space is currently being used by BOINC and each project.
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Disk.jpg" title="The Disk tab.">
+
 
 ## BOINC Manager Menus ## 
 
 The BOINC manager has the following menus:
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.File_menu.jpg" width="200px" title="The BOINC Manager File menu.">
+
   * **New BOINC Manager window**: Opens another BOINC Manager to monitor another BOINC client with, such as over the network. 
   * **Select Computer**: Allows you to control BOINC on a different computer.  You can optional specify a port number (host:port), allowing you to control a client via SSH tunnelling. Run the client with the --gui_rpc_port option.
   * **Shut down connected client**: Shut down the currently connected core client.
   * **Close Window**: Minimize the BOINC Manager to the notification area or Dock. Note that closing the manager using the ''X'' button on the title bar will close the window, not exit BOINC. Can also be done by pressing ''CTRL+W'' simultaneously, ''Command+W'' on a Macintosh.
   * **Exit BOINC**: Exit the BOINC manager and all running BOINC applications. No further work will take place until you run the BOINC manager again. On Mac OS X, this is under the BOINC menu as **Quit BOINC**.
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.View_menu.jpg" width="200px" title="The BOINC Manager View menu.">
+
   * Shows shortcut keys to Notices, Projects, Tasks, Transfers, Statistics, Disk Usage and Simple View.
 Projects:     SHIFT + CTRL + P
 Tasks:        SHIFT + CTRL + T
@@ -181,7 +199,9 @@ Statistics:   SHIFT + CTRL + S
 Disk usage:   SHIFT + CTRL + D
 Simple View:  SHIFT + CTRL + V</pre>
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Activity_menu.jpg" width="250px" title="The BOINC Manager Activity menu.">
+
   * **Run always**: Do work, regardless of preferences.
   * **Run based on preferences**: Do work when your [preferences](preferences) allow it.
   * **Suspend**: Stop work (both computation and network).
@@ -197,13 +217,17 @@ Simple View:  SHIFT + CTRL + V</pre>
   * Selecting an option that requires contacting a project will temporarily enable network activity regardless of the network setting. This includes updating a project, retrying file transfers, retrying communications and attaching to projects. Network activity will remain enabled for five minutes.
   * Selecting **Snooze** from the [icon menu](The_BOINC_Manager) overrides the 'run....' setting and suspends activity **for one hour**. Deselecting **Snooze**, or selecting the **Activity** menu items **Run always** or **Run based on preferences** cancels **Snooze**. 
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Options_menu.jpg" width="250px" title="The BOINC Manager Advanced menu.">
+
   * **Computing preferences**: Opens a dialog allowing you to override your [preferences](preferences) locally. 
   * **Exclusive applications**: When programs in this list are detected in memory, BOINC will stop the science applications. Programs in the CPU section will suspend all of BOINC. Programs in the GPU section will only suspend the GPU, but allow the CPU to continue doing work.
   * **Select columns**: Opens a dialog window allowing you to select for all associated tabs which columns BOINC should show. 
   * **Event Log options...**: Opens a dialog window allowing you to set debug flags into cc_config.xml without needing to manually make or edit the file. Can be opened by pressing ''SHIFT+CTRL+F'' simultaneously, ''Command+Shift+F'' on a Macintosh. For explanation of the log flags, see the [Logging flags section](Client_configuration#Logging_flags) of the [client control configuration program](Client_configuration).
   * **Other options...**: Opens a dialog allowing you to set up BOINC Manager.
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.General_tab.jpg" width="200px" title="The BOINC Manager Options tool">
+
       * **Language**: Allows you to change the language of the Manager and Event Log. The default language will be detected from the language and country settings of your operating system. 
       * **Notices reminder interval**: Sets how often you will be reminded that new Notices are in. Values range from Never to 1 week. 
       * **Run Manager at login?**: When checked, BOINC Manager will start each time you log in to Windows.
@@ -214,7 +238,9 @@ Simple View:  SHIFT + CTRL + V</pre>
   * **Read config file**: Reread configuration info from the cc_config.xml file. 
   * **Read local prefs file**: Reread preferences from the global_prefs_override.xml file.
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Tools_menu.jpg" width="250px" title="The BOINC Manager Tools menu.">
+
   * **Add project**: Enroll this computer in a project. You will be asked to enter the project's URL and your account details, which is the email address and password you desire to use for an existing or new project registration. For World Community Grid enter the member name and password previously established when registering there (required!). Also see topic [Choosing and joining projects](Choosing_and_joining_projects) for more registration information.
   * **Use account manager**: Enroll this computer in an account manager. You can attach to one or more new projects using an account manager web site. See [Account managers](Account_managers). This will change to a "Synchronize with X" option.
   * **Synchronize with X**: Several command options for using the account manager. 
@@ -222,7 +248,9 @@ Simple View:  SHIFT + CTRL + V</pre>
   * **Retry pending transfers**: Force a retry of any project deferred communications.
   * **Event Log**: Shows status and error messages in a separate window. Can be opened by pressing ''SHIFT+CTRL+E'' simultaneously, ''Command+Shift+E'' on a Macintosh 
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Help_menu.jpg" width="250px" title="The BOINC Manager Help menu.">
+
   * **BOINC Help**: Opens the [Wiki page](BOINC_Help) with useful starter links. 
   * **BOINC Manager**: Open this web page with instructions for using the BOINC manager. The F1 function key also does this.
   * **BOINC website**: Open the main BOINC web page.
@@ -232,7 +260,9 @@ Simple View:  SHIFT + CTRL + V</pre>
 
 Shows status and error messages. You can [control what messages are shown](Client_configuration). Messages are also written to the file 'stdoutdae.txt'.
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Event_Log.jpg" title="The BOINC Manager Event Log window.">
+
 
 **Note**: The columns [can be reordered](http://boinc.berkeley.edu/wiki/File:7.6.Tasks_colums_switched.jpg) under Windows. You can use [the Columns selection window](http://boinc.berkeley.edu/wiki/File:7.6.Columns_selection.jpg) to choose which columns you want to show in the different tabs.<br>
 

@@ -13,9 +13,13 @@ The Simple View window looks like this on Windows or Mac:
 
 {|style="margin: 1em auto 1em auto;"
 |- valign="top"
-<img src="https://github.com/BOINC/boinc/wiki/images/7.6.simple_view.jpg" width="275px" title="The BOINC Manager Simple View window on Windows, showing the SETI@home project."> 
+
+<img src="https://github.com/BOINC/boinc/wiki/images/7.6.simple_view.jpg" width="275px" title="The BOINC Manager Simple View window on Windows, showing the SETI@home project.">
+ 
 |&nbsp;&nbsp; 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.sv_mac.jpg" width="275px" title="The BOINC Manager Simple View window on the Macintosh, showing the World Community Grid project.">
+
 |}
 
 The Simple View is compliant with the majority of screen readers for the visual impaired.<br>
@@ -26,22 +30,32 @@ If you are interested in making skins, please check [Creating a skin for the BOI
 
 The Simple View has the following menus:
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.sv_file_menu.jpg" width="200px" title="File menu">
+
   * **Close Window**:  Minimizes the BOINC Manager to the notification area or Dock. Note that closing the manager using the 'X' button on the title bar will close the window, not exit BOINC. Shortcut key combo: CTRL + W.
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.sv_view_menu.jpg" width="200px" title="View menu">
+
   * **Skin**:  Allows you to switch between different skins, when you have installed different ones.
   * **Advanced View...**: Will switch BOINC Manager to show the [Advanced view](Advanced_view). Shortcut key combo: SHIFT + CTRL + A.
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.sv_options_menu.jpg" width="200px" title="View menu">
+
   * **Computing preferences...**: Opens a dialog window allowing you to override your **[preferences](preferences)** locally. 
   * **Other options...**:  Opens a dialog window allowing you to set up BOINC Manager.
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.sv_tools_menu.jpg" width="200px" title="Tools menu">
+
   * **Add project**: Enroll this computer in a project. You will be asked to enter the project's URL and your account details, which is the email address and password you desire to use for an existing or new project registration. For World Community Grid enter the member name and password previously established when registering there (required!). Also see topic [Choosing and joining projects](Choosing_and_joining_projects) for more registration information.
   * **Event Log**: Shows status and error messages in a separate window. Can be opened by pressing ''SHIFT+CTRL+E'' simultaneously, ''Command+Shift+E'' on a Macintosh
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.sv_help_menu.jpg" width="200px" title="Help menu">
+
   * **BOINC Help**: Opens the [Wiki page](BOINC_Help) with useful starter links. 
   * **BOINC Manager**: Open this web page with instructions for using the BOINC manager. The F1 function key also does this.
   * **BOINC website**: Open the main BOINC web page.
@@ -55,7 +69,13 @@ A red sign in front of the task means it's stopped/suspended, a green sign means
 Underneath this is the slide show of images about the selected task and project.
 When there is no slide show available, BOINC will show the project description in this place. 
 
-<img src="https://github.com/BOINC/boinc/wiki/images/7.6.sv_slide1.jpg" width="250px" title="Slide show with images"><img src="https://github.com/BOINC/boinc/wiki/images/7.6.sv_slide2.jpg" width="250px" title="Slide show with text"><img src="https://github.com/BOINC/boinc/wiki/images/7.6.sv_slide3.jpg" width="250px" title="Slide show with text"></center>
+
+<img src="https://github.com/BOINC/boinc/wiki/images/7.6.sv_slide1.jpg" width="250px" title="Slide show with images">
+
+<img src="https://github.com/BOINC/boinc/wiki/images/7.6.sv_slide2.jpg" width="250px" title="Slide show with text">
+
+<img src="https://github.com/BOINC/boinc/wiki/images/7.6.sv_slide3.jpg" width="250px" title="Slide show with text">
+</center>
 
 The Elapsed time shows how long the active task has been worked on,
 the Remaining (estimated) value shows how long BOINC estimates that it's going to take to finish this task.
@@ -99,7 +119,9 @@ In Simple View it can only be reached by the keyboard combination.
 **Advanced level**: you can [control what messages are shown](Client_configuration).
 Messages are written to the file 'stdoutdae.txt'.
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.sv_event_log.jpg" title="The BOINC Manager Event Log window.">
+
 
 Click on one or more messages to enable the following additional buttons:
 

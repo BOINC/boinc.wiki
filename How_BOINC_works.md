@@ -2,7 +2,9 @@ It's easy to participate in a BOINC project: [download](http://boinc.berkeley.ed
 
 When you run BOINC on your PC, it does the following:
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/Comm_simple3.png" title="How BOINC works">
+
 
 1.  Your PC gets a set of tasks from the project's **scheduling server**. The tasks depend on your PC: for example, the server won't give it tasks that requires more RAM than you have. Projects can support several **applications**, and the server may send you tasks from any of them.
 1.  Your PC downloads executable and input files from the project's **data server**. If the project releases new versions of its applications, the executable files are downloaded automatically to your PC.
@@ -20,7 +22,9 @@ The project's server keeps track of how much work your computer has done; this i
 * When a computer reports a result, it claims a certain amount of credit, based on how much CPU time was used.
 * When at least two results have been returned, the server compares them. If the results agree, then users are granted the smaller of the claimed credits.
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/Credit.png" title="Credit">
+
 
 Please keep in mind:
 
@@ -34,7 +38,9 @@ Wow! That's a ralely neat answer!
 
 The BOINC software looks and acts like a single program, but it's actually made up of several separate programs:
 
+
 <img src="https://github.com/BOINC/boinc/wiki/images/Client.png" title="Client programs">
+
 
 The **schedulers and data server** programs are installed on computers owned and managed by the projects to which you will donate time on your computer.  The programs in the green box will be installed on your computer. 
 
