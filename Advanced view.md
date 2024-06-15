@@ -148,7 +148,7 @@ Click on any of the buttons to change the view:
 
 ###  Project buttons 
 
-* **< Previous project** / **Next project >** select the previous or next project from the projects list in the legend sidebar (single-project mode only.)
+* **\< Previous project** / **Next project >** select the previous or next project from the projects list in the legend sidebar (single-project mode only.)
 * **Hide project list** / **Show project list** to hide/show the legend sidebar (BOINC 6.11.8 or later.)
 * Double left-click the graph, or the project names legend (sidebar on the right), to hide/show the legend sidebar.
 

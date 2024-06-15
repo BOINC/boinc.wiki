@@ -44,7 +44,7 @@ The <tt><options></tt> section contains settings that control the behavior of BO
 
 <dl><dt>
 
-**<abort_jobs_on_exit>0|1</abort_jobs_on_exit>**
+**\<abort_jobs_on_exit>0|1</abort_jobs_on_exit>**
 </dt>
 <dd>
 If 1, abort jobs and update projects when client exits. Useful on grids where disk gets wiped after each run.
@@ -53,7 +53,7 @@ If 1, abort jobs and update projects when client exits. Useful on grids where di
 
 <dl><dt>
 
-**<allow_multiple_clients>0|1</allow_multiple_clients>**
+**\<allow_multiple_clients>0|1</allow_multiple_clients>**
 </dt>
 <dd>
 Allow multiple BOINC clients to run on a single host.  Each must run in a different data directory.
@@ -62,7 +62,7 @@ Allow multiple BOINC clients to run on a single host.  Each must run in a differ
 
 <dl><dt>
 
-**<allow_remote_gui_rpc>0|1</allow_remote_gui_rpc>**
+**\<allow_remote_gui_rpc>0|1</allow_remote_gui_rpc>**
 </dt>
 <dd>
 If 1, allow GUI RPCs from any remote host (see [Controlling BOINC remotely](Controlling_BOINC_remotely)).
@@ -71,7 +71,7 @@ If 1, allow GUI RPCs from any remote host (see [Controlling BOINC remotely](Cont
 
 <dl><dt>
 
-**<alt_platform>platform_name</alt_platform>**
+**\<alt_platform>platform_name</alt_platform>**
 </dt>
 <dd>
 Specify an alternate platform name, to be included in scheduler requests. You can specify more than one.
@@ -80,7 +80,7 @@ Specify an alternate platform name, to be included in scheduler requests. You ca
 
 <dl><dt>
 
-**<coproc>**
+**\<coproc>**
 </dt>
 <dd>
 specify a coprocessor, such as an FPGA or a GPU not known to BOINC (i.e. not NVIDIA, AMD, or Intel).   The element has the form
@@ -94,18 +94,18 @@ specify a coprocessor, such as an FPGA or a GPU not known to BOINC (i.e. not NVI
     [ <peak_flops>1e10</peak_flops> ]
     [ <non_gpu/> ]
     </coproc><br>
-**<count>** in the number of coprocessor instances.
-**<device_nums>** is their device numbers (default 0, 1, ...).
-**<peak_flops>** is the peak FLOPS (or IOPS for integer processors) per instance.
-If **<non_gpu/>** is specified, the coprocessor is not treated as a GPU; e.g. "Suspend GPU" does not affect it.
+**\<count>** in the number of coprocessor instances.
+**\<device_nums>** is their device numbers (default 0, 1, ...).
+**\<peak_flops>** is the peak FLOPS (or IOPS for integer processors) per instance.
+If **\<non_gpu/>** is specified, the coprocessor is not treated as a GPU; e.g. "Suspend GPU" does not affect it.
 You can use this in combination with the [Anonymous platform](Anonymous_platform) mechanism,
-in which case the name given in **<type>** must match that in the **<coproc>** element in **app_info.xml**.
+in which case the name given in **\<type>** must match that in the **\<coproc>** element in **app_info.xml**.
 Or so projects can offer app versions that use the coprocessor, with an appropriate plan class specification.
 The coprocessor description is passed in scheduler RPC requests.
 Requires a client restart.
 <dl><dt>
 
-**<device_name>NAME</device_name>**
+**\<device_name>NAME</device_name>**
 </dt>
 <dd>
 use the given name to identify this computer on project web sites. Default: network domain name.
@@ -114,7 +114,7 @@ use the given name to identify this computer on project web sites. Default: netw
 
 <dl><dt>
 
-**<disallow_attach>0|1</disallow_attach>**
+**\<disallow_attach>0|1</disallow_attach>**
 </dt>
 <dd>
 If enabled, the client won't attach to new projects.
@@ -123,7 +123,7 @@ If enabled, the client won't attach to new projects.
 
 <dl><dt>
 
-**<dont_check_file_sizes>0|1</dont_check_file_sizes>**
+**\<dont_check_file_sizes>0|1</dont_check_file_sizes>**
 </dt>
 <dd>
 Normally, the size of application and input files are compared with the project-supplied values after the files are downloaded, and just before starting an application. If this flag is set, this check is skipped. Use it if you need to modify files locally for some reason.
@@ -132,7 +132,7 @@ Normally, the size of application and input files are compared with the project-
 
 <dl><dt>
 
-**<dont_contact_ref_site>0|1</dont_contact_ref_site>**
+**\<dont_contact_ref_site>0|1</dont_contact_ref_site>**
 </dt>
 <dd>
 To determine if a physical network connection exists, the client occasionally contacts a highly-available web site (google.com). If this flag is set, this behavior is suppressed.  This flag also suppresses a periodic fetch of a project list from boinc.berkeley.edu.
@@ -141,7 +141,7 @@ To determine if a physical network connection exists, the client occasionally co
 
 <dl><dt>
 
-**<dont_suspend_nci>0|1</dont_suspend_nci>**
+**\<dont_suspend_nci>0|1</dont_suspend_nci>**
 </dt>
 <dd>
 If set, exempt non-CPU-intensive tasks from suspension in most cases.
@@ -150,7 +150,7 @@ If set, exempt non-CPU-intensive tasks from suspension in most cases.
 
 <dl><dt>
 
-**<dont_use_vbox>0|1</dont_use_vbox>**
+**\<dont_use_vbox>0|1</dont_use_vbox>**
 </dt>
 <dd>
 If set, don't run [VirtualBox](VirtualBox) jobs. Requires a client restart, but does not cancel already downloaded jobs.
@@ -159,10 +159,10 @@ If set, don't run [VirtualBox](VirtualBox) jobs. Requires a client restart, but 
 
 <dl><dt>
 
-**<exclude_gpu>**
+**\<exclude_gpu>**
 </dt>
 <dd>
-Don't use the given GPU for the given project.  **<device_num>** specifies the number of the GPU to exclude (0..63). If not given, exclude all GPUs of the given type. **<type>** is required if your computer has more than one type of GPU; otherwise it can be omitted. **<app>** specifies the short name of an application (i.e. the **<name>** element within the **<app>** element in client_state.xml).  If specified, only tasks for that app are excluded.  You may include multiple **<exclude_gpu>** elements. If you change GPU exclusions, you must restart the BOINC client for these changes to take effect. If you want to exclude the GPU use for all projects, look at the <ignore_ati_dev>, <ignore_nvidia_dev> and <ignore_intel_dev> options further down. Requires a client restart.
+Don't use the given GPU for the given project.  **\<device_num>** specifies the number of the GPU to exclude (0..63). If not given, exclude all GPUs of the given type. **\<type>** is required if your computer has more than one type of GPU; otherwise it can be omitted. **\<app>** specifies the short name of an application (i.e. the **\<name>** element within the **\<app>** element in client_state.xml).  If specified, only tasks for that app are excluded.  You may include multiple **\<exclude_gpu>** elements. If you change GPU exclusions, you must restart the BOINC client for these changes to take effect. If you want to exclude the GPU use for all projects, look at the <ignore_ati_dev>, <ignore_nvidia_dev> and <ignore_intel_dev> options further down. Requires a client restart.
 </dd>
 </dl>
 
@@ -176,7 +176,7 @@ Don't use the given GPU for the given project.  **<device_num>** specifies the n
 
 <dl><dt>
 
-**<exclusive_app>filename.exe</exclusive_app>**
+**\<exclusive_app>filename.exe</exclusive_app>**
 </dt>
 <dd>
 BOINC will suspend computing whenever the executable is running (e.g., a game). Case is ignored in filenames. Multiple applications can be specified: place each <exclusive_app>filename.exe</exclusive_app> on a separate line.
@@ -185,7 +185,7 @@ BOINC will suspend computing whenever the executable is running (e.g., a game). 
 
 <dl><dt>
 
-**<exclusive_gpu_app>important.exe</exclusive_gpu_app>**
+**\<exclusive_gpu_app>important.exe</exclusive_gpu_app>**
 </dt>
 <dd>
 BOINC will suspend use of GPUs whenever the executable is running.
@@ -194,7 +194,7 @@ BOINC will suspend use of GPUs whenever the executable is running.
 
 <dl><dt>
 
-**<exit_before_start>0|1</exit_before_start>**
+**\<exit_before_start>0|1</exit_before_start>**
 </dt>
 <dd>
 Exit just before starting a task.
@@ -203,7 +203,7 @@ Exit just before starting a task.
 
 <dl><dt>
 
-**<exit_when_idle>0|1</exit_when_idle>**
+**\<exit_when_idle>0|1</exit_when_idle>**
 </dt>
 <dd>
 Exit when all tasks finished (see --exit_when_idle).
@@ -212,7 +212,7 @@ Exit when all tasks finished (see --exit_when_idle).
 
 <dl><dt>
 
-**<fetch_minimal_work>0|1</fetch_minimal_work>**
+**\<fetch_minimal_work>0|1</fetch_minimal_work>**
 </dt>
 <dd>
 Fetch one job per device (see --fetch_minimal_work).
@@ -221,7 +221,7 @@ Fetch one job per device (see --fetch_minimal_work).
 
 <dl><dt>
 
-**<fetch_on_update>0|1</fetch_on_update>**
+**\<fetch_on_update>0|1</fetch_on_update>**
 </dt>
 <dd>
 When updating a project, request work even if not highest priority project.
@@ -230,7 +230,7 @@ When updating a project, request work even if not highest priority project.
 
 <dl><dt>
 
-**<force_auth>auth_method</force_auth>**
+**\<force_auth>auth_method</force_auth>**
 </dt>
 <dd>
 When authenticating against a proxy server use a specific authentication method.  Valid parameters are: <tt>basic</tt>, <tt>digest</tt>, <tt>gss-negotiate</tt>, <tt>ntlm</tt> (Setting of particular importance for World Community Grid to facilitate SSL/HTTPS communications)
@@ -239,7 +239,7 @@ When authenticating against a proxy server use a specific authentication method.
 
 <dl><dt>
 
-**<http_transfer_timeout>seconds</http_transfer_timeout>**
+**\<http_transfer_timeout>seconds</http_transfer_timeout>**
 </dt>
 <dd>
 Abort HTTP transfers if idle for this many seconds; default 300.
@@ -248,7 +248,7 @@ Abort HTTP transfers if idle for this many seconds; default 300.
 
 <dl><dt>
 
-**<http_transfer_timeout_bps>bps</http_transfer_timeout_bps>**
+**\<http_transfer_timeout_bps>bps</http_transfer_timeout_bps>**
 </dt>
 <dd>
 An HTTP transfer is considered idle if its transfer rate is below this many bits per second.
@@ -257,7 +257,7 @@ An HTTP transfer is considered idle if its transfer rate is below this many bits
 
 <dl><dt>
 
-**<http_1_0>0|1</http_1_0>**
+**\<http_1_0>0|1</http_1_0>**
 </dt>
 <dd>
 Set this flag to use HTTP 1.0 instead of 1.1 (this may be needed with some proxies).
@@ -266,7 +266,7 @@ Set this flag to use HTTP 1.0 instead of 1.1 (this may be needed with some proxi
 
 <dl><dt>
 
-**<ignore_ati_dev>N</ignore_ati_dev>**
+**\<ignore_ati_dev>N</ignore_ati_dev>**
 </dt>
 <dd>
 Ignore (don't use) a specific ATI GPU. You can ignore more than one. Requires a client restart.
@@ -275,7 +275,7 @@ Ignore (don't use) a specific ATI GPU. You can ignore more than one. Requires a 
 
 <dl><dt>
 
-**<ignore_cuda_dev>N</ignore_cuda_dev>**
+**\<ignore_cuda_dev>N</ignore_cuda_dev>**
 </dt>
 <dd>
 Ignore (don't use) a specific NVIDIA GPU. You can ignore more than one. Requires a client restart. Only used in 6.10.19 till 6.12.41.
@@ -284,7 +284,7 @@ Ignore (don't use) a specific NVIDIA GPU. You can ignore more than one. Requires
 
 <dl><dt>
 
-**<ignore_intel_dev>N</ignore_intel_dev>**
+**\<ignore_intel_dev>N</ignore_intel_dev>**
 </dt>
 <dd>
 Ignore (don't use) a specific Intel GPU. Requires a client restart.
@@ -293,7 +293,7 @@ Ignore (don't use) a specific Intel GPU. Requires a client restart.
 
 <dl><dt>
 
-**<ignore_nvidia_dev>N</ignore_nvidia_dev>**
+**\<ignore_nvidia_dev>N</ignore_nvidia_dev>**
 </dt>
 <dd>
 Ignore (don't use) a specific NVIDIA GPU. You can ignore more than one. Replaces <ignore_cuda_dev/>. Requires a client restart.
@@ -303,7 +303,7 @@ Ignore (don't use) a specific NVIDIA GPU. You can ignore more than one. Replaces
 &nbsp;&nbsp;&nbsp;**Example:** <code><ignore_nvidia_dev>0</ignore_nvidia_dev></code> will ignore the first NVIDIA GPU in the system.
 <dl><dt>
 
-**<ignore_tty>path</ignore_tty>**
+**\<ignore_tty>path</ignore_tty>**
 </dt>
 <dd>
 (Unix) Ignore TTY devices starting with 'path' in checking if the system is idle. By default, devices in /dev/tty*, /dev*, and /dev/pts/* are checked for activity.
@@ -312,7 +312,7 @@ Ignore (don't use) a specific NVIDIA GPU. You can ignore more than one. Replaces
 
 <dl><dt>
 
-**<lower_client_priority>0|1</lower_client_priority>**
+**\<lower_client_priority>0|1</lower_client_priority>**
 </dt>
 <dd>
 If set, run the client in a mode where its CPU, disk, and memory usage has lower priority than other processes. Requires a client restart.
@@ -321,7 +321,7 @@ If set, run the client in a mode where its CPU, disk, and memory usage has lower
 
 <dl><dt>
 
-**<max_event_log_lines>N</max_event_log_lines>**
+**\<max_event_log_lines>N</max_event_log_lines>**
 </dt>
 <dd>
 Maximum number of lines to display in BOINC Manager's Event Log window (default 2000, 0 means no limit).
@@ -330,7 +330,7 @@ Maximum number of lines to display in BOINC Manager's Event Log window (default 
 
 <dl><dt>
 
-**<max_file_xfers>N</max_file_xfers>**
+**\<max_file_xfers>N</max_file_xfers>**
 </dt>
 <dd>
 Maximum number of simultaneous file transfers (default 8).
@@ -339,7 +339,7 @@ Maximum number of simultaneous file transfers (default 8).
 
 <dl><dt>
 
-**<max_file_xfers_per_project>N</max_file_xfers_per_project>**
+**\<max_file_xfers_per_project>N</max_file_xfers_per_project>**
 </dt>
 <dd>
 Maximum number of simultaneous file transfers per project (default 2).
@@ -348,7 +348,7 @@ Maximum number of simultaneous file transfers per project (default 2).
 
 <dl><dt>
 
-**<max_stderr_file_size>N</max_stderr_file_size>**
+**\<max_stderr_file_size>N</max_stderr_file_size>**
 </dt>
 <dd>
 Specify the maximum size of the standard error log file (stderrdae.txt); default is 2 MB.
@@ -357,7 +357,7 @@ Specify the maximum size of the standard error log file (stderrdae.txt); default
 
 <dl><dt>
 
-**<max_stdout_file_size>N</max_stdout_file_size>**
+**\<max_stdout_file_size>N</max_stdout_file_size>**
 </dt>
 <dd>
 Specify the maximum size of the standard out log file (stdoutdae.txt); default is 2 MB.
@@ -368,7 +368,7 @@ Specify the maximum size of the standard out log file (stdoutdae.txt); default i
 &nbsp;&nbsp;&nbsp;NB: A Client restart may be needed to have changes take effect!
 <dl><dt>
 
-**<max_tasks_reported>N</max_tasks_reported>**
+**\<max_tasks_reported>N</max_tasks_reported>**
 </dt>
 <dd>
 Report at most N tasks per scheduler RPC.  Try N=1000 if your computer has lots of tasks to report and is having trouble completing a scheduler RPC.
@@ -377,7 +377,7 @@ Report at most N tasks per scheduler RPC.  Try N=1000 if your computer has lots 
 
 <dl><dt>
 
-**<ncpus>N</ncpus>**
+**\<ncpus>N</ncpus>**
 </dt>
 <dd>
 Act as if there were N CPUs; e.g. to simulate 2 CPUs on a machine that has only 1. Zero means use the actual number of CPUs.  Don't use this to limit CPU usage; use computing preferences instead.
@@ -386,7 +386,7 @@ Act as if there were N CPUs; e.g. to simulate 2 CPUs on a machine that has only 
 
 <dl><dt>
 
-**<no_alt_platform>0|1</no_alt_platform>**
+**\<no_alt_platform>0|1</no_alt_platform>**
 </dt>
 <dd>
 If enabled, the client will run applications only for its primary platform. For example, a Win64 machine will run only Win64 apps, and not Win32.
@@ -395,7 +395,7 @@ If enabled, the client will run applications only for its primary platform. For 
 
 <dl><dt>
 
-**<no_gpus>0|1</no_gpus>**
+**\<no_gpus>0|1</no_gpus>**
 </dt>
 <dd>
 If 1, don't use GPUs even if they're present. Requires a client restart.
@@ -404,7 +404,7 @@ If 1, don't use GPUs even if they're present. Requires a client restart.
 
 <dl><dt>
 
-**<no_info_fetch>0|1</no_info_fetch>**
+**\<no_info_fetch>0|1</no_info_fetch>**
 </dt>
 <dd>
 If enabled, this prevents downloading version info, updating project list and notices from BOINC server.
@@ -413,7 +413,7 @@ If enabled, this prevents downloading version info, updating project list and no
 
 <dl><dt>
 
-**<no_opencl>0|1</no_opencl>**
+**\<no_opencl>0|1</no_opencl>**
 </dt>
 <dd>
 If 1, don't use OpenCL. Requires a client restart.
@@ -422,7 +422,7 @@ If 1, don't use OpenCL. Requires a client restart.
 
 <dl><dt>
 
-**<no_priority_change>0|1</no_priority_change>**
+**\<no_priority_change>0|1</no_priority_change>**
 </dt>
 <dd>
 If 1, don't change priority of applications (run them at same priority as client).
@@ -431,7 +431,7 @@ If 1, don't change priority of applications (run them at same priority as client
 
 <dl><dt>
 
-**<no_rdp_check>0|1</no_rdp_check>**
+**\<no_rdp_check>0|1</no_rdp_check>**
 </dt>
 <dd>
 (Windows) if 1, allow GPU apps to run while using Remote Desktop Protocol (RDP).  This requires that you configure RDP as described here: https://knowledge.civilgeo.com/knowledge-base/enabling-gpu-rendering-for-microsoft-remote-desktop/
@@ -440,7 +440,7 @@ If 1, don't change priority of applications (run them at same priority as client
 
 <dl><dt>
 
-**<os_random_only>0|1</os_random_only>**
+**\<os_random_only>0|1</os_random_only>**
 </dt>
 <dd>
 If enabled, the client will use only OS-level functions to generate a random GUI RPC password, and will exit if these functions fail. Without this flag, if OS secure random functions aren't available, the client will fall back to a random-string generator based on time of day, free disk space, and other host-specific information.
@@ -449,7 +449,7 @@ If enabled, the client will use only OS-level functions to generate a random GUI
 
 <dl><dt>
 
-**<process_priority>N</process_priority>**, **<process_priority_special>N</process_priority_special>**
+**\<process_priority>N</process_priority>**, **\<process_priority_special>N</process_priority_special>**
 </dt>
 <dd>
 The OS process priority at which tasks are run.  Values are 0 (lowest priority, the default), 1 (below normal), 2 (normal), 3 (high) and 4 (highest). 'Special' process priority is used for coprocessor (GPU) applications, wrapper applications, and non-compute-intensive applications, 'process priority' for all others. The two options can be used independently.
@@ -458,7 +458,7 @@ The OS process priority at which tasks are run.  Values are 0 (lowest priority, 
 
 <dl><dt>
 
-**<proxy_info>**
+**\<proxy_info>**
 </dt>
 <dd>
 Specify proxy settings.  The element has the following form:
@@ -479,7 +479,7 @@ Specify proxy settings.  The element has the following form:
     [ <no_autodetect>0|1</no_autodetect> ] *
 <dl><dt>
 
-**<rec_half_life_days>X</rec_half_life_days>**
+**\<rec_half_life_days>X</rec_half_life_days>**
 </dt>
 <dd>
 A project's scheduling priority is determined by its estimated credit in the last X days.  Default is 10; set it larger if you run long high-priority jobs.
@@ -488,7 +488,7 @@ A project's scheduling priority is determined by its estimated credit in the las
 
 <dl><dt>
 
-**<report_results_immediately>0|1</report_results_immediately>**
+**\<report_results_immediately>0|1</report_results_immediately>**
 </dt>
 <dd>
 If 1, each job will be reported to the project server as soon as it's finished, with an inbuilt 60 second delay from completion of result upload. (normally it's deferred for up to one hour, so that several jobs can be reported in one request).  ''Using this option increases the load on project servers, and should generally be avoided''.  This is intended to be used only on computers whose disks are reformatted daily.
@@ -497,7 +497,7 @@ If 1, each job will be reported to the project server as soon as it's finished, 
 
 <dl><dt>
 
-**<run_apps_manually>0|1</run_apps_manually>**
+**\<run_apps_manually>0|1</run_apps_manually>**
 </dt>
 <dd>
 This is for debugging apps. When running an app, the client will do everything except actually run the app, i.e. it will set up the slot dir, create the shared mem segment, etc. It will then continue as if the app were actually running, and you can then manually run your app under a debugger in the slot directory. Note: the client won't notice the termination of your app.
@@ -506,7 +506,7 @@ This is for debugging apps. When running an app, the client will do everything e
 
 <dl><dt>
 
-**<save_stats_days>N</save_stats_days>**
+**\<save_stats_days>N</save_stats_days>**
 </dt>
 <dd>
 How many days to save the per-project credit totals that are displayed in the Statistics tab of the BOINC Manager. Default is 30.
@@ -515,7 +515,7 @@ How many days to save the per-project credit totals that are displayed in the St
 
 <dl><dt>
 
-**<simple_gui_only>0|1</simple_gui_only>**
+**\<simple_gui_only>0|1</simple_gui_only>**
 </dt>
 <dd>
 If enabled, the BOINC Manager will display only the simple GUI.
@@ -524,7 +524,7 @@ If enabled, the BOINC Manager will display only the simple GUI.
 
 <dl><dt>
 
-**<skip_cpu_benchmarks>0|1</skip_cpu_benchmarks>**
+**\<skip_cpu_benchmarks>0|1</skip_cpu_benchmarks>**
 </dt>
 <dd>
 This will disable the periodic benchmark testing as well as block the 'run CPU benchmarks' from the manager menu.
@@ -533,7 +533,7 @@ This will disable the periodic benchmark testing as well as block the 'run CPU b
 
 <dl><dt>
 
-**<start_delay>nseconds</start_delay>**
+**\<start_delay>nseconds</start_delay>**
 </dt>
 <dd>
 Specify a number of seconds to delay running applications after client startup.
@@ -542,7 +542,7 @@ Specify a number of seconds to delay running applications after client startup.
 
 <dl><dt>
 
-**<suppress_net_info>0|1</suppress_net_info>**
+**\<suppress_net_info>0|1</suppress_net_info>**
 </dt>
 <dd>
 If enabled, don't send this host's IP address and domain name to servers. Otherwise, this information is sent to, and stored on, servers. It is visible to you (but not other users) via the web.
@@ -551,7 +551,7 @@ If enabled, don't send this host's IP address and domain name to servers. Otherw
 
 <dl><dt>
 
-**<use_all_gpus>0|1</use_all_gpus>**
+**\<use_all_gpus>0|1</use_all_gpus>**
 </dt>
 <dd>
 If 1, use all GPUs (otherwise only the most capable ones are used). Requires a client restart.
@@ -560,7 +560,7 @@ If 1, use all GPUs (otherwise only the most capable ones are used). Requires a c
 
 <dl><dt>
 
-**<use_certs>0|1</use_certs>**
+**\<use_certs>0|1</use_certs>**
 </dt>
 <dd>
 Accept applications signed using X509 certificates, as well as those that have BOINC signatures.
@@ -569,7 +569,7 @@ Accept applications signed using X509 certificates, as well as those that have B
 
 <dl><dt>
 
-**<use_certs_only>0|1</use_certs_only>**
+**\<use_certs_only>0|1</use_certs_only>**
 </dt>
 <dd>
 Accept only applications signed with X509 certificates.
@@ -578,7 +578,7 @@ Accept only applications signed with X509 certificates.
 
 <dl><dt>
 
-**<vbox_window>0|1</vbox_window>**
+**\<vbox_window>0|1</vbox_window>**
 </dt>
 <dd>
 If enabled, launch [VirtualBox applications](VirtualBox) with an interactive console window. Otherwise, run them silently with VBoxHeadless.
@@ -587,7 +587,7 @@ If enabled, launch [VirtualBox applications](VirtualBox) with an interactive con
 
 <dl><dt>
 
-**<zero_debt>0|1</zero_debt>**
+**\<zero_debt>0|1</zero_debt>**
 </dt>
 <dd>
 Resets inter-project debts. Intended to be applied one time, then tag set back to 0 before next client restart or reread of config file.  (**No longer used in BOINC 7**)
@@ -628,7 +628,7 @@ The following messages are enabled by default:
 
 <dl><dt>
 
-**<task>**
+**\<task>**
 </dt>
 <dd>
 The start and completion of compute jobs (should get two messages per job).
@@ -637,7 +637,7 @@ The start and completion of compute jobs (should get two messages per job).
 
 <dl><dt>
 
-**<file_xfer>**
+**\<file_xfer>**
 </dt>
 <dd>
 The start and completion of file transfers.
@@ -646,7 +646,7 @@ The start and completion of file transfers.
 
 <dl><dt>
 
-**<sched_ops>**
+**\<sched_ops>**
 </dt>
 <dd>
 Connections with scheduling servers.
@@ -659,7 +659,7 @@ The following messages are disabled by default
 
 <dl><dt>
 
-**<app_msg_receive>**
+**\<app_msg_receive>**
 </dt>
 <dd>
 Shared-memory messages received from applications.
@@ -668,7 +668,7 @@ Shared-memory messages received from applications.
 
 <dl><dt>
 
-**<app_msg_send>**
+**\<app_msg_send>**
 </dt>
 <dd>
 Shared-memory messages sent to applications.
@@ -677,7 +677,7 @@ Shared-memory messages sent to applications.
 
 <dl><dt>
 
-**<async_file_debug>**
+**\<async_file_debug>**
 </dt>
 <dd>
 Asynchronous copy and checksum of large (> 10 MB) files.
@@ -686,7 +686,7 @@ Asynchronous copy and checksum of large (> 10 MB) files.
 
 <dl><dt>
 
-**<benchmark_debug>**
+**\<benchmark_debug>**
 </dt>
 <dd>
 Debugging information about CPU benchmarks.
@@ -695,7 +695,7 @@ Debugging information about CPU benchmarks.
 
 <dl><dt>
 
-**<checkpoint_debug>**
+**\<checkpoint_debug>**
 </dt>
 <dd>
 Show when applications checkpoint.
@@ -704,7 +704,7 @@ Show when applications checkpoint.
 
 <dl><dt>
 
-**<coproc_debug>**
+**\<coproc_debug>**
 </dt>
 <dd>
 Show details of coprocessor (GPU) scheduling.
@@ -713,7 +713,7 @@ Show details of coprocessor (GPU) scheduling.
 
 <dl><dt>
 
-**<cpu_sched>**
+**\<cpu_sched>**
 </dt>
 <dd>
 CPU scheduler actions (preemption and resumption).
@@ -722,7 +722,7 @@ CPU scheduler actions (preemption and resumption).
 
 <dl><dt>
 
-**<cpu_sched_debug>**
+**\<cpu_sched_debug>**
 </dt>
 <dd>
 Explain CPU scheduler decisions.
@@ -731,7 +731,7 @@ Explain CPU scheduler decisions.
 
 <dl><dt>
 
-**<cpu_sched_status>**
+**\<cpu_sched_status>**
 </dt>
 <dd>
 Show what tasks are running.
@@ -740,7 +740,7 @@ Show what tasks are running.
 
 <dl><dt>
 
-**<dcf_debug>**
+**\<dcf_debug>**
 </dt>
 <dd>
 For seeing changes in DCF.
@@ -749,7 +749,7 @@ For seeing changes in DCF.
 
 <dl><dt>
 
-**<disk_usage_debug>**
+**\<disk_usage_debug>**
 </dt>
 <dd>
 Show disk usage info.
@@ -758,7 +758,7 @@ Show disk usage info.
 
 <dl><dt>
 
-**<file_xfer_debug>**
+**\<file_xfer_debug>**
 </dt>
 <dd>
 Show completion status of file transfers.
@@ -767,7 +767,7 @@ Show completion status of file transfers.
 
 <dl><dt>
 
-**<gui_rpc_debug>**
+**\<gui_rpc_debug>**
 </dt>
 <dd>
 Debugging information about GUI RPC operations.
@@ -776,7 +776,7 @@ Debugging information about GUI RPC operations.
 
 <dl><dt>
 
-**<http_debug>**
+**\<http_debug>**
 </dt>
 <dd>
 Debugging information about HTTP operations.
@@ -785,7 +785,7 @@ Debugging information about HTTP operations.
 
 <dl><dt>
 
-**<http_xfer_debug>**
+**\<http_xfer_debug>**
 </dt>
 <dd>
 Debugging information about network communication.
@@ -794,7 +794,7 @@ Debugging information about network communication.
 
 <dl><dt>
 
-**<mem_usage_debug>**
+**\<mem_usage_debug>**
 </dt>
 <dd>
 Application memory usage.
@@ -803,7 +803,7 @@ Application memory usage.
 
 <dl><dt>
 
-**<network_status_debug>**
+**\<network_status_debug>**
 </dt>
 <dd>
 Network status (whether need physical connection).
@@ -812,7 +812,7 @@ Network status (whether need physical connection).
 
 <dl><dt>
 
-**<priority_debug>**
+**\<priority_debug>**
 </dt>
 <dd>
 Changes to project scheduling priority.
@@ -821,7 +821,7 @@ Changes to project scheduling priority.
 
 <dl><dt>
 
-**<poll_debug>**
+**\<poll_debug>**
 </dt>
 <dd>
 Show what poll functions do.
@@ -830,7 +830,7 @@ Show what poll functions do.
 
 <dl><dt>
 
-**<proxy_debug>**
+**\<proxy_debug>**
 </dt>
 <dd>
 Debugging information about HTTP proxy operations.
@@ -839,7 +839,7 @@ Debugging information about HTTP proxy operations.
 
 <dl><dt>
 
-**<rr_simulation>**
+**\<rr_simulation>**
 </dt>
 <dd>
 Results of the round-robin simulation used by CPU scheduler and work-fetch.
@@ -848,7 +848,7 @@ Results of the round-robin simulation used by CPU scheduler and work-fetch.
 
 <dl><dt>
 
-**<sched_op_debug>**
+**\<sched_op_debug>**
 </dt>
 <dd>
 Details of scheduler RPCs; also shows deferral intervals and other low info.
@@ -857,7 +857,7 @@ Details of scheduler RPCs; also shows deferral intervals and other low info.
 
 <dl><dt>
 
-**<scrsave_debug>**
+**\<scrsave_debug>**
 </dt>
 <dd>
 Debugging information about the screen saver.
@@ -866,7 +866,7 @@ Debugging information about the screen saver.
 
 <dl><dt>
 
-**<slot_debug>**
+**\<slot_debug>**
 </dt>
 <dd>
 Prints messages about allocation of slots, creating/removing files in slot dirs.
@@ -875,7 +875,7 @@ Prints messages about allocation of slots, creating/removing files in slot dirs.
 
 <dl><dt>
 
-**<state_debug>**
+**\<state_debug>**
 </dt>
 <dd>
 Show summary of client state after scheduler RPC and garbage collection
@@ -884,7 +884,7 @@ Show summary of client state after scheduler RPC and garbage collection
 
 <dl><dt>
 
-**<statefile_debug>**
+**\<statefile_debug>**
 </dt>
 <dd>
 Show when and why state file is written.
@@ -893,7 +893,7 @@ Show when and why state file is written.
 
 <dl><dt>
 
-**<suspend_debug>**
+**\<suspend_debug>**
 </dt>
 <dd>
 Show details of processing and network suspend/resume.
@@ -902,7 +902,7 @@ Show details of processing and network suspend/resume.
 
 <dl><dt>
 
-**<task_debug>**
+**\<task_debug>**
 </dt>
 <dd>
 Low-level details of process start/end (status codes, PIDs etc.), and when applications checkpoint.
@@ -911,7 +911,7 @@ Low-level details of process start/end (status codes, PIDs etc.), and when appli
 
 <dl><dt>
 
-**<time_debug>**
+**\<time_debug>**
 </dt>
 <dd>
 Updates to on_frac, active_frac, connected_frac.
@@ -920,7 +920,7 @@ Updates to on_frac, active_frac, connected_frac.
 
 <dl><dt>
 
-**<trickle_debug>**
+**\<trickle_debug>**
 </dt>
 <dd>
 Details of trickles.
@@ -929,7 +929,7 @@ Details of trickles.
 
 <dl><dt>
 
-**<unparsed_xml>**
+**\<unparsed_xml>**
 </dt>
 <dd>
 Show any unparsed XML.
@@ -938,7 +938,7 @@ Show any unparsed XML.
 
 <dl><dt>
 
-**<work_fetch_debug>**
+**\<work_fetch_debug>**
 </dt>
 <dd>
 Work fetch policy decisions.
@@ -986,7 +986,7 @@ Both the <name> and <app_name> containers ''may'' contain uppercase characters f
 
 **Note:** The sections in square brackets are optional. When you want to use any, remove the square brackets.<br>
 
-Each **<app>** element specifies parameters for a given application:
+Each **\<app>** element specifies parameters for a given application:
 
 <dl><dt>
 
@@ -1034,7 +1034,7 @@ The number of CPU instances (possibly fractional) used by GPU versions of this a
 </dd>
 </dl>
 
-Each **<app_version>** element specifies parameters for a given app version; it overrides **<app>**.
+Each **\<app_version>** element specifies parameters for a given app version; it overrides **\<app>**.
 
 <dl><dt>
 
@@ -1122,7 +1122,7 @@ It can contain one or more of the following settings.
 (Prior to BOINC version 7.14, these tags (except <client_new_version_name>) were included in the ''options'' section of the **cc_config.xml** file.)
 <dl><dt>
 
-**<client_download_url>URL</client_download_url>**
+**\<client_download_url>URL</client_download_url>**
 </dt>
 <dd>
 The URL the user should visit to download the new client.  Default is **http://boinc.berkeley.edu/download_all.php**.
@@ -1131,7 +1131,7 @@ The URL the user should visit to download the new client.  Default is **http://b
 
 <dl><dt>
 
-**<client_version_check_url>URL</client_version_check_url>**
+**\<client_version_check_url>URL</client_version_check_url>**
 </dt>
 <dd>
 The URL to go to for XML list of client version.  Default is **http://boinc.berkeley.edu/download_all.php?xml=1**.
@@ -1140,7 +1140,7 @@ The URL to go to for XML list of client version.  Default is **http://boinc.berk
 
 <dl><dt>
 
-**<client_new_version_name>NAME</client_new_version_name>**
+**\<client_new_version_name>NAME</client_new_version_name>**
 </dt>
 <dd>
 The branded name of the client installer.  Default is **BOINC**.
@@ -1149,7 +1149,7 @@ The branded name of the client installer.  Default is **BOINC**.
 
 <dl><dt>
 
-**<network_test_url>URL</network_test_url>**
+**\<network_test_url>URL</network_test_url>**
 </dt>
 <dd>
 The URL to use when checking network connectivity; default is **http://www.google.com/**.

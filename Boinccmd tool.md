@@ -1,5 +1,5 @@
 
-The program **<tt>boinccmd</tt>
+The program **\<tt>boinccmd</tt>
 provides a command-line interface to a running [BOINC client](BOINC_Client),
 local or remote.
 This is an alternative to the BOINC Manager, e.g. on systems with no graphics display.

@@ -6,7 +6,7 @@ Give the root password when prompted and be patient while the BOINC package down
 
 Alternately, fetch the <code>boinc-client</code> and <code>boinc-manager</code> rpm packages (using for instance <code>rpm.pbone.net</code>), and open them with the Package Installer. You'll be prompted for the root password as appropriate.
 
-Optional: if you want to have Linux auto-start boinc-client daemon at boot time, enter **<code>/sbin/chkconfig boinc-client on</code>** (in Fedora 16), or **<code>systemctl enable boinc-client.service</code>** (in Fedora 17). (See [Stop or start BOINC daemon after boot](Stop_or_start_BOINC_daemon_after_boot) page for helpful commands for managing the daemon)
+Optional: if you want to have Linux auto-start boinc-client daemon at boot time, enter **\<code>/sbin/chkconfig boinc-client on</code>** (in Fedora 16), or **\<code>systemctl enable boinc-client.service</code>** (in Fedora 17). (See [Stop or start BOINC daemon after boot](Stop_or_start_BOINC_daemon_after_boot) page for helpful commands for managing the daemon)
 
 ##  Installation on Fedora 37 
 
@@ -23,7 +23,7 @@ Optional: if you want to have Linux auto-start boinc-client daemon at boot time,
 1.  sudo ln -s /var/lib/boinc/gui_rpc_auth.cfg .
 
 ## What the installer does
-1.  Creates the daemon script. In F16: **<code>/etc/init.d/boinc-client</code>**. In F17: **<code>/usr/lib/systemd/system/boinc-client.service</code>**.
+1.  Creates the daemon script. In F16: **\<code>/etc/init.d/boinc-client</code>**. In F17: **\<code>/usr/lib/systemd/system/boinc-client.service</code>**.
 1.  Places the BOINC binaries (<code>boinc_client</code>, <code>boinccmd</code> and <code>boincmgr</code>) in <code>/usr/bin/</code>.
 1.  Creates <code>/var/lib/boinc/</code> for BOINC data files and the <code>slots</code> and <code>projects</code> directories.
 1.  Names the daemon <code>boinc-client</code>.
@@ -58,7 +58,7 @@ Finally, **logout and login again** so that your new group membership takes effe
 
 ###  Disable the password (not recommended) 
 
-To make the GUI passwordless, do **<code>echo > /var/lib/boinc/gui_rpc_auth.cfg</code>** (which replaces the contents of the file with a newline) and then restart boinc-client (with e.g. in F16: **<code>/sbin/service boinc-client restart</code>**, in F17: **<code>systemctl restart boinc-client.service</code>**).
+To make the GUI passwordless, do **\<code>echo > /var/lib/boinc/gui_rpc_auth.cfg</code>** (which replaces the contents of the file with a newline) and then restart boinc-client (with e.g. in F16: **\<code>/sbin/service boinc-client restart</code>**, in F17: **\<code>systemctl restart boinc-client.service</code>**).
 
 ## Cuda
 If you want to use Cuda, install it as described here: https://fedoraproject.org/wiki/Cuda , and install **xorg-x11-drv-nvidia-libs** (to avoid <code>libcuda.so.1: cannot open shared object file</code> error message) with this:
