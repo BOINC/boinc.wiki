@@ -43,12 +43,11 @@ To use the GUI to set up your accounts and monitor progress:
 
 If you do only the basic installation as described above, BOINC manager will not be able to automatically connect to the client. To connect the client you will be required to give the GUI RPC password every time you start BOINC manager. That is not a bug, it is a security feature to prevent other users from using the manager to manipulate the client, change your projects, etc.
 
-If you don't want to put the password every time you run the BOINC manager, you can:
+If you don't want to put the password every time you run the BOINC manager, you can either:
 
-1.  disable the password (**not recommended**)<br 
-/>To make the GUI passwordless, do **<code>echo > /var/lib/boinc/gui_rpc_auth.cfg</code>** (which replaces the contents of the file with a newline) and then restart boinc-client (with e.g. in F16: **<code>/sbin/service boinc-client restart</code>**, in F17: **<code>systemctl restart boinc-client.service</code>**).
-1.  **use the recommended procedure**<br 
-/>Boinc (the user named <code>boinc</code>) owns <code>/var/lib/boinc/</code> and all the files and directories in it, so you will not be able to edit those files easily from your regular user account. The steps below add your username to the <code>boinc</code> group and adjust some permissions so that BOINC manager will automatically connect to BOINC client whenever you start the manager from your regular Linux user account. Also, you will be able to edit files in the BOINC directory without becoming <code>root</code>. As you type in each command below, substitute your Linux username wherever you see <code><font color="red">username</font></code>. Enter the following commands in a terminal, as <code>root</code>:
+###  Use the recommended procedure 
+
+Boinc (the user named <code>boinc</code>) owns <code>/var/lib/boinc/</code> and all the files and directories in it, so you will not be able to edit those files easily from your regular user account. The steps below add your username to the <code>boinc</code> group and adjust some permissions so that BOINC manager will automatically connect to BOINC client whenever you start the manager from your regular Linux user account. Also, you will be able to edit files in the BOINC directory without becoming <code>root</code>. As you type in each command below, substitute your Linux username wherever you see <code><font color="red">username</font></code>. Enter the following commands in a terminal, as <code>root</code>:
 
     /usr/sbin/usermod -G boinc -a <font color="red">username</font>
     chmod g+rw /var/lib/boinc
@@ -56,6 +55,10 @@ If you don't want to put the password every time you run the BOINC manager, you 
     ln -s /var/lib/boinc/gui_rpc_auth.cfg /home/<font color="red">username</font>/gui_rpc_auth.cfg
 
 Finally, **logout and login again** so that your new group membership takes effect.
+
+###  Disable the password (not recommended) 
+
+To make the GUI passwordless, do **<code>echo > /var/lib/boinc/gui_rpc_auth.cfg</code>** (which replaces the contents of the file with a newline) and then restart boinc-client (with e.g. in F16: **<code>/sbin/service boinc-client restart</code>**, in F17: **<code>systemctl restart boinc-client.service</code>**).
 
 ## Cuda
 If you want to use Cuda, install it as described here: https://fedoraproject.org/wiki/Cuda , and install **xorg-x11-drv-nvidia-libs** (to avoid <code>libcuda.so.1: cannot open shared object file</code> error message) with this:
