@@ -1,4 +1,3 @@
-{| align="right"
 An **account manager** (AM) is a web site that simplifies participating in BOINC.
 Instead of attaching the BOINC client to separate projects,
 you attach it to the AM.

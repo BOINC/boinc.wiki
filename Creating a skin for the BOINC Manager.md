@@ -52,97 +52,33 @@ The new main background image is all you need to be compatible with the new Simp
 
 The Simple collection now contains the following elements: 
 
-{|border=1 cellpadding=3 cellspacing=0
-|-
-|**Tag**
-|**Type**	
-|**Image Width**	
-|**Image Height**	
-|**Notes**
-|-
-|background_image	
-|Image	
-|600px or more
-|750px or more
-|Used as the Simple GUI background image. A background color should be specified for this element. By default, the image is anchored at its top left corner, so that corner is always visible, but part of the right side and bottom may be cut off depending on the size of the controls after adjusting for localization.  As of BOINC version 7.5.1, the image can be anchored at any of 9 positions.
-|-
-|static_line_color	
-|String
-|
-|
-|The color is represented as an RGB value with the token being ':'  Refers to the color of a separator line in the Simple Preferences dialog.
-|-
-|notice_alert_color	
-|String
-|
-|
-|The color is represented as an RGB value with the token being ':'  Refers to the color of the box that blinks around the notices button when new notices are available. 
-|-
-|project_image	
-|Image	
-|40px	
-|40px	
-|Default image to display for a project that does not currently have an image defined.
-|-
-| workunit_running_image
-|Image	
-|16px
-|16px
-|Optional icon to show next to tasks which are running.  The default workunit_running_image icon will be used if this is not specified.
-|-
-| workunit_waiting_image
-|Image	
-|16px
-|16px
-|Optional icon to show next to tasks which are waiting to run.  The default workunit_waiting_image icon will be used if this is not specified.
-|-
-| workunit_suspended_image
-|Image	
-|16px
-|16px
-|Optional icon to show next to tasks which are suspended.  The default workunit_suspended_image icon will be used if this is not specified.
-|-
-| panel_opacity
-|Number	
-|
-|
-|Optional value between 0 and 255 to set the opacity of the semi-transparent background for the task information and project information areas.  The default value 153 will be used if this is not specified.
-|-
-|dialog_background_image	
-|Image	
-|800px	
-|600px	
-|The image to be used as the background of the Simple Preferences dialog.  This item is optional.  The dialog's height and width change according to the configuration of the computer and the locale. By default, the image is anchored at its center, so the center portion of the image is what is drawn on to the dialog.  As of BOINC version 7.5.1, the image can be anchored at any of 9 positions. <br/>NOTE: This background is also used for the Simple View Notices dialog.  If it is smaller than the dialog window, it is stretched as needed to fill that dialog.  The user can resize the Simple View Notices dialog, so you may want to make this background larger than 800X600 pixels to minimize the stretching needed. The Simple View Notices dialog background image is always anchored at its center.
-|-
-|}
+
+| 
+| **Tag** | **Type** | **Image Width** | **Image Height** | **Notes** | 
+| background_image | Image | 600px or more | 750px or more | Used as the Simple GUI background image. A background color should be specified for this element. By default, the image is anchored at its top left corner, so that corner is always visible, but part of the right side and bottom may be cut off depending on the size of the controls after adjusting for localization.  As of BOINC version 7.5.1, the image can be anchored at any of 9 positions. | 
+| static_line_color | String |  |  | The color is represented as an RGB value with the token being ':'  Refers to the color of a separator line in the Simple Preferences dialog. | 
+| notice_alert_color | String |  |  | The color is represented as an RGB value with the token being ':'  Refers to the color of the box that blinks around the notices button when new notices are available. | 
+| project_image | Image | 40px | 40px | Default image to display for a project that does not currently have an image defined. | 
+| workunit_running_image | Image | 16px | 16px | Optional icon to show next to tasks which are running.  The default workunit_running_image icon will be used if this is not specified. | 
+| workunit_waiting_image | Image | 16px | 16px | Optional icon to show next to tasks which are waiting to run.  The default workunit_waiting_image icon will be used if this is not specified. | 
+| workunit_suspended_image | Image | 16px | 16px | Optional icon to show next to tasks which are suspended.  The default workunit_suspended_image icon will be used if this is not specified. | 
+| panel_opacity | Number |  |  | Optional value between 0 and 255 to set the opacity of the semi-transparent background for the task information and project information areas.  The default value 153 will be used if this is not specified. | 
+| dialog_background_image | Image | 800px | 600px | The image to be used as the background of the Simple Preferences dialog.  This item is optional.  The dialog's height and width change according to the configuration of the computer and the locale. By default, the image is anchored at its center, so the center portion of the image is what is drawn on to the dialog.  As of BOINC version 7.5.1, the image can be anchored at any of 9 positions. <br/>NOTE: This background is also used for the Simple View Notices dialog.  If it is smaller than the dialog window, it is stretched as needed to fill that dialog.  The user can resize the Simple View Notices dialog, so you may want to make this background larger than 800X600 pixels to minimize the stretching needed. The Simple View Notices dialog background image is always anchored at its center. | 
+| 
 
 
 
 As of BOINC version 7.5.1, the following sub-tags may optionally be added under the <background_image> and <dialog_background_image> tags; they are ignored for all other images.  Older versions of of BOINC will ignore these tags and will always anchor the images at their default positions (top left for <background_image>, centered for <dialog_background_image>):
-{|border=1 cellpadding=3 cellspacing=0
-|-
-|**Tag**
-|**Effect**	
-|-
-|anchor_horizontal_left
-|The left side of the image will be anchored to the left side of the window.
-|-
-|anchor_horizontal_center
-|The image will be centered in the window horizontally.
-|-
-|anchor_horizontal_right
-|The right side of the image will be anchored to the right side of the window.
-|-
-|anchor_vertical_top
-|The top of the image will be anchored to the top of the window.
-|-
-|anchor_vertical_center
-|The image will be centered in the window vertically.
-|-
-|anchor_vertical_bottom
-|The bottom of the image will be anchored to the bottom of the window.
-|-
-|}
+
+| 
+| **Tag** | **Effect** | 
+| anchor_horizontal_left | The left side of the image will be anchored to the left side of the window. | 
+| anchor_horizontal_center | The image will be centered in the window horizontally. | 
+| anchor_horizontal_right | The right side of the image will be anchored to the right side of the window. | 
+| anchor_vertical_top | The top of the image will be anchored to the top of the window. | 
+| anchor_vertical_center | The image will be centered in the window vertically. | 
+| anchor_vertical_bottom | The bottom of the image will be anchored to the bottom of the window. | 
+| 
 If conflicting tags appear for the same image, the later one will be honored.
 
 
@@ -153,103 +89,28 @@ The Advanced collection contains all the elements needed to construct the Advanc
 
 The Advanced collection contains the following elements: 
 
-{|border=1 cellpadding=3 cellspacing=0
-|-
-|**Tag**	
-|**Type**	
-|**Image Width**	
-|**Image Height**	
-|**Notes**
-|-
-|application_name
-|String
-|
-|
-|Displayed in title bar.
-|-
-|application_short_name	
-|String			
-|
-|
-|Shorter version of the application name
-|-
-|application_help_name	
-|String			
-|
-|
-|Optional application name displayed in text of Help menu item for help with GUI. The default application_name will be used if this is not specified. New in BOINC 7.14.
-|-
-|application_icon	
-|Icon	
-|16px	
-|16px	
-|Taskbar icon.  This icon is also displayed in the title bar on Windows systems.
-|-
-|application_icon32	
-|Icon	
-|32px	
-|32px	
-|32-bit version of application_icon
-|-
-|application_disconnected_icon	
-|Icon	
-|16px	
-|16px	
-|Taskbar icon when disconnected.
-|-
-|application_snooze_icon	
-|Icon	
-|16px	
-|16px	
-|Taskbar icon when snoozing.
-|-
-|application_logo	
-|String	
-|50px	
-|50px	
-|Name of the image file for the application logo that should appear in the about box.  (This has no background color or transparency mask.)
-|-
-|organization_name	
-|String			
-|
-|
-|Organization associated with the release of the client software package.
-|-
-|organization_website	
-|String			
-|
-|
-|Organization website.
-|-
-|organization_help_url	
-|String			
-|
-|
-|Organization's help url.Parameters:<br>
-target = which view launched the help request.<br>
+
+| 
+| **Tag** | **Type** | **Image Width** | **Image Height** | **Notes** | 
+| application_name | String |  |  | Displayed in title bar. | 
+| application_short_name | String |  |  | Shorter version of the application name | 
+| application_help_name | String |  |  | Optional application name displayed in text of Help menu item for help with GUI. The default application_name will be used if this is not specified. New in BOINC 7.14. | 
+| application_icon | Icon | 16px | 16px | Taskbar icon.  This icon is also displayed in the title bar on Windows systems. | 
+| application_icon32 | Icon | 32px | 32px | 32-bit version of application_icon | 
+| application_disconnected_icon | Icon | 16px | 16px | Taskbar icon when disconnected. | 
+| application_snooze_icon | Icon | 16px | 16px | Taskbar icon when snoozing. | 
+| application_logo | String | 50px | 50px | Name of the image file for the application logo that should appear in the about box.  (This has no background color or transparency mask.) | 
+| organization_name | String |  |  | Organization associated with the release of the client software package. | 
+| organization_website | String |  |  | Organization website. | 
+| organization_help_url | String |  |  | Organization's help url.Parameters:<br> | target = which view launched the help request.<br>
 version = the version of boinc that launched the help request.<br>
 controlid = which control within the view was the user trying to get help with.<br><br>
 See Manager Help System? for further details.
-|-
-|open_tab	
-|Number			
-|
-|
-|Which tab to open by default in the Advanced GUI. A value of '0' means open the last tab used.
-|-
-|exit_message	
-|String			
-|
-|
-|What message should be sent to the user when they close BOINC manager.   
-|-
-| is_branded
-|Number			
-|
-|
-|Set to a value of 1 for customized versions of BOINC distributed by account managers.  It should be omitted for all others.
-|-
-|}
+
+| open_tab | Number |  |  | Which tab to open by default in the Advanced GUI. A value of '0' means open the last tab used. | 
+| exit_message | String |  |  | What message should be sent to the user when they close BOINC manager. | 
+| is_branded | Number |  |  | Set to a value of 1 for customized versions of BOINC distributed by account managers.  It should be omitted for all others. | 
+| 
 
 
 

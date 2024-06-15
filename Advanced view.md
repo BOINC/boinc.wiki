@@ -8,9 +8,8 @@ This page describes the BOINC 7.6 client software. If you are using an older ver
 The controls in the Advanced View are divided into six main sections, which can be selected using the tabs across the top of the window.  Additionally, a set of [pull-down menus](Advanced_view#BOINC_Manager_Menus) provides additional management and monitoring functions.<br> 
 Images below are of BOINC 7.6.2 run under Windows 7, they may differ when run under other operating systems.
 
-{|align="right"
-|__TOC__
-|}
+
+| __TOC__ | 
 
 ## The Notices tab 
 The **Notices** tab shows project News items, images, videos, simple problems you can fix in BOINC and information from the project (such as when private messages arrive).

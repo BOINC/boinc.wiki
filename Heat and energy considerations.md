@@ -18,32 +18,13 @@ A computer running BOINC uses more energy than an idle computer. The amount of a
 Using some typical values for energy usage and cost, here are estimates of the monthly costs
 (assuming USA average of 8 cents/kWh):
 
-{| border=1 cellpadding=6
-|-
-! Computer state (24 hrs/day)
-! Typical power usage
-! Energy per month
-! Cost per month (USA)
-! Cost per month (Europe)
-|-
-| Off
-| 0 watts
-| 0 kWh
-| $0
-| €0
-|-
-| Idle
-| 100 watts
-| 73 kWh
-| $5.84
-| €14,60
-|-
-| Active
-| 150 watts
-| 110 kWh
-| $8.80
-| €22,00
-|}
+
+| 
+| Computer state (24 hrs/day) | Typical power usage | Energy per month | Cost per month (USA) | Cost per month (Europe) | 
+|  --- | --- | --- | --- | --- |
+| Off | 0 watts | 0 kWh | $0 | €0 | 
+| Idle | 100 watts | 73 kWh | $5.84 | €14,60 | 
+| Active | 150 watts | 110 kWh | $8.80 | €22,00 | 
 
 Under these assumptions, running BOINC costs about $3/month more than leaving your computer on but idle, and about $8.80/month more than leaving it off all the time.   Running BOINC in Europe costs more than running BOINC in the USA, but that's true for running any computer, not just BOINC.
 

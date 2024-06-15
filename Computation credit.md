@@ -1,4 +1,3 @@
-{| align="right"
 A BOINC project gives you **credit** for the computations your computers perform for it.
 BOINC's unit of credit, the **Cobblestone** (named after Jeff Cobb of SETI@home),
 is 1/200 day of CPU time on a reference computer that does

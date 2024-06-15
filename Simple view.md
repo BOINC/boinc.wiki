@@ -1,4 +1,3 @@
-
 The **Simple View** window is the default interface of the [BOINC Manager](BOINC_Manager).
 It provides a simple set of controls and is designed for non-technical users.
 More control is provided by the [Advanced view](Advanced_view). 
@@ -9,18 +8,18 @@ This page describes the current BOINC 7.6 client software.
 If you are using an older version, [please upgrade now](http://boinc.berkeley.edu/download.php).
 
 ## The Main View 
-The Simple View window looks like this on Windows or Mac:
+The Simple View window looks like this on Windows:
 
-{|style="margin: 1em auto 1em auto;"
-|- valign="top"
+
 
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.simple_view.jpg" width="275px" title="The BOINC Manager Simple View window on Windows, showing the SETI@home project.">
  
-|&nbsp;&nbsp; 
+
+and like this on the Mac:
+
 
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.sv_mac.jpg" width="275px" title="The BOINC Manager Simple View window on the Macintosh, showing the World Community Grid project.">
 
-|}
 
 The Simple View is compliant with the majority of screen readers for the visual impaired.<br>
 The whole of the Simple View can be skinned, including the command buttons.

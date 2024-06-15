@@ -1,4 +1,4 @@
-[Back to the Top](#BackToTop)
+
 BOINC lets you contribute computing power on your home PC to projects doing research in many scientific areas.
 You can contribute to a single project, or to any combination of them.
 To get started:

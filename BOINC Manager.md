@@ -1,5 +1,3 @@
-{| align="right"
-
 The **BOINC Manager** is a 'control panel' for BOINC.  It provides a graphical interface for monitoring and controlling the [BOINC Client](BOINC_Client) (which is sometimes also called the "core client").
 The ''Manager'' is a separate program and does not have to run all the time.   The BOINC Manager can also be used for remote control of a BOINC Client running on another computer (if the client on that computer allows that).
 

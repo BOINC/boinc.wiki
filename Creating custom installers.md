@@ -1,5 +1,5 @@
-{| align="right"
 
+| 
 You can customize the BOINC installer in various ways, such as:
 
 * Set the installation options;
@@ -53,154 +53,57 @@ Or it can be applied through the modification tab in the Group Policy using Acti
 ### Installer properties 
 Version 7.x Properties:
 
-{| border=1 cellpadding=4
-! Property 
-! Description
-|- 
-| ENABLESTARTMENUITEMS
-| Decide whether or not to create the start menu shortcuts. Default: 1. {{New in|7.0.45}}
-|- 
-| ENABLEPROTECTEDAPPLICATIONEXECUTION3
-| Whether to enable application sandboxing for improved security.  This option has to be enabled for mass deployments. Default: 0. {{New in|7.0.20}} 
-|}
+
+| Property | Description | 
+|  --- | --- |
+| ENABLESTARTMENUITEMS | Decide whether or not to create the start menu shortcuts. Default: 1. {{New in|7.0.45}} | 
+| ENABLEPROTECTEDAPPLICATIONEXECUTION3 | Whether to enable application sandboxing for improved security.  This option has to be enabled for mass deployments. Default: 0. {{New in|7.0.20}} | 
 
 Version 6.x Properties:
 
-{| border=1 cellpadding=4
-! Property 
-! Description
-|-
-| INSTALLDIR
-| The directory to install BOINC to. Example: 'C:\Program Files\BOINC'
-|- 
-| DATADIR
-| The directory where the data files should be stored. Example: C:\Documents and Settings\All Users\Application Data\BOINC
-|- 
-| ENABLEPROTECTEDAPPLICATIONEXECUTION
-| Whether to enable application sandboxing for improved security.  This option has to be enabled for mass deployments. Default: 1. Used with BOINC 6.0 to 6.2.
-|- 
-| ENABLEPROTECTEDAPPLICATIONEXECUTION2
-| Whether to enable application sandboxing for improved security.  This option has to be enabled for mass deployments. Default: 0. Used with BOINC 6.4 and above. 
-|-  
-| ENABLESCREENSAVER
-| Whether to enable the screensaver by default.  This option has no effect when enabled for mass deployments. Default: 1
-|- 
-| ENABLEUSEBYALLUSERS
-| Whether all the users on the system can manage the BOINC client. Default: 1
-|- 
-| BOINC_ADMINS_GROUPNAME
-| The group name to use for managing the BOINC client.  Can be a domain group. Default: .\boinc_admins
-|- 
-| BOINC_PROJECTS_GROUPNAME
-| The group name to use for using the BOINC client.  Can be a domain group. Default: .\boinc_projects
-|- 
-| BOINC_USERS_GROUPNAME
-| The group name to use for the BOINC projects to use.  Can be a domain group. Default: .\boinc_users
-|- 
-| BOINC_MASTER_USERNAME
-| The username to use when executing the client software. Can be a domain account. Default: .\boinc_master
-|- 
-| BOINC_MASTER_PASSWORD
-| The password for the BOINC Master account. Default: Randomly generated strong password
-|- 
-| BOINC_PROJECT_USERNAME
-| The username to use when executing the project software. Can be a domain account. Default: .\boinc_project
-|- 
-| BOINC_PROJECT_PASSWORD
-| The password for the BOINC Project account. Default: Randomly generated strong password
-|}
+
+| Property | Description | 
+|  --- | --- |
+| INSTALLDIR | The directory to install BOINC to. Example: 'C:\Program Files\BOINC' | 
+| DATADIR | The directory where the data files should be stored. Example: C:\Documents and Settings\All Users\Application Data\BOINC | 
+| ENABLEPROTECTEDAPPLICATIONEXECUTION | Whether to enable application sandboxing for improved security.  This option has to be enabled for mass deployments. Default: 1. Used with BOINC 6.0 to 6.2. | 
+| ENABLEPROTECTEDAPPLICATIONEXECUTION2 | Whether to enable application sandboxing for improved security.  This option has to be enabled for mass deployments. Default: 0. Used with BOINC 6.4 and above. | 
+| ENABLESCREENSAVER | Whether to enable the screensaver by default.  This option has no effect when enabled for mass deployments. Default: 1 | 
+| ENABLEUSEBYALLUSERS | Whether all the users on the system can manage the BOINC client. Default: 1 | 
+| BOINC_ADMINS_GROUPNAME | The group name to use for managing the BOINC client.  Can be a domain group. Default: .\boinc_admins | 
+| BOINC_PROJECTS_GROUPNAME | The group name to use for using the BOINC client.  Can be a domain group. Default: .\boinc_projects | 
+| BOINC_USERS_GROUPNAME | The group name to use for the BOINC projects to use.  Can be a domain group. Default: .\boinc_users | 
+| BOINC_MASTER_USERNAME | The username to use when executing the client software. Can be a domain account. Default: .\boinc_master | 
+| BOINC_MASTER_PASSWORD | The password for the BOINC Master account. Default: Randomly generated strong password | 
+| BOINC_PROJECT_USERNAME | The username to use when executing the project software. Can be a domain account. Default: .\boinc_project | 
+| BOINC_PROJECT_PASSWORD | The password for the BOINC Project account. Default: Randomly generated strong password | 
 
 Version 5 Properties:
 
-{| border=1 cellpadding=4
-! Install Type 
-! Property 
-! Description
-|-
-| Single-user 
-| INSTALLDIR   
-| The location to install BOINC to. Example: 'C:\BOINC'
-|- 
-|
-| SETUPTYPE      
-| The type of installation to perform. Valid Values: 'Single'.
-|-
-|
-| ALLUSERS       
-| Whether the shortcuts appear for just one user or all users. Valid Values: '0' for Single. 
-|-
-|
-| ENABLESCREENSAVER   
-| Whether to automatically enable the screensaver. Valid Values: '0' for disabled, '1' for enabled.
-|-
-|
-| ENABLELAUNCHATLOGON     
-| Whether to automatically start BOINC when the installing user or all users sign on to the computer. Valid Values: '0' for disabled, '1' for enabled.
-|-
-|
-| LAUNCHPROGRAM   
-| Whether to automatically launch BOINC Manager after setup completes. Valid Values: '0' for disabled, '1' for enabled.
-|-
-| Shared install 
-| INSTALLDIR         
-| The location to install BOINC too. Example: 'C:\BOINC' 
-|-
-|
-| SETUPTYPE   
-| The type of installation to perform. Valid Values: 'Shared'. 
-|-
-|
-| ALLUSERS   
-| Whether the shortcuts appear for just one user or all users. Valid Values: '1' for shared. 
-|-
-|
-| ENABLESCREENSAVER  
-| Whether to automatically enable the screensaver. Valid Values: '0' for disabled, '1' for enabled. 
-|-
-|
-| ENABLELAUNCHATLOGON    
-| Whether to automatically start BOINC when the installing user or all users sign on to the computer. Valid Values: '0' for disabled, '1' for enabled.
-|-
-|
-| LAUNCHPROGRAM     
-| Whether to automatically launch BOINC Manager after setup completes. Valid Values: '0' for disabled, '1' for enabled.
-|-
-| Service Install
-| INSTALLDIR      
-| The location to install BOINC too. Example: 'C:\BOINC'
-|-
-|
-| SETUPTYPE     
-| The type of installation to perform. Valid Values: 'Service'. 
-|-
-|
-| ALLUSERS     
-| Whether the shortcuts appear for just one user or all users. Valid Values: '1' for service. 
-|-
-|
-| ENABLESCREENSAVER  
-| Whether to automatically enable the screensaver. Valid Values: '0' for disabled, '1' for enabled. 
-|-
-|
-| ENABLELAUNCHATLOGON     
-| Whether to automatically start BOINC when the installing user or all users sign on to the computer. Valid Values: '0' for disabled, '1' for enabled.
-|-
-|
-| LAUNCHPROGRAM       
-| Whether to automatically launch BOINC Manager after setup completes. Valid Values: '0' for disabled, '1' for enabled. 
-|-
-|
-| SERVICE_DOMAINUSERNAME  
-| Which user account should the service use. Valid Values: '"`%ComputerName%\%UserName%`"' `%ComputerName%` can be either the local computer name or a domain name. `%UserName%` should be the username of the user to use. 
-|-
-|
-| SERVICE_PASSWORD       
-| The password for the account described in the SERVICE_DOMAINUSERNAME property. Valid Values: '"`%Password%`"' `%Password%` the password for the SERVICE_DOMAINUSERNAME user account.
-|-
-|
-| SERVICE_GRANTEXECUTIONRIGHT 
-| Grant the above user account the 'Logon as a Service' user right. Valid Values: '0' for disabled, '1' for enabled. 
-|}
+
+| Install Type | Property | Description | 
+|  --- | --- | --- |
+| Single-user | INSTALLDIR | The location to install BOINC to. Example: 'C:\BOINC' | 
+|  | SETUPTYPE | The type of installation to perform. Valid Values: 'Single'. | 
+|  | ALLUSERS | Whether the shortcuts appear for just one user or all users. Valid Values: '0' for Single. | 
+|  | ENABLESCREENSAVER | Whether to automatically enable the screensaver. Valid Values: '0' for disabled, '1' for enabled. | 
+|  | ENABLELAUNCHATLOGON | Whether to automatically start BOINC when the installing user or all users sign on to the computer. Valid Values: '0' for disabled, '1' for enabled. | 
+|  | LAUNCHPROGRAM | Whether to automatically launch BOINC Manager after setup completes. Valid Values: '0' for disabled, '1' for enabled. | 
+| Shared install | INSTALLDIR | The location to install BOINC too. Example: 'C:\BOINC' | 
+|  | SETUPTYPE | The type of installation to perform. Valid Values: 'Shared'. | 
+|  | ALLUSERS | Whether the shortcuts appear for just one user or all users. Valid Values: '1' for shared. | 
+|  | ENABLESCREENSAVER | Whether to automatically enable the screensaver. Valid Values: '0' for disabled, '1' for enabled. | 
+|  | ENABLELAUNCHATLOGON | Whether to automatically start BOINC when the installing user or all users sign on to the computer. Valid Values: '0' for disabled, '1' for enabled. | 
+|  | LAUNCHPROGRAM | Whether to automatically launch BOINC Manager after setup completes. Valid Values: '0' for disabled, '1' for enabled. | 
+| Service Install | INSTALLDIR | The location to install BOINC too. Example: 'C:\BOINC' | 
+|  | SETUPTYPE | The type of installation to perform. Valid Values: 'Service'. | 
+|  | ALLUSERS | Whether the shortcuts appear for just one user or all users. Valid Values: '1' for service. | 
+|  | ENABLESCREENSAVER | Whether to automatically enable the screensaver. Valid Values: '0' for disabled, '1' for enabled. | 
+|  | ENABLELAUNCHATLOGON | Whether to automatically start BOINC when the installing user or all users sign on to the computer. Valid Values: '0' for disabled, '1' for enabled. | 
+|  | LAUNCHPROGRAM | Whether to automatically launch BOINC Manager after setup completes. Valid Values: '0' for disabled, '1' for enabled. | 
+|  | SERVICE_DOMAINUSERNAME | Which user account should the service use. Valid Values: '"`%ComputerName%\%UserName%`"' `%ComputerName%` can be either the local computer name or a domain name. `%UserName%` should be the username of the user to use. | 
+|  | SERVICE_PASSWORD | The password for the account described in the SERVICE_DOMAINUSERNAME property. Valid Values: '"`%Password%`"' `%Password%` the password for the SERVICE_DOMAINUSERNAME user account. | 
+|  | SERVICE_GRANTEXECUTIONRIGHT | Grant the above user account the 'Logon as a Service' user right. Valid Values: '0' for disabled, '1' for enabled. | 
 
 ### Installer command-line options 
 
