@@ -15,7 +15,7 @@ Otherwise you need to supply (as password) the string stored in the file
 If you run boinccmd remotely you also need to
 [configure the client to accept remote control](Controlling_BOINC_remotely).
 
-  *hostname** can be a domain name, an IPv4 address, or an IPv6 address.
+**hostname** can be a domain name, an IPv4 address, or an IPv6 address.
 If the client uses a non-default GUI RPC port,
 you can specify it as **hostname:port**, **IPv4_addr:port**, or **IPv6_addr:port**.
 

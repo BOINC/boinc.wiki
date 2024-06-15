@@ -69,7 +69,7 @@ The new main background image is all you need to be compatible with the new Simp
 The Simple collection now contains the following elements: 
 
 
-| **Tag** | **Type** | **Image Width** | **Image Height** | **Notes** |
+| &**&Tag&**& | &**&Type&**& | &**&Image Width&**& | &**&Image Height&**& | &**&Notes&**& |
 |  --- | --- | --- | --- | --- |
 | background_image | Image | 600px or more | 750px or more | Used as the Simple GUI background image. A background color should be specified for this element. By default, the image is anchored at its top left corner, so that corner is always visible, but part of the right side and bottom may be cut off depending on the size of the controls after adjusting for localization.  As of BOINC version 7.5.1, the image can be anchored at any of 9 positions. |
 | static_line_color | String |  |  | The color is represented as an RGB value with the token being ':'  Refers to the color of a separator line in the Simple Preferences dialog. |
@@ -86,7 +86,7 @@ The Simple collection now contains the following elements:
 
 As of BOINC version 7.5.1, the following sub-tags may optionally be added under the <background_image> and <dialog_background_image> tags; they are ignored for all other images.  Older versions of of BOINC will ignore these tags and will always anchor the images at their default positions (top left for <background_image>, centered for <dialog_background_image>):
 
-| **Tag** | **Effect** |
+| &**&Tag&**& | &**&Effect&**& |
 |  --- | --- |
 | anchor_horizontal_left | The left side of the image will be anchored to the left side of the window. |
 | anchor_horizontal_center | The image will be centered in the window horizontally. |
@@ -111,7 +111,7 @@ The Advanced collection contains all the elements needed to construct the Advanc
 The Advanced collection contains the following elements: 
 
 
-| **Tag** | **Type** | **Image Width** | **Image Height** | **Notes** |
+| &**&Tag&**& | &**&Type&**& | &**&Image Width&**& | &**&Image Height&**& | &**&Notes&**& |
 |  --- | --- | --- | --- | --- |
 | application_name | String |  |  | Displayed in title bar. |
 | application_short_name | String |  |  | Shorter version of the application name |

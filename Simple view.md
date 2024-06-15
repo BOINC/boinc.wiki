@@ -115,7 +115,7 @@ The event log shows detailed messages about what BOINC is doing.
 Press **CTRL+SHIFT+E** to open the Event Log window.
 In Simple View it can only be reached by the keyboard combination. 
 
-  *Advanced level**: you can [control what messages are shown](Client_configuration).
+**Advanced level**: you can [control what messages are shown](Client_configuration).
 Messages are written to the file 'stdoutdae.txt'.
 
 

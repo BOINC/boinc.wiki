@@ -13,7 +13,7 @@ There are three configuration mechanisms:
 Some parameters can be controlled using different mechanisms;
 pick the one that's best for you.
 
-  *Note**: square brackets []() in examples indicate optional parts.
+**Note**: square brackets []() in examples indicate optional parts.
 When using the example, delete the square brackets.
 
 ##  Configuration files 
@@ -94,9 +94,9 @@ specify a coprocessor, such as an FPGA or a GPU not known to BOINC (i.e. not NVI
     [ <peak_flops>1e10</peak_flops> ]
     [ <non_gpu/> ]
     </coproc><br>
-  *<count>** in the number of coprocessor instances.
-  *<device_nums>** is their device numbers (default 0, 1, ...).
-  *<peak_flops>** is the peak FLOPS (or IOPS for integer processors) per instance.
+**<count>** in the number of coprocessor instances.
+**<device_nums>** is their device numbers (default 0, 1, ...).
+**<peak_flops>** is the peak FLOPS (or IOPS for integer processors) per instance.
 If **<non_gpu/>** is specified, the coprocessor is not treated as a GPU; e.g. "Suspend GPU" does not affect it.
 You can use this in combination with the [Anonymous platform](Anonymous_platform) mechanism,
 in which case the name given in **<type>** must match that in the **<coproc>** element in **app_info.xml**.
@@ -601,7 +601,7 @@ The BOINC client writes "log messages" describing what it's doing.
 These are written to stdout, and to the BOINC Manager's "Event log".
 There are many types of messages; you can select which types to show.
 
-  *NOTE**: beginning with version 7.4.26, the BOINC Manager has a dialog
+**NOTE**: beginning with version 7.4.26, the BOINC Manager has a dialog
 for editing the logging options.
 This may be easier than editing the config file.
 Access this dialog by 
@@ -619,7 +619,7 @@ For example, to see messages about CPU scheduling, edit cc_config.xml so that it
 
 If you edit the file while BOINC is running,
 the changes will take effect only if you select the
-  *Advanced / Read config file** menu item.
+**Advanced / Read config file** menu item.
 (Note: some changes in the <options> section take effect only when you restart the BOINC client).
 
 The flags within <tt><log_flags></tt> are used to selectively turn different types of messages on and off
@@ -984,7 +984,7 @@ Use the following format:
 All the tags use lowercase characters.<br>
 Both the <name> and <app_name> containers ''may'' contain uppercase characters for the application name.
 
-  *Note:** The sections in square brackets are optional. When you want to use any, remove the square brackets.<br>
+**Note:** The sections in square brackets are optional. When you want to use any, remove the square brackets.<br>
 
 Each **<app>** element specifies parameters for a given application:
 

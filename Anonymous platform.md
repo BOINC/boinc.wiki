@@ -78,17 +78,17 @@ The format is as follows:
 
 The elements include:
 
-  *<version_num>**: the application's version number.
+**<version_num>**: the application's version number.
 
-  *<api_version>**: the BOINC version number of the API the app uses.
+**<api_version>**: the BOINC version number of the API the app uses.
 
-  *<coproc>**: describes a coprocessor requirement.  The **type** element can refer to [a GPU type specified in cc_config.xml](Client_configuration#Options).
+**<coproc>**: describes a coprocessor requirement.  The **type** element can refer to [a GPU type specified in cc_config.xml](Client_configuration#Options).
 
-  *<flops>**: the expected FLOPS of the application (for multi-thread and coprocessor apps).
+**<flops>**: the expected FLOPS of the application (for multi-thread and coprocessor apps).
 
-  *<avg_ncpus>**: the average number of CPUs used by the app.
+**<avg_ncpus>**: the average number of CPUs used by the app.
 
-  *<max_ncpus>**: the max number of CPUs used by the app.
+**<max_ncpus>**: the max number of CPUs used by the app.
 
 Generally this should match the corresponding elements in a scheduler reply message (sched_reply_URL.xml),
 except that the <platform> element should be removed.
