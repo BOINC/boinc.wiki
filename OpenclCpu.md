@@ -1,4 +1,4 @@
-#OpenCL for CPU
+# OpenCL for CPU
 
 "OpenCL" is a software system for parallel programming.
 It was developed for GPUs,

@@ -11,7 +11,7 @@ If the scheduling server receives an RPC with a sequence number less than the ex
 (usually indicating that the you have copied the <tt>client_state.xml</tt> file between computers)
 it creates a new database record and returns a new ID.
 
-## Merging duplicate computer records 
+##  Merging duplicate computer records 
 
 This mechanism can lead to situations where a project's server has multiple database records for a single computer.
 For example, this will occur if the user deletes the <tt>client_state.xml</tt> file.
@@ -26,7 +26,7 @@ There are two ways of merging computer records:
 * To merge a single computer, open its Summary page, and click on "Merge this computer".  You will see a list of computers eligible to be merged with this one, and you can select any or all of them.
 * The "Your computers" page has a link **Merge computers by name**.  This feature lets you automatically merge all eligible computers having the same domain name. This is handy if you run a "computer farm" and periodically reformat all the drives.
 
-## Alternate identification method at World Community Grid 
+##  Alternate identification method at World Community Grid 
 
 WCG uses a different method to recognize existing devices to prevent duplicate registrations.
 The server compares the following host information:

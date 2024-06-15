@@ -1,10 +1,10 @@
-## Basic installation 
+##  Basic installation 
 Installs BOINC Client as a daemon and puts a BOINC Manager icon on the "Start Menu" if you have a GUI Desktop installed. Open a terminal and enter the following command:
 
 
 After the installation is finished, you can enter either <code>sudo rc-update add boinc default</code> or <code>sudo systemctl enable boinc-client</code> to have your system auto-start the boinc-client daemon at boot time. (See [Stop or start BOINC daemon after boot](Stop_or_start_BOINC_daemon_after_boot) page for helpful daemon managing commands)
 
-##What the installer does
+## What the installer does
 1.  Creates the daemon script at /etc/init.d/boinc
 1.  Creates the daemon script configuration file at /etc/conf.d/boinc.
 1.  Puts the BOINC binaries (boinc_client, boinccmd and boincmgr) in /usr/bin/boinc
@@ -12,11 +12,11 @@ After the installation is finished, you can enter either <code>sudo rc-update ad
 1.  Names the daemon <code>boinc</code>
 1.  Creates a user named **boinc**.  For security, **boinc** owns the BOINC data directory (/var/lib/boinc/) and all the data files and sub-directories it creates in the data directory.
 
-##Verify the installation
+## Verify the installation
 1.  Start the daemon with <code>/etc/init.d/boinc start</code>
 1.  Open a terminal and enter <code>ps aux | grep boinc</code> to print a partial list of running processes.  You should see <code>boinc_client</code> in that list, if not then something went wrong in the steps above.
 
-##Set up your accounts
+## Set up your accounts
 
 To use the GUI to set up your accounts and monitor progress:
 1.  Start "boincmgr" on the command line or select Applications -> System Tools -> Boinc Manager from the GNOME menu.
@@ -27,7 +27,7 @@ To make the GUI passwordless instead, do "echo > /var/lib/boinc/gui_rpc_auth.cfg
 
 Alternatively, you can use the command-line interface to set up your accounts.  See "[man boinc_cmd](http://boinc.berkeley.edu/wiki/Boinccmd_tool)" for instructions.
 
-##Optional setup hints
+## Optional setup hints
 ''For more information about configuring BOINC in Linux, see [Linux file permissions](Linux_file_permissions)''
 
 {{Template:Splitsection}}
@@ -47,13 +47,16 @@ All the above can be done by: (sudo) gpasswd -a <username> boinc
 
 
 
-##Uninstallation
+## Uninstallation
 As root, in a terminal, enter 
+    emerge -C sci-misc/boinc
 
-##Troubleshooting
+## Troubleshooting
 In case you get <code> SSL connection error</code>, this can be solved by re-emerging curl with gnutls USE flag disabled:
+    echo "net-misc/curl -gnutls" >> /etc/portage/package.use
+    emerge -1 net-misc/curl
 
-## Links 
+##  Links 
 
 * [BOINC on Gentoo Wiki](https://wiki.gentoo.org/wiki/BOINC)
 

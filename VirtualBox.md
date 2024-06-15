@@ -1,4 +1,4 @@
-## What is virtualization? 
+##  What is virtualization? 
 
   *Virtualization** is a software technique that allows a computer to run
 a different operating system within a self-contained "virtual machine" (VM).
@@ -8,7 +8,7 @@ or to reboot when switching between the OSes.
 
 Given the benefits, we encourage you to install VirtualBox
 
-## Virtualization and BOINC 
+##  Virtualization and BOINC 
 
 BOINC uses virtualization to allow scientists to develop applications
 on their preferred operating system (usually Linux)
@@ -33,7 +33,7 @@ of BOINC that matches your version of Windows - use 64-bit BOINC on
 64-bit versions of Windows, 32-bit BOINC on 32-bit versions of Windows. 
 Otherwise, BOINC will not be able to detect the presence of VirtualBox.
 
-## Benefits of virtualization 
+##  Benefits of virtualization 
 
 The use of virtualization in BOINC provides several advantages:
 
@@ -43,7 +43,7 @@ The use of virtualization in BOINC provides several advantages:
 
 * VM apps are automatically "restartable". The contents of the VM are written to disk every few minutes, and if your computer is turned off for a while, the application can restart close to where it left off.
 
-## Hardware acceleration 
+##  Hardware acceleration 
 
 Modern CPUs have hardware support for VMs.
 Intel calls this VT-x (or sometimes "Intel Virtualization Technology");

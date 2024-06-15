@@ -16,20 +16,28 @@ pick the one that's best for you.
   *Note**: square brackets []() in examples indicate optional parts.
 When using the example, delete the square brackets.
 
-## Configuration files 
+##  Configuration files 
 
 The configuration is read from: **cc_config.xml**, **nvc_config.xml**, and (for each project) **app_config.xml**.
 If the file is absent, the default configuration is used.
 To create or edit the file, use a text editor such as Notepad,
 and save it in your [BOINC Data directory](BOINC_Data_directory) or project directory.
 
-### Client configuration 
+###  Client configuration 
 
 The **cc_config.xml** file has the format:
 
+    <cc_config>
+    <options>
+    [ ... ]
+    </options>
+    <log_flags>
+    [ ... ]
+    </log_flags>
+    </cc_config>
 
 
-#### Options 
+####  Options 
 
 The <tt><options></tt> section contains settings that control the behavior of BOINC
 (default values will be used for any options not specified):
@@ -79,6 +87,13 @@ specify a coprocessor, such as an FPGA or a GPU not known to BOINC (i.e. not NVI
 </dd>
 </dl>
 
+    <coproc>
+    <type>some_name</type>
+    <count>1</count>
+    [ <device_nums>0 2</device_nums> ]
+    [ <peak_flops>1e10</peak_flops> ]
+    [ <non_gpu/> ]
+    </coproc><br>
   *<count>** in the number of coprocessor instances.
   *<device_nums>** is their device numbers (default 0, 1, ...).
   *<peak_flops>** is the peak FLOPS (or IOPS for integer processors) per instance.
@@ -152,6 +167,12 @@ Don't use the given GPU for the given project.  **<device_num>** specifies the n
 </dl>
 
 
+    <exclude_gpu>
+    <url>project_URL</url>
+    [<device_num>N</device_num>]
+    [<type>NVIDIA|ATI|intel_gpu</type>]
+    [<app>appname</app>]
+    </exclude_gpu>
 
 <dl><dt>
 
@@ -444,6 +465,18 @@ Specify proxy settings.  The element has the following form:
 </dd>
 </dl>
 
+    [ <http_server_name></http_server_name> ]
+    [ <http_server_port>80</http_server_port> ]
+    [ <http_user_name></http_user_name> ]
+    [ <http_user_passwd></http_user_passwd> ]
+    [ <socks_version>5</socks_version> ]
+    [ <socks_server_name></socks_server_name> ]
+    [ <socks_server_port>80</socks_server_port> ]
+    [ <socks5_user_name></socks5_user_name> ]
+    [ <socks5_user_passwd></socks5_user_passwd> ]
+    [ <socks5_remote_dns>0|1</socks5_remote_dns> ] *
+    [ <no_proxy>list of hostnames for which proxy not used</no_proxy> ]
+    [ <no_autodetect>0|1</no_autodetect> ] *
 <dl><dt>
 
 **<rec_half_life_days>X</rec_half_life_days>**
@@ -562,7 +595,7 @@ Resets inter-project debts. Intended to be applied one time, then tag set back t
 </dl>
 
 
-#### Logging flags 
+####  Logging flags 
 
 The BOINC client writes "log messages" describing what it's doing.
 These are written to stdout, and to the BOINC Manager's "Event log".
@@ -578,6 +611,11 @@ View or the Simple View (''Command+Shift+F'' on a Macintosh.)
 
 You can enable or disable each type in the <tt><log_flags></tt> section.
 For example, to see messages about CPU scheduling, edit cc_config.xml so that it contains:
+    <cc_config>
+    <log_flags>
+    <cpu_sched>1</cpu_sched>
+    </log_flags>
+    </cc_config>
 
 If you edit the file while BOINC is running,
 the changes will take effect only if you select the
@@ -908,7 +946,7 @@ Work fetch policy decisions.
 </dl>
 
 
-### Project-level configuration 
+###  Project-level configuration 
 
 This mechanism allows you to specify scheduling parameters for specific applications
 or app versions.
@@ -919,6 +957,29 @@ e.g. when the project is SETI@home: {BOINC Data directory}\projects\setiathome.b
 
 Use the following format:
 
+    <app_config>
+    [<app>
+    <name>Application_Name</name>
+    <max_concurrent>1</max_concurrent>
+    [<report_results_immediately/>]
+    [<fraction_done_exact/>]
+    <gpu_versions>
+    <gpu_usage>.5</gpu_usage>
+    <cpu_usage>.4</cpu_usage>
+    </gpu_versions>
+    </app>]
+    ...
+    [<app_version>
+    <app_name>Application_Name</app_name>
+    [<plan_class>mt</plan_class>]
+    [<avg_ncpus>x</avg_ncpus>]
+    [<ngpus>x</ngpus>]
+    [<cmdline>--nthreads 7</cmdline>]
+    </app_version>]
+    ...
+    [<project_max_concurrent>N</project_max_concurrent>]
+    [<report_results_immediately/>]
+    </app_config>
 
 All the tags use lowercase characters.<br>
 Both the <name> and <app_name> containers ''may'' contain uppercase characters for the application name.
@@ -1042,7 +1103,7 @@ If set, report this project's completed tasks immediately.
 
 If you remove **app_config.xml**, or one of its entries, you must reset the project in order to restore the proper values.
 
-### Branded-client configuration 
+###  Branded-client configuration 
 
 The **nvc_config.xml** file contains up to four tags.
 This file is used mainly by ''branded'' clients to set special values used to determine and report whether there is a newer version available for download.
@@ -1051,6 +1112,9 @@ This file is used mainly by ''branded'' clients to set special values used to de
 ''Branded'' builds usually also have an associated custom skin (see [Creating_a_skin_for_the_BOINC_Manager](Creating_a_skin_for_the_BOINC_Manager).)
 
 The  **nvc_config.xml** file has the following format:
+    <nvc_config>
+    [ ... ]
+    </nvc_config>
 
 Changes to this file take effect only when you restart the BOINC client.
 
@@ -1093,7 +1157,7 @@ The URL to use when checking network connectivity; default is **http://www.googl
 </dl>
 
 
-## Command-line options ## 
+##  Command-line options 
 The BOINC client has the following command-line options.
 More detailed control, and the ability to interact with a running client, is provided by the [boinccmd tool](boinccmd_tool).
 
@@ -1296,7 +1360,7 @@ Show client version.
 </dl>
 
 
-#### Startup options 
+####  Startup options 
 The following options cause the client to perform an action on startup.
 NOTE: these will fail if there's already a client running on this host.
 To control a running client, use the [boinccmd tool](boinccmd_tool).
@@ -1338,7 +1402,7 @@ Contact a project's server to obtain new preferences. This will also report comp
 </dl>
 
 
-#### Debugging options 
+####  Debugging options 
 The following command-line options are for debugging:
 
 <dl><dt>
@@ -1405,7 +1469,7 @@ report the first 64KB (rather than last 64KB) of job stderr to server.
 </dl>
 
 
-## Environment variables 
+##  Environment variables 
 
 <dl><dt>
 

@@ -6,6 +6,7 @@ This is an alternative to the BOINC Manager, e.g. on systems with no graphics di
 
 The usage of <tt>boinccmd</tt> is:
 
+    boinccmd [--host hostname] [--passwd passwd] command
 
 If you run boinccmd in the same directory as the BOINC client,
 you don't need to supply either a host name or a password.
@@ -20,7 +21,7 @@ you can specify it as **hostname:port**, **IPv4_addr:port**, or **IPv6_addr:port
 
 If you use the bash shell, you may find this [command completion script](BashCommandCompletion) useful.
 
-## Account query and attach 
+##  Account query and attach 
 <dl><dt>
 
 --lookup_account URL email password
@@ -49,7 +50,7 @@ Attach to an account
 </dl>
 
 
-## Account manager operations 
+##  Account manager operations 
 <dl><dt>
 
 --acct_mgr info
@@ -105,7 +106,7 @@ same as "--acct_mgr detach".
 </dl>
 
 
-## State queries 
+##  State queries 
 <dl><dt>
 
 --get_cc_status
@@ -240,7 +241,7 @@ Show core client version
 </dl>
 
 
-## Control operations 
+##  Control operations 
 <dl><dt>
 
 --task URL task_name operation {--window_station ws} {--desktop dt} {--display dp}
@@ -378,7 +379,7 @@ Reread the configuration files, to include any app_config.xml existing in the pr
 </dl>
 
 
-## Miscellaneous 
+##  Miscellaneous 
 
 <dl><dt>
 
@@ -390,25 +391,28 @@ Show options and commands
 </dl>
 
 
-## Examples 
+##  Examples 
 
 It's not hard to write useful scripts based on <code>boinccmd</code>, as long as you know your way around Unix tools.
 Here's one to run 'update' on all attached projects on your client:
 
 for url in $(boinccmd --get_project_status | sed -n 's/\s*master URL: //p'); do
+    boinccmd --project ${url} update;
 done
 
 If you have [remote RPCs](Controlling_BOINC_remotely) set up on your clients,
 you can attach a project on all 50 machines by looping over a list of IPs:
 
 for num in $(seq 2 50); do
+    boinccmd --host 192.168.42.${num} --passwd 1234 \
+    --project_attach http://project_url/ a84dc0bec631cbf81e25e6e7cd9ca826;
 done;
 
 That will connect to the machines 192.168.42.2 - 192.168.42.50 using the [RPC password](Controlling_BOINC_remotely) '1234'
 and make them attach to <tt><nowiki>http://project_url/</nowiki></tt>
 with the specified account key.
 
-# Command completion for boinccmd 
+#  Command completion for boinccmd 
 
 The BASH shell has a useful facility to complete commands when you press `<Tab>`. There is a [script](https://github.com/BOINC/boinc/blob/master/client/scripts/boinc.bash) which goes a bit further and lets BASH complete boinc and boinccmd commands and options.
 

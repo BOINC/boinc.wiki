@@ -15,6 +15,8 @@ for example the account file for SETI@home is <tt>account_setiathome.berkeley.ed
 
 Create this file if needed. Set its contents to:
 
+    <master_url>PROJECT_URL</master_url>
+    <authenticator>WEAK_ACCOUNT_KEY</authenticator>
 Your weak account key is a function of your password. If you change your password, your weak account key changes, and the previous weak account key becomes invalid.
 
 Rather than creating this file, the procedure requiring to restart the client, you can also execute a command from terminal/console, navigate to the client program location and enter the information obtained for above method in the below order

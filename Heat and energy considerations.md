@@ -6,7 +6,7 @@ To deal with this problem, we recommend that you:
 * Install a utility that monitors CPU temperature, such as [CPU-Z](https://www.cpuid.com/softwares/cpu-z.html).
 * If needed, set your [preferences](preferences) to throttle CPU usage. 
 
-## The energy cost and environmental impact of running BOINC 
+##  The energy cost and environmental impact of running BOINC 
 
 A computer running BOINC uses more energy than an idle computer. The amount of additional energy depends on several factors:
 
@@ -19,12 +19,11 @@ Using some typical values for energy usage and cost, here are estimates of the m
 (assuming USA average of 8 cents/kWh):
 
 
-| 
-| Computer state (24 hrs/day) | Typical power usage | Energy per month | Cost per month (USA) | Cost per month (Europe) | 
+| Computer state (24 hrs/day) | Typical power usage | Energy per month | Cost per month (USA) | Cost per month (Europe) |
 |  --- | --- | --- | --- | --- |
-| Off | 0 watts | 0 kWh | $0 | €0 | 
-| Idle | 100 watts | 73 kWh | $5.84 | €14,60 | 
-| Active | 150 watts | 110 kWh | $8.80 | €22,00 | 
+| Off | 0 watts | 0 kWh | $0 | €0 |
+| Idle | 100 watts | 73 kWh | $5.84 | €14,60 |
+| Active | 150 watts | 110 kWh | $8.80 | €22,00 |
 
 Under these assumptions, running BOINC costs about $3/month more than leaving your computer on but idle, and about $8.80/month more than leaving it off all the time.   Running BOINC in Europe costs more than running BOINC in the USA, but that's true for running any computer, not just BOINC.
 
@@ -39,7 +38,7 @@ since the energy consumed by your PC is converted into heat.
 
 You can measure the power usage of your computer using a power consumption meter. These are available for [American](http://www.energydudes.com/proddetail.php?prod=0001) or [UK-type](http://www.pat-training.co.uk/230V_electricity_meter.htm) electrical outlets.
 
-## How to reduce BOINC's energy usage and cost 
+##  How to reduce BOINC's energy usage and cost 
 
 Some possibilities:
 

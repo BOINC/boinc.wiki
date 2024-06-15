@@ -6,12 +6,12 @@ To get started:
 1.  [Download](http://boinc.berkeley.edu/download.php) and run BOINC software.
 1.  Enter your account information. 
 
-## General information 
+##  General information 
 
 * [How BOINC works](How_BOINC_works)
 * [Usage rules and privacy policy](Usage_rules)
 
-## Running BOINC: basic 
+##  Running BOINC: basic 
 * Installing and uninstalling BOINC
   * [Windows](Installing_on_Windows)
   * [MacOS](Installing_on_MacOS)
@@ -28,7 +28,7 @@ To get started:
 * [Troubleshooting](Troubleshooting)
 * [Help](BOINC_Help)
 
-## Running BOINC: advanced 
+##  Running BOINC: advanced 
 * [Client configuration](Client_configuration)
 * [Computing with a GPU (Graphics Processing Unit)](GPU_computing)
 * [OpenCL for CPU](OpenclCpu)
@@ -40,13 +40,13 @@ To get started:
 * [Using BOINC with modem, ISDN and VPN connections](Using_BOINC_with_modem,_ISDN_and_VPN_connections)
 * [Installing BOINC on EC2](Installing_BOINC_on_EC2)
 
-## Mass deployment of the BOINC client 
+##  Mass deployment of the BOINC client 
 * [Creating custom installers](Creating_custom_installers)
 * [Initialization files](Initialization_files)
 * [Weak account key](Weak_account_key)
 * [Running BOINC as backfill in HTCondor pools](http://research.cs.wisc.edu/htcondor/manual/v7.8/3_12Setting_Up.html#SECTION004129000000000000000)
 
-## Miscellaneous 
+##  Miscellaneous 
 * [Heat and energy considerations](Heat_and_energy_considerations)
 * [BOINC Security](BOINC_Security)
 * [Computation credit](Computation_credit)

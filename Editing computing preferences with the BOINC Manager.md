@@ -12,7 +12,7 @@ The dialog shows at the top whether preferences you are using prefs from a proje
 
 Clicking on **Use web prefs**: restores web-based preferences and closes the dialog. 
 
-# Simple view 
+#  Simple view 
 
 The simple view dialog lets you control only a subset of preferences:
 
@@ -27,7 +27,7 @@ The simple view dialog lets you control only a subset of preferences:
   * **Transfer files only between X and Y**: Transfer files only during a particular period each day.
   * **Use no more than N GB of disk space**: Limit the totals amount of disk space used by BOINC.
 
-# Advanced view 
+#  Advanced view 
 
 The Advanced view dialog lets you control all the computing prefs.
 It has 4 tabs:

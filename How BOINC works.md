@@ -14,7 +14,7 @@ When you run BOINC on your PC, it does the following:
 
 This cycle is repeated indefinitely. BOINC does this all automatically; you don't have to do anything.
 
-## Credit 
+##  Credit 
 
 The project's server keeps track of how much work your computer has done; this is called **credit**. To ensure that credit is granted fairly, most BOINC projects work as follows:
 
@@ -34,7 +34,7 @@ Please keep in mind:
 
 Wow! That's a ralely neat answer!
 
-## How the software works 
+##  How the software works 
 
 The BOINC software looks and acts like a single program, but it's actually made up of several separate programs:
 

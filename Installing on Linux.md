@@ -1,6 +1,6 @@
 BOINC can be installed on a Linux computer in any of several ways.
 
-## Package managers 
+##  Package managers 
 
 Some Linux distributions (Fedora, Ubuntu, Debian, possibly others) have BOINC installation packages.
 The advantages of installing via the package manager are:
@@ -20,7 +20,7 @@ Only the client part is required but you will likely want to install the manager
 The installers start the BOINC client at boot time.
 [How to stop or start the BOINC client after boot.](Stop_or_start_BOINC_daemon_after_boot)
 
-## The Berkeley Installer 
+##  The Berkeley Installer 
 The ''Berkeley Installer'' is available [directly from the BOINC project](http://boinc.berkeley.edu/download.php).
 
 The installer is a self-extracting archive.
@@ -30,6 +30,10 @@ After downloading the file, you'll need to be in the directory where you downloa
 
 Here is an example.  The archive is downloaded to the desktop. It is then moved to the home directory.
 Finally BOINC is unpacked and installed.  All of this can be done within a regular user account.  Root privileges are not needed.
+    $ cd Desktop
+    $ mv boinc_6.2.14_i686-pc-linux-gnu.sh $HOME
+    $ cd
+    $ sh boinc_6.2.14_i686-pc-linux-gnu.sh
 
 This creates a directory called <tt>BOINC/</tt> under the home directory containing the following files:
 <dl><dt>
@@ -79,13 +83,14 @@ A script that cd's into the BOINC directory and runs the manager.
 
 
 You may want to [automatically start the core client at boot time](Starting_BOINC_on_boot_(Unix)).  If you do not want to auto-start BOINC and prefer a manual start method then in a terminal enter
+    ./run_client --daemon; ./run_manager
 
-## Flatpak 
+##  Flatpak 
 
 The BOINC client is available as a
 [Flatpak](https://flathub.org/apps/details/edu.berkeley.BOINC)
 
-## Download a bootable ISO image 
+##  Download a bootable ISO image 
 
 Such an image (for Intel architecture, somewhat out of date) is here:
 https://delta1512.github.io/BOINCOS/
@@ -95,7 +100,7 @@ https://github.com/CallMeFoxie/EmbeddedBOINC
 
 These are not maintained by BOINC; use at your own risk.
 
-## Running BOINC using Docker 
+##  Running BOINC using Docker 
 
 A Docker image containing a BOINC client can be downloaded from here:
 https://hub.docker.com/r/boinc/client/
@@ -106,7 +111,7 @@ Notes:
 * The image contains an old version of the client; we don't maintain it.
 * You can control the client using a BOINC GUI running locally or remotely.
 
-## Build from Source 
+##  Build from Source 
 
 BOINC is open source software.  You can download the source code and build your own BOINC client, if you so desire, or even set up your own BOINC project.  It's not as easy as either of the two methods above, but it may turn out to be more interesting.  And some people might even be interested in contributing to the ongoing BOINC development efforts.
 

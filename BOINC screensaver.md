@@ -1,4 +1,4 @@
-##Introduction##	
+## Introduction
 The BOINC client software on Windows and Mac OS X includes a screensaver program, which you can select as your screensaver.
 
 On Windows:
@@ -26,13 +26,13 @@ When run, this screensaver connects to the BOINC client via RPC, asks for graphi
 
 NOTE: BOINC runs even if you don't use the screensaver.
 
-##Screensaver Modes
+## Screensaver Modes
 The BOINC screensaver has 3 modes:
 * The **overview screensaver** displays general information, such as the BOINC status, a list of projects, etc.
 * The **project graphics** display the graphics for one of the currently running tasks, e.g., SETI@home.  However, many projects do not have screensaver graphics.
 * The **screensaver coordinator** controls the screensaver, selecting either the default screensaver or project graphics.  It appears when neither the overview screensaver nor project graphics are available, and displays a moving BOINC logo with messages such as "Connecting to BOINC application" or "BOINC screensaver loading."
 
-##Screensaver Settings
+## Screensaver Settings
 By default, the screensaver switches among the overview screensaver and project graphics periodically.  The overview screensaver also runs when no project is contemporaneously running (e.g., if BOINC is suspended), or when none of the currently running projects supports screensaver graphics.
 
 You can control how the BOINC screensaver switches among its modes.  
@@ -48,7 +48,7 @@ The settings are:
 
 * **Switch between project screensavers every:** selects how often to switch among project graphics within the ''project graphics duration''.  This has an effect only if it is shorter than the ''project graphics duration'' and only if your computer can run multiple BOINC tasks simultaneously (e.g., if the computer has multiple processors).  If you choose never, the project graphics for just one task will be shown for the entire ''project graphics duration'' of each cycle, switching only if that task stops running.
 
-##Disabling screen saver
+## Disabling screen saver
 On Windows:
 
 * Right-click on the desktop.

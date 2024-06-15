@@ -8,7 +8,7 @@ Eventually, credit may reflect network transfer and disk storage as well as comp
 Credit has no monetary or other value;
 it's just a measure of how much work your computers have done.
 
-## Credit and FLOPS ## 
+##  Credit and FLOPS 
 
 The average FLOPS (floating point operations per second) achieved by a computer or group of computers can be estimated from its Recent Average Credit (RAC) as follows:
 
@@ -19,7 +19,7 @@ TeraFLOPS = RAC/200,000
 
 The credit figures for a particular day may be distorted if a project is catching up or falling behind on validation (the process or granting credit). Thus to get accurate FLOPS estimates you should look at average RAC over a period of a week or so.
 
-## Recent Average Credit ## 
+##  Recent Average Credit 
 Projects maintain two counts of granted credit:
 
 * **Total credit**: The total number of Cobblestones performed and granted.
@@ -27,7 +27,7 @@ Projects maintain two counts of granted credit:
 
 Both quantities (total and recent average) are maintained for each user, host and team.
 
-## How benchmarks are calculated 
+##  How benchmarks are calculated 
 
 'Whetstone' is a benchmark that is reported as 'Measured floating point speed'.
 Floats can have fractional parts (like 1.48283 or 3.141592);

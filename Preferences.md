@@ -7,7 +7,7 @@ These are divided into two groups:
 * ''Computing preferences'', which apply to all projects.
 * ''Project preferences'', which apply to a single project.
 
-## Computing preferences 
+##  Computing preferences 
 
 These determine when and how BOINC uses your computer;
 for example, whether BOINC should compute while you're using the computer.
@@ -16,7 +16,7 @@ A list of preferences is given [below](Preferences#List_of_computing_preferences
 
 You can set computing preferences in several ways:
 
-### Setting prefs with the BOINC Manager
+###  Setting prefs with the BOINC Manager
 
 You can edit computing preferences using [a dialog in the BOINC Manager](Editing_computing_preferences_with_the_BOINC_Manager).
 Open BOINC Manager, select the "Options" menu item, then select "Computing preferences...".
@@ -30,7 +30,7 @@ Using this approach:
 The Manager's [Simple view](Simple_view) let you control only some of the computing preferences.
 To get the full list, use the [Advanced view](Advanced_view).
 
-### Setting prefs at a project web site 
+###  Setting prefs at a project web site 
 
 You can edit preferences on the web site of any of the projects in which you participate.
 Go to your Account page and click on "Computing preferences".
@@ -49,24 +49,24 @@ the most recently edited preferences are used.
 The web interface is similar to the BOINC Manager except that it
 doesn't offer day-of-week settings.
 
-### Setting prefs with an account manager 
+###  Setting prefs with an account manager 
 
 Some [Account managers](Account_managers), such as BAM!, allow you to set computing preferences.
 If you do this, these preferences are used rather than those from project web sites.
 
-### Setting prefs on Android 
+###  Setting prefs on Android 
 
 On Android devices you can set computing preferences using a dialog in the app.
 This is the only way to set computing preferences on Android;
 project and account manager prefs are not used.
 
-### Setting prefs in XML 
+###  Setting prefs in XML 
 
 If you need total control and don't mind XML,
 you can set computing preferences [by creating an XML document](PreferencesXml)
 on the computer.
 
-## Project preferences 
+##  Project preferences 
 
 These only apply to the project you set them at.
 ''Example: should BOINC use GPUs when computing for this project?'' 
@@ -87,7 +87,7 @@ If you want to change anything, click **Edit preferences** at the bottom of the 
 &nbsp;&nbsp;&nbsp;: If you want this to happen immediately, bring up the BOINC Manager on your computer, select the project, and click ''Update''.
 &nbsp;&nbsp;&nbsp;: If you're running BOINC on several computers, preference changes will eventually propagate to all of them.
 
-## Location-specific preferences 
+##  Location-specific preferences 
 
 The BOINC preferences system lets you create separate sets of preferences for different
 "locations": home, work, and school.
@@ -109,7 +109,7 @@ Your account has a 'default location' (home, work, or school).
 New computers attaching to your account will be given the default location.
 The default location is part of your project preferences.
 
-## List of computing preferences 
+##  List of computing preferences 
 
 The complete list of computing preferences.
 The Manager Advanced view and [XML config file](https://boinc.berkeley.edu/trac/wiki/PrefsImpl) support all the prefs.
@@ -118,7 +118,7 @@ The Manager Simple view and Android support a simple subset.
 
 The preferences are divided into four groups:
 
-### Computing 
+###  Computing 
 * **''Usage limits**'' 
   * **Use at most N % of the CPUs**: Keeps some CPUs free for other applications. Example: 75% means use 6 cores on an 8-core CPU. 
   * **Use at most N % CPU time**: Suspend/resume computing every few seconds to reduce CPU temperature and energy usage. Example: 75% means compute for 3 seconds, wait for 1 second, and repeat. 
@@ -136,7 +136,7 @@ The preferences are divided into four groups:
   * **Switch between tasks every N minutes**: If you run several projects, BOINC may switch between them this often.
   * **Request tasks to checkpoint at most every N seconds**: This controls how often tasks save their state to disk, so they can be restarted later. 
 
-### Disk/Memory 
+###  Disk/Memory 
 
 * **Use no more than N GB**: Limit the total amount of disk space used by BOINC.
 * **Leave at least N GB free**: Limit disk usage to leave this much free space on the volume where BOINC stores data.
@@ -146,7 +146,7 @@ The preferences are divided into four groups:
 * **Leave non-GPU tasks in memory while suspended**: If checked, suspended tasks stay in memory, and resume with no work lost. If unchecked, suspended tasks are removed from memory, and resume from their last checkpoint.
 * **Page/swap file: use at most N %**: Limit the swap space (page file) used by BOINC.
 
-### Network 
+###  Network 
 
 * **''Usage limits**'' 
   * **Limit download rate to N KB/second**: Limit the download rate of file transfers.
@@ -159,10 +159,10 @@ The preferences are divided into four groups:
   * **Confirm before connecting to Internet**: Useful only if you have a modem, ISDN or VPN connection. 
   * **Disconnect when done**: Useful only if you have a modem, ISDN or VPN connection.
 
-### Daily schedules 
+###  Daily schedules 
 * Specify day and time ranges when BOINC can compute and transfer files.
 
-## List of project preferences 
+##  List of project preferences 
 
 Project preferences include:
 

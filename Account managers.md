@@ -8,11 +8,11 @@ you can trigger it using the "synchronize" command in the Manager's Tools menu.
 AMs are handy if you run BOINC on multiple computers:
 changes you make on the AM automatically take effect on all the computers.
 
-## Available account managers 
+##  Available account managers 
 
 The following AMs are currently available:
 
-### [Science United](https://scienceunited.org) 
+###  [Science United](https://scienceunited.org) 
 
 Science United lets you sign up for science areas rather than specific projects;
 your computer will then do work for projects in the areas you select.
@@ -21,7 +21,7 @@ you just say what science areas you want to support.
 All Science United users share a single anonymous account on each project;
 thus your personal data (e.g. email and password) is confined to Science United.
 
-### [BOINC Account Manager (BAM!)](https://bam.boincstats.com/) and [GridRepublic](https://gridrepublic.org/) 
+###  [BOINC Account Manager (BAM!)](https://bam.boincstats.com/) and [GridRepublic](https://gridrepublic.org/) 
 
 
 These AMs show you a list of BOINC projects and let you choose projects by checking boxes.
@@ -30,7 +30,7 @@ on each of these projects.
 You can control the settings of these project accounts
 (name, email, password, resource share, team membership) from the AM.
 
-### [GRCPool](https://grcpool.com/) 
+###  [GRCPool](https://grcpool.com/) 
 
 This AM gives you units of a virtual currency (GridCoin) for doing BOINC computing.
 It's like BitCoin except instead of doing meaningless computing (hash functions)
@@ -40,14 +40,14 @@ The [AM framework](AccountManagement) is open;
 in the future there may be other AMs,
 with other ways of expressing preferences.
 
-## Using an AM 
+##  Using an AM 
 
 To use an AM:
 
 * Go to the AM web site and create an account.
 * Attach each of your BOINC clients to this AM account.
 
-### Attaching from the BOINC Manager 
+###  Attaching from the BOINC Manager 
 
 1.  If you're in the Simple View, switch to Advanced view.
 1.  In the [Tools](Advanced_view#Tools) menu, select 'Use Account Manager...'
@@ -66,7 +66,7 @@ The BOINC client will then synchronize with the AM.
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Account.jpg" title="250px">
 
 
-### Attaching from the Command-line interface 
+###  Attaching from the Command-line interface 
 
 To attach to an AM from the command line using the [Boinccmd tool](Boinccmd_tool), type<br />
 

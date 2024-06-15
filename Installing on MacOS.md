@@ -1,11 +1,11 @@
-## Installing 
+##  Installing 
 * [Download](http://boinc.berkeley.edu/download.php) the installer.
 * If your browser has not already done so, expand the zip archive by double-clicking on it in the Finder.
 * Double-click on the **BOINC Installer** application to run the installer, then follow the prompts.
 * Close the installer when it is finished. This will automatically launch the BOINC Manager.
 * If you want BOINC to be your screen saver, open **System Preferences** from the Apple menu. Select **Desktop & Screen Saver** and select **BOINCSaver**.
 
-## Tools 
+##  Tools 
 Several [tools for MacOS](tools_for_MacOS) are available to:
 
 * Automatically run BOINC as a daemon or system service at boot time.
@@ -13,7 +13,7 @@ Several [tools for MacOS](tools_for_MacOS) are available to:
 * Prevent BOINC Manager from launching automatically when selected users log in.
 * Install BOINC remotely using the command line interface.
 
-## Uninstalling BOINC 
+##  Uninstalling BOINC 
 
 You do not need to uninstall BOINC on the Mac if you are installing a different version.
 The installer automatically takes care of removing the unwanted files.  

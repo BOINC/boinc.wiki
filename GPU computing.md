@@ -9,7 +9,7 @@ Some BOINC-based projects have applications that run on GPUs.
 We urge BOINC participants to use them if possible.**
 Just follow these instructions:
 
-## Check whether your computer has a capable GPU 
+##  Check whether your computer has a capable GPU 
 * Identify the model name of your GPU.  
   *On Windows, use GPU-Z found [here](http://www.techpowerup.com/downloads/SysInfo/GPU-Z/). ''(note: The listed capabilities of the card may be inaccurate on multi GPU systems.)''
   *On linux, in a console use: lspci | grep VGA
@@ -22,12 +22,12 @@ Just follow these instructions:
 
 ''Note: Some projects may have additional requirements.  Check with the website of your project of interest for more details.''
 
-## Get the latest BOINC software 
+##  Get the latest BOINC software 
 
 * [Download and install](http://boinc.berkeley.edu/download.php) the latest version of the BOINC software. <br>
   *Warning:** On Windows do not install BOINC in Protected Access Execution (PAE) mode aka service mode (6.4.5 - 7.0.28) or Service Install mode (7.0.64 and above).  If you do, BOINC will not be able to detect or use your GPU. <br>BOINC can correctly detect and use GPUs on Macs when running as a service or daemon.<br>On Linux you can install BOINC as a service daemon and on certain distros configure X-server to allow BOINC access to the GPU.
 
-##  Get the latest driver 
+##   Get the latest driver 
 
 Run BOINC; 
 In BOINC up till 6.10, look at the Messages.
@@ -39,7 +39,7 @@ You can get the latest video drivers from:
 * [Get latest ATI driver](http://support.amd.com/us/gpudownload/Pages/index.aspx).
 * [Get latest Intel driver](http://downloadcenter.intel.com/default.aspx?iid=gg_support-EN_01+home_downloadctr) (Choose Graphics, Desktop graphics drivers, 3rd Generation Intel Core HD Graphics 4000/2500).  Support for Intel Ivy Bridge and above only.
 
-## Attach to projects with GPU applications 
+##  Attach to projects with GPU applications 
 
 Projects with **NVIDIA** applications:
 
@@ -65,7 +65,7 @@ Projects with **ATI/AMD** applications:
 You're done! Soon you'll be racking up big credit numbers.
 Of course, you can attach to other projects too; BOINC will keep both your CPU and GPU busy.
 
-### Things to be aware of 
+###  Things to be aware of 
 
 * By default, your GPU will be used only when you're not using the computer. If you want to use the GPU all the time, you must change your [preferences](preferences).
 * You can [configure BOINC](Client_configuration#Options) to not use GPUs when particular applications are running.

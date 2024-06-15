@@ -26,16 +26,16 @@ The founder of a team has some additional capabilities:
 * Change the founder (to any current member).
 * Disband the team.
 
-## Team Admins 
+##  Team Admins 
 
 TODO: describe the team admin mechanism
 
-## BOINC-wide teams 
+##  BOINC-wide teams 
 
 A 'BOINC-wide team' is one that exists on all BOINC projects, present and future, with an identical name and founder email address on all BOINC projects.
 * [Create a BOINC-wide team](http://boinc.berkeley.edu/teams).
 
-## Team foundership transfer 
+##  Team foundership transfer 
 
 In the event that the team founder becomes inactive or unavailable, it is possible to request team foundership to be transfered to another member. To do that the member who wants to be the new founder has to select an option ''Initiate transfer'' in the team's page. If another user hasn't requested the transfer within last 3 months, an option to request the transfer will be presented. Otherwise a date of the previous request will be shown.
 

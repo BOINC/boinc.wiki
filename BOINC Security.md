@@ -15,7 +15,7 @@ We will now explain
 * How BOINC eliminates the most obvious risks.
 * How you can reduce the remaining risks.
 
-## Code signing 
+##  Code signing 
 
 Suppose you volunteer for a project,
 and hackers break into that project's server
@@ -51,7 +51,7 @@ don't attach to a project unless it can convince you
 that it follows the code-signing procedure correctly.
 Ask project administrators to describe how they do code signing.
 
-## Account-based sandboxing 
+##  Account-based sandboxing 
 
 BOINC's second line of defense is called **account-based sandboxing**.
 Operating systems (Windows, Mac OS X, Linux) have a notion of **user accounts**.
@@ -68,7 +68,7 @@ can't run under unprivileged accounts.
 However, you can enable it on Windows by checking
 the **Protected execution mode** or **Service install** box during installation (depending on the version of BOINC).
 
-## Virtual Machine-based sandboxing 
+##  Virtual Machine-based sandboxing 
 
 An even stronger form of sandboxing is provided by a technology
 called **virtual machines**.
@@ -77,7 +77,7 @@ cannot access any files on your computer.
 
 Some projects - such as Cosmology@home - use virtual machines for their applications.
 
-## Rogue and spoof projects 
+##  Rogue and spoof projects 
 
 The BOINC server software is freely available; anyone can use it.
 So hackers can create BOINC projects of two sorts:
@@ -99,7 +99,7 @@ Some things you can do to check:
 * If a project claims to be from an institution such as a university, you can contact the institution to verify this.
 * Go on the [BOINC message boards](http://boinc.berkeley.edu/dev/), see what other people say about the project, and see how long it's been operating.
 
-## Client download security 
+##  Client download security 
 
 The above mechanisms assume that your BOINC client software is valid.
 What if hackers break into the BOINC server and replace
@@ -123,7 +123,7 @@ been downloaded from the Internet (as long as you have set your security prefere
 
 On Linux, code signing is not used.
 
-## Building your own software 
+##  Building your own software 
 
 For the ultimate in security, you can build everything yourself.
 

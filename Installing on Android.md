@@ -1,5 +1,6 @@
 
-## How do I participate? 
+    
+##  How do I participate? 
 
 Download the BOINC app [here](https://boinc.berkeley.edu/download_all.php).
 When BOINC starts, it will ask you to select the research projects
@@ -9,7 +10,7 @@ That's it!
 Owners of the Amazon Kindle Fire (which is based on Android) can also participate -
 download BOINC from the Amazon Appstore.
 
-## Using BOINC with Android 9+ 
+##  Using BOINC with Android 9+ 
 
 Starting with version 9, Android has policies that can cause problems with BOINC.
 
@@ -29,29 +30,29 @@ You can also try:
 2) Disable battery optimization.
 
 
-##Will it reduce my battery life?
+## Will it reduce my battery life?
 
 BOINC only computes when your device is plugged into a power source (AC or USB)
 and your battery is charged 90% or more.
 So it won't significantly reduce your battery life or your recharge time.
 
-##Will it use up my cell-phone data plan?
+## Will it use up my cell-phone data plan?
 
 No. BOINC transfers data only when your device is connected to a WiFi network.
 
-##Is it secure?
+## Is it secure?
 
 Yes.
 BOINC and the programs it runs can access only their own files,
 not any of the other files on your Android device.
 More information is [here](BOINC_Security).
 
-##What science projects can I support?
+## What science projects can I support?
 
 See the [list of BOINC projects](https://boinc.berkeley.edu/projects.php),
 and look for ones with the Android logo.
 
-##Where can I get help?
+## Where can I get help?
 
 Try the [BOINC Help](BOINC_Help) page.
 

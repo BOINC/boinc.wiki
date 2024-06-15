@@ -13,7 +13,7 @@ In deciding whether to participate in a project, you should consider the followi
 * Does the project clearly describe its goals?
 * Who owns the results of the computation? If the results are valuable, will they be freely available to the public or will they belong to a for-profit business? 
 
-## Joining a project 
+##  Joining a project 
 
 To participate in a BOINC project:
 
@@ -25,7 +25,7 @@ To participate in a BOINC project:
 
 That's it!
 
-## Joining additional projects 
+##  Joining additional projects 
 
 To join additional projects:
 
@@ -36,7 +36,7 @@ To join additional projects:
 By default the projects get equal shares of your computing power.
 You can change this by [adjusting project resource shares](Preferences#Project_preferences).
 
-## Multiple computers under one account 
+##  Multiple computers under one account 
 
 You can run BOINC on several computers under one account.
 Create an account as above.

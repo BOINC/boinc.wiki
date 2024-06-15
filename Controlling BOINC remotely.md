@@ -21,7 +21,7 @@ such as BoincTasks or BOINCView to control many BOINC clients at once:
 <img src="https://github.com/BOINC/boinc/wiki/images/Gui_auth3.png">
 
 
-## Access control for GUI RPC 
+##  Access control for GUI RPC 
 
 GUI RPCs are divided into two categories:
 
@@ -34,7 +34,7 @@ On a multiuser computer, this should be protected against access by other users.
 When BOINC client first runs, it generates a random password.
 You can change it if you like; max length is 255 characters.
 
-### Local access 
+###  Local access 
 
 A "local" RPC is one that comes from the computer where the BOINC client is running
 (but perhaps from a different logged-in user).
@@ -44,7 +44,7 @@ On a multiuser computer, a user can see the status of any other user's BOINC cli
 
 Local control RPCs are authenticated using the GUI RPC password.
 
-### Remote access 
+###  Remote access 
 
 A "remote" RPC is one that comes from a different computer.
 
