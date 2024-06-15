@@ -8,7 +8,7 @@ and you'll automatically compute for current and future projects in those areas.
 * Or you can download BOINC from [the BOINC web site](https://boinc.berkeley.edu/download.php)
 and pick specific projects.
 
-* For more info, see the [BOINC User Manual](https://boinc.berkeley.edu/wiki/User_manual) and [Web resources](WebResources)
+* For more info, see the [[User Manual]] and [Web resources](WebResources)
 
 ## Report bugs
 
