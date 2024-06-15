@@ -49,11 +49,13 @@ If you don't want to put the password every time you run the BOINC manager, you 
 />To make the GUI passwordless, do **<code>echo > /var/lib/boinc/gui_rpc_auth.cfg</code>** (which replaces the contents of the file with a newline) and then restart boinc-client (with e.g. in F16: **<code>/sbin/service boinc-client restart</code>**, in F17: **<code>systemctl restart boinc-client.service</code>**).
 1.  **use the recommended procedure**<br 
 />Boinc (the user named <code>boinc</code>) owns <code>/var/lib/boinc/</code> and all the files and directories in it, so you will not be able to edit those files easily from your regular user account. The steps below add your username to the <code>boinc</code> group and adjust some permissions so that BOINC manager will automatically connect to BOINC client whenever you start the manager from your regular Linux user account. Also, you will be able to edit files in the BOINC directory without becoming <code>root</code>. As you type in each command below, substitute your Linux username wherever you see <code><font color="red">username</font></code>. Enter the following commands in a terminal, as <code>root</code>:
-1. # <code>/usr/sbin/usermod -G boinc -a <font color="red">username</font></code>
-1. # <code>chmod g+rw /var/lib/boinc</code>
-1. # <code>chmod g+rw /var/lib/boinc/*.*</code>
-1. # <code>ln -s /var/lib/boinc/gui_rpc_auth.cfg /home/<font color="red">username</font>/gui_rpc_auth.cfg</code>
-1. # Finally, **logout and login again** so that your new group membership takes effect.
+
+    /usr/sbin/usermod -G boinc -a <font color="red">username</font>
+    chmod g+rw /var/lib/boinc
+    chmod g+rw /var/lib/boinc/*.*
+    ln -s /var/lib/boinc/gui_rpc_auth.cfg /home/<font color="red">username</font>/gui_rpc_auth.cfg
+
+Finally, **logout and login again** so that your new group membership takes effect.
 
 ## Cuda
 If you want to use Cuda, install it as described here: https://fedoraproject.org/wiki/Cuda , and install **xorg-x11-drv-nvidia-libs** (to avoid <code>libcuda.so.1: cannot open shared object file</code> error message) with this:
