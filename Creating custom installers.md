@@ -63,8 +63,8 @@ Version 7.x Properties:
 
 | Property | Description |
 |  --- | --- |
-| ENABLESTARTMENUITEMS | Decide whether or not to create the start menu shortcuts. Default: 1. {{New in|7.0.45}} |
-| ENABLEPROTECTEDAPPLICATIONEXECUTION3 | Whether to enable application sandboxing for improved security.  This option has to be enabled for mass deployments. Default: 0. {{New in|7.0.20}} |
+| ENABLESTARTMENUITEMS | Decide whether or not to create the start menu shortcuts. Default: 1. |
+| ENABLEPROTECTEDAPPLICATIONEXECUTION3 | Whether to enable application sandboxing for improved security.  This option has to be enabled for mass deployments. Default: 0. |
 
 Version 6.x Properties:
 

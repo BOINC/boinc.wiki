@@ -56,7 +56,7 @@ Attach to an account
 --acct_mgr info
 </dt>
 <dd>
-show current account manager info. {{New in|7.10}}
+show current account manager info.
 </dd>
 </dl>
 
@@ -65,7 +65,7 @@ show current account manager info. {{New in|7.10}}
 --acct_mgr attach URL email password
 </dt>
 <dd>
-attach to an account manager. {{New in|7.10}}
+attach to an account manager.
 </dd>
 </dl>
 
@@ -74,7 +74,7 @@ attach to an account manager. {{New in|7.10}}
 --acct_mgr sync
 </dt>
 <dd>
-synchronize with (via an RPC) the current account manager. {{New in|7.10}}
+synchronize with (via an RPC) the current account manager.
 </dd>
 </dl>
 
@@ -83,7 +83,7 @@ synchronize with (via an RPC) the current account manager. {{New in|7.10}}
 --acct_mgr detach
 </dt>
 <dd>
-detach from the current account manager. {{New in|7.10}}
+detach from the current account manager.
 </dd>
 </dl>
 
@@ -139,7 +139,7 @@ Show tasks
 --get_task_summary {pcedsrw}
 </dt>
 <dd>
-Show tasks (1 task per line). Options: {{New in|7.24}}
+Show tasks (1 task per line). Options:
 </dd>
 </dl>
 
@@ -324,7 +324,7 @@ Set network mode. Like set_run_mode but applies to network transfers
 --set_proxy_settings http_server_name http_server_port http_user_name http_user_passwd socks_server_name socks_server_port socks_version socks5_user_name socks5_user_passwd
 </dt>
 <dd>
-Set proxy settings (all fields are mandatory). {{New in|6.6.12}} (exists but doesn't work before 6.6.12).
+Set proxy settings (all fields are mandatory).
 </dd>
 </dl>
 
