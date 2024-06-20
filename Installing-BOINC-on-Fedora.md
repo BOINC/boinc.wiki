@@ -1,3 +1,8 @@
+# There is a new recommended way of installing BOINC on Fedora.
+Please read the instructions [here](https://boinc.berkeley.edu/linux_install.php).
+
+# Alternative installation
+
 ## Basic installation
 Installs BOINC Client as a daemon (autostarts the BOINC client at boot time) and puts a BOINC Manager icon on the applications menu.
 To install it, open a terminal, enter:
