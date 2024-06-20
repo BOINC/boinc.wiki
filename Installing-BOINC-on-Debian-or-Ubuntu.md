@@ -1,5 +1,7 @@
-# There is now a new recommended way of installing BOINC on Debian/Ubuntu.
+# There is a new recommended way of installing BOINC on Debian/Ubuntu.
 Please read the instructions [here](https://boinc.berkeley.edu/linux_install.php).
+
+# Alternative installation
 
 ## Basic installation
 
