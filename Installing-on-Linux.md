@@ -16,11 +16,12 @@ Only the client part is required but you will likely want to install the manager
 * [Fedora](Installing_BOINC_on_Fedora)
 * [Debian and Ubuntu](Installing_BOINC_on_Debian_or_Ubuntu)
 * [Gentoo](Installing_BOINC_on_Gentoo)
+* [openSUSE](https://boinc.berkeley.edu/linux_install.php)
 
 The installers start the BOINC client at boot time.
 [How to stop or start the BOINC client after boot.](Stop_or_start_BOINC_daemon_after_boot)
 
-##  The Berkeley Installer 
+##  The Berkeley Installer (outdated)
 The ''Berkeley Installer'' is available [directly from the BOINC project](http://boinc.berkeley.edu/download.php).
 
 The installer is a self-extracting archive.
