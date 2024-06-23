@@ -1170,8 +1170,7 @@ The URL to use when checking network connectivity; default is **http://www.googl
 </dl>
 
 
-##  
-<h3 id="Command-line">Command-line options</h3> 
+##  Command-line options 
 The BOINC client has the following command-line options.
 More detailed control, and the ability to interact with a running client, is provided by the [boinccmd tool](boinccmd_tool).
 
@@ -1374,7 +1373,8 @@ Show client version.
 </dl>
 
 
-####  Startup options 
+####  
+<h3 id="Startup">Startup options</h3> 
 The following options cause the client to perform an action on startup.
 NOTE: these will fail if there's already a client running on this host.
 To control a running client, use the [boinccmd tool](boinccmd_tool).
