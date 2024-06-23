@@ -31,7 +31,7 @@ The Simple View is compliant with the majority of screen readers for the visual 
 The whole of the Simple View can be skinned, including the command buttons.
 If you are interested in making skins, please check [Creating a skin for the BOINC Manager](Creating_a_skin_for_the_BOINC_Manager).
 
-##  <h3 id="mneu">Top Bar Menu</h3> 
+##  <h3 id="menu">Top Bar Menu</h3> 
 
 The Simple View has the following menus:
 
