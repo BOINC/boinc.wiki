@@ -1,8 +1,3 @@
-*  [Install options](#Install-options)
-*  [Running_BOINC_invisibly](#running-boinc-invisibly)
-*  [Error_recovery](#error-recovery)
-*  [Uninstalling_BOINC](#Uninstalling-boinc)
-
 [Download](http://boinc.berkeley.edu/download.php) the installer,
 then double-click the installer icon.
 

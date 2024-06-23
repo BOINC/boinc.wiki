@@ -8,7 +8,7 @@
 * [Location-specific preferences](#location-specific-preferences)
 * [List of computing preferences](#list-of-computing-preferences)
     * [Computing](#computing)
-    * [Disk/Memory](#disk/memory)
+    * [Disk and memory](#disk-and-memory)
     * [Network](#network)
     * [Daily schedules](#daily-schedules)
 * [List of project preferences](#list-of-project-preferences)
@@ -149,7 +149,7 @@ The preferences are divided into four groups:
   * **Switch between tasks every N minutes**: If you run several projects, BOINC may switch between them this often.
   * **Request tasks to checkpoint at most every N seconds**: This controls how often tasks save their state to disk, so they can be restarted later. 
 
-### Disk/Memory
+### Disk and memory
 
 * **Use no more than N GB**: Limit the total amount of disk space used by BOINC.
 * **Leave at least N GB free**: Limit disk usage to leave this much free space on the volume where BOINC stores data.

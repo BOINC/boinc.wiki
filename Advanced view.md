@@ -5,25 +5,22 @@
 * [The Statistics tab](#the-statistics-tab)
 * [The Disk tab](#the-disk-tab)
 * [BOINC Manager Menus](#boinc-manager-menus)
-* [The Event Log window](#the-event-log)
+* [The Event Log window](#the-event-log-window)
 
 The **Advanced View**  window of the [BOINC Manager](BOINC_Manager) provides a comprehensive user interface for monitoring and managing task and projects.  It provides you with the capability of monitoring the details of the tasks running on the client computer and the projects the client is participating in.<br>
 This view can show notices from projects, disk usage, and graphs and statistics for the client computer, your account, and the projects you participate in. It is comprehensive, but also complex, so beginners may wish to use the [Simple view](Simple_view) instead. 
 
 The **BOINC Manager** window can be opened from the [BOINC icon](BOINC_Manager) in the notification area (Windows) or Dock (Mac OS X).
 
-This page describes the BOINC 7.6 client software. If you are using an older version, [please upgrade now](http://boinc.berkeley.edu/download.php).
-
 The controls in the Advanced View are divided into six main sections, which can be selected using the tabs across the top of the window.  Additionally, a set of [pull-down menus](Advanced_view#BOINC_Manager_Menus) provides additional management and monitoring functions.<br> 
-Images below are of BOINC 7.6.2 run under Windows 7, they may differ when run under other operating systems.
+Images below are of BOINC 7.6.2 run under Windows 7;
+they may differ on other operating systems.
 
 ## The Notices tab
 
 The **Notices** tab shows project News items, images, videos, simple problems you can fix in BOINC and information from the project (such as when private messages arrive).
 
-
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Notices.jpg" width="800px" title="The Notices tab.">
-
 
 ## The Projects tab
 
@@ -31,7 +28,6 @@ The **Projects** tab shows information about the projects in which this computer
 
 
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Projects.jpg" title="The projects tab.">
-
 
 **Note**: The columns [can be reordered](http://boinc.berkeley.edu/wiki/File:7.6.Tasks_colums_switched.jpg) under Windows. You can use [the Columns selection window](http://boinc.berkeley.edu/wiki/File:7.6.Columns_selection.jpg) to choose which columns you want to show in the different tabs.
 
@@ -59,7 +55,6 @@ Underneath the "Commands" buttons for the project you may find additional button
 ## The Tasks tab
 
 Shows the tasks currently on your computer.
-
 
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Tasks.jpg" title="The Tasks tab.">
 

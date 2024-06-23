@@ -1,11 +1,13 @@
-*   [Client configuration](#Client-configuration)
-    *   [Options](#Options)
-    *   [Logging flags](#Logging-flags)
-*   [Project-level configuration](#Project-level-configuration)
-*   [Branded-client configuration](#Branded-client-configuration)
-    *   [Command-line options](#Command-line-options)
+*   [Configuration files](#Configuration-files)
+    *   [Client configuration](#Client-configuration)
+        *   [Options](#Options)
+        *   [Logging flags](#Logging-flags)
+    *   [Project-level configuration](#Project-level-configuration)
+    *   [Branded-client configuration](#Branded-client-configuration)
+*   [Command-line options](#Command-line-options)
     *   [Startup options](#Startup-options)
     *   [Debugging options](#Debugging-options)
+*   [Environment variables](#environment-variables)
 
 The BOINC client can be **configured** to control its behavior
 and to produce more detailed log messages.
