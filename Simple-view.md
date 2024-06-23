@@ -1,3 +1,9 @@
+*  [The Main View](#main)
+*  [Top Bar Menu](#menu)
+*  [Tasks Window](#tasks)
+*  [Projects Window](#projects)
+*  [The Event Log Window](#event)
+
 The **Simple View** window is the default interface of the [BOINC Manager](BOINC_Manager).
 It provides a simple set of controls and is designed for non-technical users.
 More control is provided by the [Advanced view](Advanced_view). 
@@ -7,7 +13,7 @@ The Simple View window can be opened from the [BOINC icon](BOINC_Manager) in the
 This page describes the current BOINC 7.6 client software.
 If you are using an older version, [please upgrade now](http://boinc.berkeley.edu/download.php).
 
-##  The Main View 
+##  <h3 id="main">The Main View</h3> 
 The Simple View window looks like this on Windows:
 
 
@@ -25,7 +31,7 @@ The Simple View is compliant with the majority of screen readers for the visual 
 The whole of the Simple View can be skinned, including the command buttons.
 If you are interested in making skins, please check [Creating a skin for the BOINC Manager](Creating_a_skin_for_the_BOINC_Manager).
 
-##  Top Bar Menu 
+##  <h3 id="mneu">Top Bar Menu</h3> 
 
 The Simple View has the following menus:
 
@@ -60,7 +66,7 @@ The Simple View has the following menus:
   * **BOINC website**: Open the main BOINC web page.
   * **About BOINC Manager**: Show BOINC manager version number and whether the client is 32bit or 64bit. **Note**: on the Macintosh, this command is under the BOINC menu.  
 
-##  Tasks Window 
+##  <h3 id="tasks">Tasks Window</h3> 
 
 In the Tasks window, when you click on the Tasks drop-down button, you can see which project's tasks are running.
 You can select the individual ones that are showing.
@@ -86,7 +92,7 @@ This is followed by a **Task commands** button, through which you can command wh
   * **Abort**: Aborts the selected task. Aborting will delete the file from the computer, you will not be able to get it back. 
   * **Properties**: Shows the properties of the selected task. 
 
-##  Projects Window 
+##  <h3 id="projects">Projects Window</h3> 
 
 In the Projects window, when you click on the Add Project button,
 the Add project or Account Manager wizard pops up, allowing you to add a new project or attach BOINC to an account manager.
@@ -109,7 +115,7 @@ The "Work done for this project" line shows the total credit you have received f
   * **Properties**: Shows the properties of the selected project.  
 
 
-##  The Event Log window 
+##  <h3 id="event">The Event Log window</h3> 
 
 The event log shows detailed messages about what BOINC is doing.
 Press **CTRL+SHIFT+E** to open the Event Log window.
