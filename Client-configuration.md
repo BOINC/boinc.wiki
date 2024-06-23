@@ -4,6 +4,7 @@
     *   [Logging flags](#Logging)
 *   [Project-level configuration](#Project-level)
 *   [Branded-client configuration](#Branded-client)
+    *   [Command-line options](#Command-line)
     *   [Startup options](#Startup)
     *   [Debugging options](#Debugging)
 
@@ -1170,7 +1171,8 @@ The URL to use when checking network connectivity; default is **http://www.googl
 </dl>
 
 
-##  Command-line options 
+##  
+<h3 id="Command-line">Command-line options</h3> 
 The BOINC client has the following command-line options.
 More detailed control, and the ability to interact with a running client, is provided by the [boinccmd tool](boinccmd_tool).
 
