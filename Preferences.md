@@ -62,7 +62,7 @@ the most recently edited preferences are used.
 The web interface is similar to the BOINC Manager except that it
 doesn't offer day-of-week settings.
 
-###  <h3 id=am">Setting prefs with an account manager</h3>
+###  <h3 id="am">Setting prefs with an account manager</h3>
 
 Some [Account managers](Account_managers), such as BAM!, allow you to set computing preferences.
 If you do this, these preferences are used rather than those from project web sites.
