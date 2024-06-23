@@ -47,7 +47,7 @@ To get the full list, use the [Advanced view](Advanced_view).
 You can edit preferences on the web site of any of the projects in which you participate.
 Go to your Account page and click on "Computing preferences".
 
-<img src="https://github.com/BOINC/boinc/wiki/images/Computing_prefs.jpg" width="400px" title="Computing preferences">
+<img src="https://github.com/BOINC/boinc/wiki/images/Computing_prefs.jpg" width="800px" title="Computing preferences">
 
 To change preferences, click the "Edit preferences" link at the bottom.
 Using this approach:
@@ -89,7 +89,7 @@ Go to your Account page and click on the link next to "Preferences for this proj
 
 This will show you the Project Preferences page
 
-<img src="https://github.com/BOINC/boinc/wiki/images/Project_prefs.jpg" width="400px" title="Project preferences">
+<img src="https://github.com/BOINC/boinc/wiki/images/Project_prefs.jpg" width="800px" title="Project preferences">
 
 
 If you want to change anything, click **Edit preferences** at the bottom of the page
@@ -132,10 +132,10 @@ The preferences are divided into four groups:
 
 ### Computing
 
-* **''Usage limits**'' 
+* **Usage limits**
   * **Use at most N % of the CPUs**: Keeps some CPUs free for other applications. Example: 75% means use 6 cores on an 8-core CPU. 
   * **Use at most N % CPU time**: Suspend/resume computing every few seconds to reduce CPU temperature and energy usage. Example: 75% means compute for 3 seconds, wait for 1 second, and repeat. 
-* **''When to suspend**''
+* **When to suspend**
   * **Suspend when computer is on battery**: Check this to suspend computing when running on battery power.
   * **Suspend when computer is in use**: Check this to suspend computing and file transfers when you're using the computer.
   * **Suspend GPU computing when computer is in use**: Check this to suspend GPU computing when you're using the computer.
@@ -143,7 +143,7 @@ The preferences are divided into four groups:
   * **Suspend when non-BOINC CPU usage is above N %**: Suspend computing when your computer is busy running other programs.
   * **Compute only between HH:MM and HH:MM**: Specify time-of-day range.
   * **Suspend when no mouse or keyboard input in last X minutes**: use this if you want (for example) to compute for an hour when the computer is idle, then stop computing so the system can enter a low-power state or sleep.
-* **''Other**''
+* **Other**
   * **Store at least N days of work**: Store at least enough tasks to keep the computer busy for this long.
   * **Store up to an additional N days of work**: Store additional tasks above the minimum level. Determines how much work is requested when contacting a project.
   * **Switch between tasks every N minutes**: If you run several projects, BOINC may switch between them this often.
@@ -161,13 +161,13 @@ The preferences are divided into four groups:
 
 ### Network
 
-* **''Usage limits**'' 
+* **Usage limits**
   * **Limit download rate to N KB/second**: Limit the download rate of file transfers.
   * **Limit upload rate to N KB/second**: Limit the upload rate of file transfers.
   * **Limit usage to X MB every Y days**: Example: BOINC should transfer at most 2000 MB of data every 30 days.
-* **''When to suspend**''
+* **When to suspend**
   * Specify a range of times during which BOINC can transfer files.
-* **''Other**''
+* **Other**
   * **Skip data verification for image files**: Check this ONLY if your Internet provider modifies image files (UMTS does this, for example). Skipping verification reduces the security of BOINC.
   * **Confirm before connecting to Internet**: Useful only if you have a modem, ISDN or VPN connection. 
   * **Disconnect when done**: Useful only if you have a modem, ISDN or VPN connection.
@@ -180,30 +180,17 @@ The preferences are divided into four groups:
 
 Project preferences include:
 
-* **Resource share**
-&nbsp;&nbsp;&nbsp; The amount of computing resources (CPU time, disk space) allocated to a project is proportional to this number. The default is 100.
-&nbsp;&nbsp;&nbsp; **Note**: this is not a percentage. If a computer has 2 projects added, each with resource share 100, each project will get half the resources.  
-&nbsp;&nbsp;&nbsp; If a project is given a resource share of 0 it will not receive any resources unless other projects are unable to provide tasks. Using the value 0 is known as 'setting a backup project': you are advised always to leave at least one project with a non-zero resource share, otherwise the backup project system cannot function normally.
+* **Resource share**: The amount of computing resources (CPU time, disk space) allocated to a project is proportional to this number. The default is 100.
+**Note**: this is not a percentage. If a computer has 2 projects added, each with resource share 100, each project will get half the resources.  If a project is given a resource share of 0 it will not receive any resources unless other projects are unable to provide tasks. Using the value 0 is known as 'setting a backup project': you are advised always to leave at least one project with a non-zero resource share, otherwise the backup project system cannot function normally.
 
-* **Use CPU**
-&nbsp;&nbsp;&nbsp; Run jobs that use only the CPU.
-* **Use ATI GPU**
-&nbsp;&nbsp;&nbsp; Run jobs that use ATI GPUs.
-* **Use Nvidia GPU**
-&nbsp;&nbsp;&nbsp; Run jobs that use NvidiaGPUs.
-* **Use Intel GPU**
-&nbsp;&nbsp;&nbsp; Run jobs that use Intel GPUs.
+* **Use CPU**: Run jobs that use only the CPU.
+* **Use ATI GPU**: Run jobs that use ATI GPUs.
+* **Use Nvidia GPU**: Run jobs that use NvidiaGPUs.
+* **Use Intel GPU**: Run jobs that use Intel GPUs.
 
-* **Is it OK for {project name} and your team (if any) to email you?**
-&nbsp;&nbsp;&nbsp; Whether the project should send you newsletters, or notifications from the forums by email.
-* **Should {project name} show your computers on its web site?**
-&nbsp;&nbsp;&nbsp; Whether the project should show information about your computers (their CPU and OS type, benchmark ratings etc.; not their names or IP addresses) on its web site.
-* **Default computer location**
-&nbsp;&nbsp;&nbsp; The location assigned to computers that attach to this account.
-* **Project-specific preferences**
-&nbsp;&nbsp;&nbsp; Defined by the project; e.g., to specify color schemes for the graphics.
-* **Run only the selected applications**
-&nbsp;&nbsp;&nbsp; Choose which applications you want to run. 
-&nbsp;&nbsp;&nbsp; **Note**: Not all projects give this option.
-* **If no work for selected applications is available, accept work from other applications?**
-&nbsp;&nbsp;&nbsp; When there is no work for an application as chosen in the previous preference, can the project else send you work for another application that does have work?
+* **Is it OK for {project name} and your team (if any) to email you?**: Whether the project should send you newsletters, or notifications from the forums by email.
+* **Should {project name} show your computers on its web site?**: Whether the project should show information about your computers (their CPU and OS type, benchmark ratings etc.; not their names or IP addresses) on its web site.
+* **Default computer location**: The location assigned to computers that attach to this account.
+* **Project-specific preferences**: Defined by the project; e.g., to specify color schemes for the graphics.
+* **Run only the selected applications**: Choose which applications you want to run.  **Note**: Not all projects give this option.
+* **If no work for selected applications is available, accept work from other applications?**: When there is no work for an application as chosen in the previous preference, can the project else send you work for another application that does have work?
