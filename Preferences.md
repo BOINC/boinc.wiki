@@ -25,7 +25,7 @@ These are divided into two groups:
 These determine when and how BOINC uses your computer;
 for example, whether BOINC should compute while you're using the computer.
 They apply to all projects.
-A list of preferences is given [below](Preferences#List_of_computing_preferences).
+A list of preferences is given [below](#list).
 
 You can set computing preferences in several ways:
 
