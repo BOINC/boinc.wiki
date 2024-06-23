@@ -1,20 +1,8 @@
-*  [The Notices tab](#notices)
-*  [The Projects tab](#projects)
-    * [Status messages](#pstatus)
-    * [Commands](#pcommands)
-    * [Project Web Pages](#pweb)
-*  [The Tasks tab](#tasks)
-    * [Status messages](#tstatus)
-    * [Commands](#tcommands)
-    * [Project Web Pages](#tweb)
-*  [The Transfers tab](#transfers)
-    * [Status messages](#trstatus)
-    * [Commands](#trcommands)
+* [The Notices tab](#notices)
+* [The Projects tab](#projects)
+* [The Tasks tab](#tasks)
+* [The Transfers tab](#transfers)
 * [The Statistics tab](#stats)
-    * [Command buttons](#command)
-    * [Mode view buttons](#mode)
-    * [Project buttons](#project)
-    * [Mouse commands](#mouse)
 * [The Disk tab](#disk)
 * [BOINC Manager Menus](#menus)
 * [The Event Log window](#event)
@@ -28,8 +16,6 @@ This page describes the BOINC 7.6 client software. If you are using an older ver
 
 The controls in the Advanced View are divided into six main sections, which can be selected using the tabs across the top of the window.  Additionally, a set of [pull-down menus](Advanced_view#BOINC_Manager_Menus) provides additional management and monitoring functions.<br> 
 Images below are of BOINC 7.6.2 run under Windows 7, they may differ when run under other operating systems.
-
-
 
 ##  <h2 id="notices">The Notices tab</h2> 
 The **Notices** tab shows project News items, images, videos, simple problems you can fix in BOINC and information from the project (such as when private messages arrive).
