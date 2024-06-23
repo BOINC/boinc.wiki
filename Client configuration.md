@@ -1,12 +1,11 @@
-
-*   [Client configuration](#Client)
+*   [Client configuration](#Client-configuration)
     *   [Options](#Options)
-    *   [Logging flags](#Logging)
-*   [Project-level configuration](#Project-level)
-*   [Branded-client configuration](#Branded-client)
-    *   [Command-line options](#Command-line)
-    *   [Startup options](#Startup)
-    *   [Debugging options](#Debugging)
+    *   [Logging flags](#Logging-flags)
+*   [Project-level configuration](#Project-level-configuration)
+*   [Branded-client configuration](#Branded-client-configuration)
+    *   [Command-line options](#Command-line-options)
+    *   [Startup options](#Startup-options)
+    *   [Debugging options](#Debugging-options)
 
 The BOINC client can be **configured** to control its behavior
 and to produce more detailed log messages.
@@ -32,7 +31,7 @@ If the file is absent, the default configuration is used.
 To create or edit the file, use a text editor such as Notepad,
 and save it in your [BOINC Data directory](BOINC_Data_directory) or project directory.
 
-###  <h2 id="Client">Client configuration</h2> 
+### Client configuration
 
 The **cc_config.xml** file has the format:
 
@@ -46,7 +45,7 @@ The **cc_config.xml** file has the format:
     </cc_config>
 
 
-####  <h3 id="Options">Options</h3> 
+#### Options
 
 The <tt><options></tt> section contains settings that control the behavior of BOINC
 (default values will be used for any options not specified):
@@ -604,7 +603,7 @@ Resets inter-project debts. Intended to be applied one time, then tag set back t
 </dl>
 
 
-####  <h3 id="Logging">Logging flags</h3> 
+#### Logging flags
 
 The BOINC client writes "log messages" describing what it's doing.
 These are written to stdout, and to the BOINC Manager's "Event log".
@@ -954,8 +953,7 @@ Work fetch policy decisions.
 </dd>
 </dl>
 
-
-###  <h2 id="Project-level">Project-level configuration</h2>
+### Project-level configuration
 
 This mechanism allows you to specify scheduling parameters for specific applications
 or app versions.
@@ -1112,7 +1110,7 @@ If set, report this project's completed tasks immediately.
 
 If you remove **app_config.xml**, or one of its entries, you must reset the project in order to restore the proper values.
 
-###  <h2 id="Branded-client">Branded-client configuration</h2> 
+###  Branded-client configuration
 
 The **nvc_config.xml** file contains up to four tags.
 This file is used mainly by ''branded'' clients to set special values used to determine and report whether there is a newer version available for download.
@@ -1166,8 +1164,7 @@ The URL to use when checking network connectivity; default is **http://www.googl
 </dl>
 
 
-##  
-<h3 id="Command-line">Command-line options</h3> 
+## Command-line options
 The BOINC client has the following command-line options.
 More detailed control, and the ability to interact with a running client, is provided by the [boinccmd tool](boinccmd_tool).
 
@@ -1370,7 +1367,8 @@ Show client version.
 </dl>
 
 
-####  <h3 id="Startup">Startup options</h3> 
+####  Startup options
+
 The following options cause the client to perform an action on startup.
 NOTE: these will fail if there's already a client running on this host.
 To control a running client, use the [boinccmd tool](boinccmd_tool).
@@ -1412,8 +1410,7 @@ Contact a project's server to obtain new preferences. This will also report comp
 </dl>
 
 
-####  
-<h3 id="Debugging">Debugging options</h3> 
+#### Debugging options
 The following command-line options are for debugging:
 
 <dl><dt>
