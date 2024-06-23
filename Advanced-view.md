@@ -1,3 +1,24 @@
+*  [The Notices tab](#notices)
+*  [The Projects tab](#projects)
+    * [Status messages](#pstatus)
+    * [Commands](#pcommands)
+    * [Project Web Pages](#pweb)
+*  [The Tasks tab](#tasks)
+    * [Status messages](#tstatus)
+    * [Commands](#tcommands)
+    * [Project Web Pages](#tweb)
+*  [The Transfers tab](#transfers)
+    * [Status messages](#trstatus)
+    * [Commands](#trcommands)
+* [The Statistics tab](#stats)
+    * [Command buttons](#command)
+    * [Mode view buttons](#mode)
+    * [Project buttons](#project)
+    * [Mouse commands](#mouse)
+* [The Disk tab](#disk)
+* [BOINC Manager Menus](#menus)
+* [The Event Log window](#event)
+
 The **Advanced View**  window of the [BOINC Manager](BOINC_Manager) provides a comprehensive user interface for monitoring and managing task and projects.  It provides you with the capability of monitoring the details of the tasks running on the client computer and the projects the client is participating in.<br>
 This view can show notices from projects, disk usage, and graphs and statistics for the client computer, your account, and the projects you participate in. It is comprehensive, but also complex, so beginners may wish to use the [Simple view](Simple_view) instead. 
 
@@ -9,16 +30,15 @@ The controls in the Advanced View are divided into six main sections, which can 
 Images below are of BOINC 7.6.2 run under Windows 7, they may differ when run under other operating systems.
 
 
-| __TOC__ |
 
-##  The Notices tab 
+##  <h2 id="notices">The Notices tab</h2> 
 The **Notices** tab shows project News items, images, videos, simple problems you can fix in BOINC and information from the project (such as when private messages arrive).
 
 
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Notices.jpg" width="800px" title="The Notices tab.">
 
 
-##  The Projects tab 
+##  <h2 id="projects">The Projects tab</h2> 
 
 The **Projects** tab shows information about the projects in which this computer is participating.
 
@@ -28,13 +48,13 @@ The **Projects** tab shows information about the projects in which this computer
 
 **Note**: The columns [can be reordered](http://boinc.berkeley.edu/wiki/File:7.6.Tasks_colums_switched.jpg) under Windows. You can use [the Columns selection window](http://boinc.berkeley.edu/wiki/File:7.6.Columns_selection.jpg) to choose which columns you want to show in the different tabs.
 
-###  Status messages 
+###  <h3 id="pstatus">Status messages</h3> 
 
 * **Suspended by user**: The project is currently suspended.
 * **Communication deferred ...**: The client will wait the specified amount of time before attempting to contact the project server again. If no communication is required at that point, none will be attempted.
 * **Won't get new tasks**: When user clicks the "No new tasks" button in Commands panel, the BOINC client will not fill the cache for this project when it runs out of tasks. To resume project tasks, click "Allow new tasks" button.
 
-###  Commands 
+###  <h3 id="pcommands">Commands</h3> 
 
 **Note**: When you click on a project name this will enable the following additional buttons to the left of the list of projects:
 
@@ -45,11 +65,11 @@ The **Projects** tab shows information about the projects in which this computer
 * **Remove**: Your computer will stop working for the project. Any tasks still in progress, uploading or to be reported will be discarded!
 * **Properties**: Opens pop-up window with additional project information, such as Host and User credit and average, amount of tasks completed and failed, scheduler decisions, etc.
 
-###  Project Web Pages 
+###  <h3 id="pweb">Project Web Pages</h3> 
 
 Underneath the "Commands" buttons for the project you may find additional buttons which are specific to the selected project.  These are created by the project administrators.   Each button will take you do a different web page using the default browser.  While the specific buttons available vary from project to project, most often there will be one button to take you to the main project web page, another to take you to your account on that project, and another to take you to the project forums. 
 
-##  The Tasks tab 
+##  <h2 id="tasks">The Tasks tab</h2> 
 
 Shows the tasks currently on your computer.
 
@@ -59,7 +79,7 @@ Shows the tasks currently on your computer.
 
 **Note**: The columns [can be reordered](http://boinc.berkeley.edu/wiki/File:7.6.Tasks_colums_switched.jpg) under Windows. You can use [the Columns selection window](http://boinc.berkeley.edu/wiki/File:7.6.Columns_selection.jpg) to choose which columns you want to show in the different tabs.
 
-###  Status messages 
+###  <h3 id="tstatus">Status messages</h3> 
 
 * **Aborted by user**: Result has been aborted.
 * **Downloading**: Input files are being downloaded.
@@ -78,7 +98,7 @@ Shows the tasks currently on your computer.
 **Deadline:**
 * This column specifies when each task is due to be completed. If a deadline is missed, you will continue work on the task, but the task will also be assigned to another user.
 
-###  Commands 
+###  <h3 id="tcommands">Commands</h3> 
 
 **Note**: Click on a result name to enable the following buttons:
 * **Show active tasks** / **Show all tasks**: Pressing this button will switch between showing all tasks in cache and only those running or waiting to run. Refreshing the window with lots of tasks showing may crash the manager. The button shows the option you have, not the state that it's in.
@@ -87,11 +107,11 @@ Shows the tasks currently on your computer.
 * **Abort**: Abort processing for a result. NOTE: This will prevent you from receiving credit for any work already completed.
 * **Properties**: Opens pop-up window with additional task information, such as which application it will use, what the task name is, its state, received date and report deadline. 
 
-###  Project Web Pages 
+###  <h3 id="tweb">Project Web Pages</h3> 
 
 Project administrators can add buttons to the manager to quickly navigate the project website.<br>
 
-##  The Transfers tab 
+##  <h2 id="transfers">The Transfers tab</h2> 
 
 Shows file transfers (uploads and downloads). These may be ready to start, in progress, and completed.
 
@@ -104,7 +124,7 @@ Shows file transfers (uploads and downloads). These may be ready to start, in pr
 
 **Note**: The columns [can be reordered](http://boinc.berkeley.edu/wiki/File:7.6.Tasks_colums_switched.jpg) under Windows. You can use [the Columns selection window](http://boinc.berkeley.edu/wiki/File:7.6.Columns_selection.jpg) to choose which columns you want to show in the different tabs.
 
-###  Status messages 
+###  <h3 id="trstatus">Status messages</h3> 
 
 * **Aborted by user**: Result has been aborted and will be reported to the project server as a computational error.
 * **Downloading**: Your computer is receiving data from the project server.
@@ -113,13 +133,13 @@ Shows file transfers (uploads and downloads). These may be ready to start, in pr
 * **Download: pending**: One or more downloads are stalled and waiting for the project to react to upload them to you. 
 * **Upload/Download: suspended - user request**: You have suspended one or more downloads or uploads.
 
-###  Commands 
+###  <h3 id="trstatus">Commands</h3> 
 
 **Note:** Click on a file name to enable the following buttons:
 * **Retry Now**: Retry the file transfer now.
 * **Abort Transfer**: Abort the file transfer. NOTE: This will prevent you from receiving credit for any tasks in upload status.
 
-##  The Statistics tab 
+##  <h2 id="stats">The Statistics tab</h2> 
 
 Shows some simple charts and graphs about your and your host's progress.
 
@@ -129,7 +149,7 @@ Shows some simple charts and graphs about your and your host's progress.
 
 This feature requires at least three connections to each project scheduler on three different days before it starts working properly.
 
-###  Command buttons 
+###  <h3 id="command">Command buttons</h3> 
 
 Click on any of the buttons to change to a different chart:
 
@@ -138,7 +158,7 @@ Click on any of the buttons to change to a different chart:
 * **Show host total**: Shows this computer's credit totals for each project.
 * **Show host average**: Shows this computer's credit averages for each project.
 
-###  Mode view buttons 
+###  <h3 id="mode">Mode view buttons<h3> 
 
 Click on any of the buttons to change the view:
 
@@ -146,13 +166,13 @@ Click on any of the buttons to change the view:
 * **One project**: Shows one project at a time. The chart and a list of projects will be shown, switch between them using **previous project** and **next project** buttons.
 * **All projects (sum)**: Shows all projects in one chart.
 
-###  Project buttons 
+###  <h3 id="project">Project buttons</h3> 
 
 * **\< Previous project** / **Next project >** select the previous or next project from the projects list in the legend sidebar (single-project mode only.)
 * **Hide project list** / **Show project list** to hide/show the legend sidebar (BOINC 6.11.8 or later.)
 * Double left-click the graph, or the project names legend (sidebar on the right), to hide/show the legend sidebar.
 
-###  Mouse commands 
+###  <h3 id="mouse">Mouse commands</h3> 
 
 For the all-projects modes:
 * Left-click on a project in the project list to show/hide that project's data in the graphs
@@ -166,7 +186,7 @@ For the single-graph views, i.e. "One project" and "All projects (sum)":
 
 **On Macintosh**, use control-click instead of right-click.
 
-##  The Disk tab 
+##  <h2 id="disk">The Disk tab</h2> 
 
 This shows how much disk space is currently being used by BOINC and each project.
 
@@ -174,7 +194,7 @@ This shows how much disk space is currently being used by BOINC and each project
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Disk.jpg" title="The Disk tab.">
 
 
-##  BOINC Manager Menus 
+##  <h2 id="menus">BOINC Manager Menus</h2>
 
 The BOINC manager has the following menus:
 
@@ -255,7 +275,7 @@ Simple View:  SHIFT + CTRL + V</pre>
   * **BOINC website**: Open the main BOINC web page.
   * **About BOINC Manager**: Show BOINC manager version number and whether the client is 32bit or 64bit. **Note**: on the Macintosh, this command is under the BOINC menu.
 
-##  The Event Log window 
+##  <h2 id="event">The Event Log window</h2>
 
 Shows status and error messages. You can [control what messages are shown](Client_configuration). Messages are also written to the file 'stdoutdae.txt'.
 
