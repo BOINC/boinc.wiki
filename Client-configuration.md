@@ -32,8 +32,7 @@ If the file is absent, the default configuration is used.
 To create or edit the file, use a text editor such as Notepad,
 and save it in your [BOINC Data directory](BOINC_Data_directory) or project directory.
 
-###  
-<h2 id="Client">Client configuration</h2> 
+###  <h2 id="Client">Client configuration</h2> 
 
 The **cc_config.xml** file has the format:
 
@@ -47,8 +46,7 @@ The **cc_config.xml** file has the format:
     </cc_config>
 
 
-####  
-<h3 id="Options">Options</h3> 
+####  <h3 id="Options">Options</h3> 
 
 The <tt><options></tt> section contains settings that control the behavior of BOINC
 (default values will be used for any options not specified):
@@ -606,8 +604,7 @@ Resets inter-project debts. Intended to be applied one time, then tag set back t
 </dl>
 
 
-####  
-<h3 id="Logging">Logging flags</h3> 
+####  <h3 id="Logging">Logging flags</h3> 
 
 The BOINC client writes "log messages" describing what it's doing.
 These are written to stdout, and to the BOINC Manager's "Event log".
@@ -958,8 +955,7 @@ Work fetch policy decisions.
 </dl>
 
 
-###  
-<h2 id="Project-level">Project-level configuration</h2>
+###  <h2 id="Project-level">Project-level configuration</h2>
 
 This mechanism allows you to specify scheduling parameters for specific applications
 or app versions.
@@ -1116,8 +1112,7 @@ If set, report this project's completed tasks immediately.
 
 If you remove **app_config.xml**, or one of its entries, you must reset the project in order to restore the proper values.
 
-###  
-<h2 id="Branded-client">Branded-client configuration</h2> 
+###  <h2 id="Branded-client">Branded-client configuration</h2> 
 
 The **nvc_config.xml** file contains up to four tags.
 This file is used mainly by ''branded'' clients to set special values used to determine and report whether there is a newer version available for download.
@@ -1375,8 +1370,7 @@ Show client version.
 </dl>
 
 
-####  
-<h3 id="Startup">Startup options</h3> 
+####  <h3 id="Startup">Startup options</h3> 
 The following options cause the client to perform an action on startup.
 NOTE: these will fail if there's already a client running on this host.
 To control a running client, use the [boinccmd tool](boinccmd_tool).
