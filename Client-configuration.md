@@ -1,4 +1,12 @@
 
+*   [Client configuration](#Client)
+    *   [Options](#Options)
+    *   [Logging flags](#Logging)
+*   [Project-level configuration](#Project-level)
+*   [Branded-client configuration](#Branded-client)
+    *   [Startup options](#Startup)
+    *   [Debugging options](#Debugging)
+
 The BOINC client can be **configured** to control its behavior
 and to produce more detailed log messages.
 These messages appear in the [Event Log](Advanced_view#The_Event_Log_window) of the BOINC Manager;
