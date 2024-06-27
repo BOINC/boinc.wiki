@@ -1,5 +1,3 @@
-# Per-user file sandbox
-
 When using web-based job submission, input files can be large,
 and it would be inconvenient to upload these files each time jobs are submitted.
 Instead, we allow users to maintain a set of files on the project server;
