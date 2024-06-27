@@ -51,7 +51,8 @@ The binding consists of several classes:
 FILE_DESC(source=None, mode='local_staged', nbytes=None, md5=None)
 ```
 Represents an input file.  ``mode`` can be:
-* ``local_staged``: the file is already staged; ``source`` is the physical name.
+
+* ``local_staged``: the file is already staged; `source` is the physical name.
 * ``local``: the file is on the server but not necessarily staged. ``source`` is the full path.
 * ``semilocal``: ``source`` is a URL. On job submission, it will be fetched and staged.
 * ``remote``: ``source`` is a URL.  ``nbytes`` and ``md5`` must be supplied. The file will be fetched by the client.
@@ -63,6 +64,7 @@ JOB_DESC(files=[], name=None, rsc_fpops_est=None, command_line=None,
     input_template=None, output_template=None, priority=None
 )
 ```
+Represents a job.
 
 ```python
 BATCH_DESC(app_name, jobs, batch_id=0, batch_name=None,
