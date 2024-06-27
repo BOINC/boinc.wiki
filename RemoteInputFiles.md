@@ -2,7 +2,7 @@
 
 Input files of BOINC jobs must be available on a public web server.
 For projects that use [remote job submission](RemoteJobs),
-job submitters don't have login access to the BOINC server,
+job submitters generally don't have login access to the BOINC server,
 so they can't store files there directly.
 
 There are several options:
