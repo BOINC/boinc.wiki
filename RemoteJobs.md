@@ -1,30 +1,43 @@
 # RPCs for remote job submission
-This document describes APIs for remotely submitting, monitoring, and controlling jobs on a BOINC server.
-The APIs supports the submission of **batches** of jobs,
+
+BOINC provides an API for remotely submitting, monitoring,
+and controlling jobs on a BOINC server.
+The API supports the submission of **batches** of jobs,
 which may contain a single job or many thousands of jobs.
 
-At the bottom level, the interface consists of Web RPCs.
-BOINC provides client-side bindings in PHP, C++, and Python.
+The API uses Web RPCs (XML over HTTP).
+BOINC provides bindings in
+[Python](RemoteJobs#python-binding),
+[PHP](RemoteJobs#php-binding),
+and
+[C++](RemoteJobs#c-binding).
 These bindings differ slightly; they expose different details of the Web RPCs.
 
-Interfaces for [staging input files](RemoteInputFiles) and [fetching output files](RemoteOutputFiles)
-are described separately.
+APIs for [staging input files](RemoteInputFiles)
+and [fetching output files](RemoteOutputFiles)
+are described elsewhere.
 
 There are various options for managing input files.
-If you use [Job-based file management](RemoteInputFiles#Job-basedfilemanagement),
-which maintains batch/file associations, the order of operations is:
+For example,
+[job-based file management](RemoteInputFiles#Job-basedfilemanagement),
+maintains batch/file associations, allowing the deletion of
+files when they are no longer used.
+In this case the order of operations is:
 
 * Create a batch (initially empty); returns the batch ID.
 * Stage input files, passing the batch ID
 * Submit jobs, passing the batch ID
 
-If you manage input files a different way, then you create the batch and submit jobs in a single API call.
+Or you can use [Per-user file sandboxes](Per-user-file_sandbox),
+in which users explicitly manage files on the server.
+In this case
+you can create the batch and submit jobs in a single API call.
 
-Once you have submitted the batch, you can
+Once you have submitted a batch, you can
 
-* **Monitor** the batch with query_batches(), query_batch(), or query_job().
+* **Monitor** the batch with ``query_batches()``, ``query_batch()``, or ``query_job()``.
 * **Abort** the batch (if you see errors, or if enough jobs have been finished) using abort_jobs() or abort_batch().
-* [download output files](RemoteOutputFiles).
+* [Download output files](RemoteOutputFiles).
 * **Retire** the batch using retire_batch().
    This tells the server to clean up the files and job records associated with the batch,
    and to mark the batch as "retired"; retired batches are normally not shown in the web interface.
@@ -521,17 +534,57 @@ struct QUERY_BATCH_SET_REPLY {
 
 ```
 ## Python binding
-The file lib/submit_api.py contains a Python binding of some of above RPCs.
+The file lib/boinc_submit.py contains a Python binding of some of above RPCs.
 For examples of its use, see tools/submit_api_test.py.
-
-To build a description of a batch of jobs, use the BATCH_DESC, JOB_DESC, and FILE_DESC classes:
+The binding consists of several classes:
 
 ```python
-def make_batch():
-    file = FILE_DESC()
-    file.mode = 'remote'
-    file.url = 'http://isaac.ssl.berkeley.edu/validate_logic.txt'
-    file.md5 = "eec5a142cea5202c9ab2e4575a8aaaa7"
+FILE_DESC(source=None, mode='local_staged', nbytes=None, md5=None)
+```
+Represents an input file.  ``mode`` can be:
+* ``local_staged``: the file is already staged; ``source`` is the physical name.
+* ``local``: the file is on the server but not necessarily staged. ``source`` is the full path.
+* ``semilocal``: ``source`` is a URL. On job submission, it will be fetched and staged.
+* ``remote``: ``source`` is a URL.  ``nbytes`` and ``md5`` must be supplied. The file will be fetched by the client.
+* ``sandbox``: ``source`` is the sandbox file name.
+* ``inline``: ``source`` is the contents of the file.
+
+```python
+JOB_DESC(files=[], name=None, rsc_fpops_est=None, command_line=None,
+    input_template=None, output_template=None, priority=None
+)
+```
+
+```python
+BATCH_DESC(app_name, jobs, batch_id=0, batch_name=None,
+    expire_time=None, app_version_num=0,
+    priority=None, allocation_priority=False
+)
+```
+```python
+BOINC_SERVER(url, authenticator, rpc_timeout=0)
+
+# batch operations
+
+submit_batch(batch_desc)
+create_batch(app_name, batch_name, expire_time)
+estimate_batch(batch_desc)
+abort_batch(batch_id)
+retire_batch(batch_id)
+query_batch(batch_id, get_cpu_time=False, get_job_details=False)
+query_batches(get_cpu_time)
+
+# job operations
+
+query_completed_job(job_name)
+abort_jobs(job_names)
+get_job_counts()
+
+# file operations
+
+query_files(phys_names, batch_id=0, delete_time=0)
+upload_files(local_names, phys_names, batch_id=0, delete_time=0)
+```
     file.nbytes = 4250
 
     job = JOB_DESC()
