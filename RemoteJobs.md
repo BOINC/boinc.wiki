@@ -42,6 +42,169 @@ Once you have submitted a batch, you can
    This tells the server to clean up the files and job records associated with the batch,
    and to mark the batch as "retired"; retired batches are normally not shown in the web interface.
 
+## Python binding
+The file `lib/boinc_submit.py` contains a Python binding of some of above RPCs.
+For examples of its use, see tools/submit_api_test.py.
+The binding consists of several classes:
+
+```python
+FILE_DESC(source=None, mode='local_staged', nbytes=None, md5=None)
+```
+Represents an input file.  ``mode`` can be:
+* ``local_staged``: the file is already staged; ``source`` is the physical name.
+* ``local``: the file is on the server but not necessarily staged. ``source`` is the full path.
+* ``semilocal``: ``source`` is a URL. On job submission, it will be fetched and staged.
+* ``remote``: ``source`` is a URL.  ``nbytes`` and ``md5`` must be supplied. The file will be fetched by the client.
+* ``sandbox``: ``source`` is the sandbox file name.
+* ``inline``: ``source`` is the contents of the file.
+
+```python
+JOB_DESC(files=[], name=None, rsc_fpops_est=None, command_line=None,
+    input_template=None, output_template=None, priority=None
+)
+```
+
+```python
+BATCH_DESC(app_name, jobs, batch_id=0, batch_name=None,
+    expire_time=None, app_version_num=0,
+    priority=None, allocation_priority=False
+)
+```
+```python
+BOINC_SERVER(url, authenticator, rpc_timeout=0)
+
+# batch operations
+
+submit_batch(batch_desc)
+create_batch(app_name, batch_name, expire_time)
+estimate_batch(batch_desc)
+abort_batch(batch_id)
+retire_batch(batch_id)
+query_batch(batch_id, get_cpu_time=False, get_job_details=False)
+query_batches(get_cpu_time)
+
+# job operations
+
+query_completed_job(job_name)
+abort_jobs(job_names)
+get_job_counts()
+
+# file operations
+
+query_files(phys_names, batch_id=0, delete_time=0)
+upload_files(local_names, phys_names, batch_id=0, delete_time=0)
+```
+    file.nbytes = 4250
+
+    job = JOB_DESC()
+    job.files = [file]
+
+    batch = BATCH_DESC()
+    batch.project = 'http://isaac.ssl.berkeley.edu/test/'
+    batch.authenticator = get_auth()
+    batch.app_name = "uppercase"
+    batch.batch_name = "blah"
+    # or batch_id = n, if you previously created an empty batch.
+    batch.jobs = []
+
+    for i in range(3):
+        job.rsc_fpops_est = i*1e9
+        job.command_line = '-i %s' %(i)
+        batch.jobs.append(copy.copy(job))
+
+    return batch
+```
+You can then pass this to either estimate_batch() or submit_batch():
+
+```python
+    from submit_api import *
+    batch = make_batch()
+    r = estimate_batch(batch)
+    if r.tag == 'error':
+        print 'error: ', r.find('error_msg').text
+        return
+    print 'estimated time: ', r.text, ' seconds'
+```
+The return value of all the API functions is an EntityTree representation of the XML returned by the RPC.
+
+Other requests use a REQUEST object. For example, to query the status of batch 271:
+
+```python
+    req = REQUEST()
+    [req.project, req.authenticator] = get_auth()
+    req.batch_id = 271
+    req.get_cpu_time = True
+    r = query_batch(req)
+    if r[0].tag == 'error':
+        print 'error: ', r[0].find('error_msg').text
+        return
+    print 'njobs: ', r.find('njobs').text
+    print 'fraction done: ', r.find('fraction_done').text
+    print 'total CPU time: ', r.find('total_cpu_time').text
+    # ... various other fields
+    print 'jobs:'
+    for job in r.findall('job'):
+        print '   id: ', job.find('id').text
+        print '      n_outfiles: ', job.find('n_outfiles').text
+        # ... various other fields
+
+```
+Possible attributes of FILE_DESC:
+
+* mode
+* url
+* nbytes
+* md5
+* source
+
+Possible attributes of JOB_DESC:
+
+* rsc_fpops_est
+* command_line
+* input_template
+* output_template
+* files (list of FILE_DESC)
+
+Possible attributes of BATCH_DESC:
+
+* project (URL of project)
+* authenticator (submitter's account key)
+* app_name
+* batch_id
+* batch_name
+* app_version_num (for [job pinning](JobPinning))
+* jobs (list of JOB_DESC)
+
+Available functions are listed below.
+Each function takes a request object whose attributes include at least project and authenticator.
+
+### abort_batch(req)
+req attributes: batch_id
+### abort_jobs(req)
+req attributes: jobs (list of job names)
+### create_batch(req)
+req attributes: app_name, batch_name, expire_time
+### estimate_batch(req)
+req is a BATCH_DESC
+### query_batch(req)
+req attributes: batch_id, get_cpu_time
+### query_batches(req)
+req attributes_ get_cpu_time
+### query_completed_job(req)
+req attributes: job_name
+### query_job(req)
+req attributes: job_id
+### get_output_file(req)
+req attributes: instance_name, file_num
+### get_output_files(req)
+req attributes: batch_id
+### retire_batch(req)
+req attributes: batch_id
+### get_job_counts(req)
+req attributes: project.  Returns counts of results and workunits in various states (e.g. ready to send).
+### set_timeout(secs)
+set RPC timeout
+
 ## PHP interface
 The following functions are provided in the PHP file [submit.inc](/trac/browser/trunk/boinc/html/inc/submit.inc),
 which is independent of other BOINC PHP code.
@@ -533,169 +696,6 @@ struct QUERY_BATCH_SET_REPLY {
 };
 
 ```
-## Python binding
-The file lib/boinc_submit.py contains a Python binding of some of above RPCs.
-For examples of its use, see tools/submit_api_test.py.
-The binding consists of several classes:
-
-```python
-FILE_DESC(source=None, mode='local_staged', nbytes=None, md5=None)
-```
-Represents an input file.  ``mode`` can be:
-* ``local_staged``: the file is already staged; ``source`` is the physical name.
-* ``local``: the file is on the server but not necessarily staged. ``source`` is the full path.
-* ``semilocal``: ``source`` is a URL. On job submission, it will be fetched and staged.
-* ``remote``: ``source`` is a URL.  ``nbytes`` and ``md5`` must be supplied. The file will be fetched by the client.
-* ``sandbox``: ``source`` is the sandbox file name.
-* ``inline``: ``source`` is the contents of the file.
-
-```python
-JOB_DESC(files=[], name=None, rsc_fpops_est=None, command_line=None,
-    input_template=None, output_template=None, priority=None
-)
-```
-
-```python
-BATCH_DESC(app_name, jobs, batch_id=0, batch_name=None,
-    expire_time=None, app_version_num=0,
-    priority=None, allocation_priority=False
-)
-```
-```python
-BOINC_SERVER(url, authenticator, rpc_timeout=0)
-
-# batch operations
-
-submit_batch(batch_desc)
-create_batch(app_name, batch_name, expire_time)
-estimate_batch(batch_desc)
-abort_batch(batch_id)
-retire_batch(batch_id)
-query_batch(batch_id, get_cpu_time=False, get_job_details=False)
-query_batches(get_cpu_time)
-
-# job operations
-
-query_completed_job(job_name)
-abort_jobs(job_names)
-get_job_counts()
-
-# file operations
-
-query_files(phys_names, batch_id=0, delete_time=0)
-upload_files(local_names, phys_names, batch_id=0, delete_time=0)
-```
-    file.nbytes = 4250
-
-    job = JOB_DESC()
-    job.files = [file]
-
-    batch = BATCH_DESC()
-    batch.project = 'http://isaac.ssl.berkeley.edu/test/'
-    batch.authenticator = get_auth()
-    batch.app_name = "uppercase"
-    batch.batch_name = "blah"
-    # or batch_id = n, if you previously created an empty batch.
-    batch.jobs = []
-
-    for i in range(3):
-        job.rsc_fpops_est = i*1e9
-        job.command_line = '-i %s' %(i)
-        batch.jobs.append(copy.copy(job))
-
-    return batch
-```
-You can then pass this to either estimate_batch() or submit_batch():
-
-```python
-    from submit_api import *
-    batch = make_batch()
-    r = estimate_batch(batch)
-    if r.tag == 'error':
-        print 'error: ', r.find('error_msg').text
-        return
-    print 'estimated time: ', r.text, ' seconds'
-```
-The return value of all the API functions is an EntityTree representation of the XML returned by the RPC.
-
-Other requests use a REQUEST object. For example, to query the status of batch 271:
-
-```python
-    req = REQUEST()
-    [req.project, req.authenticator] = get_auth()
-    req.batch_id = 271
-    req.get_cpu_time = True
-    r = query_batch(req)
-    if r[0].tag == 'error':
-        print 'error: ', r[0].find('error_msg').text
-        return
-    print 'njobs: ', r.find('njobs').text
-    print 'fraction done: ', r.find('fraction_done').text
-    print 'total CPU time: ', r.find('total_cpu_time').text
-    # ... various other fields
-    print 'jobs:'
-    for job in r.findall('job'):
-        print '   id: ', job.find('id').text
-        print '      n_outfiles: ', job.find('n_outfiles').text
-        # ... various other fields
-
-```
-Possible attributes of FILE_DESC:
-
-* mode
-* url
-* nbytes
-* md5
-* source
-
-Possible attributes of JOB_DESC:
-
-* rsc_fpops_est
-* command_line
-* input_template
-* output_template
-* files (list of FILE_DESC)
-
-Possible attributes of BATCH_DESC:
-
-* project (URL of project)
-* authenticator (submitter's account key)
-* app_name
-* batch_id
-* batch_name
-* app_version_num (for [job pinning](JobPinning))
-* jobs (list of JOB_DESC)
-
-Available functions are listed below.
-Each function takes a request object whose attributes include at least project and authenticator.
-
-### abort_batch(req)
-req attributes: batch_id
-### abort_jobs(req)
-req attributes: jobs (list of job names)
-### create_batch(req)
-req attributes: app_name, batch_name, expire_time
-### estimate_batch(req)
-req is a BATCH_DESC
-### query_batch(req)
-req attributes: batch_id, get_cpu_time
-### query_batches(req)
-req attributes_ get_cpu_time
-### query_completed_job(req)
-req attributes: job_name
-### query_job(req)
-req attributes: job_id
-### get_output_file(req)
-req attributes: instance_name, file_num
-### get_output_files(req)
-req attributes: batch_id
-### retire_batch(req)
-req attributes: batch_id
-### get_job_counts(req)
-req attributes: project.  Returns counts of results and workunits in various states (e.g. ready to send).
-### set_timeout(secs)
-set RPC timeout
-
 ## HTTP/XML interface
 At a lower level, the APIs are accessed by sending a POST request, using HTTP or HTTPS,
 to PROJECT_URL/submit_rpc_handler.php.
