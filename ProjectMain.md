@@ -107,7 +107,7 @@ most of it is for advanced features that you probably won't need.
   * [Submitting jobs locally](JobSubmission)
   * [Work generators](WorkGeneration)
 * [Local web-based job submission](WebSubmit)
-  * [Per-user file sandbox](FileSandbox)
+  * [Per-user file sandbox](per-user-file-sandbox)
   * Examples: [LAMMPS](LammpsRemote), [Tree threader](TreeThreader)
 * [Remote job submission](RemoteOverview)
   * [Job-based input file management](RemoteInputFiles)
