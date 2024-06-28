@@ -2,7 +2,7 @@
 
 BOINC provides an API for remotely submitting, monitoring,
 and controlling jobs on a BOINC server.
-The API supports the submission of **batches** of jobs,
+The API lets you submit **batches** of jobs,
 which may contain a single job or many thousands of jobs.
 
 The API uses Web RPCs (XML over HTTP).
@@ -219,7 +219,7 @@ j2 = JOB_DESC([FILE_DESC('file_b.1')]
 b = BATCH_DESC('uppercase', [j1, j2], batch_id)
 s.submit_batch(b)
 ```
-## PHP interface
+## PHP binding
 The following functions are provided in the PHP file [submit.inc](/trac/browser/trunk/boinc/html/inc/submit.inc),
 which is independent of other BOINC PHP code.
 The file html/user/submit_test.php has code to exercise and test these functions.
@@ -430,12 +430,15 @@ Result: an error message, null if successful
 ### boinc_set_timeout($x)
 Set the RPC timeout to $x seconds.
 
-## C++ interface
-A C++ interface to the following functions is available in lib/remote_submit.cpp. Include lib/remote_submit.h.
+## C++ binding
+A C++ binding is available in `lib/remote_submit.cpp`.
+Include `lib/remote_submit.h`.
 
-All functions return zero on success, else an error code as defined in lib/error_numbers.h
+All functions return zero on success,
+else an error code as defined in `lib/error_numbers.h'.
 
 ### create_batch()
+
 Create a batch - a set of jobs, initially empty.
 
 ```c
@@ -449,20 +452,13 @@ int create_batch(
     string& error_msg
 );
 ```
-### project_url
-the project URL
-### authenticator
-the authenticator of the submitting user
-### batch_name
-a name for the batch.  Must be unique over all batches.
-### app_name
-the name of an application on the BOINC server
-### expire_time
-if nonzero, the Unix time when the batch should be aborted and removed from the server, whether or not it's completed.
-### batch_id
-(out) the batch's database ID
-### error_msg
-(out) an error message if the operation failed
+* 'project_url': the project URL
+* 'authenticator': the authenticator of the submitting user
+* 'batch_name': a name for the batch.  Must be unique over all batches.
+* 'app_name': the name of an application on the BOINC server
+* 'expire_time': if nonzero, the Unix time when the batch should be aborted and removed from the server, whether or not it's completed.
+* 'batch_id': (out) the batch's database ID
+* 'error_msg': (out) an error message if the operation failed
 
 ### estimate_batch()
 Get an estimate of the makespan of a (potential) batch.
@@ -477,12 +473,11 @@ int estimate_batch(
     string& error_msg
 );
 ```
-### jobs
-description of jobs; same as for **submit_jobs()** (see below).
-### est_makespan
-the estimated makespan (time to completion).
+* 'jobs': description of jobs; same as for **submit_jobs()** (see below).
+* 'est_makespan': the estimated makespan (time to completion).
 
 ### submit_jobs()
+
 Submit a set of jobs; place them in an existing batch, and make them runnable.
 
 ```c
@@ -536,22 +531,17 @@ struct INFILE {
     char md5[256];
 };
 ```
-### batch_id
-ID of a previously created batch
+* 'batch_id': ID of a previously created batch
 
 For each job:
 
-### job_name
-must be unique over all jobs
-### cmdline_args
-command-line arguments
-### infiles
-list of input files
+* 'job_name': must be unique over all jobs
+* 'cmdline_args': command-line arguments
+* 'infiles': list of input files
 
 For each input file:
 
-### physical_name
-BOINC's physical name for the file.  The file must already be staged.
+* 'physical_name': the physical name for the file.  The file must already be staged.
 
 ### query_batches()
 Query the status of this user's batches.
@@ -639,23 +629,19 @@ struct COMPLETED_JOB_DESC {
     string stderr_out;
 };
 ```
-### canonical_resultid
-database ID of the "canonical" instance of the job.
-### error_mask
-a bitmask of error conditions (see db/boinc_db_types.h)
-### error_resultid
-the database ID of a failed instance, if one exists
-### exit_status
-exit status of failed instance
-### elapsed_time
-run time of canonical instance
-### cpu_time
-CPU time of canonical instance
-### stderr_out
-stderr output of canonical or failed instance
+* 'canonical_resultid': database ID of the "canonical" instance of the job.
+* 'error_mask': a bitmask of error conditions (see db/boinc_db_types.h)
+* 'error_resultid': the database ID of a failed instance, if one exists
+* 'exit_status': exit status of failed instance
+* 'elapsed_time': run time of canonical instance
+* 'cpu_time': CPU time of canonical instance
+* 'stderr_out': stderr output of canonical or failed instance
 
 ### retire_batch()
-"Retire" a batch. The server is then allowed to delete the batch's input and output files, and its database records.
+
+"Retire" a batch.
+The server is then allowed to delete the batch's input and output files,
+and its database records.
 
 ```c
 extern int retire_batch(
@@ -708,19 +694,13 @@ struct QUERY_BATCH_SET_REPLY {
     vector<int> batch_sizes;    // how many jobs in each of the queried batches
     vector<JOB_STATUS> jobs;   // the jobs, sequentially
 };
-
 ```
+
 ## HTTP/XML interface
-At a lower level, the APIs are accessed by sending a POST request, using HTTP or HTTPS,
+
+At the bottom level, the APIs are accessed by sending a POST request,
+using HTTP or HTTPS,
 to PROJECT_URL/submit_rpc_handler.php.
 The inputs and outputs of each function are XML documents.
-The format of the request and reply XML documents can be inferred from user/submit_rpc_handler.php.
-
-## Example web interface
-An example of a web interface for job submission and control,
-based on this API, can be found here:
-https://boinc.berkeley.edu/trac/browser/trunk/boinc/html/user/submit_example.php
-
-This example is functional and it shows how to use the API.
-However, you will have to modify it for your particular applications and web site.
-
+The format of the request and reply XML documents can be
+inferred from `user/submit_rpc_handler.php`.
