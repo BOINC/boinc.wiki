@@ -452,13 +452,13 @@ int create_batch(
     string& error_msg
 );
 ```
-* 'project_url': the project URL
-* 'authenticator': the authenticator of the submitting user
-* 'batch_name': a name for the batch.  Must be unique over all batches.
-* 'app_name': the name of an application on the BOINC server
-* 'expire_time': if nonzero, the Unix time when the batch should be aborted and removed from the server, whether or not it's completed.
-* 'batch_id': (out) the batch's database ID
-* 'error_msg': (out) an error message if the operation failed
+* `project_url`: the project URL
+* `authenticator`: the authenticator of the submitting user
+* `batch_name`: a name for the batch.  Must be unique over all batches.
+* `app_name`: the name of an application on the BOINC server
+* `expire_time`: if nonzero, the Unix time when the batch should be aborted and removed from the server, whether or not it's completed.
+* `batch_id`: (out) the batch's database ID
+* `error_msg`: (out) an error message if the operation failed
 
 ### estimate_batch()
 Get an estimate of the makespan of a (potential) batch.
@@ -473,8 +473,8 @@ int estimate_batch(
     string& error_msg
 );
 ```
-* 'jobs': description of jobs; same as for **submit_jobs()** (see below).
-* 'est_makespan': the estimated makespan (time to completion).
+* `jobs`: description of jobs; same as for **submit_jobs()** (see below).
+* `est_makespan`: the estimated makespan (time to completion).
 
 ### submit_jobs()
 
@@ -535,13 +535,13 @@ struct INFILE {
 
 For each job:
 
-* 'job_name': must be unique over all jobs
-* 'cmdline_args': command-line arguments
-* 'infiles': list of input files
+* `job_name`: must be unique over all jobs
+* `cmdline_args`: command-line arguments
+* `infiles`: list of input files
 
 For each input file:
 
-* 'physical_name': the physical name for the file.  The file must already be staged.
+* `physical_name`: the physical name for the file.  The file must already be staged.
 
 ### query_batches()
 Query the status of this user's batches.
@@ -629,13 +629,13 @@ struct COMPLETED_JOB_DESC {
     string stderr_out;
 };
 ```
-* 'canonical_resultid': database ID of the "canonical" instance of the job.
-* 'error_mask': a bitmask of error conditions (see db/boinc_db_types.h)
-* 'error_resultid': the database ID of a failed instance, if one exists
-* 'exit_status': exit status of failed instance
-* 'elapsed_time': run time of canonical instance
-* 'cpu_time': CPU time of canonical instance
-* 'stderr_out': stderr output of canonical or failed instance
+* `canonical_resultid`: database ID of the "canonical" instance of the job.
+* `error_mask`: a bitmask of error conditions (see db/boinc_db_types.h)
+* `error_resultid`: the database ID of a failed instance, if one exists
+* `exit_status`: exit status of failed instance
+* `elapsed_time`: run time of canonical instance
+* `cpu_time`: CPU time of canonical instance
+* `stderr_out`: stderr output of canonical or failed instance
 
 ### retire_batch()
 
