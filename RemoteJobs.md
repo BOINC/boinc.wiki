@@ -52,12 +52,12 @@ FILE_DESC(source=None, mode='local_staged', nbytes=None, md5=None)
 ```
 Represents an input file.  ``mode`` can be:
 
-* ``local_staged``: the file is already staged; `source` is the physical name.
-* ``local``: the file is on the server but not necessarily staged. ``source`` is the full path.
-* ``semilocal``: ``source`` is a URL. On job submission, it will be fetched and staged.
-* ``remote``: ``source`` is a URL.  ``nbytes`` and ``md5`` must be supplied. The file will be fetched by the client.
-* ``sandbox``: ``source`` is the sandbox file name.
-* ``inline``: ``source`` is the contents of the file.
+* `local_staged`: the file is already staged; `source` is the physical name.
+* `local`: the file is on the server but not necessarily staged. ``source`` is the full path.
+* `semilocal``: ``source`` is a URL. On job submission, it will be fetched and staged.
+* `remote``: ``source`` is a URL.  ``nbytes`` and ``md5`` must be supplied. The file will be fetched by the client.
+* `sandbox``: ``source`` is the sandbox file name.
+* `inline``: ``source`` is the contents of the file.
 
 ```python
 JOB_DESC(files=[], name=None, rsc_fpops_est=None, command_line=None,
@@ -65,6 +65,7 @@ JOB_DESC(files=[], name=None, rsc_fpops_est=None, command_line=None,
 )
 ```
 Represents a job.
+You can specify the job parameters and templates.
 
 ```python
 BATCH_DESC(app_name, jobs, batch_id=0, batch_name=None,
@@ -72,9 +73,35 @@ BATCH_DESC(app_name, jobs, batch_id=0, batch_name=None,
     priority=None, allocation_priority=False
 )
 ```
+Represents a batch of jobs for a given app.
+
+* ''app_name'': the application name.
+* ''jobs'': a list of ''JOB_DESC'' objects.
+* ''batch_id'': if the batch already exists, its ID
+* ''batch_name'': if batch doesn't exist, the name to give it (if not specified, a name of the form ''user:app:date'' will be assigned.
+* ''expire_time'': if specified, the batch will be retired after this time.
+* ''app_version_num'': use only this app version number.
+* ''priority'': give jobs this priority.
+* ''allocation_priority'': if True, assign priority based on submitter's resource share.
+
 ```python
 BOINC_SERVER(url, authenticator, rpc_timeout=0)
+```
+Represents a BOINC project.
 
+* ''url'': project URL
+* ''authenticator'': submitter's authenticator.
+* ''rpc_timeout'': specify a long timeout if server is overloaded.
+
+RPC operations are member functions of ''BOINC_SERVER''.
+All operations return a Python dictionary.
+In case of errors, this has the form
+```
+{'error': {
+   'error_num': '-1',
+   'error_msg': 'create_work failed: job is missing input template\n'
+}}
+```
 # batch operations
 
 submit_batch(batch_desc)
