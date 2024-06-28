@@ -18,7 +18,6 @@ There are several options:
 
 This document describes the latter mechanism.
 
-
 In this system, you must supply physical names of files
 that are globally unique.
 The easiest way to do this is to include a hash of the file contents in the name.
@@ -33,6 +32,29 @@ automatically deleted from the server.
 The system uses two Web RPCs.
 These are implemented as XML sent via HTTP POST;
 the RPC handler is html/user/job_files.php.
+
+## Python binding
+
+The Python binding is part of the
+'BOINC_SERVER' class described in
+[remote job submission](RemoteJobs).
+This class provides two functions:
+```python
+query_files(phys_names, batch_id=0, delete_time=0)
+```
+This takes a list of physical filenames.
+It returns a list of the indices of the files that
+are not currently on the server:
+```python
+{'absent_files': {'file': '1'}}
+```
+For the other files, it creates batch/file associations as needed.
+```python
+upload_files(local_names, phys_names, batch_id=0, delete_time=0)
+```
+This first calls `query_files` to get a list of missing files.
+Then it uploads these files and creates batch/file associations.
+```python
 
 ## C++ interface
 
@@ -96,25 +118,6 @@ Output:
 If you use this system, periodically run the script
 **html/ops/delete_job_files**.
 This will delete files that are no longer associated with an active batch.
-
-## Python interface
-
-The Python interface does both RPCs in one function (in lib/submit_api.py):
-```python
-import submit_api
-
-req = UPLOAD_FILES_REQ()
-req.project = project_url
-req.authenticator = get_auth()
-req.batch_id = 271
-req.local_names = ('updater.cpp', 'kill_wu.cpp')
-req.boinc_names = ('xxx_updater.cpp', 'xxx_kill_wu.cpp')
-r = upload_files(req)
-if r[0].tag == 'error':
-	print 'error: ', r[0].find('error_msg').text
-	return
-print 'success'
-```
 
 ## File size limits
 

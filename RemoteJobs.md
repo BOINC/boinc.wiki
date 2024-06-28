@@ -53,11 +53,11 @@ FILE_DESC(source=None, mode='local_staged', nbytes=None, md5=None)
 Represents an input file.  ``mode`` can be:
 
 * `local_staged`: the file is already staged; `source` is the physical name.
-* `local`: the file is on the server but not necessarily staged. ``source`` is the full path.
-* `semilocal``: ``source`` is a URL. On job submission, it will be fetched and staged.
-* `remote``: ``source`` is a URL.  ``nbytes`` and ``md5`` must be supplied. The file will be fetched by the client.
-* `sandbox``: ``source`` is the sandbox file name.
-* `inline``: ``source`` is the contents of the file.
+* `local`: the file is on the server but not necessarily staged. `source` is the full path.
+* `semilocal`: ``source`` is a URL. On job submission, it will be fetched and staged.
+* `remote`: `source` is a URL.  `nbytes` and `md5` must be supplied. The file will be fetched by the client.
+* `sandbox`: `source` is the sandbox file name.
+* `inline`: `source` is the contents of the file.
 
 ```python
 JOB_DESC(files=[], name=None, rsc_fpops_est=None, command_line=None,
@@ -75,165 +75,148 @@ BATCH_DESC(app_name, jobs, batch_id=0, batch_name=None,
 ```
 Represents a batch of jobs for a given app.
 
-* ''app_name'': the application name.
-* ''jobs'': a list of ''JOB_DESC'' objects.
-* ''batch_id'': if the batch already exists, its ID
-* ''batch_name'': if batch doesn't exist, the name to give it (if not specified, a name of the form ''user:app:date'' will be assigned.
-* ''expire_time'': if specified, the batch will be retired after this time.
-* ''app_version_num'': use only this app version number.
-* ''priority'': give jobs this priority.
-* ''allocation_priority'': if True, assign priority based on submitter's resource share.
+* `app_name`: the application name.
+* `jobs`: a list of `JOB_DESC` objects.
+* `batch_id`: if the batch already exists, its ID
+* `batch_name`: if batch doesn't exist, the name to give it (if not specified, a name of the form `user:app:date` will be assigned.
+* `expire_time`: if specified, the batch will be retired after this time.
+* `app_version_num`: use only this app version number.
+* `priority`: give jobs this priority.
+* `allocation_priority`: if True, assign priority based on submitter's resource share.
 
 ```python
 BOINC_SERVER(url, authenticator, rpc_timeout=0)
 ```
 Represents a BOINC project.
 
-* ''url'': project URL
-* ''authenticator'': submitter's authenticator.
-* ''rpc_timeout'': specify a long timeout if server is overloaded.
+* `url`: project URL
+* `authenticator`: submitter's authenticator.
+* `rpc_timeout`: specify a long timeout if server is overloaded.
 
-RPC operations are member functions of ''BOINC_SERVER''.
+RPC operations are member functions of `BOINC_SERVER`.
 All operations return a Python dictionary.
 In case of errors, this has the form
-```
+
+```python
 {'error': {
    'error_num': '-1',
    'error_msg': 'create_work failed: job is missing input template\n'
 }}
 ```
-# batch operations
 
+The member functions of `BOINC_SERVER` are:
+
+```python
 submit_batch(batch_desc)
-create_batch(app_name, batch_name, expire_time)
+```
+Submit a batch of jobs described by a `BATCH_DESC`.
+On success, return the batch ID:
+```python
+{'batch_id': '441'}
+```
+```python
+create_batch(app_name, batch_name='', expire_time=0)
+```
+Create an empty batch and return its ID.
+
+```python
 estimate_batch(batch_desc)
+```
+Estimate the time to complete a batch
+(described by a `BATCH_DESC`),
+given its job sizes and the computing power of the project.
+Returns:
+```python
+{'seconds': '147396.27439935'}
+```
+
+```python
 abort_batch(batch_id)
+```
+Abort the given batch (cancel its remaining jobs).
+
+```python
 retire_batch(batch_id)
+```
+Retire the given batch (delete its output files).
+
+```python
 query_batch(batch_id, get_cpu_time=False, get_job_details=False)
+```
+Query the stats of the given batch.
+Returns a structure of the form
+```python
+{'app_name': 'uppercase',
+ 'completion_time': '0',
+ 'create_time': '1719535409',
+ 'credit_canonical': '0',
+ 'credit_estimate': '23.148148148148',
+ 'est_completion_time': '0',
+ 'expire_time': '0',
+ 'fraction_done': '0',
+ 'id': '441',
+ 'job': {'canonical_instance_id': '0',
+         'id': '111956',
+         'name': 'uppercase_18578_1719535409.652051_0'},
+ 'name': 'David Anderson:uppercase:Fri, 28 Jun 2024 00:43:29 +0000',
+ 'nerror_jobs': '0',
+ 'njobs': '1',
+ 'state': '1'}
+```
+```python
 query_batches(get_cpu_time)
+```
 
-# job operations
-
+```python
 query_completed_job(job_name)
+```
+Query the details of a job.
+Example output:
+```python
+{'completed_job': {'canonical_resultid': '112229',
+                   'cpu_time': '9.40625',
+                   'elapsed_time': '42.232193',
+                   'error_mask': '0',
+                   'exit_status': '0',
+                   'stderr_out': '&lt;core_client_version&gt;7.24.1&lt;/core_client_version&gt;\n'
+                                 '&lt;![CDATA[\n'
+                                 '&lt;stderr_txt&gt;\n'
+                    ...
+```
+```python
 abort_jobs(job_names)
+```
+Abort the given list of jobs.
+
+```python
 get_job_counts()
-
-# file operations
-
-query_files(phys_names, batch_id=0, delete_time=0)
-upload_files(local_names, phys_names, batch_id=0, delete_time=0)
 ```
-    file.nbytes = 4250
-
-    job = JOB_DESC()
-    job.files = [file]
-
-    batch = BATCH_DESC()
-    batch.project = 'http://isaac.ssl.berkeley.edu/test/'
-    batch.authenticator = get_auth()
-    batch.app_name = "uppercase"
-    batch.batch_name = "blah"
-    # or batch_id = n, if you previously created an empty batch.
-    batch.jobs = []
-
-    for i in range(3):
-        job.rsc_fpops_est = i*1e9
-        job.command_line = '-i %s' %(i)
-        batch.jobs.append(copy.copy(job))
-
-    return batch
-```
-You can then pass this to either estimate_batch() or submit_batch():
-
+Return counts of jobs in various states:
 ```python
-    from submit_api import *
-    batch = make_batch()
-    r = estimate_batch(batch)
-    if r.tag == 'error':
-        print 'error: ', r.find('error_msg').text
-        return
-    print 'estimated time: ', r.text, ' seconds'
+{'results_in_progress': '0',
+ 'results_need_file_delete': '0',
+ 'results_ready_to_send': '1',
+ 'wus_need_assimilate': '3',
+ 'wus_need_file_delete': '0',
+ 'wus_need_validate': '0'}
 ```
-The return value of all the API functions is an EntityTree representation of the XML returned by the RPC.
 
-Other requests use a REQUEST object. For example, to query the status of batch 271:
+The `BOINC_SERVER` class also provides functions for
+[uploading input files](RemoteInputFiles).
 
+An example of uploading input files and submitting jobs:
 ```python
-    req = REQUEST()
-    [req.project, req.authenticator] = get_auth()
-    req.batch_id = 271
-    req.get_cpu_time = True
-    r = query_batch(req)
-    if r[0].tag == 'error':
-        print 'error: ', r[0].find('error_msg').text
-        return
-    print 'njobs: ', r.find('njobs').text
-    print 'fraction done: ', r.find('fraction_done').text
-    print 'total CPU time: ', r.find('total_cpu_time').text
-    # ... various other fields
-    print 'jobs:'
-    for job in r.findall('job'):
-        print '   id: ', job.find('id').text
-        print '      n_outfiles: ', job.find('n_outfiles').text
-        # ... various other fields
+from boinc_submit import *
 
+s = BOINC_SERVER('https://boinc.berkeley.edu/test/', 'auth')
+ret = s.create_batch('uppercase')
+batch_id = ret['batch_id']
+s.upload_files(['file_a', 'file_b'], ['file_a.1', 'file_b.1'], batch_id)
+j1 = JOB_DESC([FILE_DESC('file_a.1')]
+j2 = JOB_DESC([FILE_DESC('file_b.1')]
+b = BATCH_DESC('uppercase', [j1, j2], batch_id)
+s.submit_batch(b)
 ```
-Possible attributes of FILE_DESC:
-
-* mode
-* url
-* nbytes
-* md5
-* source
-
-Possible attributes of JOB_DESC:
-
-* rsc_fpops_est
-* command_line
-* input_template
-* output_template
-* files (list of FILE_DESC)
-
-Possible attributes of BATCH_DESC:
-
-* project (URL of project)
-* authenticator (submitter's account key)
-* app_name
-* batch_id
-* batch_name
-* app_version_num (for [job pinning](JobPinning))
-* jobs (list of JOB_DESC)
-
-Available functions are listed below.
-Each function takes a request object whose attributes include at least project and authenticator.
-
-### abort_batch(req)
-req attributes: batch_id
-### abort_jobs(req)
-req attributes: jobs (list of job names)
-### create_batch(req)
-req attributes: app_name, batch_name, expire_time
-### estimate_batch(req)
-req is a BATCH_DESC
-### query_batch(req)
-req attributes: batch_id, get_cpu_time
-### query_batches(req)
-req attributes_ get_cpu_time
-### query_completed_job(req)
-req attributes: job_name
-### query_job(req)
-req attributes: job_id
-### get_output_file(req)
-req attributes: instance_name, file_num
-### get_output_files(req)
-req attributes: batch_id
-### retire_batch(req)
-req attributes: batch_id
-### get_job_counts(req)
-req attributes: project.  Returns counts of results and workunits in various states (e.g. ready to send).
-### set_timeout(secs)
-set RPC timeout
-
 ## PHP interface
 The following functions are provided in the PHP file [submit.inc](/trac/browser/trunk/boinc/html/inc/submit.inc),
 which is independent of other BOINC PHP code.
