@@ -65,6 +65,7 @@ JOB_DESC(files=[], name=None, rsc_fpops_est=None, command_line=None,
 )
 ```
 Represents a job.
+`files` is a list of `FILE_DESC` objects.
 You can specify the job parameters and templates.
 
 ```python
@@ -87,9 +88,10 @@ Represents a batch of jobs for a given app.
 ```python
 BOINC_SERVER(url, authenticator, rpc_timeout=0)
 ```
-Represents a BOINC project.
+Represents a BOINC project, together with
+the job submitter's account on that project.
 
-* `url`: project URL
+* `url`: project URL.
 * `authenticator`: submitter's authenticator.
 * `rpc_timeout`: specify a long timeout if server is overloaded.
 
