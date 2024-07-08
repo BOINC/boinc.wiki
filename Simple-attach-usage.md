@@ -44,7 +44,7 @@ If you have any problems, post to the boinc_projects email list or contact David
 ## Projects using Old attach
 
 * climateprediction.net (1)
-* Einstein@home (2)
+* Einstein@home
 * GPUGrid.net
 * LHC@home (2)
 * Moo! Wrapper (2)
