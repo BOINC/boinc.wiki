@@ -1,4 +1,4 @@
-##  Basic installation 
+##  Basic installation
 Installs BOINC Client as a daemon and puts a BOINC Manager icon on the "Start Menu" if you have a GUI Desktop installed. Open a terminal and enter the following command:
 
 
@@ -25,16 +25,16 @@ To use the GUI to set up your accounts and monitor progress:
 
 To make the GUI passwordless instead, do "echo > /var/lib/boinc/gui_rpc_auth.cfg" (which replaces the contents of the file with a newline) and then restart boinc-client (with e.g. "/etc/init.d/boinc restart").
 
-Alternatively, you can use the command-line interface to set up your accounts.  See "[man boinc_cmd](http://boinc.berkeley.edu/wiki/Boinccmd_tool)" for instructions.
+Alternatively, you can use the command-line interface to set up your accounts.  See "[man boinc_cmd](Boinccmd_tool)" for instructions.
 
 ## Optional setup hints
 ''For more information about configuring BOINC in Linux, see [Linux file permissions](Linux_file_permissions)''
 
-If you do only the basic installation as described above, BOINC manager will not be able to automatically connect to the client.  To connect the client  you will be required to give the GUI RPC password every time you start BOINC manager.  That is not a bug, it is a security feature to prevent other users from using the manager to manipulate the client, changing your projects, etc.  Another inconvenience is that boinc (the user named boinc) owns /var/lib/boinc/ and all the files and directories in it so you will not be able to edit those files from your regular user account unless you add your username to the boinc group and adjust some permissions as follows, substituting your username for <username>: 
+If you do only the basic installation as described above, BOINC manager will not be able to automatically connect to the client.  To connect the client  you will be required to give the GUI RPC password every time you start BOINC manager.  That is not a bug, it is a security feature to prevent other users from using the manager to manipulate the client, changing your projects, etc.  Another inconvenience is that boinc (the user named boinc) owns /var/lib/boinc/ and all the files and directories in it so you will not be able to edit those files from your regular user account unless you add your username to the boinc group and adjust some permissions as follows, substituting your username for <username>:
 1.  As root, open /etc/group in a text editor.
 1.  Look for the line starting with boinc:x:<group ID number>:
-1.  Edit the line to look like <code>boinc:x:<group ID number>:<username></code>  (<group ID number> will be a number, do not change it)  
-1.  Save the file and close the editor. 
+1.  Edit the line to look like <code>boinc:x:<group ID number>:<username></code>  (<group ID number> will be a number, do not change it)
+1.  Save the file and close the editor.
 All the above can be done by: (sudo) gpasswd -a <username> boinc
 1.  Open a terminal as root and enter the following commands, substitude your username for <username>:
     ln -s /var/lib/boinc/gui_rpc_auth.cfg /home/<username>/gui_rpc_auth.cfg
@@ -44,7 +44,7 @@ All the above can be done by: (sudo) gpasswd -a <username> boinc
 
 
 ## Uninstallation
-As root, in a terminal, enter 
+As root, in a terminal, enter
     emerge -C sci-misc/boinc
 
 ## Troubleshooting
@@ -52,6 +52,6 @@ In case you get <code> SSL connection error</code>, this can be solved by re-eme
     echo "net-misc/curl -gnutls" >> /etc/portage/package.use
     emerge -1 net-misc/curl
 
-##  Links 
+##  Links
 
 * [BOINC on Gentoo Wiki](https://wiki.gentoo.org/wiki/BOINC)
