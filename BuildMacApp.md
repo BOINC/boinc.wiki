@@ -127,7 +127,7 @@ build all targets (i.e. target 'Build_All' -- this is the default)
 ### -lib
 build the five libraries: libboinc_api.a, libboinc_graphics_api.a, libboinc.a, libboinc_opencl.a, jpeglib.a.
 ### -client
-build two targets: BOINC client and command-line utility [boinccmd](https://boinc.berkeley.edu/wiki/Boinccmd_tool) (also builds libboinc.a, since boinc_cmd requires it.)
+build two targets: BOINC client and command-line utility [boinccmd](Boinccmd_tool) (also builds libboinc.a, since boinc_cmd requires it.)
 
 Both -lib and -client may be specified to build seven targets (no BOINC Manager.)
 

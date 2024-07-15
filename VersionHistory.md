@@ -1,4 +1,4 @@
-DEPRECATED; use https://boinc.berkeley.edu/wiki/Release_Notes
+DEPRECATED; use Release_Notes
 
 # BOINC version history
 

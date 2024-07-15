@@ -83,7 +83,7 @@ Use the BOINC message boards,
 ### To contribute
 You can jump right in by answering questions on the BOINC message boards.
    If you're willing to provide online (one on one) support,
-   [register to be a BOINC help volunteer](https://boinc.berkeley.edu/wiki/Help_volunteer).
+   [register to be a BOINC help volunteer](Help_volunteer).
 ### Committers
 The moderators on the BOINC message boards are
    Jord van der Elst, Christian Beer and Kathryn Marks.

@@ -4,7 +4,7 @@ BOINC supports applications that use coprocessors such as GPUs.
 The BOINC client maintains a list of the coprocessors on the host.
 It detects NVIDIA, AMD, and Intel GPUs, as well as OpenCL coprocessors.
 Volunteers can specify other coprocessor types in the
-[cc_config.xml configuration file](https://boinc.berkeley.edu/wiki/Client_configuration#Options) .
+[cc_config.xml configuration file](Client_configuration#Options) .
 
 The client reports coprocessors in scheduler requests;
 the scheduler tries to send jobs that use available coprocessors.

@@ -3,9 +3,9 @@
 
 The BOINC client software includes:
 * The core client
-* The [BOINC Manager](https://boinc.berkeley.edu/wiki/The_BOINC_Manager)
-* [boinc_cmd](https://boinc.berkeley.edu/wiki/Boinccmd_tool)
-* The BOINC [screensaver](https://boinc.berkeley.edu/wiki/The_BOINC_screensaver) (Windows and Mac only)
+* The [BOINC Manager](The_BOINC_Manager)
+* [boinc_cmd](Boinccmd_tool)
+* The BOINC [screensaver](The_BOINC_screensaver) (Windows and Mac only)
 
 ## Linux
 

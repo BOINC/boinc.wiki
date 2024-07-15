@@ -76,7 +76,7 @@ and the [boinc_helpers](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_hel
 
 You can jump right in by answering questions on the BOINC message boards.
 If you're willing to provide online (one on one) support,
-[register to be a BOINC help volunteer](https://boinc.berkeley.edu/wiki/Help_volunteer).
+[register to be a BOINC help volunteer](Help_volunteer).
 
 ## Publicity
 

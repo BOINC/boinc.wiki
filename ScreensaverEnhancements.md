@@ -17,7 +17,7 @@ The screensaver coordinator program will display its own graphics only:
 
 ## Configuration file
 
-The initial settings of the **screensaver coordinator** can be customized by including an optional XML configuration file named ```ss_config.xml```.  If used, it must be located in the BOINC data directory on both Mac and Windows.  Each user can override these initial settings as described [here](https://boinc.berkeley.edu/wiki/BOINC_screensaver), except that the \<default_ss_first> setting can not be overridden by the user.
+The initial settings of the **screensaver coordinator** can be customized by including an optional XML configuration file named ```ss_config.xml```.  If used, it must be located in the BOINC data directory on both Mac and Windows.  Each user can override these initial settings as described [here](BOINC_screensaver), except that the \<default_ss_first> setting can not be overridden by the user.
 
 The format is:
 

@@ -53,4 +53,4 @@ Its structure as follows:
 If you write a program for editing preferences locally,
 you'll want to be able to tell a running core client to reread the preferences override file.
 You can do this using the [read_global_prefs_override()](GuiRpc#function-read_global_prefs_override) GUI RPC,
-or run [boinc_cmd](https://boinc.berkeley.edu/wiki/Boinccmd_tool) with the `--read_global_prefs_override` option.
+or run [boinc_cmd](Boinccmd_tool) with the `--read_global_prefs_override` option.

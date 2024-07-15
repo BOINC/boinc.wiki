@@ -56,5 +56,5 @@ How can I get BOINC to use my NVIDIA or ATI GPU?
 For other questions, try:
 
 * [BOINC message boards](https://boinc.berkeley.edu/forum_index.php)
-* [User manual](https://boinc.berkeley.edu/wiki/User_manual)
+* [User manual](User_manual)
 * [The BOINC FAQ Service](https://boinc.mundayweb.com/wiki/index.php?title=BOINC_FAQs_Central)

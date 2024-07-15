@@ -1,7 +1,7 @@
 # Account Managers
 
 This document describes BOINC's support for
-['account managers' (AMs)](https://boinc.berkeley.edu/wiki/Account_managers),
+['account managers' (AMs)](Account_managers),
 which can streamline the process of finding and joining BOINC projects.
 
 An AM provides a 'level of indirection' between volunteers and projects.

@@ -54,7 +54,7 @@ Use the client version number to decide what subsequent RPCs to make
 ## Authorization
 
 The RPC protocol allows the GUI program to authenticate itself using a
-[password](https://boinc.berkeley.edu/wiki/Controlling_BOINC_remotely).
+[password](Controlling_BOINC_remotely).
 Some of the RPC operations can be done without authentication;
 others can be done without authentication,
 but only by a GUI program running on the same machine.

@@ -1,6 +1,6 @@
 # Credit statistics web sites and services
 
-**Statistics data** describes the [credit](https://boinc.berkeley.edu/wiki/Computation_credit)
+**Statistics data** describes the [credit](Computation_credit)
 granted to hosts, participants and teams by the various BOINC projects.
 This can be used for various purposes, such as:
 * Web sites that show statistics and leaderboards for one or more BOINC projects.

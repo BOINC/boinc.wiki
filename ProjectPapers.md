@@ -1,5 +1,5 @@
 ## **This page is no longer active.**
-Please see this page: https://boinc.berkeley.edu/wiki/Publications_by_BOINC_projects
+Please see this page: Publications_by_BOINC_projects
 
 # Scientific publications of BOINC-based projects
 

@@ -19,7 +19,7 @@ BOINC has mechanisms to
 * Allow users to merge duplicate host records.
 
 These mechanisms are described
-[here](https://boinc.berkeley.edu/wiki/Host_identification_and_merging).
+[here](Host_identification_and_merging).
 
 ## Cross-project host ID
 

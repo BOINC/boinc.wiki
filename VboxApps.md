@@ -341,7 +341,7 @@ This causes the BOINC client to copy them to and from the ```slots/x/shared/``` 
 
 ## Premade vboxwrapper executables
 
-See the [vboxwrapper release notes](https://boinc.berkeley.edu/wiki/Vboxwrapper_release_notes).
+See the [vboxwrapper release notes](Vboxwrapper_release_notes).
 
 Windows:
 

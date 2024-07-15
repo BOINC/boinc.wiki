@@ -54,7 +54,7 @@ To address this, we created
 [[images/acct_mgr.svg|width=600px]]
 
 SU is an example of an
-[account manager](https://boinc.berkeley.edu/wiki/Account_managers).
+[account manager](Account_managers).
 Volunteers can attach the BOINC client to
 SU rather than to individual projects.
 They register (with SU) the areas of science they want to support.

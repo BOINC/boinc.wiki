@@ -2,7 +2,7 @@
 
 For issues involving the BOINC software, please
 [visit the BOINC message boards](https://boinc.berkeley.edu/dev/forum_index.php) or
-[get online help](https://boinc.berkeley.edu/wiki/BOINC_Help).
+[get online help](BOINC_Help).
 
 For most other issues, please
 [post to the appropriate email list](EmailLists).

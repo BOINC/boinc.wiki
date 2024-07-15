@@ -1,6 +1,6 @@
 # Project graphics in the BOINC Manager simple view
 
-The BOINC Manager [simple view](https://boinc.berkeley.edu/wiki/Simple_view) uses graphical representations of projects and applications:
+The BOINC Manager [simple view](Simple_view) uses graphical representations of projects and applications:
 
 * Each application is represented by a sequence of images, each up to 290x126 pixels. These are shown as a slideshow, changing once every few seconds.
 * The project is represented by a 40x40 pixel icon.
