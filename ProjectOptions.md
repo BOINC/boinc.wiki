@@ -64,7 +64,7 @@ Set this if some of your hosts run multiple BOINC clients simultaneously
 If set, the scheduler will skip a check that tries to locate the host based on its IP address.
 
 ```xml
-<nowork_skip> 0|1 \</nowork_skip>
+<nowork_skip> 0|1 </nowork_skip>
 ```
 If the scheduler has no work, it replies to RPCs without doing any database access (e.g., without looking up the user or host record).
 This reduces DB load, but it fails to update preferences when users click on Update. Use it if your server DB is overloaded.
@@ -97,7 +97,7 @@ Use a more expensive, but more accurate, method to decide whether hosts can comp
 ### App version selection
 
 ```xml
-<prefer_primary_platform> 0|1 \</prefer_primary_platform>
+<prefer_primary_platform> 0|1 </prefer_primary_platform>
 ```
 Send hosts app versions for their primary platform if one exists; e.g. if a host is 64-bit,
 don't send it a 32-bit CPU version if a 64-bit CPU version exists.
@@ -126,13 +126,13 @@ This is weaker than `one_result_per_user_per_wu`;
 it's useful if you're using homogeneous redundancy and most of the hosts of a particular class belong to a single user.
 
 ```xml
-<min_sendwork_interval> N \</min_sendwork_interval>
+<min_sendwork_interval> N </min_sendwork_interval>
 ```
 Minimum number of seconds between sending jobs to a given host. You can use this to limit the impact of faulty hosts.
 
 ```xml
-<max_wus_in_progress> N \</max_wus_in_progress>
-<max_wus_in_progress_gpu> M \</max_wus_in_progress_gpu>
+<max_wus_in_progress> N </max_wus_in_progress>
+<max_wus_in_progress_gpu> M </max_wus_in_progress_gpu>
 ```
 Limit the number of jobs in progress on a given host (and thus limit average turnaround time).
 Starting with 6.8, the BOINC client report the resources used by in-progress jobs;
@@ -142,13 +142,13 @@ Otherwise, the overall maximum is **N*NCPUS + M*NGPUS)**.
 See the following section for a more powerful way of expressing limits on in-progress jobs.
 
 ```xml
-<gpu_multiplier> GM \</gpu_multiplier>
+<gpu_multiplier> GM </gpu_multiplier>
 ```
 If your project uses GPUs, set this to roughly the ratio of GPU speed to CPU speed.
 Used in the calculation of job limits (see next 2 items).
 
 ```xml
-<max_wus_to_send> N \</max_wus_to_send>
+<max_wus_to_send> N </max_wus_to_send>
 ```
 Maximum jobs returned per scheduler RPC is **N*(NCPUS + GM*NGPUS)**.
 You can use this to limit the impact of faulty hosts. Default is 10.
@@ -159,7 +159,7 @@ You can use this to limit the impact of faulty hosts. Default is 10.
 An upper bound on NCPUS (default: 64)
 
 ```xml
-<daily_result_quota> N \</daily_result_quota>
+<daily_result_quota> N </daily_result_quota>
 ```
 Each host has a field MRD in the interval [1 .. daily_result_quota];
 it's initially daily_result_quota, and is adjusted as the host sends good or bad results.
@@ -315,7 +315,7 @@ and send them work for the files that they already have.
 See [Locality Scheduling](LocalityScheduling).
 
 ```xml
-<locality_scheduling_wait_period> N \</locality_scheduling_wait_period>
+<locality_scheduling_wait_period> N </locality_scheduling_wait_period>
 ```
 This element only has an effect when used in conjunction with the previous locality scheduling element.
 It tells the scheduler to use 'trigger files' to inform the project that more work is needed for specific files.
@@ -325,7 +325,7 @@ See [Locality Scheduling](LocalityScheduling).
 
 ### Job retransmission
 ```xml
-<resend_lost_results> 0|1 \</resend_lost_results>
+<resend_lost_results> 0|1 </resend_lost_results>
 ```
 If set, and a \<other_results> list is present in scheduler request, resend any in-progress results not in the list.
 This is recommended; it may increase the efficiency of your project.
@@ -362,7 +362,7 @@ The download servers must have identical file hierarchies and contents,
 and the path to file and executables must start with '/download/...' as in 'http://X/download/123/some_file_name'.
 
 ```xml
-<cache_md5_info> 0|1 \</cache_md5_info>
+<cache_md5_info> 0|1 </cache_md5_info>
 ```
 When creating work, keep a record (in files called foo.md5) of the file length and md5 sum of data files and executables.
 This can greatly reduce the time needed to create work,
@@ -459,7 +459,7 @@ Explain app version selection.
 The overall verbosity is controlled by the following:
 
 ```xml
-<sched_debug_level> N \</sched_debug_level>
+<sched_debug_level> N </sched_debug_level>
 ```
 Log messages have a "level": 1=minimal, 2=normal, 3=debug.
 The messages enabled by the above flags have level=2.
@@ -507,14 +507,14 @@ Detects user tampering with file (but doesn't really increase security, since us
 URL of your project's symbol store, used for debugging Windows applications.
 
 ```xml
-<min_core_client_version_announced> N \</min_core_client_version_announced>
+<min_core_client_version_announced> N </min_core_client_version_announced>
 ```
 Announce a new version of the BOINC core client, which in the future will be the minimum required version.
 In conjunction with the next tag, you can warn users with version below this to upgrade by a specified deadline.
 The version number is encoded as 10000*major + 100*minor + release.
 
 ```xml
-<min_core_client_upgrade_deadline> N \</min_core_client_upgrade_deadline>
+<min_core_client_upgrade_deadline> N </min_core_client_upgrade_deadline>
 ```
 Use in conjunction with the previous tag.
 The value given here is the Unix epoch returned by time(2) until which hosts can update their core client.
@@ -526,7 +526,7 @@ After this time, they may be shut out of the project. Before this time, they wil
 If present, check the msg_to_host table on each RPC, and send the client any messages queued for it.
 
 ```xml
-<non_cpu_intensive> 0|1 \</non_cpu_intensive>
+<non_cpu_intensive> 0|1 </non_cpu_intensive>
 ```
 If this flag is present, the project will be treated specially by the client:
 
@@ -550,7 +550,7 @@ If upload certificates are not generated, this option must be enabled to force t
 
 ## Default preferences
 ```xml
-<default_disk_max_used_gb> X \</default_disk_max_used_gb>
+<default_disk_max_used_gb> X </default_disk_max_used_gb>
 ```
 Sets the default value for the `disk_max_used_gb` preference so it's consistent between the scheduler and web pages.
 The scheduler uses it when a request for work doesn't include preferences, or the preference is set to zero.
@@ -558,7 +558,7 @@ The web page scripts use it to set the initial value when displaying or editing 
 Default is 100.
 
 ```xml
-<default_disk_max_used_pct> X \</default_disk_max_used_pct>
+<default_disk_max_used_pct> X </default_disk_max_used_pct>
 ```
 Sets the default value for the `disk_max_used_pct` preference so its consistent between the scheduler and web pages.
 The scheduler uses it when a request for work doesn't include preferences, or the preference is set to zero.
@@ -567,7 +567,7 @@ or when the user never saved them.
 Default is 50.
 
 ```xml
-<default_disk_min_free_gb> X \</default_disk_min_free_gb>
+<default_disk_min_free_gb> X </default_disk_min_free_gb>
 ```
 Sets the default value for the `disk_min_free_gb` preference so its consistent between the scheduler and web pages.
 The scheduler uses it when a request for work doesn't include preferences.
@@ -668,7 +668,7 @@ Don't allow account creation via the web.
 See also \<disable_account_creation> and \<disable_account_creation_rpc>.
 
 ```xml
-<akismet_key> 1234567890ab \</akismet_key>
+<akismet_key> 1234567890ab </akismet_key>
 ```
 If set, akismet.com is used to check post contents to protect forums from spam.
 See [Protecting message boards from spam](ProtectionFromSpam) for more information.
@@ -703,12 +703,12 @@ If set, banishments require a majority vote among moderators.
 
 ## Miscellaneous
 ```xml
-<project_user_name> X \</project_user_name>
+<project_user_name> X </project_user_name>
 ```
 Only this user is allowed to execute the start script. Use this to prevent *root* to start a project which will lead to bad file permissions.
 
 ```xml
-<min_core_client_version> N \</min_core_client_version>
+<min_core_client_version> N </min_core_client_version>
 ```
 If the scheduler gets a request from a client with a version number less than this,
 it returns an error message and doesn't do any other processing.
@@ -716,7 +716,7 @@ The version number is expressed as an integer with the encoding 10000*major + 10
 You can also specify this separately for each [application](AppVersion).
 
 ```xml
-<ended>0|1\</ended>
+<ended>0|1</ended>
 ```
 Project has permanently ended.  Tell clients so user can be notified.
 
@@ -742,7 +742,7 @@ If present, requires account creation via Web RPCs to use the new API (explicit 
 If present, disallow team creation via Web and RPC.
 
 ```xml
-<min_passwd_length> N \</min_passwd_length>
+<min_passwd_length> N </min_passwd_length>
 ```
 Minimum length of user passwords. Default is 6.
 
@@ -753,7 +753,7 @@ If present, the scheduler will tell clients (via scheduler replies) to upload (v
 their time stats log (which contains records of when the client started and stopped running).
 
 ```xml
-<fuh_debug_level> N \</fuh_debug_level>
+<fuh_debug_level> N </fuh_debug_level>
 ```
 Verbosity level for file upload handler log output. 1=minimal, 2=normal (default), 3=verbose.
 
