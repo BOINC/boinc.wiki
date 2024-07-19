@@ -774,21 +774,39 @@ Database name, user name, hostname (default "localhost") and password (default n
 The hostname can be of the form hostname:port.
 
 ## Replica Database info
-A replica database server, which is used for read-only queries (optional).
-NOTE: according to Bernd Machenschalk, using a separate user account with read-only
-access to the replica increases the apparent consistency between main and replica.
+
+You can have one or more read-only database replicas.
+The first of these is specified as:
 
 ```xml
 [ <replica_db_name>name</replica_db_name> ]
 [ <replica_db_user>database_user_name</replica_db_user> ]
 [ <replica_db_host>hostname</replica_db_host> ]
 [ <replica_db_passwd>database_password</replica_db_passwd> ]
-[ <replica_fallback_mode>N</replica_fallback_mode> ]
 ```
-N=
-* 0 = default, use db_user if no replica_db_user is specified, first try replica_db_host (if specified) then db_host
-* 1=only use replica_db_user, first try replica_db_host then db_host
-* 2=only use replica_db_user, only try replica_db_host
+
+The BOINC pages that do only DB reads typically start with
+```php
+BoincDb::get(true);
+```
+
+These pages will use the first replica if it exists,
+otherwise the main DB.
+
+You can declare additional replicas, declared as e.g.
+
+```xml
+[ <replica2_db_name>name</replica2_db_name> ]
+[ <replica2_db_user>database_user_name</replica2_db_user> ]
+[ <replica2_db_host>hostname</replica2_db_host> ]
+[ <replica2_db_passwd>database_password</replica2_db_passwd> ]
+```
+
+You can access this DB using your own PHP scripts, with
+
+```php
+BoincDb::get(2);
+```
 
 ## Hosts, directories, and URLs
 (These are created by [make_project](MakeProject); normally you don't need to change them.)
