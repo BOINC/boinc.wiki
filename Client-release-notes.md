@@ -2,11 +2,12 @@ Download client software [here](https://boinc.berkeley.edu/download.php).
 
 Release notes for the BOINC client:
 
-## Changes in 8.0.3
+## Changes in 8.0.4
 - Add the notion of 'strict memory bound' projects.
 For these projects (currently CPDN) the memory usage bound
 (rather than the actual working set size) will determine how many jobs are started.
 This avoids starting too many jobs and running out of RAM or swap space.
+- Manager: make the download URL a link in 'new version available' dialog.
 - Don't show HTML tags in message log.
 - If RPC to get client versions fails, keep the old file.
 
