@@ -358,6 +358,15 @@ Maximum number of simultaneous file transfers per project (default 2).
 
 <dl><dt>
 
+**\<max_overdue_days>X</max_overdue_days>**
+</dt>
+<dd>
+Abort jobs that are overdue by at least X days.
+</dd>
+</dl>
+
+<dl><dt>
+
 **\<max_stderr_file_size>N</max_stderr_file_size>**
 </dt>
 <dd>
