@@ -87,6 +87,7 @@ The following sites offer dynamically-generated images showing your statistics i
 * [SETIBR](http://www.setibr.org/)
 #### Russian
 * [BOINC group on vkontakte.ru](https://vkontakte.ru/club11963359)
+* [Russian BOINC website and forum](https://boinc.ru/forum/)
 #### Slovak
 * [www.boinc.sk](http://www.boinc.sk/)
 #### Spanish
