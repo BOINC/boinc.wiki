@@ -133,7 +133,7 @@ The preferences are divided into four groups:
 ### Computing
 
 * **Usage limits**
-  * **Use at most N % of the CPUs**: Keeps some CPUs free for other applications. Example: 75% means use 6 cores on an 8-core CPU. 
+  * **Use at most N % of the CPUs**: Keeps some CPUs free for other applications. Example: 75% means use 6 cores on an 8-core CPU.  Rounds down to the nearest integer.
   * **Use at most N % CPU time**: Suspend/resume computing every few seconds to reduce CPU temperature and energy usage. Example: 75% means compute for 3 seconds, wait for 1 second, and repeat. 
 * **When to suspend**
   * **Suspend when computer is on battery**: Check this to suspend computing when running on battery power.
