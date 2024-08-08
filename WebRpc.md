@@ -494,6 +494,8 @@ or
 </user>
 ```
 
+```expavg_credit``` is exponentially-smoothed average credit per day.
+```expavg_time``` is the Unix time when this was last computed.
 
 ----
 ## Get status of result(s)
