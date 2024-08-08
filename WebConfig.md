@@ -242,16 +242,33 @@ Print table row describing donations, shown only to user.
 ```show_user_page_private($user)```:
 Print project-specific info at bottom of private user page.
 
-To use [PHPMailer](https://github.com/PHPMailer/PHPMailer)
-(the preferred way to send emails to participants),
-you must download PHPMailer and put it in PROJECT/html/inc/phpmailer
+```project_forum_index_intro()```:
+Print a project-specific intro on the forum index page.
+
+## Sending email
+
+Various BOINC functions (e.g. notifications and mass emails)
+send emails to volunteers.
+You can choose among 3 mechanisms for sending emails.
+
+### PHPMailer
+
+[PHPMailer](https://github.com/PHPMailer/PHPMailer)
+is a 3rd-party PHP library for sending emails.
+To use it,
+download PHPMailer and put it in PROJECT/html/inc/phpmailer
 (i.e. the files class.smtp.php and class.phpmailer.php should be in that directory).
-Then modify the following function:
-
-```make_php_mailer()```:
-return a PHPMailer object with authentication information
+Then define the function ```make_php_mailer()```
+in your ```project.inc```.
+It must return a PHPMailer object with authentication information
  (see [ServerIntro](ServerIntro)#PHPMailer),
-used when the above is set to true.
 
-If you do not define ```make_php_mailer()``` then e-mail to participants can still be sent,
-but it will use PHP's simpler ```mail()``` function.
+### The Linux 'mail' command
+
+To use this, set the constant ```EMAIL_USE_CMD``` in your
+```project.inc```.
+
+### The PHP mail() function
+
+If you do neither of the above, BOINC will use
+the PHP ```mail()``` function.

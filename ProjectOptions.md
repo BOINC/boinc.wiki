@@ -601,6 +601,7 @@ Host name of web server.
 <sched_host>hostname</sched_host>
 ```
 Host name of scheduling server.
+Shown on server status page; no other use.
 
 ```xml
 <uldl_host>hostname</uldl_host>
