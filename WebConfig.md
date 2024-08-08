@@ -178,9 +178,11 @@ Institution logo image filename
 
 An array of strings.  An account's email address may not end with any of these strings.
 
-## Functions
+## Customizing web content
 
-Required functions:
+You can customize web site content by defining the functions below.
+NOTE: IF YOU NEED TO CUSTOMIZE ANYTHING ELSE, LET US KNOW.
+MODIFYING BOINC PHP FILES SHOULD BE AVOIDED AT ALL COSTS.
 
 ```project_banner()```:
 Prints page header
