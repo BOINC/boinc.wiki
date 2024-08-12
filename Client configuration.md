@@ -54,66 +54,57 @@ The ```cc_config.xml``` file has the format:
 The ```<options>``` section contains settings that control the behavior of BOINC
 (default values will be used for any options not specified):
 
-<dl><dt>
-```<abort_jobs_on_exit>0|1</abort_jobs_on_exit>```
-</dt>
-<dd>
-If 1, abort jobs and update projects when client exits. Useful on grids where disk gets wiped after each run.
-</dd>
-</dl>
+```xml
+<abort_jobs_on_exit>0|1</abort_jobs_on_exit>
+```
+If 1, abort jobs and update projects when client exits.
+Useful on grids where disk gets wiped after each run.
 
-<dl><dt>
+```xml
+<allow_multiple_clients>0|1</allow_multiple_clients>
+```
+Allow multiple BOINC clients to run on a single host.
+Each must run in a different data directory.
 
-**\<allow_multiple_clients>0|1</allow_multiple_clients>**
-</dt>
-<dd>
-Allow multiple BOINC clients to run on a single host.  Each must run in a different data directory.
-</dd>
-</dl>
+```xml
+<allow_remote_gui_rpc>0|1</allow_remote_gui_rpc>
+```
+If 1, allow GUI RPCs from any remote host
+(see [Controlling BOINC remotely](Controlling_BOINC_remotely)).
 
-<dl><dt>
+```xml
+<alt_platform>platform_name</alt_platform>
+```
+Specify an alternate platform name, to be included in scheduler requests.
+You can specify more than one.
 
-**\<allow_remote_gui_rpc>0|1</allow_remote_gui_rpc>**
-</dt>
-<dd>
-If 1, allow GUI RPCs from any remote host (see [Controlling BOINC remotely](Controlling_BOINC_remotely)).
-</dd>
-</dl>
+```xml
+<coproc>
+<type>some_name</type>
+<count>1</count>
+[ <device_nums>0 2</device_nums> ]
+[ <peak_flops>1e10</peak_flops> ]
+[ <non_gpu/> ]
+</coproc>
+```
+specify a coprocessor, such as an FPGA or a GPU not known to BOINC
+(i.e. not NVIDIA, AMD, or Intel).
+The elements are:
 
-<dl><dt>
+```<count>```: the number of coprocessor instances.
+```<device_nums>```: their device numbers (default 0, 1, ...).
+```<peak_flops>```
+their the peak FLOPS (or IOPS for integer processors) per instance.
 
-**\<alt_platform>platform_name</alt_platform>**
-</dt>
-<dd>
-Specify an alternate platform name, to be included in scheduler requests. You can specify more than one.
-</dd>
-</dl>
+If ```<non_gpu/>``` is specified, the coprocessor is not treated as a GPU;
+e.g. "Suspend GPU" does not affect it.
 
-<dl><dt>
-
-**\<coproc>**
-</dt>
-<dd>
-specify a coprocessor, such as an FPGA or a GPU not known to BOINC (i.e. not NVIDIA, AMD, or Intel).   The element has the form
-</dd>
-</dl>
-
-    <coproc>
-    <type>some_name</type>
-    <count>1</count>
-    [ <device_nums>0 2</device_nums> ]
-    [ <peak_flops>1e10</peak_flops> ]
-    [ <non_gpu/> ]
-    </coproc><br>
-**\<count>** in the number of coprocessor instances.
-**\<device_nums>** is their device numbers (default 0, 1, ...).
-**\<peak_flops>** is the peak FLOPS (or IOPS for integer processors) per instance.
-If **\<non_gpu/>** is specified, the coprocessor is not treated as a GPU; e.g. "Suspend GPU" does not affect it.
 You can use this in combination with the [Anonymous platform](Anonymous_platform) mechanism,
-in which case the name given in **\<type>** must match that in the **\<coproc>** element in **app_info.xml**.
-Or so projects can offer app versions that use the coprocessor, with an appropriate plan class specification.
+in which case the name given in ```<type>``` must match that in the
+```<coproc>``` element in ```app_info.xml```.
+Or projects can offer app versions that use the coprocessor,
+with an appropriate plan class specification.
 The coprocessor description is passed in scheduler RPC requests.
-Requires a client restart.
 <dl><dt>
 
 **\<device_name>NAME</device_name>**
