@@ -23,38 +23,39 @@ There are three configuration mechanisms:
 Some parameters can be controlled using different mechanisms;
 pick the one that's best for you.
 
-**Note**: square brackets []() in examples indicate optional parts.
-When using the example, delete the square brackets.
+**Note**: square brackets in examples indicate optional parts.
+When using the example, don't include the square brackets.
 
 ##  Configuration files
 
-The configuration is read from: **cc_config.xml**, **nvc_config.xml**, and (for each project) **app_config.xml**.
+There are several XML-format configuration files:
+```cc_config.xml```, ```nvc_config.xml```,
+and (for each project) ```app_config.xml```.
 If the file is absent, the default configuration is used.
-To create or edit the file, use a text editor such as Notepad,
+To create or edit a file, use a text editor such as Notepad,
 and save it in your [BOINC Data directory](BOINC_Data_directory) or project directory.
 
 ### Client configuration
 
-The **cc_config.xml** file has the format:
+The ```cc_config.xml``` file has the format:
 ```xml
 <cc_config>
 <options>
-[ ... ]
+    [ ... ]
 </options>
 <log_flags>
-[ ... ]
+    [ ... ]
 </log_flags>
 </cc_config>
 ```
 
 #### Options
 
-The <tt><options></tt> section contains settings that control the behavior of BOINC
+The ```<options>``` section contains settings that control the behavior of BOINC
 (default values will be used for any options not specified):
 
 <dl><dt>
-
-**\<abort_jobs_on_exit>0|1</abort_jobs_on_exit>**
+```<abort_jobs_on_exit>0|1</abort_jobs_on_exit>```
 </dt>
 <dd>
 If 1, abort jobs and update projects when client exits. Useful on grids where disk gets wiped after each run.
