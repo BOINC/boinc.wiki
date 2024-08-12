@@ -813,151 +813,103 @@ e.g. when the project is SETI@home: {BOINC Data directory}\projects\setiathome.b
 
 The file format:
 ```xml
-    <app_config>
+<app_config>
     [<app>
-    <name>Application_Name</name>
-    <max_concurrent>1</max_concurrent>
-    [<report_results_immediately/>]
-    [<fraction_done_exact/>]
-    <gpu_versions>
-    <gpu_usage>.5</gpu_usage>
-    <cpu_usage>.4</cpu_usage>
-    </gpu_versions>
+        <name>Application_Name</name>
+        <max_concurrent>1</max_concurrent>
+        [<report_results_immediately/>]
+        [<fraction_done_exact/>]
+        <gpu_versions>
+        <gpu_usage>.5</gpu_usage>
+        <cpu_usage>.4</cpu_usage>
+        </gpu_versions>
     </app>]
     ...
     [<app_version>
-    <app_name>Application_Name</app_name>
-    [<plan_class>mt</plan_class>]
-    [<avg_ncpus>x</avg_ncpus>]
-    [<ngpus>x</ngpus>]
-    [<cmdline>--nthreads 7</cmdline>]
+        <app_name>Application_Name</app_name>
+        [<plan_class>mt</plan_class>]
+        [<avg_ncpus>x</avg_ncpus>]
+        [<ngpus>x</ngpus>]
+        [<cmdline>--nthreads 7</cmdline>]
     </app_version>]
     ...
     [<project_max_concurrent>N</project_max_concurrent>]
     [<report_results_immediately/>]
-    </app_config>
+</app_config>
 ```
-The app name (in <name> and <app_name> elements) are case insensitive.
+The app name (in ```<name>``` and ```<app_name>``` elements) is case insensitive.
 
-**Note:** square brackets mean the element is optional;
-don't include them in the file.
 
-Each **\<app>** element specifies parameters for a given application:
+Each ```<app>``` element specifies parameters for a given application:
 
-<dl><dt>
+```xml
+<name>
+```
+short name of the application as found in the corresponding
+```<name>xxxxx</name>``` element in your client_state.xml file.
 
-name
-</dt>
-<dd>
-short name of the application as found in the corresponding <name>xxxxx</name> tags in your client_state.xml file.  <!--"uppercase" is a server example: this is a user page.-->
-</dd>
-</dl>
-
-&nbsp;&nbsp;&nbsp; The application name can also be found using the <sched_op_debug> logging flag: a new task shows "Starting task task_name using **Application_Name** ..."
-<dl><dt>
-
-max_concurrent
-</dt>
-<dd>
+```xml
+<max_concurrent>
+```
 The maximum number of tasks of this application to run at a given time.
-</dd>
-</dl>
 
-<dl><dt>
-
-fraction_done_exact
-</dt>
-<dd>
-if set, base estimates of remaining time solely on the fraction done reported by the app.
-</dd>
-</dl>
-
-<dl><dt>
-
+```xml
+<fraction_done_exact>
+```
+If set, base estimates of remaining time solely on the fraction done reported by the app.
+```xml
 gpu_usage
-</dt>
-<dd>
-The number of GPU instances (possibly fractional) used by GPU versions of this app.  For example, .5 means that two jobs of this application can run at once on a single GPU.
-</dd>
-</dl>
+```
+The number of GPU instances (possibly fractional)
+used by GPU versions of this app.
+For example, .5 means that two jobs of this application can run at once on a single GPU.
 
-<dl><dt>
-
-cpu_usage
-</dt>
-<dd>
+```xml
+<cpu_usage>
+```
 The number of CPU instances (possibly fractional) used by GPU versions of this app.
-</dd>
-</dl>
 
-Each **\<app_version>** element specifies parameters for a given app version; it overrides **\<app>**.
+Each ```<app_version>``` element specifies parameters for a given app version;
+it overrides ```<app>```.
 
-<dl><dt>
 
-app_name
-</dt>
-<dd>
+```xml
+<app_name>
+```
 the short name of the application.
-</dd>
-</dl>
 
-<dl><dt>
-
-plan_class
-</dt>
-<dd>
+```xml
+<plan_class>
+```
 the plan class of the app version.
-</dd>
-</dl>
 
-<dl><dt>
-
-avg_ncpus
-</dt>
-<dd>
+```xml
+<avg_ncpus>
+```
 the number of CPU instances (possibly fractional) used by the app version.
-</dd>
-</dl>
 
-<dl><dt>
-
-ngpus
-</dt>
-<dd>
+```xml
+<ngpus>
+```
 the number of GPU instances (possibly fractional) used by the app version.
-</dd>
-</dl>
-
-<dl><dt>
-
-cmdline
-</dt>
-<dd>
+```xml
+<cmdline>
+```
 command-line parameters to pass to the program.
-</dd>
-</dl>
 
-
-<dl><dt>
-
-project_max_concurrent
-</dt>
-<dd>
+```xml
+<project_max_concurrent>
+```
 A limit on the number of running jobs for this project.
-</dd>
-</dl>
 
-<dl><dt>
-
-report_results_immediately
-</dt>
-<dd>
+```xml
+<report_results_immediately>
+```
 If set, report this project's completed tasks immediately.
-</dd>
-</dl>
 
-
-If you remove **app_config.xml**, or one of its entries, you must reset the project in order to restore the proper values.
+If you remove ```app_config.xml```, or change any of its entries,
+you must reset the project (or restart the client)
+in order to restore the proper values.
 
 ###  Branded-client configuration
 
@@ -968,50 +920,36 @@ This file is used mainly by ''branded'' clients to set special values used to de
 ''Branded'' builds usually also have an associated custom skin (see [Creating_a_skin_for_the_BOINC_Manager](Creating_a_skin_for_the_BOINC_Manager).)
 
 The  **nvc_config.xml** file has the following format:
-    <nvc_config>
+```xml
+<nvc_config>
     [ ... ]
-    </nvc_config>
-
+</nvc_config>
+```
 Changes to this file take effect only when you restart the BOINC client.
 
 It can contain one or more of the following settings.
 (Prior to BOINC version 7.14, these tags (except <client_new_version_name>) were included in the ''options'' section of the **cc_config.xml** file.)
-<dl><dt>
 
-**\<client_download_url>URL</client_download_url>**
-</dt>
-<dd>
-The URL the user should visit to download the new client.  Default is **http://boinc.berkeley.edu/download_all.php**.
-</dd>
-</dl>
+```xml
+<client_download_url>URL</client_download_url>
+```
+The URL the user should visit to download the new client.
+Default is **http://boinc.berkeley.edu/download_all.php**.
 
-<dl><dt>
-
-**\<client_version_check_url>URL</client_version_check_url>**
-</dt>
-<dd>
-The URL to go to for XML list of client version.  Default is **http://boinc.berkeley.edu/download_all.php?xml=1**.
-</dd>
-</dl>
-
-<dl><dt>
-
-**\<client_new_version_name>NAME</client_new_version_name>**
-</dt>
-<dd>
+```xml
+<client_version_check_url>URL</client_version_check_url>
+```
+The URL to go to for XML list of client version.
+Default is **http://boinc.berkeley.edu/download_all.php?xml=1**.
+```xml
+<client_new_version_name>NAME</client_new_version_name>
+```
 The branded name of the client installer.  Default is **BOINC**.
-</dd>
-</dl>
 
-<dl><dt>
-
-**\<network_test_url>URL</network_test_url>**
-</dt>
-<dd>
+```xml
+<network_test_url>URL</network_test_url>
+```
 The URL to use when checking network connectivity; default is **http://www.google.com/**.
-</dd>
-</dl>
-
 
 ## Command-line options
 The BOINC client has the following command-line options.
