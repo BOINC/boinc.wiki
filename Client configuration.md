@@ -36,16 +36,16 @@ and save it in your [BOINC Data directory](BOINC_Data_directory) or project dire
 ### Client configuration
 
 The **cc_config.xml** file has the format:
-
-    <cc_config>
-    <options>
-    [ ... ]
-    </options>
-    <log_flags>
-    [ ... ]
-    </log_flags>
-    </cc_config>
-
+```xml
+<cc_config>
+<options>
+[ ... ]
+</options>
+<log_flags>
+[ ... ]
+</log_flags>
+</cc_config>
+```
 
 #### Options
 
@@ -966,15 +966,13 @@ Work fetch policy decisions.
 
 ### Project-level configuration
 
-This mechanism allows you to specify scheduling parameters for specific applications
+You can specify scheduling parameters for specific applications
 or app versions.
-It is available with **7.0.40+** client versions.
-
-To do this, create an ASCII file **app_config.xml** in the project's directory,
+To do this, create a file **app_config.xml** in the project's directory,
 e.g. when the project is SETI@home: {BOINC Data directory}\projects\setiathome.berkeley.edu.
 
-Use the following format:
-
+The file format:
+```xml
     <app_config>
     [<app>
     <name>Application_Name</name>
@@ -998,11 +996,11 @@ Use the following format:
     [<project_max_concurrent>N</project_max_concurrent>]
     [<report_results_immediately/>]
     </app_config>
+```
+The app name (in <name> and <app_name> elements) are case insensitive.
 
-All the tags use lowercase characters.<br>
-Both the <name> and <app_name> containers ''may'' contain uppercase characters for the application name.
-
-**Note:** The sections in square brackets are optional. When you want to use any, remove the square brackets.<br>
+**Note:** square brackets mean the element is optional;
+don't include them in the file.
 
 Each **\<app>** element specifies parameters for a given application:
 
