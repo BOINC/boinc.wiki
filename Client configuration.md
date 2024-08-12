@@ -820,8 +820,8 @@ The file format:
         [<report_results_immediately/>]
         [<fraction_done_exact/>]
         <gpu_versions>
-        <gpu_usage>.5</gpu_usage>
-        <cpu_usage>.4</cpu_usage>
+            <gpu_usage>.5</gpu_usage>
+            <cpu_usage>.4</cpu_usage>
         </gpu_versions>
     </app>]
     ...
@@ -840,7 +840,8 @@ The file format:
 The app name (in ```<name>``` and ```<app_name>``` elements) is case insensitive.
 
 
-Each ```<app>``` element specifies parameters for a given application:
+Each ```<app>``` element specifies parameters for a given application.
+Its elements are:
 
 ```xml
 <name>
@@ -858,7 +859,7 @@ The maximum number of tasks of this application to run at a given time.
 ```
 If set, base estimates of remaining time solely on the fraction done reported by the app.
 ```xml
-gpu_usage
+<gpu_usage>
 ```
 The number of GPU instances (possibly fractional)
 used by GPU versions of this app.
@@ -871,7 +872,7 @@ The number of CPU instances (possibly fractional) used by GPU versions of this a
 
 Each ```<app_version>``` element specifies parameters for a given app version;
 it overrides ```<app>```.
-
+Its elements are:
 
 ```xml
 <app_name>
