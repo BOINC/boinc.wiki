@@ -33,7 +33,7 @@ if set, don't use WSL (and hence don't use Docker)
 ```<allowed_wsl>name</allowed_wsl>```
 
 allow BOINC to use the given WSL image.
-BOINC is automatically allowed to use the boinc-desktop
+BOINC is automatically allowed to use the docker-desktop
 image if it's present.
 
 ## Apps that use WSL
