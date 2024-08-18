@@ -43,8 +43,9 @@ so the app can run in the slot directory,
 accessing only files there and in the project directory.
 
 Apps use a wrapper, wsl_wrapper.
-wsl_takes command-line arguments (like OS name and version)
+wsl takes command-line arguments (like OS name and version)
     telling it which WSL images to use
+
 On startup, the wrapper
 * figures out which WSL image to use
     (from the cmdling args and the list passed in app_init_data.xml)
