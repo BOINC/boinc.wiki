@@ -6,7 +6,7 @@ The validator will do two things:
 * For each job instance, it checks that the output file
 is entirely uppercase.
 * When there are two instances that pass this check,
-it will check that they have identical output files.
+it checks whether their output files are identical.
 
 Our validator will use two Python scripts.
 The first script, ```validate_init.py```, looks at a single output file,
@@ -47,7 +47,7 @@ in the ```<daemons>``` section:
 ```
 
 Then edit ```test/templates/worker_in``` to
-set the replications parameters:
+set the replication parameters:
 
 ```xml
     <workunit>
