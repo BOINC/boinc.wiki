@@ -167,7 +167,7 @@ if (foo) return blah;
 
 ### Comments and #ifdefs
 
-* For C++ and PHP, use `*` for all comments.
+* For C++ and PHP, use `//` for all comments.
 * End multi-line comments with an empty comment line, e.g.
 ```c
 // This function does blah blah
