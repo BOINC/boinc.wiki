@@ -1,7 +1,13 @@
 The WSL wrapper lets you run Linux applications
 on Windows computers using WSL.
-
 BOINC provides a WSL wrapper executable.
+
+The WSL wrapper
+* chooses a WSL distro to use
+* launches an app in that distro
+* monitors the app (e.g. CPU usage) and reports its status to the BOINC client
+* monitors suspend/resume/abort requests from the BOINC client and performs them.
+
 
 ## App versions
 
@@ -11,7 +17,25 @@ A WSL app version must include
 * A 'control script', the top-level executable that runs in WSL.
 Its logical name must be ```main```
 and it must have the ```<copy_file/>``` attribute.
-* Additional files, data or 'worker' executables.
+* Additional files: data files or 'worker' executables.
+
+## Command line args of the WSL wrapper
+
+```
+--os_name regexp
+--os_version regexp
+```
+Use only WSL distros whose OS name and version
+match the regular expressions.
+
+```
+--pass_thru X
+```
+Append X to the command used to run the app's control script (see below).
+X may specify multiple options, e.g.
+``
+--pass_thru '--foo 1 --blah 2'
+```
 
 ## The control script
 
