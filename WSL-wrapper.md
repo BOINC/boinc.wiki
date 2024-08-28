@@ -6,8 +6,7 @@ The WSL wrapper
 * chooses a WSL distro to use
 * launches an app in that distro
 * monitors the app (e.g. CPU usage) and reports its status to the BOINC client
-* monitors suspend/resume/abort requests from the BOINC client and performs them.
-
+* monitors process control requests (suspend/resume/abort) from the BOINC client and performs them.
 
 ## App versions
 
@@ -21,6 +20,7 @@ and it must have the ```<copy_file/>``` attribute.
 
 ## Command line args of the WSL wrapper
 
+Optional arguments:
 ```
 --os_name regexp
 --os_version regexp
@@ -33,7 +33,7 @@ match the regular expressions.
 ```
 Append X to the command used to run the app's control script (see below).
 X may specify multiple options, e.g.
-``
+```
 --pass_thru '--foo 1 --blah 2'
 ```
 
