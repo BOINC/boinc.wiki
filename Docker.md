@@ -43,23 +43,21 @@ so the app can run in the slot directory,
 accessing only files there and in the project directory.
 
 Apps use a wrapper, wsl_wrapper.
-wsl takes command-line arguments (like OS name and version)
-    telling it which WSL images to use
+This takes a cmdline arg saying which distro to use
 
-On startup, the wrapper
-* figures out which WSL image to use
-    (from the cmdling args and the list passed in app_init_data.xml)
-* runs a command in that image that runs the executable in the slot dir,
-    and gets its PID
+On startup, the wrapper runs 'main token' in the container, in the slot dir.
+This is a shell script that prints its own PID,
+then prints 'EOM token',
+then runs the application
 
-(Note: the executable is a generic Linux executable; no BOINC library)
+so the wrapper knows it's done.
 
-The wsl_wrapper then listens for suspend/resume messages from the BOINC client.
-To handle them, it runs a command in the WSL image
-to send the appropriate signal to the PID.
-It periodically runs a command in the WSL to get the WSS.
-Similar to the Unix version of standard wrapper,
-except that it sends signals differently.
+Poll:
+ps x ; echo token
+the wrapper parses this to get CPU time and WSS
+
+Suspend/resume:
+kill SIGSTOP PID ; echo token
 
 ## Apps that use Docker
 
