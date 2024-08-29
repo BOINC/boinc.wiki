@@ -55,13 +55,15 @@ In summary:
 
 * Edit ```app_test.cpp``` to specify your app's name, files and attributes.
 * Build the BOINC client.
-* Create a test directory, with a subdirectory ```slots/app_test```.
-* Put your application's executable in the test directory.
-* Put the job's input files in the test directory (with physical names).
-* Run the BOINC client in the test directory
+* Create a BOINC data directory, with a subdirectories ```slots/app_test```
+and ```projects/app_test```.
+Or you can use an existing BOINC data directory,
+and create these subdirectories.
+* Put your application's files, and input files, in the ```projects/app_test``` directory (with physical names).
+* Run the BOINC client in the data directory
 
 The client will run the job.
-When it's done, the output files (physical names) will be in the test
+When it's done, the output files (physical names) will be in the project
 directory, and stderr.txt will be in ```slots/app_test```.
 
 ### Using XML
