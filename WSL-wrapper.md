@@ -43,8 +43,6 @@ The control script 'main' must
 * Resolve input and output link files as needed,
 and connect the resulting paths to worker executables.
 * Execute the worker executable(s).
-* Create a file ```boinc_job_done``` if the job completes successfully.
-* Create a file ```boinc_job_fail``` if the job fails.
 
 Typically 'main' is a bash or perl script,
 since those are the languages present in stock WSL distros.
@@ -69,7 +67,6 @@ resolve () {
     sed 's/<soft_link>//; s/<\/soft_link>//' $1 | tr -d '\r\n'
 }
 $(resolve worker) --nsecs 60 $(resolve in) $(resolve out)
-touch boinc_job_done
 ```
 If instead the work reads from stdin and writes to stdout,
 the command might be
@@ -89,6 +86,5 @@ if [ ! -f prog2_done ]; then
     prog2; touch prog2_done
 fi
 ...
-touch boinc_job_done
 ```
 This prevents rerunning steps that have already been completed.

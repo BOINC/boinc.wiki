@@ -44,7 +44,7 @@ This will exercise the interaction with the client.
 There are two ways to do this.
 Both of them require describing your app's
 input and output files, and its other attributes.
-In the first way you describe these in C++;
+In the first way, you describe these in C++;
 in the second, you use XML.
 
 ### Using C++
@@ -53,12 +53,12 @@ In the BOINC source tree, open
 [client/app_test.cpp](https://github.com/BOINC/boinc/blob/master/client/app_test.cpp) and read the instructions there.
 In summary:
 
-* Edit ```app_test.cpp``` to specify your app's files and attributes.
+* Edit ```app_test.cpp``` to specify your app's name, files and attributes.
 * Build the BOINC client.
 * Create a test directory, with a subdirectory ```slots/app_test```.
 * Put your application's executable in the test directory.
-* Put the job's input files in the test directory (with logical names).
-* Run ```boinc --app_test foo``` where ```foo``` is the name of the executable.
+* Put the job's input files in the test directory (with physical names).
+* Run the BOINC client in the test directory
 
 The client will run the job.
 When it's done, the output files (physical names) will be in the test
