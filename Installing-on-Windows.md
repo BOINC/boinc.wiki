@@ -29,4 +29,4 @@ version of BOINC:
 
 ## Uninstalling BOINC
 
-Select Start/Control Panel/Add or Remove Programs. Select BOINC, then click Remove.
+In the Windows search box (lower left corner) type 'Apps & Features'. Select BOINC, then click Remove.
