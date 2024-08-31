@@ -13,7 +13,7 @@ To get started:
 
 ##  Running BOINC: basic 
 * Installing and uninstalling BOINC
-  * [Windows](Installing_on_Windows)
+  * [Windows](Installing-on-Windows)
   * [MacOS](Installing_on_MacOS)
   * [Linux](Installing_on_Linux)
   * [Android](Installing_on_Android)
