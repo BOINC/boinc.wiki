@@ -1,6 +1,6 @@
 * [Source code map](Source-code-map)
 * [The BOINC software development process](DevProcess)
-* [Building BOINC software](Building-boinc-software)
+* [[Building BOINC software]]
 * [Design documents](SoftwareDevelopment)
 * [Testing](SoftwareTesting)
 * [Possible tasks](DevProjects)
