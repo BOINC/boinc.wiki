@@ -1,5 +1,3 @@
-# Building BOINC software
-
 The BOINC software consists of several parts:
 * Server
 * Client software (client, Manager, boinccmd)
