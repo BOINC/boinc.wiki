@@ -31,7 +31,7 @@ in which case you can use pre-built executables).
 
 ## Client [(overview)](CompileClient)
 * [Win](CompileClient)
-* [Linux](Building-boinc-on-linux). See also [compatibility VM](VmCompatibility).
+* [Linux](Building-boinc-on-unix). See also [compatibility VM](VmCompatibility).
 * [Mac](MacBuild)
 * [Android](AndroidBuildClient)
 
