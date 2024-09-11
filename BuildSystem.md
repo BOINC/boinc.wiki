@@ -3,18 +3,23 @@
 The C++ part of BOINC consists of several components,
 divided into directories as follows:
 
-### client/
-the BOINC client
-### cliengui/
-the BOINC Manager (GUI for the client)
-### sched/, tools/
-the BOINC server
-### api/
-API for BOINC applications
-### lib/
-utility functions, used by all the above.
+```client/```: the BOINC client
 
-To build these components on Unix, first
+```clientgui/```: the BOINC Manager (GUI for the client)
+
+```sched/, tools/```: the BOINC server
+
+```api/```: API for BOINC applications
+
+```samples/```: wrappers and example applications
+
+```lib/```: utility functions, used by all the above
+
+NOTE: if you operate a BOINC project,
+you probably only need sched, tools, and maybe api.
+Use the configure options to select only the components you need.
+
+To build components on Unix, first
 [install the software prerequisites](SoftwarePrereqsUnix)
 and [get the BOINC source code](SourceCodeGit).
 Then, in the source code directory, type
@@ -25,20 +30,23 @@ Then, in the source code directory, type
 make
 ```
 
-If you have updated the tools used by the build system (make, autotools, gcc, ...) since your last build then you have to force a rebuild of the files created by _autosetup using
+If you have updated the tools used by the build system
+(make, autotools, gcc, ...) since your last build,
+rebuild the files created by _autosetup using
 
 ```
 ./_autosetup -f
 ```
 
 If you're creating a project, you need the server and API
-(you **don't** need the client software; participants can get that from the BOINC web site). Use
+(you **don't** need the client software;
+participants can get that from the BOINC web site). Use
 
 ```
 ./configure --disable-client --disable-manager
 ```
 
-If you're porting the BOINC client to a new platform, use
+To build the client and clientgui, use
 
 ```
 ./configure --disable-server
