@@ -18,7 +18,7 @@ divided into directories as follows:
 NOTE: if you're creating or upgrading a BOINC project,
 you **don't** need the client software;
 participants can get that from the BOINC web site.
-You probably only need sched, tools, and maybe api.
+You only need sched, tools, and maybe api.
 
 To build components on Unix, first
 [install the software prerequisites](SoftwarePrereqsUnix)
@@ -61,10 +61,7 @@ The options are as follows.
 
 ### General options
 
-```
--h, --help
-```
-display configuration options and exit.
+```-h, --help```: display configuration options and exit.
 
 ### Selecting components
 
