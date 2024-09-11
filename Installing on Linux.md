@@ -121,7 +121,7 @@ If you want to build BOINC on Linux, you need to keep in mind that BOINC consist
 Instructions for building BOINC from source code are in a separate developer's wiki.  You will need to start with these pages:
 * [Software Prerequisites for Linux](http://boinc.berkeley.edu/trac/wiki/SoftwarePrereqsUnix)
 * [Get BOINC source code](http://boinc.berkeley.edu/trac/wiki/SourceCodeGit)
-* [Building BOINC on Unix](http://boinc.berkeley.edu/trac/wiki/BuildSystem)
+* [Building BOINC on Unix](http://boinc.berkeley.edu/trac/wiki/Building-boinc-on-unix)
 
 There is also useful documentation on other web sites:
 * [Building the BOINC Client Software](http://www.boinc-wiki.info/Building_the_BOINC_Client_Software) (from the Unofficial BOINC wiki)

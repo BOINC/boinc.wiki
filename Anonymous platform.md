@@ -20,7 +20,7 @@ This can be used only for projects that make their source code available.
 As an example, see the [instructions for SETI@home](http://setiweb.ssl.berkeley.edu/sah_porting.php).
 
 If the BOINC client is not available for your platform,
-you must [build it yourself](BuildSystem).
+you must [build it yourself](SoftwareBuilding).
 
 To use the anonymous platform mechanism for a particular project:
 

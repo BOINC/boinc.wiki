@@ -1,5 +1,3 @@
-# Building BOINC on Unix
-
 The C++ part of BOINC consists of several components,
 divided into directories as follows:
 

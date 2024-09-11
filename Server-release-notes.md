@@ -5,7 +5,7 @@ git clone https://github.com/BOINC/boinc.git
 cd boinc
 git checkout tags/server_release/1.4/1.4.2 -b server_release/1.4.2
 ```
-The code can then be built as described in the [documentation](BuildSystem). 
+The code can then be built as described [here](Building-boinc-on-unix). 
 ```
 ./_autosetup
 ./configure --disable-client --disable-manager

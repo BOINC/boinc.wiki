@@ -32,7 +32,7 @@ In this case you should build using:
 make
 ```
 
-See [details of the build system](BuildSystem).
+See [details of the build system](Building-boinc-on-unix).
 
 The result (in the sea/ directory) will be a self-extracting archive (boinc_x.y.z_i686-pc-linux-gnu.sh) containing the BOINC client software.
 
@@ -40,7 +40,7 @@ The result (in the sea/ directory) will be a self-extracting archive (boinc_x.y.
 
 * Download and install [prerequisites](SoftwarePrereqsUnix)
 * [Download current source code](SourceCodeGit)
-* [Configure (with --disable_server) and make](BuildSystem)
+* [Configure (with --disable_server) and make](Building-boinc-on-unix)
 
 The result (in the sea/ directory) will be a self-extracting archive (boinc_x.y.z_PLATFORM.sh) containing the BOINC client software. If you have old versions of libraries (curl, openssl etc.) in /usr/lib, and newer versions somewhere else (like /usr/local/lib) you may need to tell the linker where to find the newer versions, as in:
 ```

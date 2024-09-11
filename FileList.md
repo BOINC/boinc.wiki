@@ -119,7 +119,7 @@
 ||[xml.php](//xml.php)||XmlFormat||
 ||[dev_flow.php](//dev_flow.php)||DevProcess||
 ||[auto_update.php](//auto_update.php)||AutoUpdate||
-||[build_system.php](//build_system.php)||BuildSystem||
+||[build_system.php](//build_system.php)||Building-boinc-on-unix||
 ||[client_sched.php](//client_sched.php)||ClientSchedVersionFour||
 ||[coding.php](//coding.php)||CodingStyle||
 ||[compile_client.php](//compile_client.php)||CompileClient||

@@ -2,7 +2,7 @@
 
 See:
 * [Prepare build machine](PrepareLinuxBuildMachine)
-* [Building BOINC on Unix](BuildSystem).
+* [Building BOINC on Unix](Building-boinc-on-unix).
 * [Unix client package layout](UnixClientPackage).
 * [BOINC RPM spec](RpmSpec).
 

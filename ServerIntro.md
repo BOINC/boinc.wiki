@@ -80,7 +80,7 @@ When serving your project files from Apache, note that all directories up to and
 ### Installing BOINC software
 * Download and install the needed [software prerequisites](SoftwarePrereqsUnix).
 * [Download](SourceCodeGit) the BOINC software.
-* [Configure and build](BuildSystem) the BOINC software.
+* [Configure and build](Building-boinc-on-unix) the BOINC software.
 
 ### Make Project
 After installation the BOINC software, you should run the [make_project](MakeProject) script to create the project.

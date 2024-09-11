@@ -30,7 +30,7 @@ make
 ## Other UNIX systems
 
 * [Software prerequisites](SoftwarePrereqsUnix)
-* [configure/build](BuildSystem)
+* [configure/build](Building-boinc-on-unix)
 
 ### GLUT notes
 
