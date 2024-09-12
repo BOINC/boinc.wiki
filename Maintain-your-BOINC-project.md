@@ -1,0 +1,33 @@
+If you operate a BOINC project, you can do various things
+to keep it healthy and growing:
+
+## Participate in the BOINC community
+
+* Subscribe to the [boinc_projects email list](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects).
+* Attend the BOINC Projects Zoom call; these happen every few months
+  and are announced on the email list.
+* Attend the yearly [BOINC workshop](https://github.com/BOINC/boinc/wiki/BOINCEvents) if you can.
+
+## Upgrade server software
+
+Enhancements, bug fixes, and features are continuously being added to the BOINC server software.
+When there's a new release, we recommend that you [upgrade](ToolUpgrade).
+
+To facilitate this, avoid modifying BOINC code.
+The code already has lots of ways to make customizations
+without modifying the code.
+If you need something additional, let us know (create an issue).
+
+## Develop new app versions
+
+* If possible, develop versions for Windows, Mac, and Linux.
+* Develop versions for GPU.  Vendor-specific libraries (CUDA, Metal) are faster.
+OpenCL is slower but works on most GPU types (NVIDIA, AMD, Intel, Apple).
+
+## Interact with your users
+
+* Post news items regularly.
+* Monitor and participate in your forums.  Appoint moderators if needed.
+* Develop web content.
+* Check for spam (user accounts, profiles, message boards).
+  Use [anti-spam mechanisms](ProtectionFromSpam) as needed.
