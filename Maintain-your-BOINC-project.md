@@ -14,7 +14,7 @@ Enhancements, bug fixes, and features are continuously being added to the BOINC 
 When there's a new release, we recommend that you [upgrade](ToolUpgrade).
 
 To facilitate this, avoid modifying BOINC code.
-The code already has lots of ways to make customizations
+There are lots of override mechanisms that let you make customizations
 without modifying the code.
 If you need something additional, let us know (create an issue).
 
