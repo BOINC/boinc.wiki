@@ -19,6 +19,15 @@ There are lots of override mechanisms that let you make customizations
 without modifying the code.
 If you need something additional, let us know (create an issue).
 
+## Check log files
+
+Periodically check the [server log files](Server-trouble-shooting).
+Look for ```[CRITICAL]```.
+
+Periodically check your Apache error log
+(usually ```/var/log/apache2/error.log```).
+PHP warnings and errors appear here.
+
 ## Develop new app versions
 
 * If possible, develop versions for Windows, Mac, and Linux.
