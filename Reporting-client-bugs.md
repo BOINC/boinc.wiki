@@ -1,16 +1,14 @@
-# Reporting bugs
-
 To report a bug in the BOINC client
 (or to request a new feature or enhancement)
 do the following, in the given order:
 
 * Post to the [BOINC message boards](https://boinc.berkeley.edu/forum_index.php).
    It may turn out that the bug is known, or is not actually a bug.
-* Alternatively, email the [BOINC Alpha ](https://groups.google.com/a/ssl.berkeley.edu/d/forum/boinc_alpha) email list.
+* Create an "issue" on [the BOINC Github repo](https://github.com/BOINC/boinc/issues).
+* Email the [BOINC Alpha ](https://groups.google.com/a/ssl.berkeley.edu/d/forum/boinc_alpha) email list.
    Note: when you post to boinc_alpha, attachments are stripped from your email;
    include text inline rather than as attachments.
-   There's a 1 MB limit.**
-* If it's a new bug, create an "issue" on [the BOINC Github page](https://github.com/BOINC/boinc/issues).
+   There's a 1 MB limit.
 
 Please include:
 * The context: what platform, what version of BOINC, anything else that might be relevant.
@@ -18,7 +16,6 @@ Please include:
 * The exact nature of the problem.
 * The relevant parts of your message logs (see below).
 
-**If you don't include this information, we probably won't be able to fix the bug.**.
 In general we're only interested in bug reports for the current public release,
 or for the latest testing release.
 
@@ -32,13 +29,13 @@ On windows, these are called **boinc.exe** and **boincmgr.exe** respectively.
 
 Usually if the Manager shows "can't connect" it means the client has crashed.
 You can verify this as follows.
-Windows: run the Task Manager (ctrl-shift-esc) and check that there's no process named 'boinc.exe'.
-Mac/Linux: run ```ps``` and check that there's no process named 'boinc'.
+Windows: run the Task Manager (ctrl-shift-esc) and check for a process named 'boinc.exe'.
+Mac/Linux: run ```ps``` and check for a process named 'boinc'.
 
 If the client or manager crashes, information about
 the crash is written to a file in the BOINC data directory:
 **stderrgui.txt** for the manager, **stderrdae.txt** for the client.
-Email [David](ProjectPeople),
+[Email us](ProjectPeople),
 describing the situation and attaching the relevant file.
 
 ## The Client Emulator
@@ -57,7 +54,7 @@ This will allow us to debug the problem on our own computers,
 which generally makes it easy to fix.
 
 If the emulator doesn't reproduce the bug:
-* tell [David](ProjectPeople); we may need to improve the emulator.
+* [Tell us](ProjectPeople); we may need to improve the emulator.
 * enable the relevant log flags (see below) and send us a segment of
    the resulting message log.
    Please point out exactly where you think the client did the wrong thing.
@@ -141,10 +138,3 @@ Screensaver problems
 ```xml
 <scrsave_debug>1</scrsave_debug>
 ```
-
-Applications not reporting CPU time, fraction done correctly
-
-```xml
-<app_msg_receive>1</app_msg_receive>
-```
-
