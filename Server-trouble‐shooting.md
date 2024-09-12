@@ -1,8 +1,4 @@
-# Trouble-shooting a BOINC server
-
-## Trouble-shooting tools
-
-### Log files
+## Log files
 
 Each server component (scheduler, feeder, transitioner, etc.) has its own log file.
 These files are in the **log_HOSTNAME** subdirectory of the project directory.
@@ -20,7 +16,7 @@ To control the verbosity of the log files:
   If you run server components with **-d 4**, their database queries will be logged.
   This is useful for tracking down database-level problems.
 
-### Examining the database
+## Examining the database
 
 The [admin web interface](HtmlOps) provides a web-based interface for
 browsing your project's database.
@@ -32,7 +28,7 @@ You can also use MySQL tools such as
 * [mytop](http://jeremy.zawodny.com/mysql/mytop/): like 'top' for MySQL: shows running queries.
 * [phpMyAdmin](http://www.phpmyadmin.net/): general-purpose web interface to MySQL
 
-### Examining shared memory
+## Examining shared memory
 
 The command
 ```
