@@ -96,4 +96,4 @@ If these tips don't solve your problem:
 
 ## Report a Bug
 
-If all else fails, you may need to [report a bug](ReportBugs). Bug reports are **not** for general troubleshooting. Please discuss the bug on the [BOINC message boards](https://boinc.berkeley.edu/dev/) and gather as much information as you can before submitting your report.
+If all else fails, you may need to [report a bug](Reporting-client-bugs). Bug reports are **not** for general troubleshooting. Please discuss the bug on the [BOINC message boards](https://boinc.berkeley.edu/dev/) and gather as much information as you can before submitting your report.

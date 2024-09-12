@@ -54,7 +54,7 @@ to report test results.
 
 In addition to reporting negative test results,
 we strongly encourage you to
-[submit detailed bug reports](ReportBugs).
+[submit detailed bug reports](Reporting-client-bugs).
 
 If you're not sure whether something is a problem, post to the boinc_alpha@ssl.berkeley.edu email list.
 

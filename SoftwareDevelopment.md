@@ -89,7 +89,7 @@
 * [The BOINC database](DataBase)
 * [Backend state transitions](BackendState)
 * [The logic of backend programs](BackendLogic)
-* [Debugging server components](ServerDebug)
+* [Debugging server components](Server-trouble-shooting)
 * [Notes on BOINC server security](ServerSecurity)
 * [Export statistics for 3rd-party sites](DbDump)
 * [Single-job submission](SingleJobImpl)

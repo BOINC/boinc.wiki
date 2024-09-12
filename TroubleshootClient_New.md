@@ -39,7 +39,7 @@ If you try to attach to a project that's down, you'll get this error. Wait a whi
 This means BOINC can't do any communication at all. Check the common [network problems](TroubleshootClient_Network).
 
 ## BOINC is crashing
-Crashes are rare, and if you are unlucky enough to experience a crash (or repeated crashes) then the developers would like to learn from them and help you if possible. First, check for outstanding crash problems, then use the instructions for [reporting crashes](ReportBugs).
+Crashes are rare, and if you are unlucky enough to experience a crash (or repeated crashes) then the developers would like to learn from them and help you if possible. First, check for outstanding crash problems, then use the instructions for [reporting crashes](Reporting-client-bugs).
 
 ![TicketQuery](status=new|assigned|reopened&keywords~=crash&order=priority,count)
 ![TicketQuery](status=new|assigned|reopened&keywords~=crash&order=priority)
@@ -63,4 +63,4 @@ If these troubleshooting steps don't solve your problem:
 
 ## Report a Bug
 
-If all else fails, you may need to [report a bug](ReportBugs). Bug reports are **not** for general troubleshooting. Please discuss the bug on the [BOINC message boards](/dev/) and gather as much information as you can before submitting your report.
+If all else fails, you may need to [report a bug](Reporting-client-bugs). Bug reports are **not** for general troubleshooting. Please discuss the bug on the [BOINC message boards](/dev/) and gather as much information as you can before submitting your report.

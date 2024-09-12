@@ -12,7 +12,7 @@ and pick specific projects.
 
 ## Report bugs
 
-Instructions for reporting bugs are [here](ReportBugs).
+Instructions for reporting bugs are [here](Reporting-client-bugs).
 
 ## Testing
 

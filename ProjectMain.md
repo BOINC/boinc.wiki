@@ -142,7 +142,7 @@ most of it is for advanced features that you probably won't need.
 
 ## Maintaining a BOINC project
 
-* [Trouble-shooting server components](ServerDebug)
+* [Server trouble-shooting](Server-trouble-shooting)
 * [Upgrading a project's server software](ToolUpgrade)
   * [Server software change log](ServerUpdates)
 * [Increasing server capacity](MultiHost)

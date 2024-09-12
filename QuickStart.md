@@ -28,7 +28,7 @@ account key: XXX
 $ boinccmd --project_attach https://a.b.c/test/ XXX
 ```
 
-Your BOINC client will immediately begin fetching and executing jobs from the server (the jobs are for a sample application that uses 1 minute of CPU time and processes a 4 MB file). You can repeat this on as many computers as you want. Voila!  You're doing distributed computing. If you run into problems (like no work send to clients) please read [Trouble-shooting server components](ServerDebug).
+Your BOINC client will immediately begin fetching and executing jobs from the server (the jobs are for a sample application that uses 1 minute of CPU time and processes a 4 MB file). You can repeat this on as many computers as you want. Voila!  You're doing distributed computing. If you run into problems (like no work send to clients) please read [Trouble-shooting server components](Server-trouble-shooting).
 
 In a web browser, visit **https://a.b.c/test**. You will see your project's web site. You can log in (using the same email/password) and access your volunteer account information.
 
