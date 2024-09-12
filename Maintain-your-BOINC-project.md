@@ -4,6 +4,7 @@ to keep it healthy and growing:
 ## Participate in the BOINC community
 
 * Subscribe to the [boinc_projects email list](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects).
+  If you have any problems or questions, post there (or create a Github issue).
 * Attend the BOINC Projects Zoom call; these happen every few months
   and are announced on the email list.
 * Attend the yearly [BOINC workshop](https://github.com/BOINC/boinc/wiki/BOINCEvents) if you can.
@@ -21,7 +22,7 @@ If you need something additional, let us know (create an issue).
 ## Develop new app versions
 
 * If possible, develop versions for Windows, Mac, and Linux.
-* Develop versions for GPU.  Vendor-specific libraries (CUDA, Metal) are faster.
+* Develop GPU versions.  Vendor-specific toolkits (CUDA, Metal) are faster.
 OpenCL is slower but works on most GPU types (NVIDIA, AMD, Intel, Apple).
 
 ## Interact with your users
