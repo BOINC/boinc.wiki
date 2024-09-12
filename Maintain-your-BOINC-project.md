@@ -31,3 +31,13 @@ OpenCL is slower but works on most GPU types (NVIDIA, AMD, Intel, Apple).
 * Develop web content.
 * Check for spam (user accounts, profiles, message boards).
   Use [anti-spam mechanisms](ProtectionFromSpam) as needed.
+
+## Promote your project
+
+Get to know your institution's PR person.
+Tell them about your project.
+Encourage them to seek coverage (mainstream media, social media)
+when you have something to announce.
+
+Make sure your project is covered on your institution's web site,
+alumni magazine, etc.
