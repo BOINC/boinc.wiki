@@ -2,12 +2,16 @@
 
 Each server component (scheduler, feeder, transitioner, etc.) has its own log file.
 These files are in the **log_HOSTNAME** subdirectory of the project directory.
-Most error conditions are reported in the log files.
+The logs have entries for errors,
+indicated by ```CRITICAL```; e.g.
+```
+make_work_mt.out:1601921:2022-08-16 20:36:53.1759 [CRITICAL] can't find wu wu_multi_thread_nodelete
+```
 
-If you're interested in the history of a particular job,
-grep for `WU#12345` or `RESULT#12345` (where 12345 represents the ID) in the log files.
-The [html/ops pages](HtmlOps) also provide an interface for this.
+This generally means that something that needs to happen isn't happening;
+you need to figure it out and fix it.
 
+In addition, log entries can describe normal events.
 To control the verbosity of the log files:
 
 * Scheduler: set the desired [logging options](ProjectOptions#Logging)
@@ -15,6 +19,10 @@ To control the verbosity of the log files:
 * daemons: pass the cmdline arg "-d N" (1=least verbose, 4=most verbose)
   If you run server components with **-d 4**, their database queries will be logged.
   This is useful for tracking down database-level problems.
+
+If you're interested in the history of a particular job,
+grep for `WU#12345` or `RESULT#12345` (where 12345 represents the ID) in the log files.
+The [html/ops pages](HtmlOps) also provide an interface for this.
 
 ## Examining the database
 
