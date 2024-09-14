@@ -1,4 +1,3 @@
-# Events
 * The 2024 BOINC Workshop (May 29-31, Geneva)
   * [Schedule (click on Detailed View under Timetable)](https://indico.cern.ch/event/1379525/timetable/#20240529)
 * The 2023 BOINC Workshop, March 1/8 (online)
