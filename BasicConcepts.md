@@ -5,7 +5,7 @@
 A **project** is an entity that does distributed computing using BOINC.
 Projects are independent; each one has its own applications, database, web site, and servers,
 and is not affected by the status of other projects.
-Each project is identified by a [master URL](ServerComponents#ThemasterURL),
+Each project is identified by a [master URL](MasterURL),
 the URL of its web site.
 Multiple projects can coexist on a single server computer.
 
