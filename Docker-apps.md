@@ -1,4 +1,5 @@
-You can run Docker apps under BOINC:
+You can run Docker apps under BOINC.
+To do so:
 
 * Develop your application in the software environment of your choice
 (say, particular versions of Linux and Python,
@@ -9,45 +10,39 @@ i.e. write a Dockerfile that builds the environment.
 
 * Create BOINC app versions that combine your
 Docker image (and other files if needed) with a
-"Docker wrapper" (supplied by BOINC) that
+"Docker wrapper" program (supplied by BOINC) that
 interfaces between Docker and the BOINC client,
 running your jobs in Docker containers.
 
-Your application can then run on all major platforms
-(Linux, Windows, Mac OS).
+Your application can then run on all major platforms (Linux, Windows, Mac OS).
 In that sense it's similar to BOINC's support
 for [apps that run in VirtualBox virtual machines](VboxApps).
-However, the Docker approach has advantages:
+However, the Docker approach has several advantages:
 
 * Docker apps can access GPUs.
-* Docker apps use much disk space
-(tens of MBs rather than GBs).
+* Docker apps use much disk space (tens of MBs rather than GBs).
 * Starting a Docker container takes less time
 than starting a virtual machine.
 
-The remainder of this document describes
-BOINC's support for Docker apps.
-For a simple example, see the
-[[Docker app cookbook]].
+The remainder of this document describes BOINC's support for Docker apps.
+For a simple example, see the [[Docker app cookbook]].
 
 ## The Docker wrapper
 
 The Docker wrapper (```docker_wrapper```) interfaces BOINC to Docker.
-It serves as the main program of Docker apps.
+It is the main program of Docker apps.
 
 The Docker wrapper reads a config file, ```job.toml```.
-
 This file, which is in [TOML](https://toml.io/en/) format,
 can contain the following items:
 
 ```
 slot_dir_mount = "/app/slot"
-```
-Mounts the job's slot directory at the given mount point in the container.
-```
 project_dir_mount = "/app/project"
 ```
-Mounts the job's project directory at the given mount point in the container.
+Mounts the job's slot or project directory
+at the given mount point in the container.
+
 ```
 copy_to_container = [
     {src="in", dst="/app/in"}
@@ -65,6 +60,18 @@ copy_from_container = [
 After the job has completed successfully,
 copy the files at the given paths in the container
 to the given names in the slot directory.
+
+```
+use_gpu = true
+```
+Allow GPU access from the container.
+
+```
+checkpoint_period = 3600
+```
+
+Specify a checkpoint period,
+overriding the computing preferences.
 
 ## File access options
 
@@ -108,12 +115,11 @@ project_dir_mount = "/app/project"
 
 Input files should not be marked as ```<copy_file/>```.
 Your container must contain a script
-that converts BOINC's link files to phyical names:
+that converts BOINC's link files to physical names:
 ```
 #! /bin/sh
 
-sed 's/<soft_link>..\/..\/projects\///; s/[^\/]*\///; s/<\/soft
-_link>//' $1 | tr -d '\r\n'
+sed 's/<soft_link>..\/..\/projects\///; s/[^\/]*\///; s/<\/soft_link>//' $1 | tr -d '\r\n'
 ```
 
 and the main program in the container must be a shell script
@@ -155,6 +161,7 @@ app version and workunit in several different ways.
 
 In this model, the app version contains
 * Dockerfile
+version and possible a new app.
 * executable
 * docker_wrapper
 * job.toml
