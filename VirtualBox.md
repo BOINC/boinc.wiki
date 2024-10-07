@@ -6,8 +6,6 @@ For example, this allows a Windows computer to run Linux,
 with no need to install Linux separately on the hard drive,
 or to reboot when switching between the OSes. 
 
-Given the benefits, we encourage you to install VirtualBox
-
 ##  Virtualization and BOINC 
 
 BOINC uses virtualization to allow scientists to develop applications
@@ -22,13 +20,14 @@ please see their web site at https://www.virtualbox.org/
 
 To run VM apps, your computer must have VirtualBox installed.
 Starting with version 7.2.28, the recommended BOINC installer for Windows
-includes VirtualBox as well. You can also install VirtualBox separately.
+includes VirtualBox as well.
+You can also install VirtualBox separately.
 
-We recommend the VirtualBox version that is included in the recommended
-BOINC Windows installer, since newer VirtualBox versions could not work
-correctly for all projects.
+We recommend using the VirtualBox version that is included in the recommended
+BOINC Windows installer;
+newer VirtualBox versions may not work correctly for some projects.
 
-If you are running Windows, it is essential that you install a version
+If you are running Windows, you must use a version
 of BOINC that matches your version of Windows - use 64-bit BOINC on
 64-bit versions of Windows, 32-bit BOINC on 32-bit versions of Windows. 
 Otherwise, BOINC will not be able to detect the presence of VirtualBox.
@@ -37,11 +36,19 @@ Otherwise, BOINC will not be able to detect the presence of VirtualBox.
 
 The use of virtualization in BOINC provides several advantages:
 
-* It makes it easier for scientists to develop applications for BOINC, since they no longer have to build and maintain versions of their programs for Windows and Mac.
+* It makes it easier for scientists to develop applications for BOINC,
+since they don't have to build and maintain versions of their programs
+for Windows and Mac.
 
-* It provides increased security for volunteers. Virtual machines provide a very strong security barrier; a program running in a virtual machine has no access to the files on the "host" operating system.
+* It provides increased security for volunteers.
+Virtual machines provide a very strong security barrier;
+a program running in a virtual machine has no access to the files
+on the "host" operating system.
 
-* VM apps are automatically "restartable". The contents of the VM are written to disk every few minutes, and if your computer is turned off for a while, the application can restart close to where it left off.
+* VM apps are automatically "restartable".
+The contents of the VM are written to disk every few minutes,
+and if your computer is turned off for a while,
+the application can restart close to where it left off.
 
 ##  Hardware acceleration 
 
