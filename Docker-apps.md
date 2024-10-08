@@ -20,7 +20,7 @@ for [apps that run in VirtualBox virtual machines](VboxApps).
 However, the Docker approach has several advantages:
 
 * Docker apps can access GPUs.
-* Docker apps use much disk space (tens of MBs rather than GBs).
+* Docker apps use much less disk space (tens of MBs rather than GBs).
 * Starting a Docker container takes less time
 than starting a virtual machine.
 
@@ -208,7 +208,7 @@ The executable is not code-signed
 
 We call this semi-universal because there's still
 a separate app for each application.
-You can validators and assimilators that are specific
+You can use validators and assimilators that are specific
 to the applications.
 
 ### Universal model
