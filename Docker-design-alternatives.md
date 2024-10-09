@@ -53,3 +53,10 @@ Questions:
 * Is there any performance difference between the 2 approaches?
 * Can apps use GPUs in the WSL approach?
 * Can we run multithread apps in the WSL approach?
+
+## Other platforms
+
+Linux: require volunteer to install Docker manually (and optionally CRUI)?
+Use this directly or run Docker inside of a Docker container?  Can you do that?
+
+Mac OS: I think we have to use Docker Desktop.
