@@ -40,6 +40,10 @@ In particular we can include the CRUI library
 in order for the Docker engine to be running
 (is there a way to do this automatically?)
 
+* We don't really want the volunteer to know about Docker,
+or see the Docker GUI (which lets them fiddle around with
+images and containers, possibly breaking things).
+
 Disadvantages of the WSL approach:
 
 * The BOINC Docker WSL image might be large - not sure.
