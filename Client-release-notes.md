@@ -8,8 +8,14 @@ For these projects (currently CPDN) the memory usage bound
 (rather than the actual working set size) will determine how many jobs are started.
 This avoids starting too many jobs and running out of RAM or swap space.
 - Manager: make the download URL a link in 'new version available' dialog.
-- Don't show HTML tags in message log.
+- Manager: add application name to task properties.
+- Don't show HTML tags in event log.
+- Get idle time only if preferences need it.
 - If RPC to get client versions fails, keep the old file.
+- Work fetch:fix bug when using max concurrent.
+- Work fetch: fix "don't need" reasons
+- If using a dynamic account manager, use preferences from it.
+- Show mem and disk sizes in GB instead of MB.
 
 ## Changes in 8.0.2
 Linux:
