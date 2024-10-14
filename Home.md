@@ -6,7 +6,7 @@ Use volunteer computing to get big computing power at little cost
 
 Donate your idle computing power to science projects,
 or help in a variety of other ways.
-See the [BOINC User Manual](https://github.com/BOINC/boinc/wiki/User_manual).
+See the [BOINC User Manual](User-manual).
 
 ## [BOINC developers](boinc-software-development)
 
