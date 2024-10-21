@@ -96,7 +96,7 @@ send only to hosts whose CPU vendor matches the regular expression.
   Example CPU vendors are "GenuineIntel" and "AuthenticAMD",
   so to match Intel CPUs you could use
 ```xml
-<cpu_vendor_regext>.*Intel</cpu_vendor_regexp>
+<cpu_vendor_regex>.*Intel</cpu_vendor_regex>
 ```
 ```xml
 <cpu_model_regex>regex</cpu_model_regex>
