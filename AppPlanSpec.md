@@ -10,15 +10,15 @@ You can specify plan classes using an XML configuration file with the format
 </plan_classes>
 ```
 
-Name this file **plan_class_spec.xml** and put it in your project directory.
+Name this file ```plan_class_spec.xml``` and put it in your project directory.
 This will replace the built-in plan classes.
 
 An example configuration file is [here](https://boinc.berkeley.edu/gitweb/?p=boinc-v2.git;a=blob;f=sched/plan_class_spec.xml.sample).
 This file specifies the [predefined plan classes](AppPlan#Predefinedplanclasses).
 
 The specification of a plan class has the following format.
-All elements except **\<name>** are optional.
-In version numbers, M is major, m is minor, R is release.
+All elements except ```\<name>``` are optional.
+In version numbers, MM is major, mm is minor, RR is release.
 
 ## General
 
@@ -29,13 +29,13 @@ the name of the plan class; must obey the [rules for names](AppPlan#Planclassnam
 ```xml
 <disabled/>
 ```
-if plan class is disabled
+this plan class is disabled
 ```xml
-<max_core_client_version>MMmmrr</max_core_client_version>
+<max_core_client_version>MMmmRR</max_core_client_version>
 ```
 send only to BOINC clients of less than or equal version number.
 ```xml
-<min_core_client_version>MMmmrr</min_core_client_version>
+<min_core_client_version>MMmmRR</min_core_client_version>
 ```
 send only to BOINC clients of greater than or equal version number.
 ```xml
@@ -160,7 +160,7 @@ If set, each application thread uses a physical CPU;
 
 Floating-point intensive apps should use this,
 since pairs of logical CPUs generally share an FPU.
-Multi-thread VM-based apps should do so as well, since VMWare may refuse to create a VM with more threads than NPC.
+Multi-thread VM-based apps should do so as well, since VirtualBox may refuse to create a VM with more threads than NPC.
 
 Note: the number of CPUs sent to the client,
 and visible to the user, is in terms of logical CPUs.
@@ -207,7 +207,7 @@ Required:
 ```xml
 <gpu_type>X</gpu_type>
 ```
-the GPU type (generally **nvidia**, **amd**, **intel**, or **apple_gpu**)
+the GPU type (generally ```nvidia```, ```amd```, ```intel```, or ```apple_gpu```)
 
 Optional:
 ```xml
@@ -380,7 +380,7 @@ Requires Metal libraries.
 ```
 Minimum Metal version.
 
-## [VirtualBox](VirtualBox) apps
+## VirtualBox apps
 
 ```xml
 <virtualbox/>
@@ -407,7 +407,8 @@ exclude a particular [VirtualBox](VirtualBox) version (can have > 1 of these)
 ```
 send only to hosts with enabled VM hardware acceleration.
 
-Note: [VirtualBox](VirtualBox) apps can be multicore (set \<min_ncpus> and \<max_threads>).
+Note: [VirtualBox](VirtualBox) apps can be multicore
+(set ```\<min_ncpus>``` and ```\<max_threads>```).
 However, when sent to hosts without enabled VM hardware acceleration,
 they'll be run single-core.
 
@@ -425,6 +426,7 @@ maximum Android version
 ```xml
 <avg_ncpus>x</avg_ncpus>
 ```
-average # CPUs used.  Use for non-compute-intensive apps;
+average # CPUs used.
+Use for [non-compute-intensive](NonCpuIntensive) apps;
 for others it's calculated for you.
 
