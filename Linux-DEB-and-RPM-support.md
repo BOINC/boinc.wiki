@@ -34,14 +34,22 @@ The purpose of this page is to show the last version of BOINC available for ever
 | ✔️ | 38 | April 14 2023 | ❌ May 2024 | 2.37 | [8.0.2](https://boinc.berkeley.edu/dl/linux/stable/fc38/) | [8.0.4](https://boinc.berkeley.edu/dl/linux/alpha/fc38/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/fc38/) |
 | ✔️ | 39 | November 11 2023 | ✔️ November 2024 | 2.38 | [8.0.2](https://boinc.berkeley.edu/dl/linux/stable/fc39/) | [8.0.4](https://boinc.berkeley.edu/dl/linux/alpha/fc39/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/fc39/) |
 | ✔️ | 40 | April 23 2024 | ✔️ May 2025 | 2.39 | [8.0.2](https://boinc.berkeley.edu/dl/linux/stable/fc40/) | [8.0.4](https://boinc.berkeley.edu/dl/linux/alpha/fc40/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/fc40/) |
+| ✔️ | 41 | October 29 2024 | ✔️ November 2025 | 2.40 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc41/) | [-](https://boinc.berkeley.edu/dl/linux/alpha/fc41/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/fc41/) |
 
 
 ### Installation:
+#### For Fedora 37, 38, 39, 40
 1. `sudo dnf install dnf-plugins-core`
 2. `sudo dnf config-manager --add-repo https://boinc.berkeley.edu/dl/linux/[stable][alpha][nightly]/[fc37][fc38][fc39][fc40]`
 3. `sudo dnf config-manager --set-enabled boinc.berkeley.edu_dl_linux_[stable][alpha][nightly]_[fc37][fc38][fc39][fc40]`
 4. `sudo rpm --import https://boinc.berkeley.edu/dl/linux/[stable][alpha][nightly]/[fc37][fc38][fc39][fc40]/boinc.gpg`
 5. `sudo yum install boinc-client boinc-manager`
+#### For Fedora 41
+1. `sudo dnf install dnf-plugins-core`
+2. `sudo dnf config-manager --add-repo https://boinc.berkeley.edu/dl/linux/[stable][alpha][nightly]/[fc37][fc38][fc39][fc40]`
+3. `sudo dnf config-manager --set-enabled boinc.berkeley.edu_dl_linux_[stable][alpha][nightly]_[fc37][fc38][fc39][fc40]`
+4. `sudo rpm --import https://boinc.berkeley.edu/dl/linux/[stable][alpha][nightly]/[fc37][fc38][fc39][fc40]/boinc.gpg`
+5. `dnf5 install boinc-client boinc-manager`
 
 ## openSUSE
 
