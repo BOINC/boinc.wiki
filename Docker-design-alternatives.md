@@ -2,18 +2,18 @@ Alternative ways to run Docker apps in BOINC on Windows:
 
 ## Docker Desktop approach
 
-Volunteers manually install Docker Desktop, separately from BOINC.
+Volunteers install Docker Desktop, separately from BOINC.
 This includes a WSL image, docker_desktop.
 
-The Docker wrapper runs docker.exe to create, run, and control Docker containers.
+The Docker wrapper runs docker.exe (on Win)
+to create, run, and control Docker containers.
 Images are stored in the system-wide Docker store
 and are given special names to avoid conflicting with non-BOINC Docker usage.
 
 ## Docker in WSL approach
 
-The BOINC installer includes a WSL Linux image that includes Docker
-(call this the 'BOINC Docker WSL image').
-This could be an option, like the VBox installer is currently.
+Volunteers install a 'BOINC Docker WSL image' from the Windows store.
+This includes Podman.
 
 The Docker wrapper runs a shell in this image,
 with a pipe for sending it commands

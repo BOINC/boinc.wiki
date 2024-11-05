@@ -17,7 +17,7 @@ An example configuration file is [here](https://boinc.berkeley.edu/gitweb/?p=boi
 This file specifies the [predefined plan classes](AppPlan#Predefinedplanclasses).
 
 The specification of a plan class has the following format.
-All elements except ```\<name>``` are optional.
+All elements except ```<name>``` are optional.
 In version numbers, MM is major, mm is minor, RR is release.
 
 ## General
@@ -164,32 +164,34 @@ Multi-thread VM-based apps should do so as well, since VirtualBox may refuse to 
 
 Note: the number of CPUs sent to the client,
 and visible to the user, is in terms of logical CPUs.
-If **\<physical_cpus>** is set, and the host is hyperthreaded,
+If ```<physical_cpus>``` is set, and the host is hyperthreaded,
 this will be twice the number of threads;
 i.e. for a sequential app it will be 2.
 
 ## Multithread apps
 
 By default, apps are assumed to use 1 thread.
-Plan classes for apps that use multiple threads (possibly a variable number, depending on the host)
+Plan classes for apps that use multiple threads
+(possibly a variable number, depending on the host)
 use the following elements.
 
-If **\<physical_cpus>** is set, NCPUS refers to NPC, otherwise to NLC.
+If ```<physical_cpus>``` is set, NCPUS refers to NPC, otherwise to NLC.
 
 ```xml
 <min_ncpus>N</min_ncpus>
 ```
-run only on hosts with NCPUS >= N.  Should be called \<min_threads>.
+run only on hosts with NCPUS >= N.  Should be called ```<min_threads>```.
 ```xml
-<max_threads>N [M]\</max_threads>
+<max_threads>N [M]</max_threads>
 ```
 Use min(N, NCPUS) threads.
-  If M is given, reduce this number if needed to ensure the M CPUs are not used.
-  To avoid impacting interactive response, use M=1.
+If M is given, reduce this number if needed
+to ensure that M CPUs are not used by the app.
+To avoid impacting interactive response, use M=1.
 ```xml
 <nthreads_cmdline>0|1</nthreads_cmdline>
 ```
-if set, pass command-line args **--nthreads N**
+if set, pass command-line args ```--nthreads N```
   to the app, where N is the number of threads to use.
 ```xml
 <mem_usage_base_mb>X</mem_usage_base_mb>
@@ -198,8 +200,8 @@ if set, pass command-line args **--nthreads N**
 <mem_usage_per_cpu_mb>Y</mem_usage_per_cpu_mb>
 ```
 if specified, estimated memory usage (in Megabytes) is X + NY,
-   where N is the number of CPUs used.
-   Pass this to the app with a **--memory_size_mb X** command-line arg.
+where N is the number of CPUs used.
+Pass this to the app with a ```--memory_size_mb X``` command-line arg.
 
 ## GPU apps
 
@@ -280,7 +282,7 @@ Require libraries named "ati", not "amd".
 Require libraries named "amd".
 You can verify which DLLs your application is linked against using
 [Dependency Walker](http://www.dependencywalker.com/) against your application.
-If your executable contains DLL names prefixed with 'ati', use this option.
+If your executable contains DLL names prefixed with 'amd', use this option.
 These flags are usually not needed for OpenCL apps.
 
 ```xml
@@ -408,9 +410,32 @@ exclude a particular [VirtualBox](VirtualBox) version (can have > 1 of these)
 send only to hosts with enabled VM hardware acceleration.
 
 Note: [VirtualBox](VirtualBox) apps can be multicore
-(set ```\<min_ncpus>``` and ```\<max_threads>```).
+(set ```<min_ncpus>``` and ```<max_threads>```).
 However, when sent to hosts without enabled VM hardware acceleration,
 they'll be run single-core.
+
+## WSL apps
+
+App versions (for Windows) that use Windows Subsystem for Linux (WSL),
+typically using the [[WSL wrapper]].
+```xml
+<wsl/>
+<wsl_os_name>regexp</wsl_os_name>
+<wsl_os_version>regexp</wsl_os_version>
+```
+
+```<wsl/>``` means that the app version requires WSL.
+The other optional elements are regular expressions
+that give requirements for the OS and version
+of the WSL distro in which jobs will run.
+
+## Docker apps
+
+App versions that run in Docker containers,
+typically using the [[Docker Wrapper]].
+```xml
+<docker/>
+```
 
 ## Android apps
 ```xml

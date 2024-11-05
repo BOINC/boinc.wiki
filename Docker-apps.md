@@ -88,7 +88,7 @@ overriding the computing preferences.
 
 ## File access options
 
-There are two to handle input and output files in Docker apps.
+There are two ways to handle input and output files in Docker apps.
 
 ### Copy access
 
@@ -105,7 +105,9 @@ and ```copy_from_container``` commands to copy output files
 from the container to the slot directory.
 
 In this model, input files are copied twice
-and output files are copied once.
+(project directory -> slot directory -> container)
+and output files are copied once
+(container -> slot directory).
 If files are large (GB scale) this results in
 
 * lots of disk activity at job start and/or end
@@ -116,8 +118,7 @@ doesn't have to know about how BOINC stores files.
 
 ### Direct access
 
-In this model, there is a single of each file,
-and there is no copying.
+In this model, there is a single of each file, and there is no copying.
 
 The slot and project directories must be mounted in the container.
 To do this ```job.toml``` should contain:
