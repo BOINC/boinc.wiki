@@ -1,11 +1,27 @@
-You can run Docker apps under BOINC.
+## Terminology
+
+In this context, words like 'app' have many possible meanings.
+To avoid confusion we use these terms:
+
+**BOINC app** and **BOINC app version**: 
+the BOINC concepts described [here](AppVersion).
+
+**Science app**: a set of programs that execute a job,
+i.e. that process input files and produce output files.
+
+**Science executable**: a science app in compiled form.
+
+## Overview
+
+You can use Docker to run science apps
+on volunteer hosts (Win, Mac and Linux) under BOINC.
 To do so:
 
-* Develop your application in the software environment of your choice
+* Develop your science app in the software environment of your choice
 (say, particular versions of Linux and Python,
 with particular libraries and packages installed).
 
-* Write a Dockerfile that builds the environment.
+* Write a Dockerfile that builds this environment.
 
 Note: your Docker image must include the ```ps``` command.
 Most Docker Linux images do, but for some reason the Debian image does not.
@@ -14,21 +30,20 @@ If you use this image you'll need to add:
 RUN apt-get update && apt-get install -y procps && rm -rf /var/lib/apt/lists/*
 ```
 
-* Create BOINC app versions that combine your
-Dockerfile (and other files if needed) with a
+* Create BOINC app versions that combine the
+Dockerfile, and your science executables, with a
 "Docker wrapper" program (supplied by BOINC) that
-interfaces between Docker and the BOINC client,
-running your jobs in Docker containers.
+interfaces between Docker and the BOINC client.
 
-Your application can then run on all major platforms (Linux, Windows, Mac OS).
+Your science application can then run on all major platforms
+(Linux, Windows, Mac OS).
 In that sense it's similar to BOINC's support
 for [apps that run in VirtualBox virtual machines](VboxApps).
 However, the Docker approach has several advantages:
 
 * Docker apps can access GPUs.
 * Docker apps use much less disk space (tens of MBs rather than GBs).
-* Starting a Docker container takes less time
-than starting a virtual machine.
+* Starting a Docker container takes less time than starting a virtual machine.
 
 The remainder of this document describes BOINC's support for Docker apps.
 For a simple example, see the [[Docker app cookbook]].
@@ -43,195 +58,146 @@ This file, which is in [TOML](https://toml.io/en/) format,
 can contain the following items:
 
 ```
-slot_dir_mount = "/app/slot"
-project_dir_mount = "/app/project"
+project_dir_mount = "/project"
 ```
-Mounts the job's slot or project directory
-at the given mount point in the container.
-
-```
-copy_to_container = [
-    {src="in", dst="/app/in"}
-    ...
-]
-```
-Before the job starts, copy the given file(s)
-(in the slot directory) to the given path in the container.
-
-Note: this does the same thing as putting
-```
-COPY in /app
-```
-in your Dockerfile.
-
-```
-copy_from_container = [
-    {src="/app/out", dst="out"}
-    ...
-]
-```
-After the job has completed successfully,
-copy the files at the given paths in the container
-to the given names in the slot directory.
-
+Mounts the job's project directory
+at the given mount point (an absolute path) in the container.
 ```
 use_gpu = true
 ```
 Allow GPU access from the container.
 
 ```
-checkpoint_period = 3600
+checkpoint_interval = 3600
 ```
 
-Specify a checkpoint period,
-overriding the computing preferences.
+Specify a checkpoint interval, overriding the computing preferences.
 
-## File access options
+## Accessing input files
 
-There are two ways to handle input and output files in Docker apps.
-
-### Copy access
-
-In this model, files are copied between the slot directory
-and the Docker container.
-
-Input files are marked as ```<copy_file/>```,
-so that the slot directory contains
-the files themselves, rather than links.
-
-The config file ```job.toml``` has ```copy_to_container``` commands
-to copy input files to the container,
-and ```copy_from_container``` commands to copy output files
-from the container to the slot directory.
-
-In this model, input files are copied twice
-(project directory -> slot directory -> container)
-and output files are copied once
-(container -> slot directory).
-If files are large (GB scale) this results in
-
-* lots of disk activity at job start and/or end
-* high disk space usage
-
-However, the model has the advantage that the code in your container
-doesn't have to know about how BOINC stores files.
+```docker_wrapper``` mounts the job's slot directory
+at WORKDIR in the container.
+So there are two ways to access an input file.
 
 ### Direct access
 
-In this model, there is a single of each file, and there is no copying.
+Mark the file as ```<copy_file/>``` in the input template.
+The BOINC client will copy the file to the slot directory
+(with its logical name)
+and the science executable can access it directly.
 
-The slot and project directories must be mounted in the container.
-To do this ```job.toml``` should contain:
-```
-slot_dir_mount = "/app/slot"
-project_dir_mount = "/app/project"
-```
+### Indirect access
 
-Input files should not be marked as ```<copy_file/>```.
-Your container must contain a script
-that converts BOINC's link files to physical names:
-```
-#! /bin/sh
+If your science app has large input files (100 MB+)
+you can avoid the space and time overhead of copying
+them to the slot directory
+by accessing the master copy in the project directory.
 
-sed 's/<soft_link>..\/..\/projects\///; s/[^\/]*\///; s/<\/soft_link>//' $1 | tr -d '\r\n'
-```
-
-and the main program in the container must be a shell script
-that uses this to resolve filenames, e.g.
-
-```
-#! /bin/sh
-
-execpath='project/'`./boinc_resolve slot/worker`
-inpath='project/'`./boinc_resolve slot/in`
-outpath='project/'`./boinc_resolve slot/out`
-
-$execpath $inpath $outpath
+To do this, don't mark the file as ```<copy_file/>```.
+The client will create a "link file" in the slot directory.
+The link file is an XML document that points to
+the file in the project directory; for example
+```xml
+<soft_link>../../projects/proj_url/infile</soft_link>
 ```
 
-## App packaging options
+Mount the project directory in the container
+by adding this to ```job.toml```:
+```
+project_dir_mount = "/project"
+```
 
-A BOINC job involves
+Your executables (in the container) must
+convert BOINC's link files to physical names.
+This is easy to do in a shell script:
+```
+#! /bin/bash
 
-* An app version.
+resolve () {
+    sed 's/<soft_link>..\/..\/projects\/[^\/]*\//\/project\//; s/<\/soft_link>//' $1 | tr -d '\r\n'
+}
+
+./worker $(resolve in) out
+```
+Here, the ```resolve()``` function takes the
+name of a link file and returns the path of the file
+in the project directory
+(assuming that this directory is mounted at ```/project```).
+
+## Accessing output files
+
+Output files should not be marked ```<copy_file/>```.
+Write them (with logical names) in the WORKDIR.
+
+## Packaging options
+
+A BOINC job has
+
+* A BOINC app version.
 * A workunit.
 
 Each of these is a collection of files.
-The files in an app version are code-signed.
-This is normally done manually;
-it prevents hackers from using your project to run malware,
+The files in a BOINC app version are code-signed.
+This is normally done manually,
+preventing hackers from using your project to distribute malware
 even if they are able to break into your server.
 
-The files in an app version are cached on the client.
+The files in a BOINC app version are cached on the client.
 They are deleted only when the app version has been superceded
 by a later version.
 Workunit files are deleted after a job is finished,
 unless they are marked as ```<sticky/>``` in the job's input template.
 
 The files of a Docker app can be divided between
-app version and workunit in several different ways.
+app version and workunit in two ways.
 
-### Standard model
+### Single-purpose app
 
-In this model, the app version contains
+In this model, the BOINC app version contains
+
 * Dockerfile
-version and possible a new app.
-* executable
 * docker_wrapper
 * job.toml
+* executables
 
 and the workunit contains
 
 * input files
 
-The docker image name is
-```boinc_<project>_<appname>_<planclass>_<version>```.
-A single Docker image is shared among all jobs
-(possibly concurrent) using the app version.
+To deploy a new science application, you need to create a new BOINC app.
+To deploy a new science application version,
+you need to create a new BOINC app version.
+Both of these require login access to the BOINC server.
 
-Each job has its own Docker container,
-whose name is ```boinc_<resultname>```.
+### Universal app
 
-To deploy a new application, you need to create a new app.
-To deploy a new version, you need to create a new app version.
-Both require login access to the BOINC server.
-
-### Semi-universal model
-
-This model makes it possible to deploy new versions
-of a given app without login access to the BOINC server.
-
-The app version has
+In this model, the BOINC app version contains
 
 * docker_wrapper
 
-The workunit has
+and the workunit contains
 
 * Dockerfile
-* executable
+* executables
 * job.toml
 * input files
 
-The first three can be sticky to minimize file transfers.
+The first three can be marked as sticky to minimize file transfers.
+The executables are not code-signed,
+but this matters less since they run in a container.
 
-In this case the image name is ```boinc_<wuname>```.
-A new image will be built for each job.
+If your project has a mechanism for remote
+(possibly web-based) job submission,
+this means that job submitters can deploy new
+science app versions or new science apps
+without login access.
 
-The executable is not code-signed
-(which matters less since it's run in a container).
+There are a couple of issues in this approach:
 
-We call this semi-universal because there's still
-a separate app for each application.
-You can use validators and assimilators that are specific
-to the applications.
+* In the current BOINC architecture,
+each app has a single validator and assimilator.
+If multiple science apps are "sharing" the same app,
+we'll need a way to let them have different validators and assimilators.
 
-### Universal model
-
-This is the same as the semi-universal model
-except that there is a single app object.
-You can run unrelated applications under the same app.
-
-This eliminates the need to create new app objects.
-However, it means that the validator and assimilator
-for the universal app must be able to handle
-the results of all applications.
+* Science apps may have different numbers of input files.
+If so they'll need to include per-job input templates.
