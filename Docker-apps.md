@@ -3,18 +3,18 @@
 In this context, words like 'app' have many possible meanings.
 To avoid confusion we use these terms:
 
-**BOINC app** and **BOINC app version**: 
+* "BOINC app" and "BOINC app version": 
 the BOINC concepts described [here](AppVersion).
 
-**Science app**: a set of programs that execute a job,
-i.e. that process input files and produce output files.
+* "Science app": a set of programs that execute a job,
+i.e. that process some input files and produce some output files.
 
-**Science executable**: a science app in compiled form.
+* "Science executable": a science app in compiled form.
 
 ## Overview
 
-You can use Docker to run science apps
-on volunteer hosts (Win, Mac and Linux) under BOINC.
+BOINC lets you use Docker to run science apps
+on volunteer hosts (Win, Mac and Linux).
 To do so:
 
 * Develop your science app in the software environment of your choice
