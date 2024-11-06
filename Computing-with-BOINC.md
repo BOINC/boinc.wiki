@@ -13,13 +13,13 @@ For help with BOINC, post to the
 * [Create a BOINC server (cookbook)](Create-a-BOINC-server-(cookbook)) [<img src=" https://github.com/BOINC/boinc/wiki/images/video-icon-8040.png" width=30px valign=bottom title="Watch video">](https://www.youtube.com/watch?v=mbAM-T09Tkk)
 * [BOINC apps (introduction)](BOINC-apps-(introduction))
 * [[Running Linux apps on BOINC]]
-* [Deploy Linux apps using VirtualBox (cookbook)](Deploy-Linux-apps-using-VirtualBox-(cookbook))
+  * [With Docker](Docker-apps) | [Cookbook](Docker-app-cookbook)
+  * [With WSL](WSL-apps) | [Cookbook](WSL-cookbook)
+  * [With VirtualBox](VboxApps) | [Cookbook](Deploy-Linux-apps-using-VirtualBox-(cookbook))
 * Job processing
-  * [Introduction](Job-processing-(introduction))
-  * [Cookbook](Job-processing-(cookbook))
+  * [Introduction](Job-processing-(introduction)) | [Cookbook](Job-processing-(cookbook))
 * Error handling
-  * [Introduction](Error-handling-(introduction))
-  * [Cookbook](Error-handling-(cookbook))
+  * [Introduction](Error-handling-(introduction)) | [Cookbook](Error-handling-(cookbook))
 * [Going public](Going-public)
 
 ## Advanced docs
