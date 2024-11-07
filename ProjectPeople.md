@@ -7,7 +7,7 @@ For issues involving the BOINC software, please
 For most other issues, please
 [post to the appropriate email list](EmailLists).
 
-For issues that don't fall into any of these categories, email
+For issues that don't fall into any of these categories, email the director of BOINC:
 
 ### [Dr. David P. Anderson](https://boinc.berkeley.edu/anderson/)
 Email: davea at berkeley period edu
