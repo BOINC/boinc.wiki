@@ -151,32 +151,33 @@ unless they are marked as ```<sticky/>``` in the job's input template.
 The files of a Docker app can be divided between
 app version and workunit in two ways.
 
-### Single-purpose app
+### Single-purpose BOINC app
 
-In this model, the BOINC app version for a platform contains
+In this model, there is one BOINC app per science app.
+The BOINC app version for a platform contains
 
 * Dockerfile
 * docker_wrapper (compiled for that platform)
 * job.toml
 * science executables
 
-and the workunit contains
+and each workunit contains
 
 * input files
 
-In this model,
-to deploy a new science application you need to create a new BOINC app,
+To deploy a new science application you need to create a new BOINC app,
 and to deploy a new science application version
 you need to create a new BOINC app version.
 These both require login access to the BOINC server.
 
-### Universal app
+### Universal BOINC app
 
-In this model, the BOINC app version for a platform contains
+In this model, a single BOINC handles multiple science apps.
+The BOINC app version for a platform contains
 
 * docker_wrapper (compiled for that platform)
 
-and the workunit contains
+and each workunit contains
 
 * Dockerfile
 * science executables
@@ -189,10 +190,10 @@ but this matters less since they run in a container.
 
 If your project has a mechanism for remote
 (e.g. web-based) job submission,
-this means that job submitters can deploy new
+job submitters can deploy new
 science app versions or new science apps without login access.
 
-There are a couple of issues with this model:
+Issues with this model:
 
 * In the current BOINC architecture,
 each BOINC app has its own validator and assimilator.
@@ -201,5 +202,5 @@ we'll need a way to let them have different validators and assimilators.
 This could be built on the script-based framework.
 
 * Science apps may have different numbers of input files,
-and they need to control which ones are copy mode.
+and they need to control which ones use "copy mode".
 This could be handled using per-batch input templates.
