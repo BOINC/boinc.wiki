@@ -7,7 +7,7 @@ To avoid confusion we use these terms:
 the BOINC concepts described [here](AppVersion).
 
 * "Science app": a set of programs that execute a job,
-i.e. that process some input files and produce some output files.
+i.e. that process input files and produce output files.
 
 * "Science executable": a science app in compiled form.
 
@@ -153,51 +153,53 @@ app version and workunit in two ways.
 
 ### Single-purpose app
 
-In this model, the BOINC app version contains
+In this model, the BOINC app version for a platform contains
 
 * Dockerfile
-* docker_wrapper
+* docker_wrapper (compiled for that platform)
 * job.toml
-* executables
+* science executables
 
 and the workunit contains
 
 * input files
 
-To deploy a new science application, you need to create a new BOINC app.
-To deploy a new science application version,
+In this model,
+to deploy a new science application you need to create a new BOINC app,
+and to deploy a new science application version
 you need to create a new BOINC app version.
-Both of these require login access to the BOINC server.
+These both require login access to the BOINC server.
 
 ### Universal app
 
-In this model, the BOINC app version contains
+In this model, the BOINC app version for a platform contains
 
-* docker_wrapper
+* docker_wrapper (compiled for that platform)
 
 and the workunit contains
 
 * Dockerfile
-* executables
+* science executables
 * job.toml
 * input files
 
 The first three can be marked as sticky to minimize file transfers.
-The executables are not code-signed,
+The science executables are not code-signed,
 but this matters less since they run in a container.
 
 If your project has a mechanism for remote
-(possibly web-based) job submission,
+(e.g. web-based) job submission,
 this means that job submitters can deploy new
-science app versions or new science apps
-without login access.
+science app versions or new science apps without login access.
 
-There are a couple of issues in this approach:
+There are a couple of issues with this model:
 
 * In the current BOINC architecture,
-each app has a single validator and assimilator.
-If multiple science apps are "sharing" the same app,
+each BOINC app has its own validator and assimilator.
+If multiple science apps are "sharing" the same BOINC app,
 we'll need a way to let them have different validators and assimilators.
+This could be built on the script-based framework.
 
-* Science apps may have different numbers of input files.
-If so they'll need to include per-job input templates.
+* Science apps may have different numbers of input files,
+and they need to control which ones are copy mode.
+This could be handled using per-batch input templates.
