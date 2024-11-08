@@ -1,5 +1,5 @@
 *   [Configuration files](#Configuration-files)
-    *   [[#General configuration]]
+    *   [General configuration](#General-configuration)
         *   [Options](#Options)
         *   [Logging flags](#Logging-flags)
     *   [Project-level configuration](#Project-level-configuration)
