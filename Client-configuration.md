@@ -29,8 +29,8 @@ When using the example, don't include the square brackets.
 ##  Configuration files
 
 There are several XML-format configuration files:
-```cc_config.xml```, ```nvc_config.xml```,
-and (for each project) ```app_config.xml```.
+`cc_config.xml`, `nvc_config.xml`,
+and (for each project) `app_config.xml`.
 If the file is absent, the default configuration is used.
 To create or edit a file, use a text editor such as Notepad,
 and save it in your [BOINC Data directory](BOINC_Data_directory) or project directory.
