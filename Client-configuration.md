@@ -1,5 +1,5 @@
 *   [Configuration files](#Configuration-files)
-    *   [Client configuration](#Client-configuration)
+    *   [[#General configuration]]
         *   [Options](#Options)
         *   [Logging flags](#Logging-flags)
     *   [Project-level configuration](#Project-level-configuration)
@@ -35,7 +35,7 @@ If the file is absent, the default configuration is used.
 To create or edit a file, use a text editor such as Notepad,
 and save it in your [BOINC Data directory](BOINC_Data_directory) or project directory.
 
-### Client configuration
+### General configuration
 
 The ```cc_config.xml``` file has the format:
 ```xml
@@ -354,11 +354,19 @@ free disk space, and other host-specific information.
 <process_priority>N</process_priority>
 <process_priority_special>N</process_priority_special>
 ```
-The OS process priority at which tasks are run.
-Values are 0 (lowest priority, the default), 1 (below normal), 2 (normal), 3 (high) and 4 (highest).
+The OS process priority at which tasks are run.  Values are:
+
+* 0 (lowest priority, the default)
+* 1 (below normal)
+* 2 (normal)
+* 3 (high)
+* 4 (highest).
+
 'Special' process priority is used for coprocessor (GPU) applications,
-wrapper applications, and non-compute-intensive applications,
-'process priority' for all others. The two options can be used independently.
+wrapper applications,
+and non-compute-intensive applications,
+'process priority' for all others.
+The two options can be used independently.
 
 ```xml
 <proxy_info>
