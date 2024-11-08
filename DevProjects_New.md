@@ -6,7 +6,7 @@ The University of California holds the copyright on all BOINC source code. By su
 To get started, read about the [BOINC software development process](SoftwareDevelopment).
 Find a small [bug fix](query:?status=new&status=reopened&type=Defect&order=priority) or [enhancement](query:?status=new&status=reopened&type=Enhancement&order=priority) to do (look at the [BOINC bug database](/query), the [email lists](https://boinc.berkeley.edu/email_lists.php), or [message boards](https://boinc.berkeley.edu/dev/) for ideas).
 Look at the source code and think about how you would implement it.
-Then communicate with the [area owner](ProjectPeople), sketching what you want to do and how. Work with the the area owner to carry out and check in the work.
+Then communicate with the [area owner](Contact-BOINC), sketching what you want to do and how. Work with the the area owner to carry out and check in the work.
 
 The following development projects are available:
 
@@ -57,4 +57,4 @@ The following development projects are available:
 [Expand descriptions](query:?status=new&status=reopened&group=component&verbose=1&component=%5EServer&type=Task&order=priority) |
 [Assigned tickets](query:?status=assigned&type=Task&component=%5EServer&order=priority&group=component) ([[TicketQuery(status=assigned&type=Task&component^=Server, count)]])
 
-Please check with [area owner or David Anderson](ProjectPeople) before undertaking any of these.
+Please check with [area owner or David Anderson](Contact-BOINC) before undertaking any of these.

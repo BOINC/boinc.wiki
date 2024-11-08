@@ -57,7 +57,8 @@ containing a list of allowed DNS host names or IP addresses (one per line).
 Only these hosts will be able to connect.
 The remote_hosts.cfg file can also have comment lines that start with either a # or a ; character.
 
-You can also set <allow_remote_gui_rpc>1</allow_remote_gui_rpc> in the options section of a cc_config.xml file (see [Client configuration](Client_configuration)).
+You can also set <allow_remote_gui_rpc>1</allow_remote_gui_rpc> in
+the options section of a cc_config.xml file (see [[Client-configuration]]).
 
 Alternatively, if you run the client with the **--allow_remote_gui_rpc** command line option,
 it will accept connections from any host (subject to password authentication).

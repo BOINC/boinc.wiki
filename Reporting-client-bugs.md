@@ -35,7 +35,7 @@ Mac/Linux: run ```ps``` and check for a process named 'boinc'.
 If the client or manager crashes, information about
 the crash is written to a file in the BOINC data directory:
 **stderrgui.txt** for the manager, **stderrdae.txt** for the client.
-[Email us](ProjectPeople),
+[Email us](Contact-BOINC),
 describing the situation and attaching the relevant file.
 
 ## The Client Emulator
@@ -54,7 +54,7 @@ This will allow us to debug the problem on our own computers,
 which generally makes it easy to fix.
 
 If the emulator doesn't reproduce the bug:
-* [Tell us](ProjectPeople); we may need to improve the emulator.
+* [Tell us](Contact-BOINC); we may need to improve the emulator.
 * enable the relevant log flags (see below) and send us a segment of
    the resulting message log.
    Please point out exactly where you think the client did the wrong thing.

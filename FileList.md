@@ -140,7 +140,7 @@
 ||[stats_xml.php](//stats_xml.php)||StatsXml||
 ||[test_matrix.php](//test_matrix.php)||TestMatrix||
 ||[vms.php](//vms.php)||VirtualMachines||
-||[contact.php](//contact.php)||ProjectPeople||
+||[contact.php](//contact.php)||Contact-BOINC||
 ||[xml_stats.php](//xml_stats.php)||XmlStats||
 ||[diagnostics.php](//diagnostics.php)||DiagnosticsApi||
 ||[gui_rpc.php](//gui_rpc.php)||GuiRpc||

@@ -20,7 +20,7 @@ To create more, edit **project.xml** and add them using [xadd](XaddTool).
 
 Each platform has a **name** and a **description** of the range of computers it can handle.
 For coherence between projects, use only the following platforms.
-If you want to add a different platform, please [contact us](ProjectPeople).
+If you want to add a different platform, please [contact us](Contact-BOINC).
 
 You may have executables that exploit specific architectural features at a finer granularity
 than that of platform.

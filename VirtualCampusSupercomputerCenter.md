@@ -50,4 +50,4 @@ Details are
 Technical information about porting applications and setting up a BOINC server is [here](Home).
 Budget at least a few person-months for getting a working system running.
 
-If you have questions about setting up a VCSC, please [contact us](ProjectPeople).
+If you have questions about setting up a VCSC, please [contact us](Contact-BOINC).

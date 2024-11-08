@@ -2,7 +2,7 @@
 
 Possible research projects involving BOINC and volunteer computing,
 appropriate for senior-level class projects or Masters theses.
-If you're interested, please contact [David Anderson](ProjectPeople).
+If you're interested, please contact [David Anderson](Contact-BOINC).
 
 An out-of-date list of conferences related to volunteer computing
 is [here](ConferenceList).

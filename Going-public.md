@@ -81,7 +81,7 @@ You can prevent this by code-signing your executables
 on a secure, unconnected machine, as described [here](CodeSigning).
 
 ## Get listed
-[Contact us](ProjectPeople) and ask to have your project listed by BOINC.
+[Contact us](Contact-BOINC) and ask to have your project listed by BOINC.
 You'll be asked to demonstrate that
 your project is doing what you claim it is,
 and that you're following a set of security practices.
@@ -92,7 +92,7 @@ Your project will then
 * appear in the list of projects shown in the BOINC Manager.
 
 ## Register with Science United
-[Contact us](ProjectPeople) and ask to have your project
+[Contact us](Contact-BOINC) and ask to have your project
 included in [Science United](https://scienceunited.org),
 a framework in which volunteers sign up for science areas instead of projects.
 You'll need to tell us what types of research your project is doing,

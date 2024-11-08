@@ -16,7 +16,7 @@ However, BCE is not necessarily perfect -
 in some cases its results may differ significantly from what the
 actual client would do.
 Or its inputs may be inadequate to describe a real-life scenario.
-If you find such cases, please send email to [David Anderson](ProjectPeople).
+If you find such cases, please send email to [David Anderson](Contact-BOINC).
 
 You can use BCE in either of two ways:
 * Through a [web interface](https://boinc.berkeley.edu/sim_form.php).

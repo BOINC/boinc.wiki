@@ -23,7 +23,7 @@ Slides will be published on the web, but there will be no papers or proceedings.
 ## Registration
 The workshop is free but attendance is limited.
 If you are interested in attending, or have any questions,
-please contact [David Anderson](ProjectPeople),
+please contact [David Anderson](Contact-BOINC),
 indicating your areas of interest.
 
 ## Venue

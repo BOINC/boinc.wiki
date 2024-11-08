@@ -1,4 +1,4 @@
-* [Contact](ProjectPeople)
+* [Contact](Contact-BOINC)
 * [Email lists](EmailLists)
 * [Workshops](BOINCEvents)
 * [Contributors call](BOINCContributersCall)

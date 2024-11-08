@@ -31,7 +31,7 @@ You can find more info about many of these magazines there.
 For a given outlet, you can:
 
 * Send a letter to their "Letters to the Editor" department describing BOINC and why you use it, and urging readers to participate.
-* Send a letter to their editor, encouraging him/her to run a story on BOINC, to include BOINC on any CD/DVD that they include with their magazine, to develop a "private label" version of the BOINC client with their logo, to create magazine-centered teams on the BOINC projects, and so on. Please have the magazines contact [David Anderson](ProjectPeople), and/or the leaders of BOINC-based projects, for info.
+* Send a letter to their editor, encouraging him/her to run a story on BOINC, to include BOINC on any CD/DVD that they include with their magazine, to develop a "private label" version of the BOINC client with their logo, to create magazine-centered teams on the BOINC projects, and so on. Please have the magazines contact [David Anderson](Contact-BOINC), and/or the leaders of BOINC-based projects, for info.
 * If the magazine has Web-based forums, join them and post about BOINC in the appropriate forum.
 
 **If you contact a magazine in any of these ways, please edit this web page

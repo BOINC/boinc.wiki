@@ -29,7 +29,7 @@ To get started:
 * [Help](BOINC_Help)
 
 ##  Running BOINC: advanced 
-* [Client configuration](Client_configuration)
+* [[Client configuration]]
 * [Computing with a GPU (Graphics Processing Unit)](GPU_computing)
 * [OpenCL for CPU](OpenclCpu)
 * [Virtual computing with VirtualBox](VirtualBox)

@@ -15,7 +15,7 @@ We ask that testers:
 * assist in troubleshooting via phone or email if needed.
 
 If you are OK with this and want to help test BOINC,
-send email to [David Anderson](ProjectPeople),
+send email to [David Anderson](Contact-BOINC),
 and we'll give you an account in the BOINC Alpha test project
 (this is a BOINC project but it never has jobs; don't attach your client to it).
 

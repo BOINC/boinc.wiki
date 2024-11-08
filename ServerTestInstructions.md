@@ -22,7 +22,7 @@ testers are expected to
 * Report the results of testing
 
 If you are OK with this and want to help test BOINC,
-send email to [David Anderson](ProjectPeople),
+send email to [David Anderson](Contact-BOINC),
 and we'll give you an account in the BOINC server test project.
 
 Testers must subscribe to the [boinc_dev email list](mlist:boinc_dev).
