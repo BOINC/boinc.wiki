@@ -36,10 +36,10 @@ to handle real applications.
 ## Work generator
 
 To create jobs,
-we'll use an existing script called ```demo_submit_batch```
+we'll use an existing script called ```submit_batch```
 which is used as follows:
 ```
-bin/demo_submit_batch user_id app_name infile_dir
+bin/submit_batch user_id app_name infile_dir
 ```
 It creates a batch of jobs for the given app,
 owned by the given user.
@@ -47,7 +47,7 @@ It creates one job for each file in the given directory.
 It can be used with any app that takes a single input file;
 in this case we'll use it with ```worker```.
 
-The source for ```demo_submit_batch``` is [here](https://github.com/BOINC/boinc/blob/master/tools/demo_submit_batch).
+The source for ```submit_batch``` is [here](https://github.com/BOINC/boinc/blob/master/tools/submit_batch).
 Let's look at how it works, so that you can adapt it to your own apps.
 
 First it gets a list of the files in the input file directory:
@@ -163,7 +163,7 @@ As many as you want; long, short, doesn't matter.
 
 Submit a batch of jobs:
 ```
-bin/demo_submit_batch worker infiles
+bin/submit_batch worker infiles
 ```
 
 This will submit the jobs, one per input file.

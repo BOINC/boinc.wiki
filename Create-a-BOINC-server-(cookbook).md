@@ -431,7 +431,7 @@ using a command-line script.
 cd ~/projects/test
 vi infile
     (add some mixed-case text)
-bin/demo_submit uppercase infile
+bin/submit_job uppercase infile
     (this prints a job name)
 ```
 Go to BOINC Manager.
@@ -441,7 +441,7 @@ Wait for it to finish.
 
 In the terminal window:
 ```
-bin/demo_query <jobname>
+bin/query_job <jobname>
 ```
 It should say that the job is done, and show you its output.
 

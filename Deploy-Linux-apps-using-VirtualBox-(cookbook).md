@@ -163,7 +163,7 @@ cat > infile
 Some Text
 ^D
 
-bin/demo_submit worker infile
+bin/submit_job worker infile
 ```
 This will print a job name.
 
@@ -175,7 +175,7 @@ this will take about a minute.
 
 Then go back to the BOINC server and do
 ```
-bin/demo_query (jobname)
+bin/query_job (jobname)
 ```
 It should say that the job is completed and print its output:
 ```
