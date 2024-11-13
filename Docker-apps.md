@@ -9,7 +9,11 @@ the BOINC concepts described [here](AppVersion).
 * "Science app": a set of programs that execute a job,
 i.e. that process input files and produce output files.
 
-* "Science executable": a science app in compiled form.
+* Science apps can evolve over time
+Each instance is a "science app version'.
+
+* "Science executable": a part of a science app version in compiled form.
+We're only going to be concerned with x64/Linux executables.
 
 ## Overview
 
