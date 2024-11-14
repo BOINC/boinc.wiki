@@ -1,7 +1,7 @@
 ## Terminology
 
 In this context, words like 'app' have many possible meanings.
-To avoid confusion we use these terms:
+To avoid confusion we use these terms with specific meanings:
 
 * "BOINC app" and "BOINC app version": 
 the BOINC concepts described [here](AppVersion).
@@ -178,20 +178,18 @@ These both require login access to the BOINC server.
 
 In this model, a single BOINC handles multiple science apps.
 This app can have app versions for different platforms.
-Each app version contains:
+Each app version contains
+`docker_wrapper` compiled for that platform.
 
-* docker_wrapper (compiled for that platform)
-
-and each workunit will contain
+Each workunit includes
 
 * Dockerfile
 * science executables
-* job.toml
+* job.toml (config file for `docker_wrapper`)
 * input files
 
-The science executables can be marked as sticky to minimize file transfers.
-They are not code-signed,
-but this matters less since they run in a container.
-
-This model allows interfaces where job submitters can deploy new
+This model facilitates interfaces where job submitters can deploy new
 science app versions or new science apps without server login access.
+But it also has some limitations.
+
+See [more on the universal Docker model](Docker-universal-app.md)

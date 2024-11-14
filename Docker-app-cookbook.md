@@ -6,8 +6,7 @@ For background, please read about [how Docker apps work](Docker-apps).
 This explains the two ways of packaging Docker apps:
 
 * Single-purpose app: there is one BOINC app per science app.
-You need to create new BOINC app versions each time your
-science app changes.
+You need to create new BOINC app versions each time your science app changes.
 This means your science app developers must have login access to
 the BOINC server, and must learn BOINC's command-line tools.
 
@@ -268,19 +267,25 @@ bin/update_verions --noconfirm
 ## Create a BUDA directory
 
 'BUDA' stands for BOINC Universal Docker App.
-A "BUDA directory" contains the files
-for a particular science app
+This app can handle jobs for multiple science apps.
+The files for these apps are store in a directory hierarcy
+with a particular structure.
 
-Create a director `buda_dir` in the project and copy files to it:
+In your project directory, create a directory tree
 ```
-buda_dir/
-    Dockerfile_worker_1
-    file_list
-    job_1.toml
-    main_2.sh
-    template_in
-    template_out
-    worker_3_x86_64-pc-linux-gnu
+buda_apps/
+    worker/
+        cpu/
+```
+Copy these files to the `cpu/` directory:
+```
+Dockerfile_worker_1
+file_list
+job_1.toml
+main_2.sh
+template_in
+template_out
+worker_3_x86_64-pc-linux-gnu
 ```
 where `file_list` contains
 ```
@@ -344,11 +349,14 @@ and `template_out` contains
 ```
 ## Test
 
-Run
+Start the project:
 ```
-bin/submit_buda infile
+bin/start
 ```
-
+and run
+```
+bin/submit_buda worker infile
+```
 Update the project on your Windows BOINC client
 so that it fetches and runs the job.
 Then enter
