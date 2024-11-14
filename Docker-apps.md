@@ -12,8 +12,8 @@ i.e. that process input files and produce output files.
 * Science apps can evolve over time
 Each instance is a "science app version'.
 
-* "Science executable": a part of a science app version in compiled form.
-We're only going to be concerned with x64/Linux executables.
+* "Science executable": a part of a science app version in compiled form,
+e.g. a x64/Linux executable.
 
 ## Overview
 
@@ -29,7 +29,7 @@ with particular libraries and packages installed).
 
 Note: your Docker image must include the ```ps``` command.
 Most Docker Linux images do, but for some reason the Debian image does not.
-If you use this image you'll need to add:
+If you use this image you'll need to include:
 ```
 RUN apt-get update && apt-get install -y procps && rm -rf /var/lib/apt/lists/*
 ```
@@ -177,34 +177,21 @@ These both require login access to the BOINC server.
 ### Universal BOINC app
 
 In this model, a single BOINC handles multiple science apps.
-The BOINC app version for a platform contains
+This app can have app versions for different platforms.
+Each app version contains:
 
 * docker_wrapper (compiled for that platform)
 
-and each workunit contains
+and each workunit will contain
 
 * Dockerfile
 * science executables
 * job.toml
 * input files
 
-The first three can be marked as sticky to minimize file transfers.
-The science executables are not code-signed,
+The science executables can be marked as sticky to minimize file transfers.
+They are not code-signed,
 but this matters less since they run in a container.
 
-If your project has a mechanism for remote
-(e.g. web-based) job submission,
-job submitters can deploy new
-science app versions or new science apps without login access.
-
-Issues with this model:
-
-* In the current BOINC architecture,
-each BOINC app has its own validator and assimilator.
-If multiple science apps are "sharing" the same BOINC app,
-we'll need a way to let them have different validators and assimilators.
-This could be built on the script-based framework.
-
-* Science apps may have different numbers of input files,
-and they need to control which ones use "copy mode".
-This could be handled using per-batch input templates.
+This model allows interfaces where job submitters can deploy new
+science app versions or new science apps without server login access.
