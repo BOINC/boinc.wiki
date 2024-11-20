@@ -1,35 +1,30 @@
 When using web-based job submission, input files can be large,
 and it would be inconvenient to upload these files each time jobs are submitted.
-Instead, we allow users to maintain a set of files on the project server;
+Instead, users can maintain a set of files on the project server;
 this is called the user's "file sandbox".
 
 Using a web interface (sandbox.php), users can
 
-* upload files from PC to sandbox
+* upload files to their sandbox
 * view the files in their sandbox, including size and MD5.
-* download files from sandbox to PC
+* download files from the sandbox
 * delete files from the sandbox
 
-Files in the sandbox can be modified,
-and all old versions are retained on the server.
-When a batch of jobs is submitted,
-it uses the input file versions at the moment of submission,
-even if the files are then modified while the batch is in progress.
-
-Files in the sandbox are not cleanup up automatically.
-The web interface allows users to delete their files.
+Unlike most files in BOINC, sandbox files are not immutable.
+You can delete a file,
+then upload a different file with the same name.
 
 ## Implementation
 
-Links to the files are stored in a "sandbox directory"
-PROJECT_ROOT/sandbox/USERID/.
-The entries in this directory have contents
+The files are stored in a "sandbox directory"
 ```
-size MD5
+<project>/sandbox/<user-id>/
 ```
-
-The actual files are stored in the download directory,
-under the name **sb_userid_MD5**.
+When a file is uploaded, its MD5 and size are computed
+and store in a same-named file in
+```
+<project>/sandbox/<user-id>/.md5/
+```
 
 **Note**:  files are uploaded via a PHP script.
 PHP's default max file upload size is 2MB.
