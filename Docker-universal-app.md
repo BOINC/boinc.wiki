@@ -19,12 +19,12 @@ and submitting jobs to them.
 These tools assume the following structure:
 
 * Each science app has a name, like 'worker' or 'autodock'.
-* A science app can have multiple versions,
+* A science app can have multiple variants,
 each with a different plan class.
-There might be versions for 1 CPU, for N CPUs, and for various GPU types.
+There might be variants for 1 CPU, for N CPUs, and for various GPU types.
 (BUDA handles science apps that use GPUs).
 
-Each science app version is a collection of files:
+Each science app variant is a collection of files:
 
 * A Dockerfile
 * a config file, `job.toml`
@@ -33,7 +33,7 @@ Each science app version is a collection of files:
 * Other files
 * A file 'file_list' listing the other files in template order.
 
-The set of science apps and versions is represented
+The set of science apps and variants is represented
 by a directory hierarchy of the form
 ```
 project/buda_apps/
@@ -51,9 +51,10 @@ typically it's maintained by a job-submission system; see below.
 This is similar to BOINC's hierarchy of apps and app versions, except:
 
 * It's represented in a directory hierarchy, not in database tables
-* Science app versions are not associated with platforms
-(they don't have to be since we're using Docker).
-* It stores only the current version, not a sequence of versions.
+* Science app variants are not associated with platforms
+(since we're using Docker).
+* It stores only the current version, not a sequence of versions
+(that's why we call them 'variants', not 'versions').
 
 ## BUDA is not polymorphic
 
