@@ -4,15 +4,15 @@ The vboxwrapper is used to make [Vbox apps](VboxApps).
 
 Windows:
 
-x64: [vboxwrapper_26208_windows_x86_64.exe.zip](https://boinc.berkeley.edu/dl/vboxwrapper_26206_windows_x86_64.exe.zip)
+x64: [vboxwrapper_26208_windows_x86_64.exe.zip](https://boinc.berkeley.edu/dl/vboxwrapper_26208_windows_x86_64.exe.zip)
 
 Mac OS X:
 
-x64: [vboxwrapper_26208_x86_64-apple-darwin.zip](https://boinc.berkeley.edu/dl/vboxwrapper_26206_x86_64-apple-darwin.zip)
+x64: [vboxwrapper_26208_x86_64-apple-darwin.zip](https://boinc.berkeley.edu/dl/vboxwrapper_26208_x86_64-apple-darwin.zip)
 
 Linux:
 
-x64: [vboxwrapper_26208_x86_64-pc-linux-gnu](https://boinc.berkeley.edu/dl/vboxwrapper_26206_x86_64-pc-linux-gnu)
+x64: [vboxwrapper_26208_x86_64-pc-linux-gnu](https://boinc.berkeley.edu/dl/vboxwrapper_26208_x86_64-pc-linux-gnu)
 
 # Release notes
 
