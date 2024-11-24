@@ -24,7 +24,7 @@ x64: [vboxwrapper_26208_x86_64-pc-linux-gnu](https://boinc.berkeley.edu/dl/vboxw
 - Report TIMEOUT from vbm_popen via #5585 by @computezrmle 
 - Add race mitigation lock to vboxwrapper via #5571 by @computezrmle 
 - Fix possible endless loop via #5598 by @computezrmle 
-- Fix 'File name too long' on Darwinvia #5608 by @computezrmle 
+- Fix 'File name too long' on Darwin via #5608 by @computezrmle 
 - vboxwrapper: don't create projects/virtualbox via #5658 by @davidpanderson 
 - Set virtualbox vrde-property via #5823 by @computezrmle 
 - Revised heartbeat check via #5864 by @computezrmle 
