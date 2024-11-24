@@ -341,23 +341,11 @@ This causes the BOINC client to copy them to and from the ```slots/x/shared/``` 
 
 ## Premade vboxwrapper executables
 
-See the [vboxwrapper release notes](Vboxwrapper_release_notes).
-
-Windows:
-
-x64: [vboxwrapper_26206_windows_x86_64.exe.zip](https://boinc.berkeley.edu/dl/vboxwrapper_26206_windows_x86_64.exe.zip)
-
-Mac OS X:
-
-x64: [vboxwrapper_26206_x86_64-apple-darwin.zip>](https://boinc.berkeley.edu/dl/vboxwrapper_26206_x86_64-apple-darwin.zip>)
-
-Linux:
-
-x64: [vboxwrapper_26206_x86_64-pc-linux-gnu](https://boinc.berkeley.edu/dl/vboxwrapper_26206_x86_64-pc-linux-gnu)
+See the [vboxwrapper release notes](Vboxwrapper-release-notes).
 
 ## Premade Linux VM Image
 
-This VM images was built using the above instructions for creating VM images.
+This VM image was built using the above instructions for creating VM images.
 It contains Debian 12.5, without GCC or any build tools installed.
 
 x64: [vm_image_x64_4.vdi](https://boinc.berkeley.edu/dl/vm_image_x64_4.vdi)
