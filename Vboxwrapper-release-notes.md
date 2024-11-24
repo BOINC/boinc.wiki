@@ -6,7 +6,7 @@ x64: [vboxwrapper_26208_windows_x86_64.exe.zip](https://boinc.berkeley.edu/dl/vb
 
 Mac OS X:
 
-x64: [vboxwrapper_26208_x86_64-apple-darwin.zip>](https://boinc.berkeley.edu/dl/vboxwrapper_26206_x86_64-apple-darwin.zip)
+x64: [vboxwrapper_26208_x86_64-apple-darwin.zip](https://boinc.berkeley.edu/dl/vboxwrapper_26206_x86_64-apple-darwin.zip)
 
 Linux:
 
