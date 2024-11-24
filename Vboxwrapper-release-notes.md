@@ -1,3 +1,5 @@
+The vboxwrapper is used to make [Vbox apps](VboxApps).
+
 ## Premade vboxwrapper executables
 
 Windows:
@@ -12,8 +14,7 @@ Linux:
 
 x64: [vboxwrapper_26208_x86_64-pc-linux-gnu](https://boinc.berkeley.edu/dl/vboxwrapper_26206_x86_64-pc-linux-gnu)
 
-
-# Release notes for the [Vbox wrapper](VboxApps).
+# Release notes
 
 ## version 26208 (Nov. 2024)
 ### Fixes
