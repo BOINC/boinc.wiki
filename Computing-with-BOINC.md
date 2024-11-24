@@ -13,10 +13,10 @@ For help with BOINC, post to the
 * [Create a BOINC server (cookbook)](Create-a-BOINC-server-(cookbook)) &middot; [<img src=" https://github.com/BOINC/boinc/wiki/images/video-icon-8040.png" width=30px valign=bottom title="Watch video">](https://www.youtube.com/watch?v=mbAM-T09Tkk)
 * [BOINC apps (introduction)](BOINC-apps-(introduction))
 * [[Running Linux apps on BOINC]]
-  * BUDA: [overview](BUDA-overview) &middot [job submission] &middot [setup](BUDA-setup) &middot [implementation](BUDA-implementation)
-  * [With Docker](Docker-apps) &middot; [Cookbook](Docker-app-cookbook)
-  * [With WSL](WSL-apps) &middot; [Cookbook](WSL-cookbook)
-  * [With VirtualBox](VboxApps) &middot; [Cookbook](Deploy-Linux-apps-using-VirtualBox-(cookbook))
+  * Universal Docker app: [overview](BUDA-overview) &middot; [job submission](BUDA-job-submission) &middot; [setup](BUDA-setup) &middot; [implementation](BUDA-implementation)
+  * [[Docker apps]] &middot; [Cookbook](Docker-app-cookbook)
+  * [[WSL apps]] &middot; [Cookbook](WSL-cookbook)
+  * [VirtualBox apps](VboxApps) &middot; [Cookbook](Deploy-Linux-apps-using-VirtualBox-(cookbook))
 * Job processing
   * [Introduction](Job-processing-(introduction)) &middot; [Cookbook](Job-processing-(cookbook))
 * Error handling
