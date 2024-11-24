@@ -13,9 +13,9 @@ with no need to understand anything about BOINC
 or log into the project's BOINC server.
 
 If you're a scientist using a BUDA-enabled BOINC project,
-read about [[BUDA-job-submission]].
+read about [[BUDA job submission]].
 
 If you administer a BOINC project and want to BUDA-enable it,
-read about [[BUDA-setup]].
-If you want to know how it works, read
-[[BUDA-implementation]].
+read about [[BUDA setup]].
+To learn how it works, read
+[[BUDA implementation]].
