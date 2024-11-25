@@ -4,15 +4,18 @@ Each app version contains the Docker wrapper built for that platform.
 
 Each science app variant is a collection of files:
 
+User-supplied files:
 * A Dockerfile
 * a config file, `job.toml`
-* input and output templates
 * A main program or script
 * Other files
-* A file 'file_list' listing the other files in template order.
 
-The set of science apps and variants is represented
-by a directory hierarchy of the form
+Generated files:
+
+* `variant.json`, which has info about the variant.
+
+The set of science apps and variants is stored in
+a directory hierarchy of the form
 ```
 project/buda_apps/
     <sci_app_name>/
@@ -23,12 +26,10 @@ project/buda_apps/
         ...
     ...
 ```
-Note: you can build this hierarchy manually but
-typically it's maintained using a web interface; see below.
 
 This is similar to BOINC's hierarchy of apps and app versions, except:
 
-* It's represented in a directory hierarchy, not in database tables
+* It's stored in a directory hierarchy, not in database tables
 * Science app variants are not associated with platforms
 (since we're using Docker).
 * It stores only the current version, not a sequence of versions
@@ -43,11 +44,11 @@ the BOINC scheduler makes the decision.
 
 It would be possible to make BUDA polymorphic,
 but this would be complex, requiring significant changes to the scheduler.
-So - at least for now - BUDA is not polymorphic.
+So - for now - BUDA is not polymorphic.
 
-When you submit jobs you have to specify which plan class to use.
+When you submit jobs you have to specify which variant to use.
 This could be a slight nuisance:
-a plan class could have little computing power,
+a variant could have little computing power,
 and you might avoid using it, but then you wouldn't get the power.
 
 ## Validators and assimilators
@@ -62,7 +63,7 @@ each science app could specify the names
 of validator and assimilator scripts,
 which would be stored in workunits.
 
-## Interfaces
+## Interfaces to BUDA
 
 BOINC provides a web interface for managing BUDA apps
 and submitting batches of jobs to them.
@@ -72,17 +73,17 @@ that could be used to integrate BUDA into other batch systems.
 
 ## Implementation notes
 
+To support science apps with plan classes,
 BUDA will require changes to the scheduler.
 
-Currently: given a job, it scans app versions,
-looking for one host can accept based on plan class.
+Currently: given a job, the scheduler scans app versions,
+looking for one that the host can accept based on plan class.
 That won't work here.
-The plan class is already fixed.
 
 Instead:
-* add plan_class field to workunit (or could put in xml_doc)
+* add plan_class field to workunit (or put in xml_doc)
 * if considering sending a WU to a host, and WU has a plan class
-    * skip if no app version with that platform / plan class (e.g. can't send metal job to Win host)
+    * skip if app (BUDA) has no app version for that host
     * skip if host can't handle the plan class
 
 ## If we wanted to make BUDA polymorphic
