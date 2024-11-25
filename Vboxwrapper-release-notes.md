@@ -19,23 +19,23 @@ x64: [vboxwrapper_26208_x86_64-pc-linux-gnu](https://boinc.berkeley.edu/dl/vboxw
 ## version 26208 (Nov. 2024)
 ### Fixes
 
-- fix bug that caused VB version detection to fail via #5556 by @davidpanderson 
-- handling of outdated vboxmanage command options via #5587 by @computezrmle 
-- Report TIMEOUT from vbm_popen via #5585 by @computezrmle 
-- Add race mitigation lock to vboxwrapper via #5571 by @computezrmle 
-- Fix possible endless loop via #5598 by @computezrmle 
-- Fix 'File name too long' on Darwin via #5608 by @computezrmle 
-- vboxwrapper: don't create projects/virtualbox via #5658 by @davidpanderson 
-- Set virtualbox vrde-property via #5823 by @computezrmle 
-- Revised heartbeat check via #5864 by @computezrmle 
-- Heartbeat checks deal with time leaps via #5866 by @computezrmle 
+- fix bug that caused VB version detection to fail via [#5556](https://github.com/BOINC/boinc/pull/5556) by [@davidpanderson](https://github.com/davidpanderson)
+- handling of outdated vboxmanage command options via [#5587](https://github.com/BOINC/boinc/pull/5587) by [@computezrmle](https://github.com/computezrmle)
+- Report TIMEOUT from vbm_popen via [#5585](https://github.com/BOINC/boinc/pull/5585) by [@computezrmle](https://github.com/computezrmle)
+- Add race mitigation lock to vboxwrapper via [#5571](https://github.com/BOINC/boinc/pull/5571) by [@computezrmle](https://github.com/computezrmle)
+- Fix possible endless loop via [#5598](https://github.com/BOINC/boinc/pull/5598) by [@computezrmle](https://github.com/computezrmle)
+- Fix 'File name too long' on Darwin via [#5608](https://github.com/BOINC/boinc/pull/5608) by [@computezrmle](https://github.com/computezrmle)
+- vboxwrapper: don't create projects/virtualbox via [#5658](https://github.com/BOINC/boinc/pull/5658) by [@davidpanderson](https://github.com/davidpanderson)
+- Set virtualbox vrde-property via [#5823](https://github.com/BOINC/boinc/pull/5823) by [@computezrmle](https://github.com/computezrmle)
+- Revised heartbeat check via [#5864](https://github.com/BOINC/boinc/pull/5864) by [@computezrmle](https://github.com/computezrmle)
+- Heartbeat checks deal with time leaps via [#5866](https://github.com/BOINC/boinc/pull/5866) by [@computezrmle](https://github.com/computezrmle)
 
 ### Enhancements
 
-- Replace deprecated VBoxManage command via #5542 by @computezrmle 
-- Avoid compiler warning in vboxwrapper.cpp via #5547 by @computezrmle 
-- Update is_extpack_installed via #5820 by @computezrmle 
-- Remove unused launch_vboxvm() via #5842 by @computezrmle 
+- Replace deprecated VBoxManage command via [#5542](https://github.com/BOINC/boinc/pull/5542) by [@computezrmle](https://github.com/computezrmle)
+- Avoid compiler warning in vboxwrapper.cpp via [#5547](https://github.com/BOINC/boinc/pull/5547) by [@computezrmle](https://github.com/computezrmle)
+- Update is_extpack_installed via [#5820](https://github.com/BOINC/boinc/pull/5820) by [@computezrmle](https://github.com/computezrmle)
+- Remove unused launch_vboxvm() via [#5842](https://github.com/BOINC/boinc/pull/5842) by [@computezrmle](https://github.com/computezrmle)
 
 ## version 26207 (Dec. 2023)
 
