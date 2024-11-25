@@ -4,7 +4,7 @@ The vboxwrapper is used to make [Vbox apps](VboxApps).
 
 Windows:
 
-x64: [vboxwrapper_26208_windows_x86_64.exe.zip](https://boinc.berkeley.edu/dl/vboxwrapper_26208_windows_x86_64.exe.zip)
+x64: [vboxwrapper_26208_windows_x86_64.exe](https://boinc.berkeley.edu/dl/vboxwrapper_26208_windows_x86_64.exe)
 
 Mac OS X:
 
