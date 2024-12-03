@@ -56,8 +56,21 @@ For a simple example, see the [[Docker app cookbook]].
 
 The Docker wrapper (```docker_wrapper```) interfaces BOINC to Docker.
 It is the main program of Docker apps.
+Usage:
+```
+docker_wrapper [options] arg1 arg2 ...
+```
+Options:
 
-The Docker wrapper reads a config file, ```job.toml```.
+`--verbose`: write Docker commands and output to stderr.
+
+`--config <filename>`: config file name; default `job.toml`.
+
+`--dockerfile <filename>`: Dockerfile name; default `Dockerfile`.
+
+`--sporadic`: the application is [sporadic](Sporadic-Applications).
+
+The Docker wrapper reads an optional config file, default `job.toml`.
 This file, which is in [TOML](https://toml.io/en/) format,
 can contain the following items:
 
@@ -77,6 +90,26 @@ checkpoint_interval = 3600
 
 Specify a checkpoint interval, overriding the computing preferences.
 
+## Command line arguments
+
+Unparsed cmdline args to `docker_wrapper` are passed into
+the container in an environment variable `ARGS`.
+To use this feature, include in your Dockerfile
+```
+ENV ARGS ""
+CMD <cmd> ${ARGS}
+```
+
+Programs in the container can then access the arguments via
+the environment variable `ARGS`.
+For example, if the main program is a bash script
+it could do
+```
+...
+./program $ARGS infile outfile
+```
+
+
 ## Accessing input files
 
 ```docker_wrapper``` mounts the job's slot directory
@@ -95,7 +128,7 @@ and the science executable can access it directly.
 If your science app has large input files (100 MB+)
 you can avoid the space and time overhead of copying
 them to the slot directory
-by accessing the master copy in the project directory.
+by accessing the file in the project directory.
 
 To do this, don't mark the file as ```<copy_file/>```.
 The client will create a "link file" in the slot directory.
