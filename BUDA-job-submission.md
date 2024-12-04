@@ -1,10 +1,14 @@
+This document describes how to run Docker jobs
+an a BOINC project that supports BUDA.
+It assumes that you have job-submission access on the project.
+
 ## BUDA science apps and variants
 
 We call BUDA applications 'science apps'.
 Each science app has a name, like 'worker' or 'autodock'.
 A science app can have 'variants' that
 use different types of computer hardware.
-The name of a variant is 'cpu' if it uses a single CPU.
+The name of a variant is `cpu` if it uses a single CPU.
 Otherwise it's the name of a [plan class](AppPlan).
 There might be variants for 1 CPU, for N CPUs, and for various GPU types.
 
@@ -30,13 +34,13 @@ You can
 
 The form for adding a variant includes
 
-* A plan class name (leave blank for 1-CPU variants)
+* A plan class name (leave it blank for 1-CPU variants)
 * Select (from your file sandbox) a set of 'app files'.  This includes:
     * a Dockerfile
     * a main program to run in the container
     * other app files if needed
-* list of input files names
-* list of output files names
+* a list of input files names
+* a list of output files names
 
 The Dockerfile should specify a directory `app/`.
 For example:
@@ -51,18 +55,33 @@ and a main program (in this case a shell script) `main_2.sh`.
 This file (and the executables it presumably runs)
 are included in the set of app files.
 
-## Submitting jobs
+If you need to pass command-line arguments into the container,
+the Dockerfile should contain e.g.
+```
+ENV ARGS ""
+CMD ./main2.sh ${ARGS}
+```
 
-The form for submitting a batch of jobs has you select
-(from the file sandbox) a 'batch file'.
-The batch file is a zip file containing
-one directory per job.
-This directory contains the input files for that job,
+The arguments are available in the container
+in the environment variable `ARGS`.
+You can access them from a C program using `getenv()`,
+or in a shell script as `$ARGS`.
+
+## Batch files
+
+You submit BUDA jobs in 'batches':
+a single job, or hundreds, or thousands.
+The jobs in a batch have different input files,
+different command-line arguments, or both.
+
+A batch of jobs is described by a 'batch file':
+a zip file containing one directory per job.
+Each directory contains the input files for that job,
 and an optional file `cmdline` containing command-line argments
 to be passed to the main program.
 
 If there are input files shared among all jobs,
-these can be put at the top level of the batch file.
+these can be put in a directory `shared_input_files`.
 This can save disk space in some cases.
 
 For example, suppose that the app takes input files
@@ -71,8 +90,8 @@ and that all jobs use the same `file1` but
 different `file2` and `file3`.
 In this case the batch file could contain
 ```
-
-file1
+shared_input_files/
+    file1
 jobname1/
     [cmdline]
     file2
@@ -85,9 +104,33 @@ jobname2/
     ...
 ...
 ```
-The file names at the top level and in each job directory must match
+The file names in the shared directory and in each job directory must match
 the variant's list of input file names.
 Each job must have all input files.
+
+## Submitting jobs
+
+Assuming you've created a BUDA app and variant,
+you can submit jobs to it as follows:
+
+* Prepare a batch file and upload it to your file sandbox.
+
+* In the `Computing` menu on the project web site, select `Job submission`.
+
+* In the Job submission page, click BUDA.
+
+* Click `Submit` next to the variant you want.
+
+* Select the batch file from the file list.
+
+* You can specify command-line arguments to be
+passed to all jobs in the batch
+(before those specified in the batch file).
+
+* You can enable debugging output.
+This will include all Docker commands and their output
+in the stderr output of each job.
+This is handy for debugging problems with your Dockerfile.
 
 ## Monitoring a batch
 
