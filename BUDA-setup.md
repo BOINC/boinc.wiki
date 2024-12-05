@@ -20,7 +20,7 @@ for each platform and put it in the corresponding directory.
 ```
 <version>
     <file>
-        <physical_name>docker_wrapper_windows_x86_64_3.exe</physical_name>
+        <physical_name>docker_wrapper_3_windows_x86_64.exe</physical_name>
         <main_program/>
     </file>
     <is_wrapper/>
