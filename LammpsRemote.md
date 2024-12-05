@@ -22,7 +22,7 @@ It can be modified to meet the needs of other projects using LAMMPS,
 and many parts of it can be used to build similar systems
 for other applications.
 
-The system uses BOINC's [Per-user file sandbox](Per‐user-file-sandbox) for managing input files.
+The system uses BOINC's [[User-file-sandbox]] for managing input files.
 
 ## LAMMPS job submission
 

@@ -26,7 +26,7 @@ Input files can be handled in any of several ways:
 
 * Upload them (from the submitter's computer) as part of the submission form.
    The submission script must then [stage them](JobStage).
-* Use the [user file sandbox](RemoteInputFiles#Per-userfilesandbox) mechanism.
+* Use the [User-file-sandbox]] mechanism.
 * Serve them from a remote server.
 
 ## Authorizing requests

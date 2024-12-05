@@ -28,7 +28,7 @@ In this case the order of operations is:
 * Stage input files, passing the batch ID
 * Submit jobs, passing the batch ID
 
-Or you can use [Per-user file sandboxes](Per-user-file_sandbox),
+Or you can use [[User-file-sandbox]],
 in which users explicitly manage files on the server.
 In this case
 you can create the batch and submit jobs in a single API call.
@@ -292,7 +292,7 @@ Input files can be supplied in any of the following ways:
 
 The following mode has been proposed but is not implemented yet:
 
-* **sandbox**: the file is in the user's [sandbox](RemoteInputFiles#Per-userfilesandbox),
+* **sandbox**: the file is in the user's [sandbox](User-file-sandbox),
    and is specified by its name in the sandbox.
 
 The following example submits a 10-job batch:

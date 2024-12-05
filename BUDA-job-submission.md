@@ -17,7 +17,7 @@ There might be variants for 1 CPU, for N CPUs, and for various GPU types.
 
 ## User file sandbox
 
-The BUDA tools use the [user file sandbox](Per-user-file-sandbox)
+The BUDA tools use the [[User-file-sandbox]]
 for uploading files to the BOINC server.
 To access it, go to `Computing / File sandbox` in the menu bar.
 
