@@ -292,7 +292,7 @@ Input files can be supplied in any of the following ways:
 
 The following mode has been proposed but is not implemented yet:
 
-* **sandbox**: the file is in the user's [sandbox](User-file-sandbox),
+* **sandbox**: the file is in the user's [file sandbox](User file sandbox),
    and is specified by its name in the sandbox.
 
 The following example submits a 10-job batch:

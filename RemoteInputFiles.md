@@ -11,7 +11,7 @@ There are several options:
   possibly other than the BOINC server.
   They must be managed, and file immutability enforced,
   by a mechanism outside BOINC.
-* [[User-file-sandbox]]: job submitters maintain,
+* [[User file sandbox]]: job submitters maintain,
   via a web interface, a set of files on the server.
 * **Job-based file management**: files are automatically transferred
   from the submission machine to the BOINC server via Web RPCs.
