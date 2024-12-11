@@ -83,7 +83,6 @@ That won't work here.
 Instead:
 * add plan_class field to workunit (or put in xml_doc)
 * if considering sending a WU to a host, and WU has a plan class
-    * skip if app (BUDA) has no app version for that host
     * skip if host can't handle the plan class
 
 ## If we wanted to make BUDA polymorphic
