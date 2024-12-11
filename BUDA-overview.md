@@ -1,15 +1,18 @@
 BOINC Universal Docker app (BUDA)
 is a framework for running [Docker](https://www.docker.com)-based apps on BOINC.
-It lets scientists run Linux apps
-(perhaps in complex software environments)
-on volunteer computers, which are mostly Windows and Mac.
+It lets scientists run Linux apps on volunteer computers.
 
 BUDA lets scientists:
 
-* Use new or existing Docker-based applications, possibly using GPUs.
-* Run batches of jobs (with different input files and/or command lines)
-with these applications.
-* Monitor these jobs and download their output files.
+* Use new or existing Docker-based applications.
+A Dockerfile can specify complex software environments
+such as Python versions and modules, numerical libraries, and so on.
+The applications can access GPUs.
+* Submit batches of jobs (with different input files and/or command lines)
+to these applications.
+The jobs will run on volunteer computers.
+which are mostly Windows and Mac.
+* Monitor jobs and download their output files.
 
 Everything is done through a web interface.
 Scientists don't need to understand anything about BOINC,
