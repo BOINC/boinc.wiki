@@ -36,8 +36,9 @@ BOINC will automatically use your GPU for computing
 when you're not at the computer.
 [More details are here.](GPU_computing)
 
-For other questions, try:
+---
+Other sources of help:
 
+* [Live help with a volunteer via Skype](https://boinc.berkeley.edu/help.php)
 * [BOINC message boards](https://boinc.berkeley.edu/forum_index.php)
 * [User manual](User_manual)
-* [The BOINC FAQ Service](https://boinc.mundayweb.com/wiki/index.php?title=BOINC_FAQs_Central)
