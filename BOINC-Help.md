@@ -1,12 +1,8 @@
+### How do I install BOINC on my computer?
 
-<dl><dt>
-
-How do I install BOINC on my computer?
-</dt>
-</dl>
-
-
-&nbsp;&nbsp;&nbsp; Windows and MacOS: go [here](http://boinc.berkeley.edu/download.php), click Download, and double-click the downloaded file.  Other computers: [go here for info](Installing_BOINC).
+* Windows and MacOS: go [here](http://boinc.berkeley.edu/download.php), click Download, and double-click the downloaded file.
+* Linux and Android: go [here](https://boinc.berkeley.edu/download_all.php>
+* Other computers: [go here for info](Installing_BOINC).
 
 <dl><dt>
 

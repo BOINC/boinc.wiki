@@ -2,11 +2,10 @@ To enable BUDA on your BOINC project:
 
 ## Create app and app versions
 
-In your project's admin web page,
-click `Manage application`.
+In your project's admin web page, click `Manage application`.
 Add an application with name `buda` and description `BUDA`.
 
-In your project's `apps/` directory, create
+In your project's `apps/` directory, create directories
 ```
 buda/
     1.0/
