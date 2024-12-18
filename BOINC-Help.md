@@ -39,6 +39,6 @@ when you're not at the computer.
 ---
 Other sources of help:
 
-* [Live help with a volunteer via Skype](https://boinc.berkeley.edu/help.php)
+* [Live help via Skype or email](https://boinc.berkeley.edu/help.php)
 * [BOINC message boards](https://boinc.berkeley.edu/forum_index.php)
 * [User manual](User_manual)
