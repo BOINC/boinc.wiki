@@ -2,6 +2,8 @@
 
 This applies to the https://github.com/BOINC/WSL-DistroLauncher project maintainers only.
 
+**WSL 1 doesn't support Docker, so the WSL image should be created for WSL 2 only**
+
 1. Download Ubuntu 24.04 LTS from the Microsoft Store
 2. Install Ubuntu 24.04 LTS
 3. Open Ubuntu 24.04 LTS
@@ -47,13 +49,9 @@ This applies to the https://github.com/BOINC/WSL-DistroLauncher project maintain
     ```cmd
     wsl.exe --shutdown
     ```
-12. Downgrade WSL to version 1
-    ```cmd
-    wsl.exe --set-version Ubuntu-24.04 1
-    ```
-13. Export WSL
+12. Export WSL
     ```cmd
     wsl.exe --export Ubuntu-24.04 install.tar.gz
     ```
-14. Archive install.tar.gz into install.tar.gz.7z file using `ultra` compression and the `LZMA2` method
-15. Put install.tar.gz.7z into the `WSL-DistroLauncher` directory
+13. Archive install.tar.gz into install.tar.gz.7z file using `ultra` compression and the `LZMA2` method
+14. Put install.tar.gz.7z into the `WSL-DistroLauncher` directory
