@@ -183,6 +183,17 @@ where `version.xml` contains
 </version>
 ```
 
+You can do this with the following commands:
+```
+mkdir -p ~/projects/<proj_name>/apps/worker/1.0/windows_x86_64__docker/
+cp Dockerfile_worker_1 ~/projects/<proj_name>/apps/worker/1.0/windows_x86_64__docker/
+cp docker_wrapper_1.exe ~/projects/<proj_name>/apps/worker/1.0/windows_x86_64__docker/
+cp job_1.toml ~/projects/<proj_name>/apps/worker/1.0/windows_x86_64__docker/
+cp main_2.sh ~/projects/<proj_name>/apps/worker/1.0/windows_x86_64__docker/
+cp worker_4_x86_64-pc-linux-gnu ~/projects/<proj_name>/apps/worker/1.0/windows_x86_64__docker/
+nano ~/projects/<proj_name>/apps/worker/1.0/windows_x86_64__docker/version.xml # paste contents of version.xml above into this file using a text editor of your choice: nano, vim, etc
+```
+
 In your project's main directory:
 ```
 bin/update_version --noconfirm
