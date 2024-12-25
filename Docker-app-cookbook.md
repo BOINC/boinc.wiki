@@ -46,7 +46,7 @@ worker --nsecs 60 infile outfile
 Log in to your BOINC server.
 You can download `worker`:
 ```
-wget https://boinc.berkeley.edu/worker_4_x86_64-pc-linux-gnu
+wget https://boinc.berkeley.edu/dl/worker_4_x86_64-pc-linux-gnu
 chmod +x worker_4_x86_64-pc-linux-gnu
 ```
 or build it in the BOINC source tree:
