@@ -161,7 +161,7 @@ where `version.xml` contains
         <main_program/>
     </file>
     <file>
-        <physical_name>worker_3_x86_64-pc-linux-gnu</physical_name>
+        <physical_name>worker_4_x86_64-pc-linux-gnu</physical_name>
         <logical_name>worker</logical_name>
     </file>
     <file>
