@@ -70,7 +70,7 @@ cat outfile
 
 Download it:
 ```
-wget https://boinc.berkeley.edu/docker_wrapper_2_windows_x86_64.exe
+wget https://boinc.berkeley.edu/dl/docker_wrapper_2_windows_x86_64.exe
 ```
 
 ## Other files
