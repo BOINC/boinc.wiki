@@ -196,7 +196,7 @@ nano ~/projects/<proj_name>/apps/worker/1.0/windows_x86_64__docker/version.xml #
 
 In your project's main directory:
 ```
-bin/update_version --noconfirm
+bin/update_versions --noconfirm
 ```
 
 ## Set up a validator and assimilator
