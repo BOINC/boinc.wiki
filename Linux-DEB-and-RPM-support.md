@@ -19,8 +19,8 @@ The purpose of this page is to show the last version of BOINC available for ever
 | ✔️ | 24.04 | noble | April 25 2024 | ✔️ April 2034 | 2.39 | [8.0.2](https://boinc.berkeley.edu/dl/linux/stable/noble/) | [8.0.4](https://boinc.berkeley.edu/dl/linux/alpha/noble/) | [8.1.0](https://boinc.berkeley.edu/dl/linux/nightly/noble/) |
 
 ### Installation:
-1. `sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 40254C9B29853EA6`
-2. `sudo apt-add-repository deb https://boinc.berkeley.edu/dl/linux/[stable][alpha][nightly]/[Codename] [Codename] main`
+1. `sudo curl -fsSL https://boinc.berkeley.edu/dl/linux/[stable][alpha][nightly]/$(lsb_release -cs)/boinc.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/boinc.gpg`
+2. `sudo echo deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/boinc.gpg] https://boinc.berkeley.edu/dl/linux/[stable][alpha][nightly]/$(lsb_release -cs) $(lsb_release -cs) main | sudo tee /etc/apt/sources.list.d/boinc.list > /dev/null`
 3. `sudo apt update`
 4. `sudo apt install boinc-client boinc-manager`
 
