@@ -25,6 +25,11 @@ Release management, packaging, and other processes
 Email lists, workshops, papers
 
 ## Downloads and release notes
+
+Most of the BOINC software components are built automatically
+on Github.
+Your can [download the executables for each branch](Download-executables).
+
 * [Client](Client-release-notes)
 * [Server](Server-release-notes)
 * [Wrapper](Wrapper-release-notes)
