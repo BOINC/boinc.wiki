@@ -166,6 +166,11 @@ it's initially daily_result_quota, and is adjusted as the host sends good or bad
 The maximum number of jobs sent to a given host in a 24-hour period is **MRD*(NCPUS + GM*NGPUS)**.
 You can use this to limit the impact of faulty hosts.
 
+```xml
+<max_jobs_in_progress> N </max_jobs_in_progress>
+```
+The maximum number of jobs in progress a host can have
+
 ### Job limits (advanced)
 The following is a more adaptable way of expressing limits on the number of jobs in progress on a host.
 You can specify limits for specific apps, and for your projects as a whole.
