@@ -47,20 +47,28 @@ The file app_info.xml is an XML description of the applications you have compile
 It has elements describing the files that make up the application,
 and describing the attributes of the application.
 The format is as follows:
-
+```xml
+<app_info>
+<app>
     <name>setiathome_enhanced</name>
+</app>
+<file_info>
     <name>setiathome_6.6_windows_intelx86.exe</name>
     <executable/>
+</file_info>
+<file_info>
     <name>setiathome_graphics_6.6_windows_intelx86.exe</name>
     <executable/>
+</file_info>
+<app_version>
     <app_name>setiathome_enhanced</app_name>
     <version_num>660</version_num>
     <api_version>6.1.0</api_version>
     [
-    <coproc>
-    <type>CUDA</type>
-    <count>1</count>
-    </coproc>
+      <coproc>
+          <type>CUDA</type>
+          <count>1</count>
+      </coproc>
     ]
     [ <plan_class>cuda</plan_class> ]
     [ <flops>X</flops> ]
@@ -68,14 +76,16 @@ The format is as follows:
     [ <max_ncpus>X</max_ncpus> ]
     [ <cmdline>args</cmdline> ]
     <file_ref>
-    <file_name>setiathome_6.6_windows_intelx86.exe</file_name>
-    <main_program/>
+        <file_name>setiathome_6.6_windows_intelx86.exe</file_name>
+        <main_program/>
     </file_ref>
     <file_ref>
-    <file_name>setiathome_graphics_6.6_windows_intelx86.exe</file_name>
-    <open_name>graphics_app</open_name>
+        <file_name>setiathome_graphics_6.6_windows_intelx86.exe</file_name>
+        <open_name>graphics_app</open_name>
     </file_ref>
-
+</app_version>
+</app_info>
+```
 The elements include:
 
 **\<version_num>**: the application's version number.
