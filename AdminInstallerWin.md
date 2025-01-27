@@ -6,7 +6,7 @@
 
 **Keep in mind that the odd minor version numbers are considered development versions, and even numbers are considered stable versions. (e.g. 8.1.0 is the development version, while 8.2.1 is the release version)**
 
-* Create a new branch for the release `client_release/MAJOR_VERSION/MINOR_VERSION` (e.g. `client_release/8.0/8.0.0`)
+* Create a new branch for the release `client_release/MAJOR_VERSION/MINOR_VERSION` (e.g. `client_release/8/8.0`)
 * Set correct release version by running
     ```cmd
     python set-client-version.py RELEASE_VERSION
