@@ -13,6 +13,15 @@ Several [tools for MacOS](tools_for_MacOS) are available to:
 * Prevent BOINC Manager from launching automatically when selected users log in.
 * Install BOINC remotely using the command line interface.
 
+## OS upgrades
+
+If you upgrade to a new version of Mac OS,
+BOINC will fail, showing error messages about permissions.
+This is due to a bug in Apple's OS update mechanism,
+which has been reported to Apple.
+
+You can fix the problem by running the BOINC installer again.
+
 ##  Uninstalling BOINC 
 
 You do not need to uninstall BOINC on the Mac if you are installing a different version.
