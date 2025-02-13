@@ -10,7 +10,7 @@ sudo apt install -y git build-essential m4 pkg-config autoconf libtool libssl-de
 git clone https://github.com/BOINC/boinc.git
 ```
 
-# Build the BOINC client
+# Build the BOINC client and manager
 
 ```bash
 cd boinc
@@ -18,3 +18,6 @@ cd boinc
 ./configure --disable-server --enable-manager --enable-client
 make
 ```
+
+# Watch video on YouTube
+[![Watch the video on YouTube](https://img.youtube.com/vi/M0yon6LiESA/0.jpg)](https://www.youtube.com/watch?v=M0yon6LiESA)
