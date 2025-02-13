@@ -1,4 +1,4 @@
-[Example of building BOINC client and manager on Ubuntu 24.04](<Building BOINC on Ubuntu 24.04>)
+[Example of building BOINC client and manager on Ubuntu 24.04](<Building BOINC Client and Manager on Ubuntu 24.04>)
 
 The C++ part of BOINC consists of several components,
 divided into directories as follows:
