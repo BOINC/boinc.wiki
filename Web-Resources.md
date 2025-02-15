@@ -1,13 +1,16 @@
+## Projects
+
+* [WUProp@Home](https://wuprop.boinc-af.org/results/ram.py) The hardware and software requirements of BOINC projects.
+* [Project dashboards](https://grafana.kiska.pw/d/boinc/boinc?orgId=1) Graphs of project stats such as number of unsent and in-progress jobs.
+* [The Big BOINC! Projects and Chronology Page](http://www.angelfire.com/jkoulouris-boinc/) (by John Koulouris)
+* [BOINC projects](http://projekty.czechnationalteam.cz/) (in Czech)
+
 ## Help and Information
 
-Sites with information and documentation about BOINC.
-
-* [Running BOINC over a Samba Server](http://www.pkcarlisle.com/smboinc.html)
-* [The Big BOINC! Projects and Chronology Page](http://www.angelfire.com/jkoulouris-boinc/) (by John Koulouris)
-* [Overclock.net](http://www.overclock.net/f/365/overclock-net-boinc-team)
-* [BOINC projects](http://projekty.czechnationalteam.cz/) (in Czech)
-* [Rechenkraft.net wiki](https://www.rechenkraft.net/wiki/) (German, English, Portuguese)
 * [The BOINC FAQ Service](https://boinc.mundayweb.com/wiki/index.php?title=BOINC_FAQs_Central)
+* [Overclock.net](http://www.overclock.net/f/365/overclock-net-boinc-team)
+* [Rechenkraft.net wiki](https://www.rechenkraft.net/wiki/) (German, English, Portuguese)
+* [Running BOINC over a Samba Server](http://www.pkcarlisle.com/smboinc.html)
 
 ## Social media
 
@@ -17,7 +20,9 @@ Sites with information and documentation about BOINC.
 
 ## Credit statistics
 
-The following web sites show statistics for one or more BOINC projects. These sites use XML-format data exported by BOINC projects, as described [here](CreditStats).
+The following web sites show statistics for one or more BOINC projects.
+These sites use XML-format data exported by BOINC projects,
+as described [here](CreditStats).
 If you're interested in running your own site or participating in the development efforts, please contact the people listed below.
 
 * [DC-Vault](http://www.dc-vault.com) (Include non-BOINC projects)
