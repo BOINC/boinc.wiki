@@ -1,11 +1,10 @@
-# Web resources
 ## Help and Information
 
 Sites with information and documentation about BOINC.
 
-* [Running BOINC over a Samba Server](http://www.pkcarlisle.com/smboinc.html) (in English)
+* [Running BOINC over a Samba Server](http://www.pkcarlisle.com/smboinc.html)
 * [The Big BOINC! Projects and Chronology Page](http://www.angelfire.com/jkoulouris-boinc/) (by John Koulouris)
-* [Overclock.net](http://www.overclock.net/f/365/overclock-net-boinc-team) (in English)
+* [Overclock.net](http://www.overclock.net/f/365/overclock-net-boinc-team)
 * [BOINC projects](http://projekty.czechnationalteam.cz/) (in Czech)
 * [Rechenkraft.net wiki](https://www.rechenkraft.net/wiki/) (German, English, Portuguese)
 * [The BOINC FAQ Service](https://boinc.mundayweb.com/wiki/index.php?title=BOINC_FAQs_Central)
