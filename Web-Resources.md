@@ -1,7 +1,7 @@
 ## Projects
 
 * [WUProp@Home](https://wuprop.boinc-af.org/results/ram.py) The hardware and software requirements of BOINC projects.
-* [Project dashboards](https://grafana.kiska.pw/d/boinc/boinc?orgId=1) Graphs of project stats such as number of unsent and in-progress jobs.
+* [Grafana project dashboards](https://grafana.kiska.pw/d/boinc/boinc?orgId=1) Graphs of project stats such as number of unsent and in-progress jobs.
 * [The Big BOINC! Projects and Chronology Page](http://www.angelfire.com/jkoulouris-boinc/) (by John Koulouris)
 * [BOINC projects](http://projekty.czechnationalteam.cz/) (in Czech)
 
