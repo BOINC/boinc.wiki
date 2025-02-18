@@ -3,7 +3,7 @@
 BOINC provides an API for remotely submitting, monitoring,
 and controlling jobs on a BOINC server.
 The API lets you submit **batches** of jobs,
-which may contain a single job or many thousands of jobs.
+which may contain a single job or thousands of jobs.
 
 The API uses Web RPCs (XML over HTTP).
 BOINC provides bindings in
@@ -44,7 +44,7 @@ Once you have submitted a batch, you can
 
 ## Python binding
 The file `lib/boinc_submit.py` contains a Python binding of some of above RPCs.
-For examples of its use, see tools/submit_api_test.py.
+For examples of its use, see `tools/boinc_submit_test.py`.
 The binding consists of several classes:
 
 ```python
