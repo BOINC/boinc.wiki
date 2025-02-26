@@ -146,8 +146,8 @@ It has following structure:
         <host_port>H</host_port>
         <guest_port>G</guest_port>
         [<is_remote>0|1</is_remote>]
-        [<nports>N</nports]
-   </port_forward> ]
+        [<nports>N</nports>]
+     </port_forward> ]
    [ <trickle_trigger_file>filename</trickle_trigger_file> ]
    [ <vm_disk_controller_model>LSILogic|LSILogicSAS|BusLogic|IntelAHCI|PIIX3|PIIX4|ICH6|I82078</vm_disk_controller_model> ]
    [ <vm_disk_controller_type>ide|sata|scsi|floppy|sas</vm_disk_controller_type> ]
