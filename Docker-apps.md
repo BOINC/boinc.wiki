@@ -85,10 +85,27 @@ use_gpu = true
 Allow GPU access from the container.
 
 ```
-checkpoint_interval = 3600
+portmap = ["hostport:containerport", ...]
+```
+Map the given container port to the given host port.
+The strings are used as Docker `-p` arguments,
+so they can contain IP addresses and protocols as well,
+e.g. `8080:80/udp`.
+
+```
+mount = ["hostpath:containerpath", ...]
+```
+Mount the given host directory at the given mount point in the container.
+The strings are used as Docker `-v` arguments.
+If they end with `:ro`, the mount is read-only.
+
+```
+image_name = "x"
 ```
 
-Specify a checkpoint interval, overriding the computing preferences.
+Use the given name for the Docker image,
+and don't delete it when done.
+For testing.
 
 ## Command line arguments
 
