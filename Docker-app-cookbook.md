@@ -41,6 +41,13 @@ it converts a file to upper case and optionally uses some CPU time.
 worker --nsecs 60 infile outfile
 ```
 
+## Upgrade server
+
+Upgrade your server software to Nov. 2024 or later.
+
+Copy `sched/plan_class_spec.xml.sample` to
+`<project>/plan_class_spec.xml`.
+
 ## Get "worker"
 
 Log in to your BOINC server.
