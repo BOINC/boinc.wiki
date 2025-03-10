@@ -100,6 +100,15 @@ The strings are used as Docker `-v` arguments.
 If they end with `:ro`, the mount is read-only.
 
 ```
+web_graphics_guest_port = N
+```
+
+The application provides HTML graphics.
+It listens at (guest) port N for HTTP connections.
+The wrapper maps this to an otherwise unused host port,
+and tells the BOINC client the URL for connection.
+
+```
 image_name = "x"
 ```
 
