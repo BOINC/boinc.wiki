@@ -115,6 +115,7 @@ image_name = "x"
 Use the given name for the Docker image,
 and don't delete it when done.
 For testing.
+Image names must be lowercase.
 
 ## Command line arguments
 
