@@ -16,6 +16,12 @@ x64: [vboxwrapper_26208_x86_64-pc-linux-gnu](https://boinc.berkeley.edu/dl/vboxw
 
 # Release notes
 
+## version 26210 (24 March 2025)
+
+- If sandboxed (vboxwrapper is running as unprivileged user)
+create projects/Virtualbox as the VBox 'profile directory'
+where log files go.  See #6116.
+
 ## version 26208 (Nov. 2024)
 ### Fixes
 
