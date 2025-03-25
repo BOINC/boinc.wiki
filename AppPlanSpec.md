@@ -13,7 +13,7 @@ You can specify plan classes using an XML configuration file with the format
 Name this file ```plan_class_spec.xml``` and put it in your project directory.
 This will replace the built-in plan classes.
 
-An example configuration file is [here](https://boinc.berkeley.edu/gitweb/?p=boinc-v2.git;a=blob;f=sched/plan_class_spec.xml.sample).
+An example configuration file is [here](https://github.com/BOINC/boinc/blob/master/sched/plan_class_spec.xml.sample).
 This file specifies the [predefined plan classes](AppPlan#Predefinedplanclasses).
 
 The specification of a plan class has the following format.
