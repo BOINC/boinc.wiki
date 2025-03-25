@@ -4,23 +4,25 @@ The vboxwrapper is used to make [Vbox apps](VboxApps).
 
 Windows:
 
-x64: [vboxwrapper_26208_windows_x86_64.exe](https://boinc.berkeley.edu/dl/vboxwrapper_26208_windows_x86_64.exe)
+x64: [vboxwrapper_26210_windows_x86_64.exe](https://boinc.berkeley.edu/dl/vboxwrapper_26210_windows_x86_64.exe)
 
 Mac OS X:
 
-x64: [vboxwrapper_26208_x86_64-apple-darwin](https://boinc.berkeley.edu/dl/vboxwrapper_26208_x86_64-apple-darwin)
+x64: [vboxwrapper_26210_x86_64-apple-darwin](https://boinc.berkeley.edu/dl/vboxwrapper_26210_x86_64-apple-darwin)
 
 Linux:
 
-x64: [vboxwrapper_26208_x86_64-pc-linux-gnu](https://boinc.berkeley.edu/dl/vboxwrapper_26208_x86_64-pc-linux-gnu)
+x64: [vboxwrapper_26210_x86_64-pc-linux-gnu](https://boinc.berkeley.edu/dl/vboxwrapper_26210_x86_64-pc-linux-gnu)
+
+x86: [vboxwrapper_26210_i686-pc-linux-gnu](https://boinc.berkeley.edu/dl/vboxwrapper_26210_x86_64-pc-linux-gnu)
 
 # Release notes
 
 ## version 26210 (24 March 2025)
 
 - If sandboxed (vboxwrapper is running as unprivileged user)
-create projects/Virtualbox as the VBox 'profile directory'
-where log files go.  See #6116.
+create projects/Virtualbox as the VBox 'profile directory' where log files go.
+See [#6116](https://github.com/BOINC/boinc/pull/6116)
 
 ## version 26208 (Nov. 2024)
 ### Fixes
