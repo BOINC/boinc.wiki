@@ -115,7 +115,7 @@ sudo snap refresh
 then install these packages:
 ```
 sudo apt-get -y install git
-sudo apt-get -y install mysql-server
+sudo apt-get -y install default-mysql-server
 sudo apt-get -y install libmysqlclient-dev
 sudo apt-get -y install apache2
 sudo apt-get -y install autoconf
