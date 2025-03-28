@@ -6,29 +6,29 @@ This is like virtual machines (VMs) but is more efficient and easier to use.
 In the future, many BOINC projects will use Docker to package their apps.
 To run them, you'll need to have Docker installed on your computer.
 
-In the future we hope include Docker in the BOINC installer.
-For now you need to install it yourself.
+Eventually we hope to include Docker in the BOINC installer.
+For now, you need to install it yourself.
 It's easy, and we strongly encourage you to do it.
 
 Note: Docker itself is a commercial product.
 [Podman](https://podman.com) is a free open-source
 drop-in replacement for Docker.
 You can install either one, and BOINC will use it.
-
-We prefer using Podman because it's free and is easier to install.
+We recommend using Podman because it's free and easier to install.
 
 ## Windows
 
 On Windows 10 you first need to enable WSL (Windows Subsystem for Linux):
 
 * click in the Windows search bar (lower left corner)
-* click Control Panel
-* click Programs and Features
-* click Turn Windows features on or off
-* check the box for Windows Subsystem for Linux
+* click 'Control Panel'
+* click 'Programs and Features'
+* click 'Turn Windows features on or off'
+* check the box for 'Windows Subsystem for Linux'
 * click OK
+* Restart the computer
 
-(on Windows 11 it's already enabled).
+(on Windows 11 WSL is already enabled).
 
 Now download [this file](https://boinc.berkeley.edu/wsl)
 and open it.
@@ -60,8 +60,7 @@ yum install podman
 ## Mac
 
 To install Podman,
-go to https://github.com/containers/podman/releases
-
+go to https://github.com/containers/podman/releases.
 The latest version is at the top.
 
 For Apple Silicon Macs, download `podman-installer-macos-arm64.pkg`
