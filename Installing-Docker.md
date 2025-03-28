@@ -1,26 +1,69 @@
-[Docker](https://docker.com) is a system that lets Linux applications
-run in 'containers' with all the files and libraries they need.
-These containers can run on Windows and Mac as well as Linux computers.
+[Docker](https://docker.com) is a system that makes
+it easy for BOINC projects to run their applications
+on Windows and Mac as well as Linux computers.
+This is like virtual machines (VMs) but is more efficient and easier to use.
 
-This has similar goals to virtual machines (VMs)
-but is more efficient and easier to use.
-Some BOINC projects have apps that use Docker
+In the future, many BOINC projects will use Docker to package their apps.
+To run them, you'll need to have Docker installed on your computer.
 
-[Podman](https://podman.com) is a free open-source implementation of Docker.
-BOINC prefers 
+In the future we hope include Docker in the BOINC installer.
+For now you need to install it yourself.
+It's easy, and we strongly encourage you to do it.
 
-In the future we hope to have do this in the BOINC installer.
-For now you need to do it yourself; we strongly encourage you to do so.
+Note: Docker itself is a commercial product.
+[Podman](https://podman.com) is a free open-source
+drop-in replacement for Docker.
+You can install either one, and BOINC will use it.
+
+We prefer using Podman because it's free and is easier to install.
 
 ## Windows
 
+On Windows 10 you first need to enable WSL (Windows Subsystem for Linux):
+
+* click in the Windows search bar (lower left corner)
+* click Control Panel
+* click Programs and Features
+* click Turn Windows features on or off
+* check the box for Windows Subsystem for Linux
+* click OK
+
+(on Windows 11 it's already enabled).
+
+Now download [this file](https://boinc.berkeley.edu/wsl)
+and open it.
+This will create a WSL Linux image on your computer that
+BOINC will use to run Docker.
+
+Restart your computer and run BOINC.
+You should see something like
+
+```
+3/25/2025 3:15:16 PM |  | Usable WSL distros:
+3/25/2025 3:15:16 PM |  | -   Ubuntu (WSL 2) (default)
+3/25/2025 3:15:16 PM |  | -      OS: Ubuntu (Ubuntu 24.04.1 LTS)
+3/25/2025 3:15:16 PM |  | -      libc version: 2.39
+3/25/2025 3:15:16 PM |  | -      Docker version 4.9.3 (podman)
+```
+
 ## Linux
+
+To install Podman on Debian/Ubuntu:
+```
+apt-get install podman
+```
+On Red Hat:
+```
+yum install podman
+```
 
 ## Mac
 
-Go to https://github.com/containers/podman/releases
+To install Podman,
+go to https://github.com/containers/podman/releases
 
 The latest version is at the top.
+
 For Apple Silicon Macs, download `podman-installer-macos-arm64.pkg`
 
 For Intel Macs, download `podman-installer-macos-arm64.pkg`
@@ -31,6 +74,5 @@ At the end of installation it will tell you to run
 podman machine init
 podman machine start
 ```
-You can do this (in a terminal window) if you want,
-but you don't have to;
+You can do this (in a terminal window) if you want, but you don't have to;
 the BOINC client will do it when it start up.
