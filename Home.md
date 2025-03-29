@@ -35,6 +35,7 @@ Your can [download the executables for each branch](Download-executables).
 * [Wrapper](Wrapper-release-notes)
 * [Vboxwrapper](Vboxwrapper-release-notes)
 * [Worker](Worker-release-notes)
+* [Docker wrapper](Docker-wrapper-release-notes)
 
 ---
 ## Status
