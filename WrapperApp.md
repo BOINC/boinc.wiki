@@ -81,10 +81,11 @@ Command-line arguments to be passed to the worker program.
 * `$GPU_DEVICE_NUM` is replaced with the device number of the GPU allocated to this job.
 * `$PROJECT_DIR` is replaced with the absolute path of the project directory.
 * `$PWD` is replaced with the absolute path of the current working directory.
-* `boinc_resolve(foo)` is replaced with the return value of `boinc_resolve_filename(foo)` which eliminates the need to use the `\<copy_file/>` attribute for `foo`.
+* `boinc_resolve(foo)` is replaced with the return value of `boinc_resolve_filename(foo)`.
+This eliminates the need to use the `<copy_file/>` attribute for `foo`.
 ### **append_cmdline_args**
 if set, wrapper command-line arguments following `--passthrough_child`
-are passed to the worker program, after those in `\<command_line>`.
+are passed to the worker program, after those in `<command_line>`.
 (the wrapper's command line is specified in the
 [input template](JobTemplates#Inputtemplates)
 and/or in the job creation command).
@@ -173,17 +174,20 @@ Notes:
 
 The wrapper has the following command-line options:
 
- **--device N**: macro-substitute N for **$GPU_DEVICE_NUM**
+ `--device N`: macro-substitute `N` for `$GPU_DEVICE_NUM`
    in worker command lines and environment variables.
 
- **--nthreads X**: macro-substitute X for **$NTHREADS**
+ `--nthreads X`: macro-substitute `X` for `$NTHREADS`
    in worker command lines and environment variables.
 
- **--trickle X**: send a trickle-up message reporting runtime every X seconds.
+ `--trickle X`: send a trickle-up message reporting runtime every X seconds.
 
- **--use_tstp**: (Unix) use the SIGTSTP signal instead of SIGSTOP to pause processes.
+ `--use_tstp`: (Unix) use the SIGTSTP signal instead of SIGSTOP to pause processes.
   SIGTSTP can be caught; SIGSTOP cannot.
   Use this if the wrapper program is itself a wrapper and handlers SIGTSTP.
+
+ `--passthrough_child`: the remainder of the command line
+  is passed to tasks for which `<append_cmdline_args/>` is set in `job.xml`.
 
 ## Example
 
