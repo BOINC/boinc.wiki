@@ -69,18 +69,26 @@ The job file describes a sequence of tasks.
 The descriptor for each task includes:
 
 ### **application**
-The logical name of the application, or 'worker program'.
+The logical name of the application executable file
+(the 'worker program).
 ### **stdin_filename**, **stdout_filename**, **stderr_filename**
 The logical names of the files to which
   stdin, stdout, and stderr are to be connected (if any).
 ### **command_line**
-command-line arguments to be passed to the worker program.
+Command-line arguments to be passed to the worker program.
   This string is macro-substituted as follows:
-* *$NTHREADS* is replaced with the number of CPUs the client is allocating for this job.
-* *$GPU_DEVICE_NUM* is replaced with the device number of the GPU allocated to this job.
-* *$PROJECT_DIR* is replaced with the absolute path of the project directory.
-* *$PWD* is replaced with the absolute path of the current working directory.
-* *boinc_resolve(foo)* is replaced with the return value of *boinc_resolve_filename(foo)* which eliminates the need to use the *\<copy_file/>* attribute for foo. **Note:** This substitution happens right before the execution of this task on the whole commandline especially with the parts added via *\<append_cmdline_args/>*. This is different to the other substitutions which happen when the wrapper reads job.xml at startup.
+* `$NTHREADS` is replaced with the number of CPUs the client is allocating for this job.
+* `$GPU_DEVICE_NUM` is replaced with the device number of the GPU allocated to this job.
+* `$PROJECT_DIR` is replaced with the absolute path of the project directory.
+* `$PWD` is replaced with the absolute path of the current working directory.
+* `boinc_resolve(foo)` is replaced with the return value of `boinc_resolve_filename(foo)` which eliminates the need to use the `\<copy_file/>` attribute for `foo`.
+### **append_cmdline_args**
+if set, wrapper command-line arguments following `--passthrough_child`
+are passed to the worker program, after those in `\<command_line>`.
+(the wrapper's command line is specified in the
+[input template](JobTemplates#Inputtemplates)
+and/or in the job creation command).
+
 ### **weight**
 the contribution of each task to the overall fraction done
   is proportional to its weight (floating-point, default 1).
@@ -109,10 +117,6 @@ Environment variable needed by the applications.
 this task is a 'daemon' process that should run in the background asynchronously
     while the other tasks are run sequentially.
     The wrapper will shut down this daemon when the last task has exited.
-### **append_cmdline_args**
-if set, the wrapper's command-line arguments
-   (specified in the [input template](JobTemplates#Inputtemplates))
-    are passed to the worker program, after those in \<command_line>.
 ### **time_limit**
 if given, kill the task after the given amount of elapsed (running) time.
     Note: on Windows, tasks are killed using TerminateProcess(),
