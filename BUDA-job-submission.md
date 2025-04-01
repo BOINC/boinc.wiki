@@ -115,6 +115,11 @@ The file names in the shared directory and in each job directory must match
 the variant's list of input file names.
 Each job must have all the input files.
 
+To create the .zip file, cd into the batch directory and type
+```
+zip -r batch.zip .
+```
+
 ## Submitting jobs
 
 Currently you submit BUDA jobs to a particular variant.
