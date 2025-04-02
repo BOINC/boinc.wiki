@@ -1,16 +1,17 @@
 [Docker](https://docker.com) is a system that makes
 it easy for BOINC projects to run applications
 on Windows, Mac and Linux computers.
-It's like virtual machines (VMs) but is more efficient and easier to use.
+It's like VirtualBox but is more efficient and easier to use.
 
 In the future, many BOINC projects will use Docker to package their apps.
-To run them, you'll need to have Docker installed on your computer.
+To run these apps, you'll need to have Docker installed on computers
+running BOINC.
 
 Eventually we hope to include Docker in the BOINC installer.
 For now, you need to install it yourself.
 It's easy, and we strongly encourage you to do it.
 
-Note: Docker itself is a commercial product.
+Docker itself is a commercial product.
 [Podman](https://podman.com) is a free open-source
 drop-in replacement for Docker.
 We use Podman because it's free and easier to install.
@@ -19,7 +20,10 @@ BOINC will detect and use it.
 
 ## Windows
 
-On Windows 10 you first need to enable WSL (Windows Subsystem for Linux):
+On Windows, Docker needs something called
+Windows Subsystem for Linux (WSL).
+Windows 11 has WSL already enabled.
+On Windows 10 you first need to enable WSL:
 
 * click in the Windows search bar (lower left corner)
 * click 'Control Panel'
@@ -29,16 +33,13 @@ On Windows 10 you first need to enable WSL (Windows Subsystem for Linux):
 * click OK
 * Restart the computer
 
-(on Windows 11 WSL is already enabled).
-
 Install the lastest version of WSL:
 https://github.com/microsoft/WSL/releases/download/2.4.13/wsl.2.4.13.0.x64.msi
 
-Download this file:
+BOINC provides a WSL 'image' that contains podman.
+Download it from
 https://github.com/BOINC/boinc-buda-runner-wsl
 and open it.
-This will create a WSL Linux image on your computer that
-BOINC will use to run Docker.
 
 Open a terminal window (type 'cmd' in the Windows search box).
 In this window, type
