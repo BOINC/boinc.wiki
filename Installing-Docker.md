@@ -1,7 +1,7 @@
 [Docker](https://docker.com) is a system that makes
-it easy for BOINC projects to run their applications
-on Windows and Mac as well as Linux computers.
-This is like virtual machines (VMs) but is more efficient and easier to use.
+it easy for BOINC projects to run applications
+on Windows, Mac and Linux computers.
+It's like virtual machines (VMs) but is more efficient and easier to use.
 
 In the future, many BOINC projects will use Docker to package their apps.
 To run them, you'll need to have Docker installed on your computer.
@@ -13,8 +13,9 @@ It's easy, and we strongly encourage you to do it.
 Note: Docker itself is a commercial product.
 [Podman](https://podman.com) is a free open-source
 drop-in replacement for Docker.
-You can install either one, and BOINC will use it.
-We recommend using Podman because it's free and easier to install.
+We use Podman because it's free and easier to install.
+But if (on Linux or Mac) you already have Docker installed,
+BOINC will detect and use it.
 
 ## Windows
 
@@ -30,20 +31,29 @@ On Windows 10 you first need to enable WSL (Windows Subsystem for Linux):
 
 (on Windows 11 WSL is already enabled).
 
-Now download [this file](https://boinc.berkeley.edu/wsl)
+Install the lastest version of WSL:
+https://github.com/microsoft/WSL/releases/download/2.4.13/wsl.2.4.13.0.x64.msi
+
+Download this file:
+https://github.com/BOINC/boinc-buda-runner-wsl
 and open it.
 This will create a WSL Linux image on your computer that
 BOINC will use to run Docker.
 
-Restart your computer and run BOINC.
+Open a terminal window (type 'cmd' in the Windows search box).
+In this window, type
+```
+wsl -d boinc-buda-runner
+```
+
+Run the BOINC client.
 You should see something like
 
 ```
 3/25/2025 3:15:16 PM |  | Usable WSL distros:
-3/25/2025 3:15:16 PM |  | -   Ubuntu (WSL 2) (default)
-3/25/2025 3:15:16 PM |  | -      OS: Ubuntu (Ubuntu 24.04.1 LTS)
-3/25/2025 3:15:16 PM |  | -      libc version: 2.39
-3/25/2025 3:15:16 PM |  | -      Docker version 4.9.3 (podman)
+3/25/2025 3:15:16 PM |  | -   boinc-buda-runner (WSL 2) (default)
+3/25/2025 3:15:16 PM |  | -      OS: Alpine Linux (Alpine Linux v3.21)
+3/25/2025 3:15:16 PM |  | -      Docker version 5.3.2 (podman)
 ```
 
 ## Linux
@@ -74,4 +84,4 @@ podman machine init
 podman machine start
 ```
 You can do this (in a terminal window) if you want, but you don't have to;
-the BOINC client will do it when it start up.
+the BOINC client will do it when it starts up.
