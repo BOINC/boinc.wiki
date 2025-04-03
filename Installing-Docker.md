@@ -33,10 +33,10 @@ On Windows 10 you first need to enable WSL:
 * click OK
 * Restart the computer
 
-Install the lastest version of WSL:
+Install the latest version of WSL:
 https://github.com/microsoft/WSL/releases/download/2.4.13/wsl.2.4.13.0.x64.msi
 
-BOINC provides a WSL 'image' that contains podman.
+BOINC provides a WSL 'image' that contains Podman.
 Download it from
 https://github.com/BOINC/boinc-buda-runner-wsl
 and open it.
