@@ -21,7 +21,7 @@ Exceptions:
  * PHP database access functions, which use the mysql_* convention
    that zero means error, and you call mysql_error() or mysql_error_string() to find details.
 * Functions that return whether a condition holds;
-such functions should have descriptive names like `is_job_finished()`.
+such functions return bool and should have descriptive names like `is_job_finished()`.
 * Functions that return a number or other type, and for which no errors are possible.
 
 Calls to functions that return an error code should check the code.
@@ -31,7 +31,7 @@ retval = blah();
 if (retval) return retval;
 ```
 
-Do not use exceptions.
+Don't use exceptions.
 
 ### Code documentation
 
@@ -42,7 +42,7 @@ Do not use exceptions.
 
 ### Naming
 
-* Names should be descriptive without being verbose (local variables names may be short).
+* Names are descriptive without being verbose (local variables names may be short).
 * Class and type names, and `#defined` symbols, are all upper case, with underscores to separate words.
 * Variable and function names are all lower case, with underscores to separate words.
 * No mixed case names.
@@ -69,10 +69,6 @@ case 2:
 }
 ```
 
-### Constants
-
-* There should be few numeric constants in code. Generally they should be `#define`s.
-
 ### Braces (C++ and PHP)
 
 * Opening curly brace goes at end of line (not next line):
@@ -94,6 +90,11 @@ if (foo)
 ```c
 if (foo) return blah;
 ```
+
+### Constants
+
+* There should be few numeric constants in code. Use defined symbols instead.
+Put the defines at the top of the file or in the appropriate include file.
 
 ### Comments and #ifdefs
 
