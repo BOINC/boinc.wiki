@@ -13,7 +13,7 @@ who may then use the code for any purpose that it desires.
 
 * [boinc_dev](EmailLists), an email list for BOINC developers
 * [[Coding style]]
-* [[Architecture style]]
+* [[Architecture]]
 * [Debugging the client on Windows](DebugClientWin)
 
 The BOINC development process involves interaction between various groups:
