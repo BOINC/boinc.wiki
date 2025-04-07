@@ -1,41 +1,33 @@
 # Software and information architecture
 
-Since I first wrote it in 2002, BOINC has evolved continuously and fairly smoothly.
-It's now an extremely powerful system,
+Since I first wrote the first version in 2002,
+BOINC has evolved continuously and fairly smoothly.
+It's now a feature-rich system,
 but its code size is fairly small,
 and the code is malleable (easy to change and extend).
-I don't see any barriers to BOINC's continued evolution.
 
-This success is due in large part to BOINC's architecture.
-I'll try to articulate some of the principles behind this architecture.
+This is due in large part to BOINC's architecture.
+This has three aspects: software, components, and data.
 
-## Simplicity and brevity
+## Software
 
-The most important principle is: make the code as simple as possible.
+This is discussed [here](Coding-Style).
 
-To a large extent, shorter is simpler. So:
+## Components
 
-* Given two possible implementation, use the shorter one.
-* If you're writing something new, and it needs a function
-   that might be of general utility,
-   check whether it already exists (in lib/ or html/inc)
-   rather than writing it yourself.
-* If code is repeated, factor it out and make it into a function.
-   Don't copy and paste code.
+We divide functionality into "components" that community
+view network APIs (typically XML RPCs over TCP connections).
+For example:
 
-Related principles:
+* The client and the Manager.
+* The various server components (feeder, scheduler, transitioner,
+validators etc.).
 
-* If you're adding a new mechanism,
-   try to make it more general than the immediate need,
-   without making it more complicated.
-* If a function becomes longer than 100 lines or so, split it up.
-* If a file is becoming too big,
-   or has a bunch of unrelated stuff, split it up.
+Note: when I started BOINC, JSON didn't exist.
+Otherwise I would have used it instead of XML.
 
-## Uniformity
-
-Imitate the style and structure of the code that's already there,
-even if you don't like it.
+This lets the components run on different hosts or containers,
+and disentangles their software.
 
 ## Data architecture
 
@@ -79,6 +71,6 @@ If we have something that works and is stable (e.g. XML parsing), leave it.
 In general, big changes should be undertaken only if it's certain
 that there's going to be a big reward.
 Big changes introduce bugs, and end up costing more than you think.
-One exception: occasionally I'll make a change whose only effect
+One exception: occasionally I'll do 'code cleanups' whose only effect
 is to shorten or simplify the code.
 

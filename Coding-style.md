@@ -1,3 +1,15 @@
+Some rules for writing code in BOINC.
+In general:
+
+* Make it short and simple.
+* Split up long functions.
+* Imitate the style and structure of code that's already there,
+even if you don't like it.
+* If you're writing a function that might be of general utility,
+make it general, and put it in lib/ or html/inc.
+Check first - it might already be there.
+* Don't copy and paste code.  Use functions.
+
 ## All languages
 
 ### Error codes
