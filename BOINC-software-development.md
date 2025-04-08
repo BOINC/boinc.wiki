@@ -3,7 +3,7 @@
 * [[Software and data architecture]]
 * [Source code map](Source-code-map)
 * [[Building BOINC software]]
-* [Design documents](SoftwareDevelopment)
+* [[Design documents]]
 * [Testing](SoftwareTesting)
 * [Possible tasks](DevProjects)
 * Mac
