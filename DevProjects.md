@@ -32,7 +32,7 @@ There are several ways to get tasks to work on:
 Once you pick out a task:
 
 * Look at the source code and think about how you would implement the task.
-* Read about the BOINC [software](SoftwareDevelopment) and [development process](DevProcess).
+* Read about the BOINC [[Design documents]] and [[The BOINC development process]].
 * Communicate with the developer community (via the [boinc_dev email list](EmailLists) or github issues),
    and reach agreement on exactly what you're going to do and how.
    Don't start coding until you do this.

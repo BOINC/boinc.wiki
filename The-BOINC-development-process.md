@@ -1,16 +1,8 @@
 # The BOINC development process
 
-By submitting contributions to the BOINC code, you irrevocably assign all right, title,
-and interest, including copyright and all copyright rights,
-in such contributions to The Regents of the University of California,
-who may then use the code for any purpose that it desires.
-
-* [boinc_dev](EmailLists), an email list for BOINC developers
-* [Debugging the client on Windows](DebugClientWin)
-
 The BOINC development process involves interaction between various groups:
 
-### Participants
+### Volunteers
 * Report bugs or make feature requests on the BOINC message boards or by creating Github issues.
 
 ### Message board moderators
@@ -18,10 +10,6 @@ The BOINC development process involves interaction between various groups:
 
 ### Developers
 * Submit PRs that fix issues.
-NOTE: if you want to work on an issue, register your interest
-in the comments.
-Make sure no one else is working on it.
-Make sure the way you plan to do it is OK with other developers.
 
 ### Alpha testers
 * Test development releases and report problems via a Web-based system.

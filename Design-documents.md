@@ -1,4 +1,3 @@
-# BOINC Design Documents
 ## Design docs for current development
 
 ## Design docs for proposed development

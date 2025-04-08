@@ -26,11 +26,12 @@ If you want to work on an issue,
 post a comment to the issue saying
 
 * that you want to work on it
-* how you propose addressing the issue (technical details).
+* how you propose to address it (technical details).
 
 The main BOINC developers (David Anderson and Vitalii Koshura)
 will see and review this.
 They may propose a different design.
+They have the final say.
 We suggest that you not write much code until
 they have agreed on a design.
 
@@ -39,7 +40,7 @@ they have agreed on a design.
 Once a design has been agreed on, implement it
 (in a separate branch) and test it.
 
-Your code must use [the BOINC coding style](Coding style).
+Your code must use [the BOINC coding style](Coding-style).
 
 When your code is finished, submit a pull request (PR) for your branch.
 The main developers may request changes in your code.
