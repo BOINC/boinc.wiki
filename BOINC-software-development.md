@@ -1,5 +1,5 @@
 * [[Contributing code to BOINC]]
-* [[The BOINC software development process]]
+* [[The BOINC development process]]
 * [[Software and data architecture]]
 * [Source code map](Source-code-map)
 * [[Building BOINC software]]
