@@ -25,7 +25,7 @@ There are several ways to get tasks to work on:
 * Read the list of proposed projects on this page.
   **(Note: please do not add items to this list;
   suggest new items in the boinc_dev email list.)**
-* Scan the [BOINC bug database](https://github.com/BOINC/boinc/issues?q=is%3Aopen+is%3Aissue) for unresolved bugs or feature requests.
+* Scan the [BOINC issue list](https://github.com/BOINC/boinc/issues?q=is%3Aopen+is%3Aissue) for unresolved bugs or feature requests.
 * Scan the [BOINC message boards](https://boinc.berkeley.edu/dev/forum_index.php) for ideas.
 
 ## Coordinating and submitting your work

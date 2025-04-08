@@ -1,3 +1,4 @@
+* [[Contributing code to BOINC]]
 * [The BOINC software development process](DevProcess)
 * [Source code map](Source-code-map)
 * [[Building BOINC software]]
