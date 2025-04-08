@@ -2,7 +2,6 @@
 
 BOINC consists of several areas, each with some required technical skills:
 
-
 | <!-- --> | <!-- --> |
 | --- | --- |
 | **Area** | **Skills needed** |
@@ -13,32 +12,10 @@ BOINC consists of several areas, each with some required technical skills:
 | Web features | HTML, CSS, PHP, web design, usability, database design, MySQL |
 | Unix build system | autoconf, automake, other GNU tools |
 
-**The University of California holds the copyright on all BOINC source code.
-By submitting contributions to the BOINC code,
-you irrevocably assign all right, title, and interest, including copyright and all copyright rights,
-in such contributions to The Regents of the University of California,
-who may then use the code for any purpose that it desires.**
+Read [[Contributing code to BOINC]].
 
-## Finding tasks
-There are several ways to get tasks to work on:
-
-* Read the list of proposed projects on this page.
-  **(Note: please do not add items to this list;
-  suggest new items in the boinc_dev email list.)**
-* Scan the [BOINC issue list](https://github.com/BOINC/boinc/issues?q=is%3Aopen+is%3Aissue) for unresolved bugs or feature requests.
-* Scan the [BOINC message boards](https://boinc.berkeley.edu/dev/forum_index.php) for ideas.
-
-## Coordinating and submitting your work
-Once you pick out a task:
-
-* Look at the source code and think about how you would implement the task.
-* Read about the BOINC [[Design documents]] and [[The BOINC development process]].
-* Communicate with the developer community (via the [boinc_dev email list](EmailLists) or github issues),
-   and reach agreement on exactly what you're going to do and how.
-   Don't start coding until you do this.
-
-Submit your work as a pull request on github,
-so that the developer community can evaluate it and possibly merge it.
+Most tasks are in Github issues.
+The following (somewhat outdated) are some others:
 
 ## Small and medium-size projects
 
