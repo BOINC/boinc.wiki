@@ -1,5 +1,3 @@
-# The BOINC development process
-
 The BOINC development process involves interaction between various groups:
 
 ### Volunteers
