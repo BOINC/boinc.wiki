@@ -25,7 +25,7 @@ If you want to work on for which there's not an issue, create one.
 If you want to work on an issue,
 post a comment to the issue saying
 
-* that you want to work on it
+* that you want to work on it, and in what time frame
 * how you propose to address it (technical details).
 
 The main BOINC developers (David Anderson and Vitalii Koshura)
