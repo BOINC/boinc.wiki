@@ -1,19 +1,11 @@
 # The BOINC development process
 
-If you're interested in contributing code to BOINC,
-please read the following.
-
-BOINC is free software, distributed under the [Lesser General Public License](http://www.gnu.org/copyleft/lesser.html) (LGPL), version 3 or later.
-
-The University of California holds the copyright on all BOINC source code.
 By submitting contributions to the BOINC code, you irrevocably assign all right, title,
 and interest, including copyright and all copyright rights,
 in such contributions to The Regents of the University of California,
 who may then use the code for any purpose that it desires.
 
 * [boinc_dev](EmailLists), an email list for BOINC developers
-* [[Coding style]]
-* [[Architecture]]
 * [Debugging the client on Windows](DebugClientWin)
 
 The BOINC development process involves interaction between various groups:

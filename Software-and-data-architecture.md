@@ -1,6 +1,4 @@
-# Software and information architecture
-
-Since I first wrote the first version in 2002,
+Since its first version in 2002,
 BOINC has evolved continuously and fairly smoothly.
 It's now a feature-rich system,
 but its code size is fairly small,

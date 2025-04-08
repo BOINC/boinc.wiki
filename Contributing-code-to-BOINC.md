@@ -18,7 +18,7 @@ BOINC uses Github to manage software development.
 If you're looking for something to work on,
 scan the [BOINC issue list](https://github.com/BOINC/boinc/issues?q=is%3Aopen+is%3Aissue) for unresolved bugs or feature requests.
 
-If you know what you want to work on, create an issue.
+If you want to work on for which there's not an issue, create one.
 
 ## Decide on a plan and a design
 
@@ -32,14 +32,14 @@ The main BOINC developers (David Anderson and Vitalii Koshura)
 will see and review this.
 They may propose a different design.
 We suggest that you not write much code until
-the main developers have agreed on a design.
+they have agreed on a design.
 
 ## Make a PR
 
-Once a design has been agreed on, you can implement it
+Once a design has been agreed on, implement it
 (in a separate branch) and test it.
 
-Your code must use (the BOINC coding style)[Coding style].
+Your code must use [the BOINC coding style](Coding style).
 
 When your code is finished, submit a pull request (PR) for your branch.
 The main developers may request changes in your code.
