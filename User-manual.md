@@ -1,10 +1,9 @@
 
 BOINC lets you contribute computing power on your home PC to projects doing research in many scientific areas.
-You can contribute to a single project, or to any combination of them.
 To get started:
-1.  [Choose projects](http://boinc.berkeley.edu/projects.php) or, if you run several projects, try using [account managers](account_managers).
-1.  [Download](http://boinc.berkeley.edu/download.php) and run BOINC software.
-1.  Enter your account information. 
+1.  Go to [Science United](http://scienceunited.org) and click Join.
+1.  Choose a user name and password, and select the science areas you want to support.
+1.  Click the button to download BOINC; double-click the file to install it.
 
 ##  General information 
 
