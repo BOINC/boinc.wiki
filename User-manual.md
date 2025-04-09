@@ -13,11 +13,11 @@ To get started:
 ##  Running BOINC: basic 
 * Installing and uninstalling BOINC
   * [Windows](Installing-on-Windows)
-  * [MacOS](Installing_on_MacOS)
+  * [MacOS](Installing-on-MacOS)
   * [Linux](Installing_on_Linux)
-  * [Android](Installing_on_Android)
-  * [FreeBSD](Installing_on_FreeBSD)
-* [Choosing and joining projects](Choosing_and_joining_projects)
+  * [Android](Installing-on-Android)
+  * [FreeBSD](Installing-on-FreeBSD)
+* [[Choosing and joining projects]]
 * The [BOINC Manager](BOINC_Manager)
   * [Simple view](Simple_view)
   * [Advanced view](Advanced_view)
