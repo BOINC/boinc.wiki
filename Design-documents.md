@@ -1,4 +1,5 @@
 ## Design docs for current development
+* [[Linux idle detection]]
 
 ## Design docs for proposed development
 * [VirtualBox shared directories](Virtualbox-Shared-Directories)
