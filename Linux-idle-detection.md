@@ -75,9 +75,9 @@ int main(int, char**) {
     uint64_t x[2] = {0, 0};
     size_t sz = sizeof(x);
 
-    // create file in /tmp
+    // create shmem segment
     //
-    int fd = open("/tmp/idle_detect_shmem", O_RDWR | O_CREAT, 0666);
+    int fd = shm_open("/idle_detect_shmem",  O_RDWR | O_CREAT, 0666);
     if (fd<0) {
         printf("open: %d\n", errno);
         exit(1);
