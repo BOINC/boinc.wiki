@@ -25,9 +25,8 @@ These processes may run as different users,
 such as the logged-in user or root.
 
 The agent conveys the last-input time to the BOINC client.
-It does this through a memory-mapped file: `/tmp/idle_detect_shmem`.
-This path is the name of a shared-memory segment.
-Data is not written to the file on disk.
+It does this through a memory-mapped file named `/idle_detect_shmem`.
+This is created with `shm_open()`, so it creates an entry in `/dev/shm`.
 
 The shared-memory segment contains two Unix times,
 represented as unsigned 64-bit int (`uint64_t`):
