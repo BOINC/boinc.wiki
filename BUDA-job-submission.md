@@ -42,8 +42,13 @@ This leads to a form where you select:
 * A set of 'app files'.  This includes:
     * a main program to run in the container
     * other app files if needed
-* a list of the input files names
-* a list of the output files names
+* A list of the input files names
+* A list of the output files names
+* M, the maximum number of instances of each job.
+* N, the target number of successful instances of each job.
+
+BOINC will create and run job instances until N of them succeed.
+But it won't create more than M.
 
 The Dockerfile should use a work directory `app/`.
 For example:
