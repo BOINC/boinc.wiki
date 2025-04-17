@@ -37,6 +37,7 @@ There are two ways to arrange this:
 |  **__Name__**              |  **__Description__** |
 |**windows_intelx86**        | Microsoft Windows (98 or later) running on an Intel x86-compatible CPU |
 |**windows_x86_64**          | Microsoft Windows running on an AMD x86_64 or Intel EM64T CPU |
+|**windows_arm64**          | Microsoft Windows running on ARM 64-bit |
 |**i686-pc-linux-gnu**       | Linux running on an Intel x86-compatible CPU |
 |**x86_64-pc-linux-gnu**     | Linux running on an AMD x86_64 or Intel EM64T CPU |
 |**x86_64_phi-pc-linux-gnu** | Linux running on a Xeon Phi |
