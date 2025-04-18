@@ -4,9 +4,10 @@ Release notes for the BOINC client:
 
 ## Changes in 8.2.1
 All platforms:
-- New [BUDA](https://github.com/BOINC/boinc/wiki/BUDA-overview) functionality to run containerized tasks with Docker or Podman
+- Support containerized tasks with Docker.
+  This requires [installing Docker or Podman](https://github.com/BOINC/boinc/wiki/Installing-Docker).
 - Grey out projects in the 'Add Project' wizard that are already added
-- Setting created to automatically cancelled expired tasks
+- Setting created to automatically cancel expired tasks
 - Application name now displayed in Task properties
 - GPU memory is now reported in GB
 
