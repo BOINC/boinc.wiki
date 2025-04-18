@@ -2,6 +2,26 @@ Download client software [here](https://boinc.berkeley.edu/download.php).
 
 Release notes for the BOINC client:
 
+## Changes in 8.2.1
+All platforms:
+- New [BUDA](https://github.com/BOINC/boinc/wiki/BUDA-overview) functionality to run containerized tasks with Docker or Podman
+- Grey out projects in the 'Add Project' wizard that are already added
+- Setting created to automatically cancelled expired tasks
+- Application name now displayed in Task properties
+- GPU memory is now reported in GB
+
+Linux:
+- BOINC is available now on [Snapcraft](https://snapcraft.io/boinc)
+
+MacOs:
+- Fixed an issue with directory permissions on every MacOS update
+
+Windows:
+- BOINC supports now Windows on ARM64 natively
+- Fixed an issue with the BOINC Manager mistreating its windows on Windows 8/10/11
+- Fixed an issue when BOINC client didn't write to log files after console being detached
+
+
 ## Changes in 8.0.4
 - Add the notion of 'strict memory bound' projects.
 For these projects (currently CPDN) the memory usage bound
