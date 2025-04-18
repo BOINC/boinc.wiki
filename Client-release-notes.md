@@ -1,7 +1,5 @@
 Download client software [here](https://boinc.berkeley.edu/download.php).
 
-Release notes for the BOINC client:
-
 ## Changes in 8.2.1
 All platforms:
 - Support containerized tasks with Docker.
