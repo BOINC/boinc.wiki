@@ -62,11 +62,24 @@ You should see something like
 To install Podman on Debian/Ubuntu:
 ```
 apt-get install podman
+usermod --add-subuids 100000-165535 --add-subgids 100000-165535 boinc
 ```
 On Red Hat:
 ```
 yum install podman
+usermod --add-subuids 100000-165535 --add-subgids 100000-165535 boinc
 ```
+
+**IMPORTANT:**
+
+If BOINC is not installed from the official package listed [here](https://boinc.berkeley.edu/linux_install.php),
+you should give permission to run podman to the user that is actually running BOINC client:
+```
+usermod --add-subuids 100000-165535 --add-subgids 100000-165535 PUT_USERNAME_HERE
+```
+
+This section will be updated to cover any corner cases.
+In case of any issues found, feel free to create [bug report](https://github.com/BOINC/boinc/issues/new/choose).
 
 ## Mac
 
