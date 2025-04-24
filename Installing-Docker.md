@@ -63,6 +63,10 @@ You should see something like
 
 ## Linux
 
+If you're running Linux in a virtual machine (e.g. a cloud node)
+Docker/Podman won't work.
+(We're working on a solution for this problem.)
+
 To install Podman on Debian/Ubuntu:
 ```
 sudo apt install podman
