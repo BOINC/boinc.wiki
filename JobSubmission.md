@@ -9,72 +9,73 @@ create_work [ arguments ] infile_1 ... infile_n
 
 Create a job with the given input files (which must already be [staged](JobStage)).
 
-Mandatory arguments:
+Required arguments:
 ### --appname name
 application name
 
 Optional arguments:
-### --wu_name name
-workunit name (default: appname_PID_TIME)
-### --wu_template filename
-[Input template](JobTemplates#Inputtemplates)
-   filename relative to project root; usually in templates/.
-   Default: templates/appname_in.
+### --app_version_num N
+process the job with version N app versions.
+### --batch n
+associate the job with the given batch.
+### --broadcast, --target_host, etc.
+[Assign or broadcast](AssignedWork) this job.
+### --continue_on_error
+keep going if an error occurs (used with --stdin)
+### --keywords "1 2 3"
+list of keyword IDs
+### --priority n
+  high values are assigned before low values;
+  see --priority_order and --priority_order_create_time options
+  on the [feeder](BackendPrograms#feeder)
 ### --result_template filename
 [Output template](JobTemplates#Outputtemplates)
    filename, relative to project root; usually in templates/.
    Default: templates/appname_out.
-### --batch n
-associate the job with the given batch.
-### --priority n
-high values are assigned before low values;
-  see --priority_order and --priority_order_create_time options
-  on the [feeder](BackendPrograms#feeder)
 ### --stdin
 Read stdin, and create one job per line (see below).
-### --continue_on_error
-keep going if an error occurs (used with --stdin)
-### --broadcast, --target_host, etc.
-[Assign or broadcast](AssignedWork) this job.
-### --keywords "1 2 3"
-list of keyword IDs
-### --app_version_num N
-process the job with version N app versions.
+### --sub_appname 'multi word name'
+BUDA app name; displayed in Manager
+### --wu_name name
+workunit name (default: appname_PID_TIME)
+### --wu_template filename
+  [Input template](JobTemplates#Inputtemplates)
+  filename relative to project root; usually in templates/.
+  Default: templates/appname_in.
 
 The following [job parameters](JobIn) may be passed in the
 [input template](JobTemplates#Inputtemplates),
-or as command-line arguments to create_work;
+or as command-line arguments to `create_work`;
 the input template has precedence.
 If not specified, the given defaults will be used.
 
 ### --command_line "-flags foo"
-### --rsc_fpops_est x
-FLOPs estimate; default 3600e9
-### --rsc_fpops_bound x
-FPOPs bound; default 86400e9
-### --rsc_memory_bound x
-default 5e8
-### --rsc_disk_bound x
-default 1e9
-### --rsc_bandwidth_bound x
-0 (no bound)
 ### --credit X
 Set the [pre-assigned credit](CreditOptions) for this job.
 ### --delay_bound x
 default 1 week
 ### --hr_class N
 [homogeneous redundancy](Homogeneous-Redundancy) class
-### --min_quorum x
-default 2
-### --target_nresults x
-default 2
 ### --max_error_results x
 default 3
-### --max_total_results x
-default 10
 ### --max_success_results x
 default 6
-### --opaque N
+### --max_total_results x
+default 10
+### --min_quorum x
+default 2
+### --rsc_bandwidth_bound x
+0 (no bound)
+### --rsc_disk_bound x
+default 1e9
+### --rsc_fpops_bound x
+FPOPs bound; default 86400e9
+### --rsc_fpops_est x
+FLOPs estimate; default 3600e9
+### --rsc_memory_bound x
+default 5e8
+### --target_nresults x
+default 2
 
 ### Remote input files
 By default, input files are [staged](JobStage) locally on the project server,
@@ -104,16 +105,16 @@ Descriptions of the jobs are read from standard input.
 Each line specifies a job, and may include the following options:
 ### --command_line "x"
 the command line
-### --wu_name name
-the job name
-### --target_host ID, --target_user ID
-[assign this job to a host or user](AssignedWork).
-### --wu_template filename
-input template file
-### --result_template filename
-output template file
 ### --priority N
 job priority
+### --result_template filename
+output template file
+### --target_host ID, --target_user ID
+[assign this job to a host or user](AssignedWork).
+### --wu_name name
+the job name
+### --wu_template filename
+input template file
 
 The remaining items specify input files:
 either physical filenames, or **--remote_file** arguments as described above.
