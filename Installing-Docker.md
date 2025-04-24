@@ -15,13 +15,13 @@ Docker itself is a commercial product.
 [Podman](https://podman.com) is a free open-source
 drop-in replacement for Docker.
 We use Podman because it's free and easier to install.
-But if (on Linux or Mac) you already have Docker installed,
+But if you already have Docker installed,
 BOINC will detect and use it.
 
 ## Windows
 
-Note: Docker and VirtualBox are incompatible.
-If you use VirtualBox for something other than BOINC,
+Note: Docker and VirtualBox are incompatible on Windows.
+If you're using VirtualBox for something other than BOINC,
 do not install Docker.
 
 On Windows, Docker needs something called
