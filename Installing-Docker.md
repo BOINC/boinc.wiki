@@ -20,6 +20,10 @@ BOINC will detect and use it.
 
 ## Windows
 
+Note: Docker and VirtualBox are incompatible.
+If you use VirtualBox for something other than BOINC,
+do not install Docker.
+
 On Windows, Docker needs something called
 Windows Subsystem for Linux (WSL).
 Windows 11 has WSL already enabled.
