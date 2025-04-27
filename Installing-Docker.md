@@ -12,7 +12,7 @@ For now, you need to install it yourself.
 It's easy, and we strongly encourage you to do it.
 
 Docker itself is a commercial product.
-[Podman](https://podman.com) is a free open-source
+[Podman](https://podman.io) is a free open-source
 drop-in replacement for Docker.
 We use Podman because it's free and easier to install.
 But if you already have Docker installed,
