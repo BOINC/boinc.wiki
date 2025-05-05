@@ -179,4 +179,4 @@ where
 * `filename` is the name of the output file as written by the app.
 
 When you're done with the batch, you can 'retire' it.
-This removes its intput and output files from the server.
+This removes its input and output files from the server.
