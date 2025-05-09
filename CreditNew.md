@@ -18,7 +18,7 @@ on 1 GFLOPS and 10 GFLOPS hosts.
 The **efficiency** of an application running on a given host
 is the ratio of actual FLOPS to peak FLOPS.
 
-GPUs typically have a higher (10-100X) peak FLOPS than CPUs.
+GPUs typically have higher (10-100X) peak FLOPS than CPUs.
 However, application efficiency is typically lower
 (very roughly, 10% for GPUs, 50% for CPUs).
 
@@ -32,9 +32,9 @@ Notes:
 
 In the first iteration of BOINC's credit system,
 "claimed credit" C of job J on host H was defined as
-
- C = H.whetstone * J.cpu_time
-
+```
+C = H.whetstone * J.cpu_time
+```
 There were then various schemes for taking the
 average or min claimed credit of the replicas of a job,
 and using that as the "granted credit".
@@ -91,17 +91,17 @@ This system has several problems:
 ## *A priori* job size estimates and bounds
 
 For each job, the project supplies
-* an estimate of the FLOPs used by a job (wu.fpops_est)
+* an estimate of the FLOPs used by a job (`wu.fpops_est`)
 * a limit on FLOPs, after which the job will be aborted
-  (wu.fpops_bound).
+  (`wu.fpops_bound`).
 
-Previously, inaccuracy of fpops_est caused problems.
-The new system still uses fpops_est,
+Previously, inaccuracy of `fpops_est` caused problems.
+The new system still uses `fpops_est`,
 but its primary purpose is now to indicate the relative sizes of jobs.
 
 Averages of FLOP count and elapsed time
-are normalized by fpops_est (see below),
-and if fpops_est is correlated with runtime,
+are normalized by `fpops_est` (see below),
+and if `fpops_est` is correlated with runtime,
 these averages will converge more quickly.
 
 Notes:
@@ -116,14 +116,14 @@ This system uses the Peak-FLOPS-based approach,
 but addresses its problems in a new way.
 
 When a job J is issued to a host,
-the scheduler computes peak_flops(J)
+the scheduler computes `peak_flops(J)`
 based on the resources used by the job and their peak speeds.
 
 When a client finishes a job and reports its elapsed time T,
-we define peak_flop_count(J), or PFC(J) as
-
- PFC(J) = T * peak_flops(J)
-
+we define `peak_flop_count(J)`, or PFC(J) as
+```
+PFC(J) = T * peak_flops(J)
+```
 The credit for a job J is typically proportional to PFC(J),
 but is limited and normalized in various ways.
 
@@ -137,7 +137,7 @@ Notes:
    PFC() won't reflect this.  That's OK.
    The key thing is that BOINC allocated the device to the job,
    whether or not the job used it efficiently.
-* peak_flops(J) may not be accurate; e.g., a GPU job may take
+* `peak_flops(J)` may not be accurate; e.g., a GPU job may take
    more or less CPU than the scheduler thinks it will.
    Eventually we may switch to a scheme where the client
    dynamically determines the CPU usage.
@@ -176,27 +176,28 @@ This computation must take into account:
 
 The server maintains the following statistics:
 
-### host_app_version.pfc_avg
+`host_app_version.pfc_avg`:
 for each app version V and host H,
-   the average of PFC(J)/wu.fpops_est for jobs completed by H using A.
-### app_version.pfc_avg
+the average of PFC(J)/wu.fpops_est for jobs completed by H using V.
+
+`app_version.pfc_avg`
 the average of PFC(J)/wu.fpops_est for all jobs
-   completed by the app version.
+completed by the app version.
 
 ## Sanity check
 
-If PFC(J) is > wu.fpops_bound,
+If `PFC(J) > wu.fpops_bound`,
 J is assigned a "default PFC" D and it's not used to update statistics.
 D is determined as follows:
 
 * If app.min_avg_pfc is defined then
-
-   D = app.min_avg_pfc * wu.fpops_est
-
+```
+D = app.min_avg_pfc * wu.fpops_est
+```
 * Otherwise
-
-   D = wu.fpops_est
-
+```
+D = wu.fpops_est
+```
 ## Cross-version normalization
 
 A given application may have multiple versions
@@ -205,9 +206,9 @@ If jobs are distributed uniformly to versions,
 all versions should get the same average granted credit.
 To make this so, we scale PFC as follows.
 
-For each app, we periodically compute cpu_pfc
+For each app, we periodically compute `cpu_pfc`
 (the weighted average of app_version.pfc over CPU app versions)
-and similarly gpu_pfc.
+and similarly `gpu_pfc`.
 We then compute X as follows:
 
 * If there are only CPU or only GPU versions,
@@ -217,20 +218,20 @@ We then compute X as follows:
    threshold, let X be the min of the averages.
 
 If X is defined, then for each app version
-
- app_version.pfc_scale = (X/app_version.pfc_avg)
-
+```
+app_version.pfc_scale = (X/app_version.pfc_avg)
+```
 The PFC of the app version's jobs are scaled by this factor.
 
 If X is defined, then we set
-
- app.min_avg_pfc = X
-
+```
+app.min_avg_pfc = X
+```
 Otherwise, if an app version is above sample threshold, we set
-
- app.min_avg_pfc = app_version.pfc_avg
- app_version.pfc_scale = 1
-
+```
+app.min_avg_pfc = app_version.pfc_avg
+app_version.pfc_scale = 1
+```
 Notes:
 * Version normalization is only applied if at least two
    versions are above sample threshold.
@@ -246,14 +247,15 @@ Notes:
    (e.g. if SETI@home VLAR jobs are done only by the CPU version)
    then this mechanism doesn't work as intended.
    One solution is to create separate apps for separate types of jobs.
-* Cheating or erroneous hosts can influence app_version.pfc_avg to some extent.
+* Cheating or erroneous hosts can influence `app_version.pfc_avg`
+   to some extent.
    This is limited by the "sanity check" mechanism,
    and by the fact that only validated jobs are used.
    The effect on credit will be negated by host normalization
    (see below).
    There may be an adverse effect on cross-version normalization.
-   This could be eliminated by computing app_version.pfc_avg
-   as the sample-median value of host_app_version.pfc_avg
+   This could be eliminated by computing `app_version.pfc_avg`
+   as the sample-median value of `host_app_version.pfc_avg`
 
 ## Host normalization
 
@@ -262,9 +264,9 @@ Assume jobs for a given app are distributed uniformly among hosts.
 Then the average credit per job should be the same for all hosts.
 
 To achieve this, we scale PFC by the factor
-
- app_version.pfc_avg / host_app_version.pfc_avg
-
+```
+app_version.pfc_avg / host_app_version.pfc_avg
+```
 This scaling is only done if both statistics are above sample threshold.
 
 There are some cases where hosts are not sent jobs uniformly:
@@ -273,7 +275,7 @@ There are some cases where hosts are not sent jobs uniformly:
 * GPUGrid.net's scheme for sending some (presumably larger)
    jobs to GPUs with more processors.
 
-The normalization by wu.fpops_est handles this
+The normalization by `wu.fpops_est` handles this
 (assuming that it's set correctly).
 
 Notes:
@@ -299,17 +301,17 @@ The record's app_version_id encodes the app ID and the resource type
 If app.min_avg_pfc is defined,
 host_app_version.pfc_avg is above sample threshold,
 we normalize PFC by the factor
-
- app.min_avg_pfc/host_app_version.pfc_avg
-
+```
+app.min_avg_pfc/host_app_version.pfc_avg
+```
 Otherwise the claimed PFC is
-
- app.min_avg_pfc(A)*wu.fpops_est
-
-If app.min_avg_pfc is not defined, the claimed PFC is
-
- wu.fpops_est
-
+```
+app.min_avg_pfc(A)*wu.fpops_est
+```
+If `app.min_avg_pfc` is not defined, the claimed PFC is
+```
+wu.fpops_est
+```
 Notes:
 
 * In the current design, anonymous platform jobs don't
@@ -386,9 +388,9 @@ double claimed_pfc(J, double& f, bool& approx):
 ## Claimed and granted credit
 
 The claimed credit of a job (in Cobblestones) is
-
- C = F * cobblestone_scale
-
+```
+C = F * cobblestone_scale
+```
 where cobblestone_scale is 200/86400e9.
 If replication is not used, this is the granted credit.
 
@@ -456,7 +458,7 @@ Notes:
 Host normalization mostly eliminates the incentive to cheat
 by claiming excessive credit
 (i.e., by falsifying benchmark scores or elapsed time).
-An exaggerated claim will increase host_app_version.pfc_avg,
+An exaggerated claim will increase `host_app_version.pfc_avg`,
 causing subsequent credit to be scaled down proportionately.
 
 This means that no special cheat-prevention scheme
@@ -488,20 +490,20 @@ doesn't deal effectively with cherry picking,
 
 The following mechanism deals with cherry picking:
 
-* For each (host, app version) maintain "host_scale_time".
+* For each (host, app version) maintain `host_scale_time`.
    This is the earliest time at which host scaling will be applied.
-* for each (host, app version) maintain "scale_probation"
+* for each (host, app version) maintain `scale_probation`
    (initially true).
 * When send a job to a host,
    if scale_probation is true,
    set host_scale_time to now+X, where X is the app's delay bound.
 * When a job is successfully validated,
-   and now > host_scale_time,
+   and `now > host_scale_time`,
    set scale_probation to false.
 * If a job times out or errors out,
    set scale_probation to true,
    max the scale factor with 1,
-   and set host_scale_time to now+X.
+   and set `host_scale_time = now+X`.
 * when computing claimed credit for a job,
    and now < host_scale_time, don't use the host scale factor
 
@@ -525,11 +527,11 @@ a host may have a 100% error rate for one app version
 and a 0% error rate for another.
 Similar for turnaround time.
 
-So we'll move the "error_rate" and "turnaround_time"
-fields from the host table to host_app_version.
+So we'll move the `error_rate` and `turnaround_time`
+fields from the host table to `host_app_version`.
 
 The host punishment mechanism is designed to deal with malfunctioning hosts.
-For each host the server maintains **max_results_day**.
+For each host the server maintains `max_results_day`.
 This is initialized to a project-specified value (e.g. 200)
 and scaled by the number of CPUs and/or GPUs.
 It's decremented if the client reports a crash
@@ -538,7 +540,7 @@ It's doubled when a successful (but not necessarily valid)
 result is received.
 
 This should also be per-app-version,
-so we'll move "max_results_day" from the host table to host_app_version.
+so we'll move `max_results_day` from the host table to host_app_version.
 
 ## App plan functions
 
@@ -554,7 +556,7 @@ to get the app_version.flops_est it sends to the client
 
 ### Database changes
 
-New table **host_app_version**:
+New table `host_app_version`:
 ```
 int    host_id;
 int    app_version_id;        // generalized for anon platform
@@ -570,11 +572,11 @@ AVERAGE_VAR turnaround;
 
 Inserted and updated (host_scale_time) by the scheduler.
 
-Updated (pfc, et, turnaround) by the validator, within get_pfc().
+Updated (pfc, et, turnaround) by the validator, within `get_pfc()`.
 This is short enough that we won't worry about atomic update
 (only an issue if multiple validators anyway).
 
-New fields in **app_version**:
+New fields in `app_version`:
 ```
 AVERAGE pfc;
 double pfc_scale;
@@ -588,7 +590,7 @@ So we keep a vector of new samples, and do careful update.
 
 Updated (pfc_scale) by the main feeder.
 
-New fields in **app**:
+New fields in `app`:
 ```
 double min_avg_pfc;
 bool host_scale_check;        // whether to do scale probation
@@ -601,32 +603,32 @@ int max_jobs_per_day_init;
 ### Scheduler changes
 
 * When dispatch anonymous app job,
-   set result.app_version_id to -2/-3/-4 depending on resource.
-* update host_app_version.host_scale_time for
+   set `result.app_version_id` to -2/-3/-4 depending on resource.
+* update `host_app_version.host_scale_time` for
    app versions for which jobs are being sent
-   and for which scale_probation is set.
+   and for which `scale_probation` is set.
 
 ### Validator changes
 
 * To reduce DB access, validator maintains a vector of app_versions.
    This is appended to by assign_credit_set().
-   At the start of every validator pass, the pfc and expavg_credit
+   At the start of every validator pass, the `pfc` and `expavg_credit`
    fields of the app versions are saved.
    Updates are accumulated,
    and at the end of the validator pass (before sleep())
    the incremental changes are written to the DB.
    This scheme works correctly even with multiple validators per app.
 * The updating of app_versions is done in such a way that
-   we pick up changes to pfc_scale by the feeder.
+   we pick up changes to `pfc_scale` by the feeder.
 * The app record is reread at the start of each scan,
    in case its min_avg_pfc has been changed by the feeder.
-* check_set() no longer returns credit (leave arg there for now)
-* update host_app_version.scale_probation in is_valid()
+* `check_set()` no longer returns credit (leave arg there for now)
+* update `host_app_version.scale_probation` in `is_valid()`
 * don't grant credit in is_valid()
-* compute and grant credit in handle_wu()
+* compute and grant credit in `handle_wu()`
 
 ### Feeder changes
 
 * If we're the "main feeder" (mod = 0, or mod not used),
-   update app_version.pfc_scale and app.min_avg_pfc every 10 minutes.
+   update `app_version.pfc_scale` and `app.min_avg_pfc` every 10 minutes.
 
