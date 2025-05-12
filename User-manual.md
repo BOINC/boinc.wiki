@@ -31,7 +31,7 @@ To get started:
 * [[Client configuration]]
 * [Computing with a GPU (Graphics Processing Unit)](GPU_computing)
 * [OpenCL for CPU](OpenclCpu)
-* [Virtual computing with VirtualBox](VirtualBox)
+* [[Installing-Docker]]
 * [Controlling BOINC remotely](Controlling_BOINC_remotely)
 * [The boinccmd command-line tool](boinccmd_tool)
 * [Build your own applications ("anonymous platform" system)](Anonymous_platform)
