@@ -1,14 +1,14 @@
 
-The program **\<tt>boinccmd</tt>
+The program `boinccmd`
 provides a command-line interface to a running [BOINC client](BOINC_Client),
 local or remote.
 This is an alternative to the BOINC Manager, e.g. on systems with no graphics display.
 
-The usage of <tt>boinccmd</tt> is:
-
-    boinccmd [--host hostname] [--passwd passwd] command
-
-If you run boinccmd in the same directory as the BOINC client,
+The usage of `boinccmd` is:
+```
+boinccmd [--host hostname] [--passwd passwd] command
+```
+If you run `boinccmd` in the same directory as the BOINC client,
 you don't need to supply either a host name or a password.
 
 Otherwise you need to supply (as password) the string stored in the file
