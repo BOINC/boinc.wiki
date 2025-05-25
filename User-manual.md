@@ -7,7 +7,7 @@ To get started:
 
 ##  General information 
 
-* [How BOINC works](How_BOINC_works)
+* [[How BOINC works]]
 * [Usage rules and privacy policy](Usage_rules)
 
 ##  Running BOINC: basic 
