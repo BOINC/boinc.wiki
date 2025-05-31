@@ -99,7 +99,7 @@ Click on Assets.
 
 For Apple Silicon Macs, download `podman-installer-macos-arm64.pkg`
 
-For Intel Macs, download `podman-installer-macos-arm64.pkg`
+For Intel Macs, download `podman-installer-macos-amd64.pkg`
 
 Double-click on the file,
 and step through the installation.
