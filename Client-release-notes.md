@@ -1,5 +1,13 @@
 Download client software [here](https://boinc.berkeley.edu/download.php).
 
+## Changes in 8.2.4
+Mac:
+- enable Podman
+Win:
+- Use BOINC WSL distro if present
+All platforms:
+- Make resource usages take effect after reread app_config.xml
+
 ## Changes in 8.2.1
 All platforms:
 - Support containerized tasks with Docker.
