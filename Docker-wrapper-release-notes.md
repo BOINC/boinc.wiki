@@ -4,11 +4,11 @@ The Docker wrapper is used for [[Docker apps]].
 
 ### Windows
 
-x64: https://boinc.berkeley.edu/dl/docker_wrapper_4_windows_x86_64.exe
+x64: https://boinc.berkeley.edu/dl/docker_wrapper_6_windows_x86_64.exe
 
 ### Linux
 
-x64: https://boinc.berkeley.edu/dl/docker_wrapper_4_x86_64-pc-linux-gnu
+x64: https://boinc.berkeley.edu/dl/docker_wrapper_6_x86_64-pc-linux-gnu
 
 ### MacOS
 
