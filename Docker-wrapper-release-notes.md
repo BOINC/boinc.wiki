@@ -12,9 +12,15 @@ x64: https://boinc.berkeley.edu/dl/docker_wrapper_4_x86_64-pc-linux-gnu
 
 ### MacOS
 
-x64: https://boinc.berkeley.edu/dl/docker_wrapper_4_x86_64-apple-darwin
+x64: https://boinc.berkeley.edu/dl/docker_wrapper_6_x86_64-apple-darwin
 
 ## Release notes
+
+### Version 6 (12 June 2025)
+
+Read fraction done from a file and report to client.
+
+Mac/podman: set env vars to use podman/ dir in BOINC data directory.
 
 ### Version 4 (16 May 2025)
 
