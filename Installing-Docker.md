@@ -94,7 +94,6 @@ In case of any issues found, feel free to create [bug report](https://github.com
 To install Podman,
 go to https://github.com/containers/podman/releases.
 Scroll down until you see a version that says 'Latest' (not 'Pre-release').
-Currently this is v5.4.2.
 Click on Assets.
 
 For Apple Silicon Macs, download `podman-installer-macos-arm64.pkg`
