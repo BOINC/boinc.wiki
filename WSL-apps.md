@@ -13,33 +13,31 @@ The WSL wrapper
 A WSL app version must include
 
 * The WSL wrapper, marked as the app version's main program.
-* A 'control script', the top-level executable that runs in WSL.
+* A 'main script', the top-level executable
+(binary or script) that runs in WSL.
 Its logical name must be ```main```
 and it must have the ```<copy_file/>``` attribute.
 * Additional files: data files or 'worker' executables.
 
 ## Command line args of the WSL wrapper
 
-Optional arguments:
+Usage:
 ```
---os_name regexp
---os_version regexp
+wsl_wrapper [options] arg1 arg2 ...
 ```
-Use only WSL distros whose OS name and version
-match the regular expressions.
+Options:
+```
+--os_name_regexp regexp
+--os_version_regexp regexp
+```
+Use only WSL distros whose OS name and version match the regular expressions.
 
-```
---pass_thru X
-```
-Append X to the command used to run the app's control script (see below).
-X may specify multiple options, e.g.
-```
---pass_thru '--foo 1 --blah 2'
-```
+Additional cmdline arguments (arg1 ...)
+will be passed on the command line of main script.
 
-## The control script
+## The main script
 
-The control script 'main' must
+The script 'main' must
 * Resolve input and output link files as needed,
 and connect the resulting paths to worker executables.
 * Execute the worker executable(s).
