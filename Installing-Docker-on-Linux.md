@@ -1,4 +1,4 @@
-BOINC recommends Podman, and open-source replacement for Docker.
+BOINC recommends Podman, an open-source replacement for Docker.
 
 If you're running Linux in a virtual machine (e.g. a cloud node)
 Docker/Podman won't work.
