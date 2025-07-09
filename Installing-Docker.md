@@ -18,7 +18,7 @@ We use Podman because it's free and easier to install.
 But if you already have Docker installed,
 BOINC will detect and use it.
 
-Instructions for installing Docker:
+Instructions for installing Podman:
 
 * [On Windows](Installing-Docker-on-Windows)
 * [On Mac](Installing-Docker-on-Mac)
