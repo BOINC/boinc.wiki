@@ -2,13 +2,16 @@ Download client software [here](https://boinc.berkeley.edu/download.php).
 
 ## Changes in 8.2.4
 Mac:
-- enable Podman
+- enable Podman; set env vars to use accessible directory
 
 Win:
 - Use BOINC WSL distro if present
 
 All platforms:
 - Make resource usages take effect after reread app_config.xml
+- Account CPU time of Docker apps correctly
+- Run CPU benchmarks on startup if new install or upgrade
+- Add <no_disk_usage> option: don't compute disk usage on each scheduler RPC
 
 ## Changes in 8.2.1
 All platforms:
@@ -18,6 +21,7 @@ All platforms:
 - Setting created to automatically cancel expired tasks
 - Application name now displayed in Task properties
 - GPU memory is now reported in GB
+- Recompute resource usage after reread app_config.xml
 
 Linux:
 - BOINC is available now on [Snapcraft](https://snapcraft.io/boinc)
