@@ -1,7 +1,6 @@
-Starting with the 8.2 version, BOINC supports applications
-that run in Docker containers.
+Starting with the 8.2 version, BOINC supports applications that run in Docker containers.
 
-On Windows, Docker needs something called
+On Windows, Docker requires
 Windows Subsystem for Linux (WSL).
 Windows 11 has WSL already enabled.
 On Windows 10 Professional Edition, you need to enable WSL:
@@ -27,6 +26,9 @@ In this window, type
 ```
 wsl -d boinc-buda-runner
 ```
+
+This will print some messages, ending with `Podman setup complete`.
+Close the terminal window.
 
 Run the BOINC client.
 You should see something like
