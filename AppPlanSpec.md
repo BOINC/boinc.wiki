@@ -180,14 +180,12 @@ If ```<physical_cpus>``` is set, NCPUS refers to NPC, otherwise to NLC.
 ```xml
 <min_ncpus>N</min_ncpus>
 ```
-run only on hosts with NCPUS >= N.  Should be called ```<min_threads>```.
+run only on hosts with NCPUS >= N.
 ```xml
-<max_threads>N [M]</max_threads>
+<max_threads>N</max_threads>
 ```
-Use min(N, NCPUS) threads.
-If M is given, reduce this number if needed
-to ensure that M CPUs are not used by the app.
-To avoid impacting interactive response, use M=1.
+Use max(N, NCPUS) threads.
+
 ```xml
 <nthreads_cmdline>0|1</nthreads_cmdline>
 ```

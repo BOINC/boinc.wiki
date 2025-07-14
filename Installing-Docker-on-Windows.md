@@ -1,9 +1,9 @@
-Starting with the 8.2 version, BOINC supports applications that run in Docker containers.
+Starting with the 8.2 version,
+BOINC supports applications that run in Docker containers.
 
-On Windows, Docker requires
-Windows Subsystem for Linux (WSL).
+On Windows, Docker requires Windows Subsystem for Linux (WSL).
 Windows 11 has WSL already enabled.
-On Windows 10 Professional Edition, you need to enable WSL:
+On Windows 10, you need to enable WSL:
 
 * click in the Windows search bar (lower left corner)
 * click 'Control Panel'
@@ -40,7 +40,7 @@ You should see something like
 3/25/2025 3:15:16 PM |  | -      Docker version 5.3.2 (podman)
 ```
 
-Note: On Windows, Docker and VirtualBox are incompatible.
+Note: Docker and VirtualBox are incompatible on Windows.
 If you're using VirtualBox for something other than BOINC,
 do not install Docker.
 
