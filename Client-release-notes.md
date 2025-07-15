@@ -1,5 +1,22 @@
 Download client software [here](https://boinc.berkeley.edu/download.php).
 
+## Changes in 8.2.5
+
+Bug fixes:
+- docker_wrapper (Mac/Linux): show appropriate error message if Docker not present via #6423 by @davidpanderson
+- Change size of email and user name wxTextCtrl to default via #6362 by @Vulpine05
+- client: remove spurious error messages about WU FLOPS via #6343 by @davidpanderson
+- Preserve Existing MRU Computers when Saving via #6110 by @ChihweiLHBird 
+- client (Mac): fix Podman detection (must escape spaces in env args) via #6425 by @davidpanderson
+- client: avoid erroneous 'suspended - non-BOINC CPU' when running Docker apps via #6403 by @davidpanderson
+- client: run benchmarks on startup if new install or upgrade via #6404 by @davidpanderson
+- Mac: Fix path to Podman app under Mac OS 26 via #6396 by @CharlieFenton
+
+Improvements:
+- client: link to platform-specific wiki pages about Docker via #6421 by @davidpanderson
+- client: parse no_disk_usage flag in cc_config.xml via #6369 by @davidpanderson
+- client: notify user if there's a newer BOINC WSL distro via #6308 by @davidpanderson
+
 ## Changes in 8.2.4
 Mac:
 - enable Podman; set env vars to use accessible directory
