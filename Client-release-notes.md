@@ -2,19 +2,19 @@ Download client software [here](https://boinc.berkeley.edu/download.php).
 
 ## Changes in 8.2.5
 
-Bug fixes:
+All platforms:
 - remove spurious error messages about WU FLOPS
 - Preserve existing MRU cComputers when saving
 - avoid erroneous 'suspended - non-BOINC CPU' when running Docker apps
 - run benchmarks on startup if new install or upgrade
 - Manager: change size of email and user name wxTextCtrl to default
+- link to platform-specific wiki pages about installing Docker
+- add no_disk_usage flag in cc_config.xml
 
 Mac:
 - fix Podman detection
 
-Improvements:
-- link to platform-specific wiki pages about Docker
-- add no_disk_usage flag in cc_config.xml
+Win:
 - notify user if there's a newer BOINC WSL distro
 
 ## Changes in 8.2.4
