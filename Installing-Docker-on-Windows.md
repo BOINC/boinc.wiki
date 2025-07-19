@@ -1,6 +1,8 @@
 Starting with the 8.2 version,
 BOINC supports applications that run in Docker containers.
 
+## Windows 10: enabled WSL
+
 On Windows, Docker requires Windows Subsystem for Linux (WSL).
 Windows 11 has WSL already enabled.
 On Windows 10, you need to enable WSL:
@@ -13,7 +15,11 @@ On Windows 10, you need to enable WSL:
 * click OK
 * Restart the computer
 
-Once WSL is enabled, install the latest version:
+<img src="https://github.com/BOINC/boinc/wiki/images/win_settings.png">
+
+## Update WSL and install BOINC distro
+
+Once WSL is enabled, install the latest version of WSL:
 https://github.com/microsoft/WSL/releases/download/2.4.13/wsl.2.4.13.0.x64.msi
 
 BOINC provides a WSL 'image' that contains Docker.
