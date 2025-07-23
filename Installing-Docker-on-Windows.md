@@ -1,5 +1,5 @@
-Starting with the 8.2 version,
-BOINC supports applications that run in Docker containers.
+NOTE: instructions for updating the BOINC WSL distro are
+[here](https://github.com/BOINC/boinc/wiki/Updating-the-BOINC-WSL-distro).
 
 ## Windows 10: enabled WSL
 
