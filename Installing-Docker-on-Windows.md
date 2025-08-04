@@ -17,10 +17,20 @@ On Windows 10, you need to enable WSL:
 
 <img src="https://github.com/BOINC/boinc/wiki/images/win_settings.png">
 
-## Update WSL and install BOINC distro
+## Update WSL
 
-Once WSL is enabled, install the latest version of WSL:
-https://github.com/microsoft/WSL/releases/download/2.4.13/wsl.2.4.13.0.x64.msi
+Once WSL is enabled, install the latest version of WSL for your type of computer.
+As of now this is 2.6.0.
+
+For Intel:
+
+https://github.com/microsoft/WSL/releases/download/2.6.0/wsl.2.6.0.0.x64.msi
+
+For ARM:
+
+https://github.com/microsoft/WSL/releases/download/2.6.0/wsl.2.6.0.0.arm64.msi
+
+## Install BOINC WSL image
 
 BOINC provides a WSL 'image' that contains Docker.
 Download it from
@@ -35,6 +45,8 @@ wsl -d boinc-buda-runner
 
 This will print some messages, ending with `Podman setup complete`.
 Close the terminal window.
+
+## Check that it worked
 
 Run the BOINC client.
 You should see something like
