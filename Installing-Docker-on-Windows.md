@@ -1,7 +1,7 @@
 NOTE: instructions for updating the BOINC WSL distro are
 [here](https://github.com/BOINC/boinc/wiki/Updating-the-BOINC-WSL-distro).
 
-## Windows 10: enabled WSL
+## Windows 10: enable WSL
 
 On Windows, Docker requires Windows Subsystem for Linux (WSL).
 Windows 11 has WSL already enabled.
