@@ -19,16 +19,20 @@ On Windows 10, you need to enable WSL:
 
 ## Update WSL
 
-Once WSL is enabled, install the latest version of WSL for your type of computer.
-As of now this is 2.6.0.
+Once WSL is enabled,
+install the latest version of WSL for your type of computer.
+
+NOTICE: the latest version (2.6.0) doesn't seem to work
+with BOINC.
+We recommend 2.5.9:
 
 For Intel:
 
-https://github.com/microsoft/WSL/releases/download/2.6.0/wsl.2.6.0.0.x64.msi
+https://github.com/microsoft/WSL/releases/download/2.5.9/wsl.2.5.9.0.x64.msi
 
 For ARM:
 
-https://github.com/microsoft/WSL/releases/download/2.6.0/wsl.2.6.0.0.arm64.msi
+https://github.com/microsoft/WSL/releases/download/2.5.9/wsl.2.5.9.0.arm64.msi
 
 ## Install BOINC WSL image
 
