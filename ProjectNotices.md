@@ -41,7 +41,7 @@ Notes:
 * You'll need to upgrade your server software to at least [22543] to use this feature.
 * Replace PROJECT_URL with your project's URL
 * **\<poll_interval>** specifies how often (in seconds) clients should poll for notices.
-* If you use CGI, restart your web server after you modify **gui_urls.xml**.
+* If you use FCGI, restart your web server after you modify **gui_urls.xml**.
 
 Notices are delivered as RSS feeds.
 You can include additional RSS feeds in the list.
