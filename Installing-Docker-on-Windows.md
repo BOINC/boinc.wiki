@@ -22,7 +22,7 @@ On Windows 10, you need to enable WSL:
 Once WSL is enabled,
 install the latest version of WSL for your type of computer.
 
-NOTICE: the latest version (2.6.0) doesn't seem to work
+NOTICE: the latest versions (2.6.0 and 2.6.1) doesn't seem to work
 with BOINC.
 We recommend 2.5.9:
 
