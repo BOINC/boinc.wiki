@@ -52,7 +52,7 @@ Close the terminal window.
 
 ## Check that it worked
 
-Run the BOINC client.
+Run the BOINC client and open the Event Log.
 You should see something like
 
 ```
@@ -62,7 +62,9 @@ You should see something like
 3/25/2025 3:15:16 PM |  | -      Docker version 5.3.2 (podman)
 ```
 
-Note: Docker and VirtualBox are incompatible on Windows.
+## VirtualBox incompatibility
+
+Docker and VirtualBox are incompatible on Windows.
 If you're using VirtualBox for something other than BOINC,
 do not install Docker.
 
