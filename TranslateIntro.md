@@ -12,7 +12,7 @@ BOINC supports non-English translations of
 Translations are done by volunteers.
 If you're interested in helping:
 
-* Visit the [Transifex](https://www.transifex.com/projects/p/boinc/) web page.
+* Visit the [General BOINC translations on Transifex](https://explore.transifex.com/boinc/boinc/) web page or [Science United translations on Transifex](https://explore.transifex.com/boinc/science-united/) web page.
 
 If you want to add or modify a translation:
 
