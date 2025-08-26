@@ -69,7 +69,7 @@ substituting the name of the drive's volume for {name_of_drive}
 
 You can check whether Owners are enabled or disabled for a volume by selecting the volume in the Disk Utility application
 
-6) Run the [Mac_SA_Secure.sh script](https://boinc.berkeley.edu/dl/Fix_Mac_Permissions.zip) to set up proper permissions at the new locations.  Enter the following in the Terminal application:
+6) Run the [Mac_SA_Secure.sh script](https://boinc.berkeley.edu/dl/Mac_SA_Secure.sh.zip) to set up proper permissions at the new locations.  Enter the following in the Terminal application:
     cd "{newDataPath}/BOINC Data"
     sudo sh "{path}/Mac_SA_Secure.sh"
 where ''{newDataPath}'' is as above and ''{path}'' is the path to the Mac_SA_Secure.sh script.  (As before, you can drag the Mac_SA_Secure.sh file from a Finder window onto the Terminal window instead of typing its path.)
