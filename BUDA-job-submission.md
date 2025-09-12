@@ -23,17 +23,15 @@ To access it, go to `Computing / File sandbox` in the menu bar.
 
 ## Managing science apps and variants.
 
-Select `Computing / Job Submission` in the menu bar.
-Click `BUDA`
+Select `Job Submission / Manage apps` in the menu bar.
+Click `Manage BUDA apps and variants`.
 This shows a list of existing science apps and their variants.
-You can
-
-* add or delete a science app;
-* add or delete a variant;
-* submit jobs to a variant.
+To create an app, click `Add science app`.
+Fill out the form and click `OK`.
 
 ## Adding a variant
 
+Under an existing app, click `App details`.
 Click `Add variant`.
 This leads to a form where you select:
 
@@ -42,13 +40,6 @@ This leads to a form where you select:
 * A set of 'app files'.  This includes:
     * a main program to run in the container
     * other app files if needed
-* A list of the input files names
-* A list of the output files names
-* M, the maximum number of instances of each job.
-* N, the target number of successful instances of each job.
-
-BOINC will create and run job instances until N of them succeed.
-But it won't create more than M.
 
 The Dockerfile should use a work directory `app/`.
 For example:
@@ -59,7 +50,7 @@ CMD ./main_2.sh
 ```
 This specifies an image based on the latest Debian (from Docker Hub)
 and a main program (in this case a shell script) `main_2.sh`.
-This file (and the executables it presumably runs)
+This file (and the executables it runs)
 are included in the set of app files.
 
 Note: when the container runs,
@@ -127,21 +118,17 @@ zip -r batch.zip .
 
 ## Submitting jobs
 
-Currently you submit BUDA jobs to a particular variant.
-(In the future we may change this so that
-you submit jobs to a BUDA app, and they can run on any variant).
-
-You can submit jobs to a variant as follows:
+You can submit jobs to a BUDA app as follows:
 
 * Prepare a batch file and upload it to your file sandbox.
 
-* In the `Computing` menu on the project web site, select `Job submission`.
+* Select `Job submission / Submit jobs`.
 
-* In the Job submission page, click BUDA.
+* Click BUDA.
 
-* Click `Submit` next to the variant you want.
+* Click on the app.
 
-* Select the batch file from the file list.
+* In the resulting form, select the batch file.
 
 * You can specify command-line arguments to be
 passed to all jobs in the batch.
@@ -160,7 +147,7 @@ After submitting a batch of jobs,
 you're taken to a web page for the batch.
 This shows, among other things,
 how many of the jobs have completed.
-Reload it to update this information.
+Reload the page to update this information.
 
 You can click on a job to see its status
 (and if it failed, the stderr output).
