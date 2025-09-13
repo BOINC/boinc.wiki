@@ -56,5 +56,4 @@ To get started:
 * [Proxy servers](Proxy_servers) (why BOINC doesn't have them).
 * [Teams](Teams)
 * [Installing BOINC on EC2](Installing_BOINC_on_EC2)
-
 * [Changes to this Wiki](Changes_to_this_Wiki)
