@@ -1,4 +1,4 @@
-Suppose you created an account on a BOINC project,
+Suppose you created an account on a BOINC project or Science United,
 and accumulated credit,
 but can no longer log into the account.
 This can happen because of some combination of:
@@ -41,11 +41,11 @@ between `<authenticator>` and `</authenticator>`.
 In the Password field, copy and paste the authenticator.
 This will log you in.
 
-The above procedure works for account managers too,
+The above procedure works for Science United too,
 but the relevant file is `acct_mgr_login.xml`.
 
 If you don't have a BOINC client attached to the project,
 You'll need to contact the administrator of the project
-(hopefully their web site has an email address).
-Tell them the email address of the account (if you remember it)
+(hopefully their web site has their email address).
+Tell them the email address of your account (if you remember it)
 and the user name.
