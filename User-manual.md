@@ -37,7 +37,6 @@ To get started:
 * [Build your own applications ("anonymous platform" system)](Anonymous_platform)
 * [Add-on software](http://boinc.berkeley.edu/addons.php)
 * [Using BOINC with modem, ISDN and VPN connections](Using_BOINC_with_modem,_ISDN_and_VPN_connections)
-* [Installing BOINC on EC2](Installing_BOINC_on_EC2)
 
 ##  Mass deployment of the BOINC client 
 * [Creating custom installers](Creating_custom_installers)
@@ -46,6 +45,7 @@ To get started:
 * [Running BOINC as backfill in HTCondor pools](http://research.cs.wisc.edu/htcondor/manual/v7.8/3_12Setting_Up.html#SECTION004129000000000000000)
 
 ##  Miscellaneous 
+* [[Lost accounts]]
 * [Heat and energy considerations](Heat_and_energy_considerations)
 * [BOINC Security](BOINC_Security)
 * [Computation credit](Computation_credit)
@@ -55,4 +55,6 @@ To get started:
 * [Locating stolen computers](Locating_stolen_computers)
 * [Proxy servers](Proxy_servers) (why BOINC doesn't have them).
 * [Teams](Teams)
+* [Installing BOINC on EC2](Installing_BOINC_on_EC2)
+
 * [Changes to this Wiki](Changes_to_this_Wiki)
