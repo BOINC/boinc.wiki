@@ -7,15 +7,19 @@ This can happen because of some combination of:
 1. you forgot the email address
 1. the email address doesn't work anymore.
 
-If it's just 1), no problem:
+## If you forgot the password
+
+If you just forgot the password, no problem:
 in the login form, click 'Forgot password?'.
 Enter the account's email address.
 You'll get an email with a link that lets you log in.
 You can then set the password.
 
-Suppose you remember the account's email address,
+## If you have a BOINC client attached to the project
+
+If you remember the account's email address,
 and you have a BOINC client attached to the project,
-you can do the following:
+do the following:
 
 * Go to the BOINC data directory.
 On Windows this is `C:/Program Data/BOINC`.
@@ -43,6 +47,8 @@ This will log you in.
 
 The above procedure works for Science United too,
 but the relevant file is `acct_mgr_login.xml`.
+
+## Otherwise
 
 If you don't have a BOINC client attached to the project,
 You'll need to contact the administrator of the project
