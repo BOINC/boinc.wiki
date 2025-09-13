@@ -18,7 +18,7 @@ and you have a BOINC client attached to the project,
 you can do the following:
 
 * Go to the BOINC data directory.
-On Windows this is `C:/Program Data/BOINC'.
+On Windows this is `C:/Program Data/BOINC`.
 On Mac it's `/Library/Application Support/BOINC Data`.
 
 * Look for the project's account file.
