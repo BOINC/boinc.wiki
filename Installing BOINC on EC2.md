@@ -11,7 +11,7 @@ Starting with a generic AMI would allow you to use a newer version of the BOINC 
 The disadvantage of this apporoach would be that you need to install and configure BOINC in addition to setting up the EC2 instance.
 
 ### Using a pre-built BOINC AMI
-* Amusing that you've already signed up for an Amazon Web Services account, go to the [EC2 dashboard](https://console.aws.amazon.com/ec2/home) and click on "Launch Instances"
+* Assuming that you've already signed up for an Amazon Web Services account, go to the [EC2 dashboard](https://console.aws.amazon.com/ec2/home) and click on "Launch Instances"
 * The first step is to choose an AMI. Click on the "Community AMIs" tab and search for BOINC
 * Select a suitable AMI (eg. "boinc-debian-etch/boinc-debian-etch.manifest.xml")
 * Now you may select the number of instances you would like to run (We'll keep things simple and just say "1")
