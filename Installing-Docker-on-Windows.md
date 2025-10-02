@@ -37,11 +37,12 @@ https://github.com/microsoft/WSL/releases/download/2.5.9/wsl.2.5.9.0.arm64.msi
 ## Install BOINC WSL image
 
 BOINC provides a WSL 'image' that contains Docker.
-Download it from
-https://github.com/BOINC/boinc-buda-runner-wsl.
-Right-click on 'boinc-buda-runner-wsl' and select 'Open with' -> 'Windows Subsystem for Linux'
 
-Open a terminal window (type 'cmd' in the Windows search box).
+* Download it from
+https://github.com/BOINC/boinc-buda-runner-wsl.
+* Right-click on 'boinc-buda-runner-wsl' and select 'Open with' -> 'Windows Subsystem for Linux'
+
+* Open a terminal window (type 'cmd' in the Windows search box).
 In this window, type
 ```
 wsl -d boinc-buda-runner
