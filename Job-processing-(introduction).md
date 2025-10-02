@@ -1,9 +1,35 @@
-## The job processing pipeline
-
 BOINC is designed for processing large numbers of jobs -
 possibly millions per project per day.
-Jobs move through a software pipeline:
+It supports two general approaches to job processing:
 
+* Stream-oriented:
+jobs are submitted one at a time,
+typically by a program that you supply.
+When each job is completed, its output is "assimilated"
+by a program that you supply
+(for example, by adding the output to a database).
+The input and output files, and the BOINC DB records of the job,
+are deleted.
+
+* Batch-oriented:
+jobs are submitted in "batches", typically via a web interface.
+As jobs are completed, their output files are moved
+to a server directory, from which you can download them.
+Nothing is deleted until your "retire" the batch.
+
+Originally, BOINC had only the stream-oriented model.
+It's efficient but cumbersome:
+job submitters have to write code,
+and they have to log in to the server.
+
+The batch-oriented model is designed for systems
+like [BUDA](Buda-overview) in which job submitters
+don't log in to the server and don't write code.
+
+
+## The stream-oriented model
+
+In the stream-oriented model, jobs move through a software pipeline:
 
 [[images/pipeline.svg|width=690px]]
 
