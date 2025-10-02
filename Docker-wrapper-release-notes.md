@@ -1,22 +1,16 @@
 The Docker wrapper is used for [[Docker apps]].
 
-## Executables:
+Current version (13):
 
-### Windows
-
-x64: https://boinc.berkeley.edu/dl/docker_wrapper_6_windows_x86_64.exe
-
-### Linux
-
-x64: https://boinc.berkeley.edu/dl/docker_wrapper_6_x86_64-pc-linux-gnu
-
-### MacOS
-
-x64: https://boinc.berkeley.edu/dl/docker_wrapper_6_x86_64-apple-darwin
+https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F13
 
 ## Release notes
 
-### Version 7 (TBA)
+### Version 13
+
+* Mac: get CPU time and mem usage correctly
+
+### Version 7
 
 * Mac/Linux: if no Docker is specified in `app_init_data.xml`,
 print error and exit.
