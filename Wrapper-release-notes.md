@@ -1,6 +1,19 @@
 Release notes for the [BOINC wrapper](WrapperApp).
 
-## Version 26018 (TBD)
+## Version 26019 (October 2025)
+
+* Add --passthrough_child arg to wrapper app via #6216 by @BoySanic 
+* Replace custom and outdated regexp library with the standard one from the STL via #6478 by @AenBleidd 
+
+Downloads:
+* [Linux/arm64](https://github.com/BOINC/boinc/releases/download/wrapper%2F26019/wrapper_26019_arm64-pc-linux-gnu)
+* [Linux/x64](https://github.com/BOINC/boinc/releases/download/wrapper%2F26019/wrapper_26019_x86_64-pc-linux-gnu)
+* [Linux/x86](https://github.com/BOINC/boinc/releases/download/wrapper%2F26019/wrapper_26019_i686-pc-linux-gnu)
+* [MacOS/universal](https://github.com/BOINC/boinc/releases/download/wrapper%2F26019/wrapper_26019_universal-apple-darwin)
+* [Windows/arm64](https://github.com/BOINC/boinc/releases/download/wrapper%2F26019/wrapper_26019_windows_ARM64.exe)
+* [Windows/x64](https://github.com/BOINC/boinc/releases/download/wrapper%2F26019/wrapper_26019_windows_x86_x64.exe)
+
+## Version 26018 (August 2022)
 
 * Add option for wrapping sporadic apps.
 * Linux: use SIGSTOP instead of SIGTSTP
