@@ -20,6 +20,8 @@ The scientists:
 
 If you're a scientist using a BUDA-enabled BOINC project,
 read about [[BUDA job submission]].
+If you don't have a BOINC project, check out
+[BOINC Central](https://boinc.berkeley.edu/central)
 
 If you administer a BOINC project and want to BUDA-enable it,
 read about [[BUDA setup]].
