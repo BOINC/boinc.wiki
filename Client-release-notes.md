@@ -4,17 +4,18 @@ Download client software [here](https://boinc.berkeley.edu/download.php).
 
 All platforms (except Android):
 - Event log displays 0 bytes for certain files
-- BOINC v8.2.x doesn't respect CPU usage limits
-- Update NVidia flops calculation for Blackwell
-- Delete the created container, keep image
+- Update NVIDIA FLOPS calculation for Blackwell
+- Docker hello-world: delete the created container, keep image
 - Don't run GPU job if all GPUs of that type are excluded
+- Fix CPU throttling bugs
 
 Android:
-- Fixed Battery charge level 0.0% < threshold 31.0%
+- Fix battery charge / temperature check on startup
 
 Mac:
 - MacOS 26 Screensaver fixes
-- Mac podman fixes
+- Podman fixes
+- Init/start Podman VM in a separate process
 - Count the VM used by Podman as BOINC CPU time
 
 ## Changes in 8.2.5
