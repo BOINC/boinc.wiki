@@ -29,7 +29,7 @@ If you have problems, please create a
 
 ## SELinux
 
-If you use SELinux, you may need to also do:
+On systems running SELinux, you may need to also do:
 ```
 ausearch -c 'podman' --raw | audit2allow -M podman
 semodule -i podman.pp
