@@ -6,7 +6,7 @@
 * If you want BOINC to be your screen saver, open **System Preferences** from the Apple menu. Select **Desktop & Screen Saver** and select **BOINCSaver**.
 
 ##  Tools 
-Several [tools for MacOS](tools_for_MacOS) are available to:
+Several [[tools for MacOS]] are available to:
 
 * Automatically run BOINC as a daemon or system service at boot time.
 * Improve security for stand-alone clients.
