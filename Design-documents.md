@@ -1,5 +1,6 @@
 ## Design docs for current development
 * [[Linux idle detection]]
+* [[Batch acceleration]]
 
 ## Design docs for proposed development
 * [VirtualBox shared directories](Virtualbox-Shared-Directories)
