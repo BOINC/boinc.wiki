@@ -24,3 +24,21 @@ we call this 'batch acceleration'.
 
 ## Proposed design
 
+Our goal is to reduce makespan somewhat with minimal complexity.
+We're not concerned with performance;
+current projects have a few thousand hosts, not millions.
+
+The basic idea: mark certain hosts as 'low turnaround' (for particular app versions).
+Mark the last 10% or so of each batch as 'high priority'.
+Use low-turnaround hosts to run high-priority jobs.
+
+This involves the following components:
+
+* Scheduler: generate a 'job log' file, with a line for each reported or timed-out job;
+enforce the above scheduling rule.
+* batch_stats.php (new): periodically scan the job log file,
+compute statistics, and mark hosts as low-turnaround.
+* batch_accel.php: periodically scan in-progress batches,
+identifying those that need acceleration.
+Mark jobs as high-priority, and possibly create new instances.
+
