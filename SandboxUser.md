@@ -4,8 +4,6 @@
 BOINC applications run in an unprivileged user account,
 to limit the ability of project applications to access
 files outside of the BOINC directory or to cause other problems.
-An excellent discussion of this and other security issues
-is [here](http://boinc.truxoft.com/security.htm).
 
 Starting with version 5.5.4, the Macintosh version of BOINC does account-based sandboxing.
 Account-based sandboxing will be added to the Windows version starting in version 6.0.
