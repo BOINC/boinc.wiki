@@ -28,20 +28,40 @@ Our goal is to reduce makespan with minimal complexity.
 We're not concerned with performance;
 current projects have a few thousand hosts, not millions.
 
-The basic idea: mark certain hosts as 'low turnaround' (for particular app versions).
-Mark the last 10% or so of each batch as 'high priority'.
-Use low-turnaround hosts to run high-priority jobs.
+The basic idea: mark certain hosts as 'low turnaround time' (LTT)
+for particular app versions.
+Mark the last 10% or so of jobs in each batch as 'high priority'.
+Use LTT hosts to run high-priority jobs.
 
-This involves the following components:
+This involves several components:
 
-* Scheduler:
-    * generate a 'job log' file, with a line for each reported or timed-out job;
-    * enforce the above scheduling rule.
-* batch_stats.php (new): periodically scan the job log file,
-compute statistics, and mark hosts as low-turnaround.
-* batch_accel.php: periodically scan in-progress batches,
+* Scheduler: generate a 'job log' file, with a line for each reported job;
+enforce the above scheduling rule.
+* Transitioner: write to log file for timed-out jobs
+* batch_stats.php (new): periodically scan the job log file, compute statistics;
+mark hosts as LTT;
+if there are enough LTT hosts for an app, mark it as accelerated
+* batch_accel.php (new): periodically scan in-progress batches,
 identifying those that need acceleration.
 Mark jobs as high-priority, and possibly create new instances.
+
+## Data
+
+Job log file format:
+```
+result ID
+WU ID
+host ID
+batch ID
+app version ID
+sent_time
+received_time
+client state
+```
+
+Flagging host_app_versions as LTT: add a field low_turnaround tinyint
+
+Flagging apps as accelerated: add a field accelerated tinyint
 
 ## batch_stats.php
 
@@ -51,17 +71,25 @@ Skip (and delete) job log entries older than, say, 2 weeks.
 
 First pass:
 * Group entries by batch.
-* For each batch with at least 50% success jobs, compute mean TT of success jobs.
+* For each batch with at least 50% success jobs,
+compute mean TT of success jobs.
 
 Second pass:
-* For each job in such a batch, its 'TT ratio' is TT/mean if success, ~10 if not.
+* For each job in such a batch, its 'TT ratio' is TT/mean if success,
+~10 if not.
 
-For a host H and app version AV, the 'recent average TT ratio' RATTR(H, AV)
+For a host H and app version AV, the 'average TT ratio' ATTR(H, AV)
 is the average of TT ratios of its jobs using AV (over all batches).
 
-Clear the LTT flag in all HAVs.
+Clear HAV.low_turnaround
 
-Set the LTT if RATTR(H, AV) is in lowest 20th percent, and < 1
+Set HAV.low_turnaround if RATTR(H, AV) is in lowest ~30th percent for that AV,
+and < 1
+
+For each app A,
+let N = # of hosts that completed a job for this app,
+M = # of hosts marked as low_turnaround for some AV of this app.
+Set A.accelerated is N > 100 and M > N*.1
 
 ## Scheduler
 
@@ -69,36 +97,49 @@ Write job log entries for completed jobs.
 
 Job selection:
 ```
-if a job is high priority
+if a job is high priority and app is accelerated
     if we're using a LTT HAV
-        boost its score
+        boost job score
     else
-        lower its score, and don't send at all unless job has been in shmem > 20 min
+        lower job score
+        (and maybe don't send at all unless job has been in shmem > 20 min)
 ```
+
+## Transitioner
+
+Write job log entries for timed-out jobs.
+
 ## batch_accel.php
 
 Runs every hour or so.
 ```
 For each in-progress batch B that's at least 90% complete:
-    For each uncompleted WU
-        mark WU as high priority
-        mark its unsent results as high priority
-        if no unsent results and in-prog results are older than average TT
-            in wu.target_nresults, schedule transition
+    if app is accelerated
+        For each uncompleted WU
+            mark WU as high priority
+            mark its unsent results as high priority
+            if no unsent results,
+                and in-prog results are older than average TT,
+                and #results < max_total_results
+                increment wu.target_nresults, schedule transition
+    else
+        set all incomplete WUs and unsent results to zero priority
+
 ```
 
 ## feeder
 
-Ideally, want both high and low prio jobs in shmem.
-That way we'll have work for both LTT and non-LTT hosts.
-
+Ideally, we want both high and low prio jobs in shmem,
+so we'll have jobs for both LTT and non-LTT hosts.
 But this conflicts with e.g. dividing slots between apps.
-
 So probably better to enumerate by priority, then create time.
 
+This may sometimes fill shmem with high-prio jobs.
 If we use the above scheduling policy,
-we may sometimes fill shmem with high-prio jobs.
-If only non-LTT hosts arrive we won't send anything for 20 min.
+non-LTT hosts get jobs for 20 min (or not at all).
+But maybe this isn't a problem.
+If the above mechanisms work as intended,
+high-prio results will exist only if
+there are a reasonable number of LTT hosts for that app.
+These hosts will arrive and get the high-prior jobs.
 
-In general: we want to have high-prio results only if
-we have a reasonable number of LTT hosts for that app.
