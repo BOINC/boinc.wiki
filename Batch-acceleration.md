@@ -83,8 +83,14 @@ is the average of TT ratios of its jobs using AV (over all batches).
 
 Clear HAV.low_turnaround
 
-Set HAV.low_turnaround if RATTR(H, AV) is in lowest ~30th percent for that AV,
-and < 1
+For each AV, find the median M of ATTR(H, AV).
+For a given H,
+set HAV.low_turnaround if ATTR(H, AV) is less than M*1.5,
+and < 1.
+
+Note: the distribution of ATTR is generally a big clump below some level,
+with a bunch of outliers.
+We want to exclude the outliers.
 
 For each app A,
 let N = # of hosts that completed a job for this app,
@@ -145,7 +151,6 @@ These hosts will arrive and get the high-prior jobs.
 
 ## Issues
 
-The above treats all BUDA science apps and variants
-as a single app version.
+The above treats all BUDA science apps and variants as a single app version.
 It won't work as intended in situations where e.g.
 a host succeeds with CPU variants but fails with GPU variants.
