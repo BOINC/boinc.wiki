@@ -127,7 +127,7 @@ For each in-progress batch B that's at least 90% complete:
 
 ```
 
-## feeder
+## Feeder
 
 Ideally, we want both high and low prio jobs in shmem,
 so we'll have jobs for both LTT and non-LTT hosts.
@@ -143,3 +143,9 @@ high-prio results will exist only if
 there are a reasonable number of LTT hosts for that app.
 These hosts will arrive and get the high-prior jobs.
 
+## Issues
+
+The above treats all BUDA science apps and variants
+as a single app version.
+It won't work as intended in situations where e.g.
+a host succeeds with CPU variants but fails with GPU variants.
