@@ -4,13 +4,13 @@
 *  [Projects Window](#projects)
 *  [The Event Log Window](#event)
 
-The **Simple View** window is the default interface of the [BOINC Manager](BOINC_Manager).
+The **Simple View** window is the default interface of the [BOINC Manager](BOINC-Manager).
 It provides a simple set of controls and is designed for non-technical users.
 More control is provided by the [Advanced view](Advanced_view). 
 
-The Simple View window can be opened from the [BOINC icon](BOINC_Manager) in the notification area (Windows) or Dock (Mac OS X).
+The Simple View window can be opened from the [BOINC icon](BOINC-Manager) in the notification area (Windows) or Dock (Mac OS X).
 
-This page describes the current BOINC 7.6 client software.
+This page describes the BOINC 7.6 client software.
 If you are using an older version, [please upgrade now](http://boinc.berkeley.edu/download.php).
 
 ##  <h3 id="main">The Main View</h3> 
