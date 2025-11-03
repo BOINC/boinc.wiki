@@ -229,7 +229,7 @@ Simple View:  SHIFT + CTRL + V</pre>
   * **Computing preferences**: Opens a dialog allowing you to override your [preferences](preferences) locally.
   * **Exclusive applications**: When programs in this list are detected in memory, BOINC will stop the science applications. Programs in the CPU section will suspend all of BOINC. Programs in the GPU section will only suspend the GPU, but allow the CPU to continue doing work.
   * **Select columns**: Opens a dialog window allowing you to select for all associated tabs which columns BOINC should show.
-  * **Event Log options...**: Opens a dialog window allowing you to set debug flags into cc_config.xml without needing to manually make or edit the file. Can be opened by pressing ''SHIFT+CTRL+F'' simultaneously, ''Command+Shift+F'' on a Macintosh. For explanation of the log flags, see the [Logging flags section](Client_configuration#Logging_flags) of the [client control configuration program](Client_configuration).
+  * **Event Log options...**: Opens a dialog window allowing you to set debug flags into cc_config.xml without needing to manually make or edit the file. Can be opened by pressing ''SHIFT+CTRL+F'' simultaneously, ''Command+Shift+F'' on a Macintosh. For explanation of the log flags, see the [Logging flags section](Client-configuration#Logging_flags) of the [client control configuration program](Client-configuration).
   * **Other options...**: Opens a dialog allowing you to set up BOINC Manager.
 
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.General_tab.jpg" width="200px" title="The BOINC Manager Options tool">
