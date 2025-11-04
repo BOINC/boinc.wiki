@@ -257,7 +257,7 @@ Simple View:  SHIFT + CTRL + V</pre>
 
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Help_menu.jpg" width="250px" title="The BOINC Manager Help menu.">
 
-  * **BOINC Help**: Opens the [Wiki page](BOINC_Help) with useful starter links.
+  * **BOINC Help**: Opens the [[BOINC Help]] page with useful starter links.
   * **BOINC Manager**: Open this web page with instructions for using the BOINC manager. The F1 function key also does this.
   * **BOINC website**: Open the main BOINC web page.
   * **About BOINC Manager**: Show BOINC manager version number and whether the client is 32bit or 64bit. **Note**: on the Macintosh, this command is under the BOINC menu.
