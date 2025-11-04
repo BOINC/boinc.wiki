@@ -5,7 +5,7 @@
 The **BOINC Manager** is a 'control panel' for BOINC.  It provides a graphical interface for monitoring and controlling the [BOINC Client](BOINC_Client) (which is sometimes also called the "core client").
 The ''Manager'' is a separate program and does not have to run all the time.   The BOINC Manager can also be used for remote control of a BOINC Client running on another computer (if the client on that computer allows that).
 
-Newer installations of BOINC start the BOINC Manager in the [Simple view](Simple_view). Advanced users can switch to the [Advanced view](Advanced_view) to access additional functionality by using the "View" pull-down menu, as shown here:
+Newer installations of BOINC start the BOINC Manager in the [Simple view](Simple_view). Advanced users can switch to the [[Advanced view]] to access additional functionality by using the "View" pull-down menu, as shown here:
 
 <img src="https://github.com/BOINC/boinc/wiki/images/FromSimpletoAdvanced2.png" width="750px" title="Showing how to go from Simple View to Advanced View.">
 
@@ -19,7 +19,7 @@ The BOINC Manager can be launched like any other program, from the Start menu in
 The icon menu choices are:
 
 * **Open BOINC Manager**: opens the current BOINC Manager.
-* **Snooze**: stop work (computation and file transfer) for one hour or until you cancel it. See also [Activity menu](Advanced_view).
+* **Snooze**: stop work (computation and file transfer) for one hour or until you cancel it. See also [Activity menu](Advanced-view).
 * **About BOINC Manager**: displays useful information about the BOINC Manager.
 * **Exit**: exit the BOINC manager and all running BOINC applications. No further work will take place until you run the BOINC Manager again. (On Mac OS X, this menu item is called **Quit**.) 
 

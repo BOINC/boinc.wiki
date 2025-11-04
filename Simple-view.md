@@ -6,7 +6,7 @@
 
 The **Simple View** window is the default interface of the [BOINC Manager](BOINC-Manager).
 It provides a simple set of controls and is designed for non-technical users.
-More control is provided by the [Advanced view](Advanced_view). 
+More control is provided by the [[Advanced view]].
 
 The Simple View window can be opened from the [BOINC icon](BOINC-Manager) in the notification area (Windows) or Dock (Mac OS X).
 
@@ -44,7 +44,7 @@ The Simple View has the following menus:
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.sv_view_menu.jpg" width="200px" title="View menu">
 
   * **Skin**:  Allows you to switch between different skins, when you have installed different ones.
-  * **Advanced View...**: Will switch BOINC Manager to show the [Advanced view](Advanced_view). Shortcut key combo: SHIFT + CTRL + A.
+  * **Advanced View...**: Will switch BOINC Manager to show the [[Advanced view]]. Shortcut key combo: SHIFT + CTRL + A.
 
 
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.sv_options_menu.jpg" width="200px" title="View menu">

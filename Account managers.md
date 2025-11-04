@@ -50,7 +50,7 @@ To use an AM:
 ###  Attaching from the BOINC Manager 
 
 1.  If you're in the Simple View, switch to Advanced view.
-1.  In the [Tools](Advanced_view#Tools) menu, select 'Use Account Manager...'
+1.  In the [Tools](Advanced-view#Tools) menu, select 'Use Account Manager...'
 1.  Select the AM you want to use.
 1.  To use a AM not in the list, fill in its URL in the Account Manager URL path.
 1.  Enter the username and password of your AM account. 

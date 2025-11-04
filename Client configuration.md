@@ -11,7 +11,7 @@
 
 The BOINC client can be **configured** to control its behavior
 and to produce more detailed log messages.
-These messages appear in the [Event Log](Advanced_view#The_Event_Log_window) of the BOINC Manager;
+These messages appear in the [Event Log](Advanced-view#The-Event-Log-window) of the BOINC Manager;
 they are also written to the file stdoutdae.txt (Windows) or to standard output (Unix).
 
 There are three configuration mechanisms:

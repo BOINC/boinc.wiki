@@ -35,10 +35,8 @@ Use LTT hosts to run high-priority jobs.
 
 This involves several components:
 
-* Scheduler: generate a 'job log' file, with a line for each reported job;
-enforce the above scheduling rule.
-* Transitioner: write to log file for timed-out jobs
-* batch_stats.php (new): periodically scan the job log file, compute statistics;
+* Scheduler: enforce the above scheduling rule.
+* batch_stats.php (new): scan batches, compute statistics;
 mark hosts as LTT;
 if there are enough LTT hosts for an app, mark it as accelerated
 * batch_accel.php (new): periodically scan in-progress batches,
@@ -46,18 +44,6 @@ identifying those that need acceleration.
 Mark jobs as high-priority, and possibly create new instances.
 
 ## Data
-
-Job log file format:
-```
-result ID
-WU ID
-host ID
-batch ID
-app version ID
-sent_time
-received_time
-client state
-```
 
 Flagging host_app_versions as LTT: add a field low_turnaround tinyint
 
@@ -67,15 +53,10 @@ Flagging apps as accelerated: add a field accelerated tinyint
 
 Runs every hour or so.
 
-Skip (and delete) job log entries older than, say, 2 weeks.
-
-First pass:
-* Group entries by batch.
-* For each batch with at least 50% success jobs,
+For each batch with at least 50% success jobs,
 compute mean TT of success jobs.
 
-Second pass:
-* For each job in such a batch, its 'TT ratio' is TT/mean if success,
+For each job in such a batch, its 'TT ratio' is TT/mean if success,
 ~10 if not.
 
 For a host H and app version AV, the 'average TT ratio' ATTR(H, AV)
@@ -99,8 +80,6 @@ Set A.accelerated is N > 100 and M > N*.1
 
 ## Scheduler
 
-Write job log entries for completed jobs.
-
 Job selection:
 ```
 if a job is high priority and app is accelerated
@@ -110,10 +89,6 @@ if a job is high priority and app is accelerated
         lower job score
         (and maybe don't send at all unless job has been in shmem > 20 min)
 ```
-
-## Transitioner
-
-Write job log entries for timed-out jobs.
 
 ## batch_accel.php
 
