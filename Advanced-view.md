@@ -12,13 +12,17 @@ This view can show notices from projects, disk usage, and graphs and statistics 
 
 The **BOINC Manager** window can be opened from the [BOINC icon](BOINC_Manager) in the notification area (Windows) or Dock (Mac OS X).
 
-The controls in the Advanced View are divided into six main sections, which can be selected using the tabs across the top of the window.  Additionally, a set of [pull-down menus](Advanced_view#BOINC_Manager_Menus) provides additional management and monitoring functions.<br>
+The controls in the Advanced View are divided into six main sections,
+which can be selected using the tabs across the top of the window.
+Additionally, a set of [pull-down menus](Advanced-view#BOINC_Manager_Menus)
+provides additional management and monitoring functions.<br>
 Images below are of BOINC 7.6.2 run under Windows 7;
 they may differ on other operating systems.
 
 ## The Notices tab
 
-The **Notices** tab shows project News items, images, videos, simple problems you can fix in BOINC and information from the project (such as when private messages arrive).
+The **Notices** tab shows project News items, images, videos, simple problems you can fix in BOINC and information from the project
+(such as when private messages arrive).
 
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Notices.jpg" width="800px" title="The Notices tab.">
 
