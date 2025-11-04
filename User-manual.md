@@ -19,7 +19,7 @@ To get started:
   * [FreeBSD](Installing-on-FreeBSD)
 * [[Choosing and joining projects]]
 * The [BOINC Manager](BOINC_Manager)
-  * [Simple view](Simple_view)
+  * [[Simple view]]
   * [[Advanced view]]
 * [The BOINC screensaver](BOINC_screensaver)
 * [Account managers](Account_managers)

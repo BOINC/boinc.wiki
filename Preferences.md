@@ -39,7 +39,7 @@ Using this approach:
 * Changes will affect only this computer.
 * Settings will override the preferences set through projects or account managers.
 
-The Manager's [Simple view](Simple_view) let you control only some of the computing preferences.
+The Manager's [[Simple view]] lets you control only some of the computing preferences.
 To get the full list, use the [[Advanced view]].
 
 ### Setting prefs at a project web site

@@ -8,7 +8,8 @@
 * [The Event Log window](#the-event-log-window)
 
 The **Advanced View**  window of the [BOINC Manager](BOINC_Manager) provides a comprehensive user interface for monitoring and managing task and projects.  It provides you with the capability of monitoring the details of the tasks running on the client computer and the projects the client is participating in.<br>
-This view can show notices from projects, disk usage, and graphs and statistics for the client computer, your account, and the projects you participate in. It is comprehensive, but also complex, so beginners may wish to use the [Simple view](Simple_view) instead.
+This view can show notices from projects, disk usage, and graphs and statistics for the client computer, your account, and the projects you participate in. It is comprehensive, but also complex,
+so beginners may wish to use the [[Simple view]] instead.
 
 The **BOINC Manager** window can be opened from the [BOINC icon](BOINC_Manager) in the notification area (Windows) or Dock (Mac OS X).
 
