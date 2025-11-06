@@ -28,62 +28,56 @@ Our goal is to reduce makespan with minimal complexity.
 We're not concerned with performance;
 current projects have a few thousand hosts, not millions.
 
-The basic idea: mark certain hosts as 'low turnaround time' (LTT)
-for particular app versions.
+The basic idea: mark certain hosts as 'low turnaround time' (LTT).
 Mark the last 10% or so of jobs in each batch as 'high priority'.
 Use LTT hosts to run high-priority jobs.
 
 This involves several components:
 
 * Scheduler: enforce the above scheduling rule.
-* batch_stats.php (new): scan batches, compute statistics;
-mark hosts as LTT;
-if there are enough LTT hosts for an app, mark it as accelerated
+* batch_stats.php (new): scan batches, compute median TT;
+for each host, compute average of TT/median.
+For each app, count the # of hosts that have returned jobs.
+If at least 25% are LTT, app is accelerable.
 * batch_accel.php (new): periodically scan in-progress batches,
 identifying those that need acceleration.
 Mark jobs as high-priority, and possibly create new instances.
 
 ## Data
 
-Flagging host_app_versions as LTT: add a field low_turnaround tinyint
+host.error_rate: average of TT/median.  < 1 means faster than average
 
-Flagging apps as accelerated: add a field accelerated tinyint
+app.n_size_classes: nonzero means accelerable
 
 ## batch_stats.php
 
 Runs every hour or so.
 
 For each batch with at least 50% success jobs,
-compute mean TT of success jobs.
+compute median TT of success jobs.
 
-For each job in such a batch, its 'TT ratio' is TT/mean if success,
+For each job in such a batch, its 'TT ratio' is TT/median if success,
 ~10 if not.
 
-For a host H and app version AV, the 'average TT ratio' ATTR(H, AV)
-is the average of TT ratios of its jobs using AV (over all batches).
+Set host.error_rate to
+the average of TT ratios of its jobs (over all batches).
+A host is low-turnaround if this is < 1.
 
-Clear HAV.low_turnaround
-
-For each AV, find the median M of ATTR(H, AV).
-For a given H,
-set HAV.low_turnaround if ATTR(H, AV) is less than M*1.5,
-and < 1.
-
-Note: the distribution of ATTR is generally a big clump below some level,
+Note: the distribution of TT is generally a big clump below some level,
 with a bunch of outliers.
 We want to exclude the outliers.
 
 For each app A,
 let N = # of hosts that completed a job for this app,
-M = # of hosts marked as low_turnaround for some AV of this app.
-Set A.accelerated is N > 100 and M > N*.1
+M = # of these hosts marked as low_turnaround.
+Set A.accelerable if N > 100 and M > N*.25
 
 ## Scheduler
 
 Job selection:
 ```
-if a job is high priority and app is accelerated
-    if we're using a LTT HAV
+if a job is high priority and app is accelerable
+    if host is LTT
         boost job score
     else
         lower job score
@@ -95,14 +89,15 @@ if a job is high priority and app is accelerated
 Runs every hour or so.
 ```
 For each in-progress batch B that's at least 90% complete:
-    if app is accelerated
-        For each uncompleted WU
+    if app is accelerable
+        compute average TT of completed jobs
+        For each uncompleted jobs
             mark WU as high priority
             mark its unsent results as high priority
             if no unsent results,
                 and in-prog results are older than average TT,
                 and #results < max_total_results
-                increment wu.target_nresults, schedule transition
+                increment wu.target_nresults, trigger transition
     else
         set all incomplete WUs and unsent results to zero priority
 
@@ -124,8 +119,9 @@ high-prio results will exist only if
 there are a reasonable number of LTT hosts for that app.
 These hosts will arrive and get the high-prior jobs.
 
-## Issues
+## Notes/issues
 
-The above treats all BUDA science apps and variants as a single app version.
+In deciding whether a host is LTT,
+the above doesn't distinguish apps, app versions, or BUDA variants.
 It won't work as intended in situations where e.g.
-a host succeeds with CPU variants but fails with GPU variants.
+a host succeeds with CPU versions but fails with GPU versions.
