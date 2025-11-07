@@ -38,6 +38,6 @@ The disadvantage of this apporoach would be that you need to install and configu
 * Continue to "Controlling the BOINC Client"
 
 ## Controlling the BOINC Client
-* Once you are logged in, you can attach to projects or an account manager, as well as control the BOINC client with the [Boinccmd tool](Boinccmd_tool)
+* Once you are logged in, you can attach to projects or an account manager, as well as control the BOINC client with the [Boinccmd tool](Boinccmd-tool)
 
 

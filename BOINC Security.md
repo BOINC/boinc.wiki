@@ -134,5 +134,5 @@ inspect it, then [build it for your computer](CompileClient).
 In addition, many BOINC-based projects make their application source code available.
 You can download and inspect the source code from their web site,
 build it for your computer, then use 
-BOINC's [Anonymous platform](Anonymous_platform) system to run the
+BOINC's [Anonymous platform](Anonymous-platform) system to run the
 resulting executables from the BOINC client.

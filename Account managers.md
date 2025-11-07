@@ -68,7 +68,7 @@ The BOINC client will then synchronize with the AM.
 
 ###  Attaching from the Command-line interface 
 
-To attach to an AM from the command line using the [Boinccmd tool](Boinccmd_tool), type
+To attach to an AM from the command line using the [Boinccmd tool](Boinccmd-tool), type
 
     boinccmd --join_acct_mgr URL name password
 

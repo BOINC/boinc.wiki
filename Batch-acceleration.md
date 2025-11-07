@@ -35,19 +35,24 @@ Use LTT hosts to run high-priority jobs.
 This involves several components:
 
 * Scheduler: enforce the above scheduling rule.
+
 * batch_stats.php (new): scan batches, compute median TT;
-for each host, compute average of TT/median.
-For each app, count the # of hosts that have returned jobs.
-If at least 25% are LTT, app is accelerable.
+For each host, compute average of 'normalized TT' (TT/median).
+A host is LTT if this is < 1.
+For each app, make a list of hosts that have returned jobs.
+If at least 100, and 25% are LTT, app is accelerable.
+
 * batch_accel.php (new): periodically scan in-progress batches,
 identifying those that need acceleration.
 Mark jobs as high-priority, and possibly create new instances.
 
 ## Data
 
-host.error_rate: average of TT/median.  < 1 means faster than average
+host.error_rate: 1 if average of TT/median < 1, else 0
 
 app.n_size_classes: nonzero means accelerable
+
+batch.expire_time: median TT of success jobs
 
 ## batch_stats.php
 
@@ -80,8 +85,7 @@ if a job is high priority and app is accelerable
     if host is LTT
         boost job score
     else
-        lower job score
-        (and maybe don't send at all unless job has been in shmem > 20 min)
+        don't sent
 ```
 
 ## batch_accel.php
@@ -91,7 +95,7 @@ Runs every hour or so.
 For each in-progress batch B that's at least 90% complete:
     if app is accelerable
         compute average TT of completed jobs
-        For each uncompleted jobs
+        For each uncompleted job
             mark WU as high priority
             mark its unsent results as high priority
             if no unsent results,
@@ -109,15 +113,17 @@ Ideally, we want both high and low prio jobs in shmem,
 so we'll have jobs for both LTT and non-LTT hosts.
 But this conflicts with e.g. dividing slots between apps.
 So probably better to enumerate by priority, then create time.
+This will try to finish older batches first.
 
 This may sometimes fill shmem with high-prio jobs.
 If we use the above scheduling policy,
-non-LTT hosts get jobs for 20 min (or not at all).
+non-LTT hosts won't get jobs for a while.
 But maybe this isn't a problem.
 If the above mechanisms work as intended,
 high-prio results will exist only if
 there are a reasonable number of LTT hosts for that app.
-These hosts will arrive and get the high-prior jobs.
+These hosts will arrive and get the high-prio jobs,
+making room for low-prio jobs.
 
 ## Notes/issues
 

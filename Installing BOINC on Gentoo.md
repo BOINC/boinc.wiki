@@ -25,7 +25,7 @@ To use the GUI to set up your accounts and monitor progress:
 
 To make the GUI passwordless instead, do "echo > /var/lib/boinc/gui_rpc_auth.cfg" (which replaces the contents of the file with a newline) and then restart boinc-client (with e.g. "/etc/init.d/boinc restart").
 
-Alternatively, you can use the command-line interface to set up your accounts.  See "[man boinc_cmd](Boinccmd_tool)" for instructions.
+Alternatively, you can use the command-line interface to set up your accounts.  See "[man boinc_cmd](Boinccmd-tool)" for instructions.
 
 ## Optional setup hints
 ''For more information about configuring BOINC in Linux, see [Linux file permissions](Linux_file_permissions)''

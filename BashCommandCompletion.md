@@ -1,6 +1,6 @@
 # Command completion for boinc and boinccmd
 
-The BASH shell has a useful facility to complete commands when you press `[Tab]`. There is a [script](https://github.com/BOINC/boinc/client/scripts/boinc.bash) which goes a bit further and lets BASH complete [boinc's](UnixClientPackage) and [boinccmd's](Boinccmd_tool) commands and options.
+The BASH shell has a useful facility to complete commands when you press `[Tab]`. There is a [script](https://github.com/BOINC/boinc/client/scripts/boinc.bash) which goes a bit further and lets BASH complete [boinc's](UnixClientPackage) and [boinccmd's](Boinccmd-tool) commands and options.
 
 For example if you type **`boinccmd --get_[Tab](Tab)`** it gives you all commands which begin with `--get_`:
 ```

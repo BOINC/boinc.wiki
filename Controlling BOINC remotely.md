@@ -1,6 +1,6 @@
 
 The [BOINC client](BOINC_Client) typically is controlled by the [BOINC Manager](BOINC_Manager)
-or the [Boinccmd tool](Boinccmd_tool) running on the same machine:
+or the [Boinccmd tool](Boinccmd-tool) running on the same machine:
 
 
 <img src="https://github.com/BOINC/boinc/wiki/images/Gui_auth.png">

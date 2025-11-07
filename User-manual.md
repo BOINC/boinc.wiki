@@ -33,8 +33,8 @@ To get started:
 * [OpenCL for CPU](OpenclCpu)
 * [[Installing Docker]]
 * [Controlling BOINC remotely](Controlling_BOINC_remotely)
-* [The boinccmd command-line tool](boinccmd_tool)
-* [Build your own applications ("anonymous platform" system)](Anonymous_platform)
+* [The boinccmd command-line tool](boinccmd-tool)
+* [Build your own applications ("anonymous platform" system)](Anonymous-platform)
 * [Add-on software](http://boinc.berkeley.edu/addons.php)
 * [Using BOINC with modem, ISDN and VPN connections](Using_BOINC_with_modem,_ISDN_and_VPN_connections)
 

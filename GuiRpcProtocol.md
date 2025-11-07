@@ -1465,7 +1465,10 @@ Reply:
 
 
 #### `acct_mgr_rpc`
-Make an rpc to an account manager. (Client will need temporary network access). It has three uses. Used by the `--join_acct_mgr` command of the [boinccmd](Boinccmd_tool)) tool to join an account manager. Used by the same tool's `--quit_acct_mgr`command with null arguments to quit an account manager. And lastly used to trigger an RPC to the current account manager.
+Make an RPF to an account manager.
+(Client will need temporary network access).
+It has three uses.
+Used by the `--join_acct_mgr` command of the [[boinccmd tool]] to join an account manager. Used by the same tool's `--quit_acct_mgr`command with null arguments to quit an account manager. And lastly used to trigger an RPC to the current account manager.
 
 There are two requests depending on whether there is a file with the necessary data or not.
 

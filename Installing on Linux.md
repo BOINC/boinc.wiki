@@ -60,7 +60,7 @@ The [BOINC Manager](BOINC_Manager).
 boinccmd
 </dt>
 <dd>
-A [command line tool](boinccmd_tool) for controlling a running core client.
+A [command line tool](boinccmd-tool) for controlling a running core client.
 </dd>
 </dl>
 

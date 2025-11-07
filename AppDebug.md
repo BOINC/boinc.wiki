@@ -150,9 +150,9 @@ and the stderr output in client_state.xml
 If you have a working BOINC project,
 you can test applications by repeatedly deploying new app versions in the project.
 However, this is tedious if you need to make a lot of fixes.
-It's easier to use BOINC's [anonymous platform](Anonymous_platform) mechanism.
+It's easier to use BOINC's [anonymous platform](Anonymous-platform) mechanism.
 To do this:
-* Following the [directions](Anonymous_platform),
+* Following the [directions](Anonymous-platform),
    create a file 'app_info.xml' in the client's project_* directory,
    with the appropriate name and version number of your application.
  * Each time you build a new version of your application, copy the executable into the project_* directory,

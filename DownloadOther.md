@@ -3,7 +3,7 @@ DEPRECATED -- ALL THE SITES ARE DEAD
 # Other sources of BOINC client software
 The following sites offer downloads of BOINC software and BOINC project applications, compiled for various platforms. These downloads are not endorsed by BOINC or any BOINC project; use them at your own risk.
 
-You can use these with BOINC's [anonymous platform mechanism](Anonymous_platform).
+You can use these with BOINC's [anonymous platform mechanism](Anonymous-platform).
 
 Read [Installing the command-line client](CoreClient).
 

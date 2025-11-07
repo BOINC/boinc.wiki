@@ -6,7 +6,7 @@ Several tools are available for Macintosh System Administrators, mostly in the f
 
 When run as a daemon:
 
-* The BOINC Client always runs even when no user is logged in. However, it still observes the Activity settings as set by the Manager or the [Boinccmd_tool](Boinccmd_tool) (Run always, Run based on preferences, Suspend, Snooze; Network activity always available, Network activity based on preferences, Network activity suspended.)
+* The BOINC Client always runs even when no user is logged in. However, it still observes the Activity settings as set by the Manager or the [Boinccmd-tool](Boinccmd_tool) (Run always, Run based on preferences, Suspend, Snooze; Network activity always available, Network activity based on preferences, Network activity suspended.)
 * Quitting the BOINC Manager will not cause the Client to exit.
 * Most projects have upgraded their graphics to version 6 and will display graphics properly on BOINC version 6.2 and later even when running as a daemon.  However, older style (version 5) application graphics (including screen saver graphics) are not available when the Client runs as a daemon.
 * The BOINC Client may not successfully detect the presence of a GPU, so BOINC Project applications may not be able to use the GPU. 

@@ -19,7 +19,7 @@ Optional properties:
 * Homogeneous redundancy: this application uses [homogeneous redundancy](Homogeneous-Redundancy).
 * Weight: the proportion of workunits of this application to be sent when the [feeder is run with the --allapps option](BackendPrograms#Feeder).
 * Beta: whether jobs should be sent only to [beta-test](BetaTest) users.
-* Minimum version: issue work to clients using the [anonymous platform mechanism](Anonymous_platform)
+* Minimum version: issue work to clients using the [anonymous platform mechanism](Anonymous-platform)
   only if their reported application version number is this or greater.
 * Whether the application is [non-CPU-intensive](NonCpuIntensive).
 

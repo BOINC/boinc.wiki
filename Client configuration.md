@@ -107,7 +107,7 @@ the peak FLOPS (or IOPS for integer processors) per instance.
 If `<non_gpu/>` is specified, the coprocessor is not treated as a GPU;
 e.g. "Suspend GPU" does not affect it.
 
-You can use this in combination with the [Anonymous platform](Anonymous_platform) mechanism,
+You can use this in combination with the [Anonymous platform](Anonymous-platform) mechanism,
 in which case the name given in `<type>` must match that in the
 `<coproc>` element in `app_info.xml`.
 Or projects can offer app versions that use the coprocessor,
@@ -1019,7 +1019,7 @@ The URL to use when checking network connectivity; default is **http://www.googl
 
 ## Command-line options
 The BOINC client has the following command-line options.
-More detailed control, and the ability to interact with a running client, is provided by the [boinccmd tool](boinccmd_tool).
+More detailed control, and the ability to interact with a running client, is provided by the [boinccmd tool](boinccmd-tool).
 
 <dl><dt>
 
@@ -1224,7 +1224,7 @@ Show client version.
 
 The following options cause the client to perform an action on startup.
 NOTE: these will fail if there's already a client running on this host.
-To control a running client, use the [boinccmd tool](boinccmd_tool).
+To control a running client, use the [[boinccmd tool]].
 
 <dl><dt>
 
