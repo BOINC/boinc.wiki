@@ -1,10 +1,14 @@
 The Docker wrapper is used for [[Docker apps]].
 
-Current version (13):
+Current version (14):
 
-https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F13
+https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F14
 
 ## Release notes
+
+### Version 14
+
+* Windows: fix an issue when wrong user (root) was used when running podman/docker tasks on `boinc-buda-runner` WSL image
 
 ### Version 13
 
