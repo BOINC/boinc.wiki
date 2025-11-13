@@ -1,5 +1,17 @@
 Download client software [here](https://boinc.berkeley.edu/download.php).
 
+## Changs in 8.2.7
+
+Linux:
+- Fixed Simple GUI when using Dark Mode
+
+Mac:
+- Fixed issue with permissions lost after OS update
+
+Windows:
+- Fixed Simple GUI when using OS configured with Dark Mode Theme
+- Fixed an issue when client can stuck during WSL detection
+
 ## Changes in 8.2.6
 
 All platforms (except Android):
