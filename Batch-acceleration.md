@@ -111,19 +111,10 @@ For each in-progress batch B that's at least 90% complete:
 
 Ideally, we want both high and low prio jobs in shmem,
 so we'll have jobs for both LTT and non-LTT hosts.
-But this conflicts with e.g. dividing slots between apps.
-So probably better to enumerate by priority, then create time.
-This will try to finish older batches first.
 
-This may sometimes fill shmem with high-prio jobs.
-If we use the above scheduling policy,
-non-LTT hosts won't get jobs for a while.
-But maybe this isn't a problem.
-If the above mechanisms work as intended,
-high-prio results will exist only if
-there are a reasonable number of LTT hosts for that app.
-These hosts will arrive and get the high-prio jobs,
-making room for low-prio jobs.
+I added a feeder option --batch_accel
+that adds a random factor to get
+a mix of high and low prio jobs.
 
 ## Notes/issues
 
