@@ -1,10 +1,14 @@
 The Docker wrapper is used for [[Docker apps]].
 
-Current version (14):
+Current version (15):
 
-https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F14
+https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F15
 
 ## Release notes
+
+### Version 15
+
+* Mac: Improved podman detection
 
 ### Version 14
 
