@@ -7,6 +7,7 @@ Linux:
 
 Mac:
 - Fixed issue with permissions lost after OS update
+- Improved podman detection
 
 Windows:
 - Fixed Simple GUI when using OS configured with Dark Mode Theme
