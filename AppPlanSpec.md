@@ -84,11 +84,6 @@ You may want to build your app on the [Compatibility VM](CompileAppLinux).
 ```
 a required CPU feature (such as sse3). You can include more than one.
 ```xml
-<host_summary_regex>regex</host_summary_regex>
-```
-send only to hosts with host.serialnum field that matches the given regular expression.
-  If the regular expression starts with '!', negate its sense.
-```xml
 <cpu_vendor_regex>regex</cpu_vendor_regex>
 ```
 send only to hosts whose CPU vendor matches the regular expression.
