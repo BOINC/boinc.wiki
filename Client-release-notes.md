@@ -1,6 +1,25 @@
 Download client software [here](https://boinc.berkeley.edu/download.php).
 
-## Changs in 8.2.7
+## Changes in 8.2.8
+
+All Desktop (except Android):
+
+- Fix containers removal
+- Improve non-BOINC CPU usage
+
+Android:
+
+- Fix application stuck on splash screen
+
+Mac:
+
+- Minor screensaver fixes
+
+Windows:
+
+- Fix WSL images discovery
+
+## Changes in 8.2.7
 
 Linux:
 - Fixed Simple GUI when using Dark Mode
