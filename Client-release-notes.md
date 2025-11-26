@@ -2,10 +2,10 @@ Download client software [here](https://boinc.berkeley.edu/download.php).
 
 ## Changes in 8.2.8
 
-All Desktop (except Android):
+Win/Mac/Linux:
 
-- Fix containers removal
-- Improve non-BOINC CPU usage
+- Improve measurement of non-BOINC CPU usage
+- Fix Docker image cleanup
 
 Android:
 
@@ -17,7 +17,7 @@ Mac:
 
 Windows:
 
-- Fix WSL images discovery
+- Fix WSL distro discovery
 
 ## Changes in 8.2.7
 
