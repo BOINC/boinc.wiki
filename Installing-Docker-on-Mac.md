@@ -10,10 +10,8 @@ For Intel Macs, download `podman-installer-macos-amd64.pkg`
 
 Double-click on the file,
 and step through the installation.
-At the end it will tell you to run
-```
-podman machine init
-podman machine start
-```
-You can do this (in a terminal window) if you want, but you don't have to;
-the BOINC client will do it when it starts up.
+
+Note: **Ignore** the Podman installer message to run `podman machine init` and `podman machine start`
+**Do not run** those commands unless you plan to also use Podman for non-BOINC work!
+
+BOINC runs its own virtual machine under Podman separately from any virtual machine which you run under Podman outside of BOINC. Running `podman machine init` and `podman machine start` independently of BOINC will run an extra virtual machine that consumes CPU time and memory that BOINC can't use. The BOINC client will run those commands for its own use the next time it is launched.
