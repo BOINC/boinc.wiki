@@ -27,7 +27,6 @@ If you're interested in running your own site or participating in the developmen
 
 * [DC-Vault](http://www.dc-vault.com) (Include non-BOINC projects)
 * [Team OcUK stats](http://www.teamocuk.co.uk/)
-* [BOINC Combined Statistics](https://boinc.netsoft-online.com/) developed by James Drews
 * [Free-DC](https://stats.free-dc.org) (Includes non-BOINC projects and completed projects.)
 * [BOINCstats](https://boincstats.com/) by Willy de Zutter
 * [SETIBZH Stats](https://statsbzh.boinc-af.org/listteams.php) (cross-project team stats; available in French, English, Spanish, German)
