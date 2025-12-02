@@ -9,29 +9,28 @@ and returns (via the 'data' argument) a pointer to this structure.
 The return value is:
 
 * Zero on success,
-* ERR_OPENDIR if there was a transient error, e.g. the output file is on a network volume that is not available.
-  The validator will try this result again later.
-* VAL_RESULT_SUSPICIOUS if an initial consistency check
+
+* `ERR_OPENDIR` if there was a transient error,
+e.g. the output file is on a network volume that is not available.
+The validator will try this result again later.
+
+* `VAL_RESULT_SUSPICIOUS` if an initial consistency check
 of the result indicates no error but that it should be compared
 with a second result to make sure contents are valid.
 In the meantime this result is marked as inconclusive
 and the validator will try this again later when a second result is ready.
 Only useful when using [Adaptive Replication](Adaptive-Replication).
-* VAL_RESULT_LONG_TERM_FAIL if the files returned indicate that the host
+
+* `VAL_RESULT_LONG_TERM_FAIL` if the files returned indicate that the host
 has a long term problem with the app version used
 and it is very unlikely that it returns a valid result.
 The validator limits the max number of jobs for this
 app version and host to 1 in order to limit failed results when run with the
-*--check_punitive* option.
-**Note**: The validator scans all results of a workunit
-each time it tries to validate a workunit and
-limits the host every time it encounters a result that
-returns VAL_RESULT_LONG_TERM_FAIL.
-In essence the validator doesn't mark results it already acted
-upon using this return value!
-* Any other return value indicates a permanent error.
-  Example: an output file is missing, or has a syntax error.
-  The result will be marked as invalid.
+`--check_punitive` option.
+
+* Any other return nonzero value indicates a permanent error.
+Example: an output file is missing, or has a syntax error.
+The result will be marked as invalid.
 
 To locate and open the result's output files, use
 [utility functions](BackendUtilities) such as **get_output_file_path()** and **try_fopen()**

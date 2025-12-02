@@ -10,9 +10,6 @@ This can be used for various purposes, such as:
    Examples are listed [here](https://boinc.berkeley.edu/links.php#sigs).
 * Displays of current credit on cell phones and PDAs.
 
-Displays that use colors to distinguish BOINC projects should use
-[these colors](http://boinc.netsoft-online.com/e107_plugins/forum/forum_viewtopic.php?3).
-
 BOINC provides a flexible architecture for distributing statistics data, with the goal of enabling new display applications.
 
 
@@ -42,11 +39,8 @@ and computes the totals for participants and hosts (based on [cross-project IDs]
 This aggregate data is then exported in two ways:
 
 * As [a set of downloadable files](StatsXml) (in a compressed XML format).
-   An example is at  http://boinc.netsoft-online.com/stats/.
 * As [a set of Web RPCs](StatsXml#WebRPCs) that return an XML-format description
    of a given participant or host's credit, based on the cross-project ID.
-   Example: http://boinc.netsoft-online.com/get_host.php?cpid=????
-   and http://boinc.netsoft-online.com/get_host_tot.php?cpid=????
 
 Application developers are encouraged to concentrate on aggregate rather than per-project data.
 This will encourage participants to join multiple projects.
