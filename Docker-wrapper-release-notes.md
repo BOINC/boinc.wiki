@@ -6,6 +6,10 @@ https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F15
 
 ## Release notes
 
+### Version 16
+
+* Windows: Run as 'root' when using boinc-buda-runner WSL images version 4 and higher
+
 ### Version 15
 
 * Mac: Improved podman detection
