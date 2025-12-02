@@ -1,8 +1,8 @@
 The Docker wrapper is used for [[Docker apps]].
 
-Current version (15):
+Current version (16):
 
-https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F15
+https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F16
 
 ## Release notes
 
