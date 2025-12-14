@@ -25,7 +25,7 @@ To get started:
 * [Account managers](Account_managers)
 * [Preferences](Preferences)
 * [Troubleshooting](Troubleshooting)
-* [Help](BOINC_Help)
+* [Help](BOINC-Help)
 
 ##  Running BOINC: advanced 
 * [[Client configuration]]
