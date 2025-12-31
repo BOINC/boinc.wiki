@@ -1,10 +1,14 @@
 The Docker wrapper is used for [[Docker apps]].
 
-Current version (16):
+Current version (17):
 
-https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F16
+https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F17
 
 ## Release notes
+
+### Version 17
+
+* Fixed bug in detection of container state at startup. If container is paused, unpause it rather than restarting.
 
 ### Version 16
 
