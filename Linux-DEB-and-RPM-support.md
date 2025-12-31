@@ -29,8 +29,9 @@ The purpose of this page is to show the last version of BOINC available for ever
 | ✔️ | 38 | April 14 2023 | ❌ May 2024 | 2.37 | [8.2.8](https://boinc.berkeley.edu/dl/linux/stable/fc38/) | [8.2.8](https://boinc.berkeley.edu/dl/linux/alpha/fc38/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/fc38/) |
 | ✔️ | 39 | November 11 2023 | ❌ November 2024 | 2.38 | [8.2.8](https://boinc.berkeley.edu/dl/linux/stable/fc39/) | [8.2.8](https://boinc.berkeley.edu/dl/linux/alpha/fc39/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/fc39/) |
 | ✔️ | 40 | April 23 2024 | ❌ May 2025 | 2.39 | [8.2.8](https://boinc.berkeley.edu/dl/linux/stable/fc40/) | [8.2.8](https://boinc.berkeley.edu/dl/linux/alpha/fc40/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/fc40/) |
-| ✔️ | 41 | October 29 2024 | ✔️ November 2025 | 2.40 | [8.2.8](https://boinc.berkeley.edu/dl/linux/stable/fc41/) | [8.2.8](https://boinc.berkeley.edu/dl/linux/alpha/fc41/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/fc41/) |
+| ✔️ | 41 | October 29 2024 | ❌ November 2025 | 2.40 | [8.2.8](https://boinc.berkeley.edu/dl/linux/stable/fc41/) | [8.2.8](https://boinc.berkeley.edu/dl/linux/alpha/fc41/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/fc41/) |
 | ✔️ | 42 | April 15 2025 | ✔️ May 2026 | 2.41 | [8.2.8](https://boinc.berkeley.edu/dl/linux/stable/fc42/) | [8.2.8](https://boinc.berkeley.edu/dl/linux/alpha/fc42/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/fc42/) |
+| ✔️ | 43 | October 28 2025 | ✔️ December 2026 | 2.42 | [](https://boinc.berkeley.edu/dl/linux/stable/fc43/) | [](https://boinc.berkeley.edu/dl/linux/alpha/fc43/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/fc43/) |
 
 ## openSUSE
 
