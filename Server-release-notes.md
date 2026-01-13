@@ -25,7 +25,7 @@ This boosts the priority of the last few jobs in a batch
 and runs these on hosts with low turnaround time.
 This completes batches faster.
 
-* Add [script to automatically retire completed batches](batch auto-retire),
+* Add [script to automatically retire completed batches](batch-auto-retire),
 and to notify job submitters.
 
 * [BOINC Universal Docker App](BUDA-overview) (BUDA): support for running
