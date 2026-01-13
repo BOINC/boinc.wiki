@@ -19,15 +19,6 @@ An existing BOINC server can be upgraded with the [upgrade tool](ToolUpgrade).
 
 New features:
 
-* Support for [accelerated batch completion](Batch-acceleration).
-This boosts the priority of the last few jobs in a batch
-(and creates new instances in some cases)
-and runs these on hosts with low turnaround time.
-This completes batches faster.
-
-* Add [script to automatically retire completed batches](batch-auto-retire),
-and to notify job submitters.
-
 * [BOINC Universal Docker App](BUDA-overview) (BUDA): support for running
 Linux apps (Intel or ARM) in Docker containers.
 This is integrated with client and docker_wrapper changes.
@@ -40,6 +31,16 @@ This is integrated with client and docker_wrapper changes.
     * Abort or retire batches.
     * Drill down to view jobs and instances.
     * View or download output files.
+
+
+* Support for [accelerated batch completion](Batch-acceleration).
+This boosts the priority of the last few jobs in a batch
+(and creates new instances in some cases)
+and runs these on hosts with low turnaround time.
+This completes batches faster.
+
+* Add [script to automatically retire completed batches](batch-auto-retire),
+and to notify job submitters by email.
 
 Bug fixes:
 
