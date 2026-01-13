@@ -43,7 +43,7 @@ This is integrated with client and docker_wrapper changes.
 
 Bug fixes:
 
-* Fix a bug that cause DB updates to fail in `upgrade`.
+* Fix a bug that cause DB updates to fail in [`upgrade`](ToolUpgrade).
 
 ## version 1.4.3 (TBD)
 
