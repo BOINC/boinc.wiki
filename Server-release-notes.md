@@ -21,7 +21,7 @@ New features:
 
 * [BOINC Universal Docker App](BUDA-overview) (BUDA): support for running
 Linux apps (Intel or ARM) in Docker containers.
-This is integrated with client and docker_wrapper changes.
+This is integrated with [client](Client-release-notes) and [docker_wrapper](Docker-wrapper-release-notes) changes.
     * [Web-based job submission](BUDA-job-submission) for BUDA apps.
     * [Access control](BUDA-access-control) for BUDA.
     * Scheduler-level support for GPU apps in containers.
