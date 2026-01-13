@@ -1,6 +1,6 @@
 ## The batch completion problem
 
-A typical app might have jobs that take average ~1 hour CPU time to complete.
+An app might have jobs that take average ~1 hour CPU time to complete.
 But the turnaround time on a particular host H may be higher because:
 
 * H has a large work buffer, and other jobs must complete before this one starts
@@ -15,14 +15,34 @@ hosts that never complete them.
 After a week these jobs time out and we resend them to other hosts.
 But some of these hosts may never complete them, or complete them
 with large turnaround time.
-
 As a result, the 'makespan' of the batch - the time from submission to 100% completion -
 may be several weeks.
-
 We'd like to reduce batch makespan using scheduling techniques;
 we call this 'batch acceleration'.
 
-## Proposed design
+## Accelerate batch completion
+
+BOINC has a system to accelerate batch completion.
+To use it:
+
+* Run your feeder with the `--batch_accel` option, e.g.
+```
+<daemon>
+    <cmd>feeder -d 3 --batch_accel</cmd>
+</daemon>
+```
+* Run the script `batch_accel.php` every so often, e.g.
+```
+<task>
+    <cmd> run_in_ops ./batch_accel.php </cmd>
+    <period> 12 hours </period>
+</task>
+```
+
+That's it!
+If you're curious about how it works, read on.
+
+## Implementation
 
 Our goal is to reduce makespan with minimal complexity.
 We're not concerned with performance;
@@ -113,8 +133,8 @@ Ideally, we want both high and low prio jobs in shmem,
 so we'll have jobs for both LTT and non-LTT hosts.
 
 I added a feeder option --batch_accel
-that adds a random factor to get
-a mix of high and low prio jobs.
+that adds a random factor to get a mix of high and low prio jobs.
+(Note: this is disabled by default; I don't think it's really needed).
 
 ## Notes/issues
 

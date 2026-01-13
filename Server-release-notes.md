@@ -15,6 +15,36 @@ To setup a new BOINC server, please follow the [guide](Computing-with-boinc).
 
 An existing BOINC server can be upgraded with the [upgrade tool](ToolUpgrade).
 
+## Version 1.5
+
+New features:
+
+* Support for [accelerated batch completion](Batch-acceleration).
+This boosts the priority of the last few jobs in a batch
+(and creates new instances in some cases)
+and runs these on hosts with low turnaround time.
+This completes batches faster.
+
+* Add [script to automatically retire completed batches](batch auto-retire),
+and to notify job submitters.
+
+* [BOINC Universal Docker App](BUDA-overview) (BUDA): support for running
+Linux apps (Intel or ARM) in Docker containers.
+This is integrated with client and docker_wrapper changes.
+    * [Web-based job submission](BUDA-job-submission) for BUDA apps.
+    * [Access control](BUDA-access-control) for BUDA.
+    * Scheduler-level support for GPU apps in containers.
+
+* Web-based monitoring of job batches.
+    * View batches in various states (in progress, completed, aborted).
+    * Abort or retire batches.
+    * Drill down to view jobs and instances.
+    * View or download output files.
+
+Bug fixes:
+
+* Fix a bug that cause DB updates to fail in `upgrade`.
+
 ## version 1.4.3 (TBD)
 
 * Support Apple GPUs

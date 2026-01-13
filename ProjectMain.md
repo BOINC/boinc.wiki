@@ -139,6 +139,8 @@ most of it is for advanced features that you probably won't need.
 * [Condor/BOINC integration](CondorBoinc)
 * [Pinning jobs to app version numbers](JobPinning)
 * [Assigning credit to jobs](CreditOptions)
+* [Accelerated batch completion](Batch-acceleration)
+* [Batch auto-retire](Batch-acceleration)
 
 ## Maintaining a BOINC project
 
