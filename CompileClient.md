@@ -87,6 +87,85 @@ with
 -p:Configuration=Debug
 ```
 
+### Managing Dependencies with vcpkg
+
+#### About vcpkg
+
+BOINC uses [vcpkg](https://learn.microsoft.com/en-us/vcpkg/), Microsoft's cross-platform package manager for C and C++ libraries, to manage third-party dependencies. vcpkg automatically downloads, builds, and integrates external libraries into the Visual Studio project, ensuring consistent builds across different environments and platforms.
+
+The main benefits of using vcpkg include:
+* Automatic dependency resolution and building
+* Cross-platform support (x64, ARM64)
+* Consistent library versions across development environments
+* Simplified dependency updates and management
+
+#### Adding a New vcpkg Port
+
+To add a new third-party library dependency to the BOINC project:
+
+1. **Edit the vcpkg manifest file** located at `3rdParty/vcpkg_ports/configs/msbuild/vcpkg.json`:
+
+```json
+{
+  "name": "boinc-msbuild",
+  "dependencies":
+  [
+    "curl",
+    {
+      "name": "openssl",
+      "features": ["ssl3", "weak-ssl-ciphers"],
+      "default-features": false
+    },
+    "your-new-library-name"
+  ]
+}
+```
+
+You can specify dependencies as simple strings (e.g., `"curl"`) or as objects with additional configuration options such as features and default-features.
+
+2. **Rebuild the vcpkg dependencies** by building the `vcpkg_3rdparty_dependencies` project or rebuilding the entire solution. The build system will automatically download and compile the new library.
+
+For more information about vcpkg manifest files, see [Microsoft's vcpkg manifest documentation](https://learn.microsoft.com/en-us/vcpkg/users/manifests).
+
+#### Adding Library Files to Visual Studio Projects
+
+After adding a vcpkg port, you need to link the resulting library files to your Visual Studio project. BOINC supports four build configurations:
+* **Debug|x64** - Debug build for 64-bit Intel/AMD processors
+* **Release|x64** - Release build for 64-bit Intel/AMD processors
+* **Debug|ARM64** - Debug build for 64-bit ARM processors
+* **Release|ARM64** - Release build for 64-bit ARM processors
+
+To add library files to link against:
+
+1. **Open your `.vcxproj` file** in a text editor or use Visual Studio's Property Pages.
+
+2. **Locate or create the `<ItemDefinitionGroup>` section** for the `<Link>` configuration.
+
+3. **Add the library files to `<AdditionalDependencies>`**. Use conditional statements to specify different libraries for Debug vs. Release configurations:
+
+```xml
+<ItemDefinitionGroup>
+  <Link>
+    <AdditionalDependencies>your-library.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    <AdditionalDependencies Condition="'$(Configuration)'=='Debug'">your-library-debugd.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    <AdditionalDependencies Condition="'$(Configuration)'=='Release'">your-library.lib;%(AdditionalDependencies)</AdditionalDependencies>
+  </Link>
+</ItemDefinitionGroup>
+```
+
+**Note:** Many libraries append a `d` suffix to their Debug library names (e.g., `libpng16d.lib` for Debug, `libpng16.lib` for Release). Check the vcpkg installation directory to verify the actual library names:
+* Debug libraries: `3rdParty\Windows\vcpkg\installed\{triplet}\debug\lib\`
+* Release libraries: `3rdParty\Windows\vcpkg\installed\{triplet}\lib\`
+
+Where `{triplet}` is either `x64-windows-static` or `arm64-windows-static`.
+
+The platform-specific (x64 vs ARM64) libraries are automatically selected by the build system based on the `$(Platform)` variable, so you typically don't need separate conditions for different architectures.
+
+For more details on configuring Visual Studio projects, see:
+* [Microsoft's documentation on linker options](https://learn.microsoft.com/en-us/cpp/build/reference/linker-options)
+* [MSBuild property functions](https://learn.microsoft.com/en-us/visualstudio/msbuild/property-functions)
+* [MSBuild conditions](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-conditions)
+
 ## Mac OS X
 
 Instructions for [building the BOINC client on Mac OS X](MacBuild) are on a separate page.
