@@ -396,17 +396,21 @@ Show options and commands
 It's not hard to write useful scripts based on <code>boinccmd</code>, as long as you know your way around Unix tools.
 Here's one to run 'update' on all attached projects on your client:
 
+```sh
 for url in $(boinccmd --get_project_status | sed -n 's/\s*master URL: //p'); do
     boinccmd --project ${url} update;
 done
+```
 
 If you have [remote RPCs](Controlling_BOINC_remotely) set up on your clients,
 you can attach a project on all 50 machines by looping over a list of IPs:
 
+```sh
 for num in $(seq 2 50); do
     boinccmd --host 192.168.42.${num} --passwd 1234 \
     --project_attach http://project_url/ a84dc0bec631cbf81e25e6e7cd9ca826;
 done;
+```
 
 That will connect to the machines 192.168.42.2 - 192.168.42.50 using the [RPC password](Controlling_BOINC_remotely) '1234'
 and make them attach to <tt><nowiki>http://project_url/</nowiki></tt>
@@ -417,6 +421,7 @@ with the specified account key.
 The BASH shell has a useful facility to complete commands when you press `<Tab>`. There is a [script](https://github.com/BOINC/boinc/blob/master/client/scripts/boinc.bash) which goes a bit further and lets BASH complete boinc and boinccmd commands and options.
 
 For example if you type **`boinccmd --get_<Tab>`** it gives you all commands which begin with `--get_`:
+```console
 ~$ boinccmd --get_
 --get_cc_status            --get_project_status
 --get_disk_usage           --get_proxy_settings
@@ -430,6 +435,11 @@ If you now press `p` and then `<Tab>` again the selection is reduced to:
 --get_project_config       --get_project_status
 --get_project_config_poll  --get_proxy_settings
 and so on. The script also completes host names after the `--host` option.
+```
 
 To use this command completion, save [this script](https://github.com/BOINC/boinc/blob/master/client/scripts/boinc.bash) on a file (e.g. `boinc.bash`) and source it in bash:
+
+```sh
 ~$ source boinc.bash
+```
+
