@@ -17,6 +17,7 @@ To get started:
   * [Linux](Installing_on_Linux)
   * [Android](Installing-on-Android)
   * [FreeBSD](Installing-on-FreeBSD)
+* [[Installing Podman]]
 * [[Choosing and joining projects]]
 * The [BOINC Manager](BOINC_Manager)
   * [[Simple view]]
@@ -31,7 +32,6 @@ To get started:
 * [[Client configuration]]
 * [Computing with a GPU (Graphics Processing Unit)](GPU_computing)
 * [OpenCL for CPU](OpenclCpu)
-* [[Installing Docker]]
 * [Controlling BOINC remotely](Controlling_BOINC_remotely)
 * [The boinccmd command-line tool](boinccmd-tool)
 * [Build your own applications ("anonymous platform" system)](Anonymous-platform)

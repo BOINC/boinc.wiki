@@ -7,8 +7,7 @@ Docker itself is a commercial product.
 [Podman](https://podman.io) is an open-source
 replacement for Docker.
 We use Podman because it's free and easier to install.
-But if you have Docker installed,
-BOINC will detect and use it.
+But if you have Docker installed, BOINC will detect and use it.
 
 Some BOINC projects will use Docker to package their apps.
 To run these apps, you need to have Podman or Docker installed on computers
@@ -20,6 +19,6 @@ It's easy, and we strongly encourage you to do it.
 
 Instructions for installing Podman:
 
-* [On Windows](Installing-Docker-on-Windows)
-* [On Mac](Installing-Docker-on-Mac)
-* [On Linux](Installing-Docker-on-Linux)
+* [On Windows](Installing-Podman-on-Windows)
+* [On Mac](Installing-Podman-on-Mac)
+* [On Linux](Installing-Podman-on-Linux)

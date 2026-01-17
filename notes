@@ -168,3 +168,55 @@ make cookbooks for the above, on all platforms
     - on local VMs, like other cookbooks?
 
 fix the Win screensaver
+--------------------
+build docs
+
+in each use case:
+- what build tools are needed, how to get them
+- what are dependencies (e.g. libraries), how to get them
+- what is the output?
+
+We build on github but should document how to do it elsewhere
+
+all should be cookbooks
+
+We need to remove outdated docs as well as write new ones
+
+1) projects
+- server software for Linux
+    why does 'make install' exist?
+- apps
+    - recommend BUDA
+    - if use native apps
+        build API library on all platforms
+            (or use our version via vcpkg)
+        build app on all platforms
+    - if use wrappers
+        use our versions, or build on all platforms
+    - Linux: build in compatibility VM to get old libc??
+        do we do this on github?
+        (no: use docker w/ debian buster)
+
+2) BOINC maintainers (us)
+- client and manager, all platforms
+- installers, all platforms
+- wrappers, all platforms
+- test programs: worker, uc2
+
+Current docs:
+Building BOINC software
+    links to other pages
+
+CompileApp (Building BOINC applications)
+CompileAppWin (Building BOINC applications on Windows)
+    outdated (VS 2008)
+BuildMacApp
+    outdated
+CompileAppLinux
+    outdated - VBox?
+AndroidBuildApp
+GPUApp (Building BOINC applications with Cuda and OpenCL)
+    outdated
+
+SoftwarePrereqsUnix
+    list of packages for Unix
