@@ -3,7 +3,7 @@ To download a given release:
 ```
 git clone https://github.com/BOINC/boinc.git
 cd boinc
-git checkout tags/server_release/1.4/1.4.2 -b server_release/1.4.2
+git checkout tags/server_release/1.6/1.6.1 -b server_release/1.6.1
 ```
 The code can then be built as described [here](Building-boinc-on-unix). 
 ```
@@ -15,7 +15,7 @@ To setup a new BOINC server, please follow the [guide](Computing-with-boinc).
 
 An existing BOINC server can be upgraded with the [upgrade tool](ToolUpgrade).
 
-## Version 1.5
+## Version 1.6.1
 
 New features:
 
