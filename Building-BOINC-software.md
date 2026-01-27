@@ -25,7 +25,7 @@ in which case you can use pre-built executables).
 
 ## Server
 
-* [Linux](BuildSystem)
+* [Linux](https://github.com/BOINC/boinc/wiki/Create-a-BOINC-server-(cookbook))
 
 ## Client [(overview)](CompileClient)
 * [Win](CompileClient)
