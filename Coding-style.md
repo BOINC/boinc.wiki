@@ -124,7 +124,8 @@ for (RESULT& r: results) {
 }
 ```
 
-Use range-based fors where possible, because
+PHP has an analogous `foreach` statement.
+Use range-based for where possible, because
 
 * it's shorter and easier to read.
 * it eliminates bugs where i is inadvertently modified in the loop
@@ -150,7 +151,7 @@ bool SOME_CLASS::check(char *x) {
 
 Notes:
 
-* Sometimes you need a counter.
+* Sometimes you need a loop counter.
 In that case you can either use the original for syntax,
 or use a range-based for and add your own counter.
 
@@ -174,10 +175,11 @@ Avoid 'auto' in general for this reason.
 
 ### Includes
 
-* A `.cpp` file should have the minimum set of #includes to get that particular file to compile
-  (e.g. the includes needed by `foo.cpp` should be in `foo.cpp`, not `foo.h`).
+* A `.cpp` file should have the minimum set of #includes to build that particular file
+(in particular, the includes needed by `foo.cpp` should be in `foo.cpp`, not `foo.h`).
+* `foo.cpp` should include `foo.h`
 * For readability, includes should be ordered from general (`<stdio.h>`) to specific (`foo.h`).
-  However, this order shouldn't matter.
+However, this order shouldn't matter.
 
 ### Extern declarations
 
@@ -188,18 +190,15 @@ Avoid 'auto' in general for this reason.
 
 * If a function or variable is used in only its same file, declare it `static`.
 
-### Things to avoid unless there's a compelling reason:
+### Unless there's a compelling reason:
 
-* Operator and function overloading.
-* Templates.
-* Stream I/O; use printf() and scanf().
-
-### Things to avoid
-
+* Avoid operator and function overloading.
+* Avoid templates.
+* Avoid stream I/O; use printf() and scanf().
 * Use `typedef` (not `#define`) to define types.
 * Don't use `memset()` or `memcpy()` to initialize or copy classes that are non-C compatible.
    Write a default constructor and a copy constructor instead.
-* Dynamic memory allocation.  Functions shouldn't return pointers to malloc'd items.
+* Avoid dynamic memory allocation.  Functions shouldn't return pointers to malloc'd items.
 
 ### Structure definitions
 
