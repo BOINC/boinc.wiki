@@ -158,7 +158,7 @@ or use a range-based for and add your own counter.
 * If you're going to delete items in the list, don't use a range-based for;
 use your own vector iterator.
 
-* C++ lets use 'auto':
+* C++ lets you use 'auto':
 
 ```c
 for (auto& r: results) {
@@ -168,8 +168,9 @@ for (auto& r: results) {
 
 but avoid this because it hides the type of r,
 making the code harder to understand;
-Avoid 'auto' in general for this reason.
-##aC++ specific
+avoid 'auto' in general for this reason.
+
+## C++ specific
 
 * C++ `.h` files often contain both interface and implementation. Clearly divide these.
 
