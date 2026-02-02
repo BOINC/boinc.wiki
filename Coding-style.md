@@ -1,7 +1,7 @@
 Some rules for writing code in BOINC.
 In general:
 
-* Make it short and simple.
+* Make the code short and simple.
 * Split up long functions.
 * Imitate the style and structure of code that's already there,
 even if you don't like it.
@@ -10,9 +10,8 @@ make it general, and put it in lib/ or html/inc.
 Check first - it might already be there.
 * Don't copy and paste code.  Use functions.
 
-## All languages
 
-### Error codes
+## Error codes
 
 Most functions should return an integer error code.
 Nonzero means error.
@@ -33,21 +32,21 @@ if (retval) return retval;
 
 Don't use exceptions.
 
-### Code documentation
+## Code documentation
 
 * All files have a comment at the top saying what's in the file
 (and perhaps what isn't).
 * Functions are preceded by a comment saying what they do.
 * structs and classes are preceded by a comment saying what they represent.
 
-### Naming
+## Naming
 
 * Names are descriptive without being verbose (local variables names may be short).
 * Class and type names, and `#defined` symbols, are all upper case, with underscores to separate words.
 * Variable and function names are all lower case, with underscores to separate words.
 * No mixed case names.
 
-### Indentation
+## Indentation
 
 * Each level of indentation is 4 spaces (not a tab).
 * Multi-line function call:
@@ -69,7 +68,7 @@ case 2:
 }
 ```
 
-### Braces (C++ and PHP)
+## Braces
 
 * Opening curly brace goes at end of line (not next line):
 ```c
@@ -91,12 +90,12 @@ if (foo)
 if (foo) return blah;
 ```
 
-### Constants
+## Constants
 
 * There should be few numeric constants in code. Use defined symbols instead.
 Put the defines at the top of the file or in the appropriate include file.
 
-### Comments and #ifdefs
+## Comments and #ifdefs
 
 * For C++ and PHP, use `//` for all comments.
 * End multi-line comments with an empty comment line, e.g.
@@ -108,7 +107,68 @@ function foo() {
 }
 ```
 
-## C++ specific
+## Range-based for
+
+The range-based for statement, introduced in C++ 11, replaces
+```c
+for (unsigned int i=0; i<results.size(); i++) {
+    RESULT& r = results[i];
+    ...
+}
+```
+
+with
+```c
+for (RESULT& r: results) {
+    ...
+}
+```
+
+Use range-based fors where possible, because
+
+* it's shorter and easier to read.
+* it eliminates bugs where i is inadvertently modified in the loop
+
+Another readability issue:
+```c
+bool SOME_CLASS::check(char *x) {
+    for (unsigned int i=0; i<items.size(); i++) {
+        if (!strcmp(items[i].name, x)) {
+        ...
+```
+
+where the vector 'items' is a member of SOME_CLASS.
+The problem: this code doesn't show the type of the list items;
+you have to look at the .h file.
+A range-based for shows you the type (ITEM in this case):
+```c
+bool SOME_CLASS::check(char *x) {
+    for (ITEM& item: items) {
+        if (!strcmp(item.name, x)) {
+        ...
+```
+
+Notes:
+
+* Sometimes you need a counter.
+In that case you can either use the original for syntax,
+or use a range-based for and add your own counter.
+
+* If you're going to delete items in the list, don't use a range-based for;
+use your own vector iterator.
+
+* C++ lets use 'auto':
+
+```c
+for (auto& r: results) {
+    ...
+}
+```
+
+but avoid this because it hides the type of r,
+making the code harder to understand;
+Avoid 'auto' in general for this reason.
+##aC++ specific
 
 * C++ `.h` files often contain both interface and implementation. Clearly divide these.
 
