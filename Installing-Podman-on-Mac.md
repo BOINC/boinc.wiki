@@ -15,5 +15,5 @@ and step through the installation.
 * Quit and relaunch the BOINC Manager.
 
 Note: **Ignore** the Podman installer message to run `podman machine init` and `podman machine start`
-Doing so will create a virtual machine that consumes CPU time and memory that BOINC can't use.
+These commands will create a virtual machine that BOINC can't use, and that consumes CPU time and memory.
 The BOINC client will run those commands for its own use the next time it is launched.
