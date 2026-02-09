@@ -5,7 +5,7 @@
 3. Double-click on the `boinc-buda-runner-wsl-installer.exe` file
 4. Follow the instructions in the installer
 
-# One-Click Update of the BOINC BUDA Runner
+# One-Click Update of the BOINC WSL distro
 
 1. Download latest release from https://github.com/BOINC/boinc-buda-runner-wsl-installer/releases
 2. Navigate to the directory where you downloaded the release
