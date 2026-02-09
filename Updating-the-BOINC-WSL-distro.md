@@ -8,7 +8,7 @@ To update the BOINC WSL distro, we recommend you are using our installer:
 * Check that all steps in the installer are green and the process finished successfully.
 * Restart BOINC
 
-## Manual
+## Manual (for advanced users only)
 
 If you want to update your BOINC WSL distro manually:
 
