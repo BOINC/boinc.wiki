@@ -1,23 +1,23 @@
-# One-Click Installer of the BOINC WSL distro
+## One-Click Installer of the BOINC WSL distro
 
 1. Download latest release from https://github.com/BOINC/boinc-buda-runner-wsl-installer/releases
 2. Navigate to the directory where you downloaded the release
 3. Double-click on the `boinc-buda-runner-wsl-installer.exe` file
 4. Follow the instructions in the installer
 
-# One-Click Update of the BOINC WSL distro
+## One-Click Update of the BOINC WSL distro
 
 1. Download latest release from https://github.com/BOINC/boinc-buda-runner-wsl-installer/releases
 2. Navigate to the directory where you downloaded the release
 3. Double-click on the `boinc-buda-runner-wsl-installer.exe` file
 4. Follow the instructions in the installer
 
-# Manual steps (for advanced users only)
+## Manual steps (for advanced users only)
 
 NOTE: instructions for updating the BOINC WSL distro are
 [here](https://github.com/BOINC/boinc/wiki/Updating-the-BOINC-WSL-distro).
 
-## Windows 10: enable WSL
+### Windows 10: enable WSL
 
 On Windows, Docker requires Windows Subsystem for Linux (WSL).
 Windows 11 has WSL already enabled.
@@ -33,7 +33,7 @@ On Windows 10, you need to enable WSL:
 
 <img src="https://github.com/BOINC/boinc/wiki/images/win_settings.png">
 
-## Update WSL
+### Update WSL
 
 Once WSL is enabled,
 install the latest version of WSL for your type of computer.
@@ -50,7 +50,7 @@ For ARM:
 
 https://github.com/microsoft/WSL/releases/download/2.5.9/wsl.2.5.9.0.arm64.msi
 
-## Install BOINC WSL image
+### Install BOINC WSL image
 
 BOINC provides a WSL 'image' that contains Docker.
 
@@ -67,7 +67,7 @@ wsl -d boinc-buda-runner
 This will print some messages, ending with `Podman setup complete`.
 Close the terminal window.
 
-## Check that it worked
+### Check that it worked
 
 Run the BOINC client and open the Event Log.
 You should see something like
@@ -79,7 +79,7 @@ You should see something like
 3/25/2025 3:15:16 PM |  | -      Docker version 5.3.2 (podman)
 ```
 
-## VirtualBox incompatibility
+### VirtualBox incompatibility
 
 Docker and VirtualBox are incompatible on Windows.
 If you're using VirtualBox for something other than BOINC,
