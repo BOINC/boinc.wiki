@@ -1,7 +1,3 @@
-
-    | __TOC__
-    |}
-
 You can customize the BOINC installer in various ways, such as:
 
 * Set the installation options;
