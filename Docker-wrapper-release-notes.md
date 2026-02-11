@@ -1,10 +1,14 @@
 The Docker wrapper is used for [[Docker apps]].
 
-Current version (17):
+Current version (18):
 
-https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F17
+https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F18
 
 ## Release notes
+
+### Version 18
+
+* docker wrapper: fix CPU time accounting
 
 ### Version 17
 
