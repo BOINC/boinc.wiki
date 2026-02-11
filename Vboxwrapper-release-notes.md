@@ -1,22 +1,14 @@
 The vboxwrapper is used to make [Vbox apps](VboxApps).
 
-## Premade vboxwrapper executables
+## Premade vboxwrapper executables (version 26212)
 
-Windows:
-
-x64: [vboxwrapper_26210_windows_x86_64.exe](https://boinc.berkeley.edu/dl/vboxwrapper_26210_windows_x86_64.exe)
-
-Mac OS X:
-
-x64: [vboxwrapper_26210_x86_64-apple-darwin](https://boinc.berkeley.edu/dl/vboxwrapper_26210_x86_64-apple-darwin)
-
-Linux:
-
-x64: [vboxwrapper_26210_x86_64-pc-linux-gnu](https://boinc.berkeley.edu/dl/vboxwrapper_26210_x86_64-pc-linux-gnu)
-
-x86: [vboxwrapper_26210_i686-pc-linux-gnu](https://boinc.berkeley.edu/dl/vboxwrapper_26210_x86_64-pc-linux-gnu)
+https://github.com/BOINC/boinc/releases/tag/vboxwrapper%2F26212
 
 # Release notes
+
+## version 26212 (11 February 2026)
+
+- Remove hypervisor cpuid flag check for nested virtualization with vbox via https://github.com/BOINC/boinc/pull/6783 by @MaxEW707
 
 ## version 26210 (24 March 2025)
 
