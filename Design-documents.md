@@ -1,28 +1,28 @@
-## Design docs for current development
+## Current development
 * [[Linux idle detection]]
-* [[Batch acceleration]]
+* [[Multi-user feeder]]
 
-## Design docs for proposed development
-* [VirtualBox shared directories](Virtualbox-Shared-Directories)
-    * [VboxApps](VboxApps)
-    * [Tutorial](Tutorial_DeployingVMApplications)
-    * [VmApps](VmApps.md)
-* [Apple Metal Support](Apple-Metal-Support)
-* [Scientist interface](Scientist-interface).  This is based on and replaces:
-    * [The BOINC out of box experience](The-BOINC-out-of-box-experience)
-    * [The BOINC test drive](The-BOINC-test-drive)
-* [Command-line job submission](Command-line-job-submission)
+## Proposed development
 * [Supporting Windows hosts with > 64 cores](WinMulticore)
 * [Maintaining upload statistics](UploadStatistics)
 * [Locality scheduling redesign](LocalityNew)
-* [Support for OpenID](OpenId)
 * [Computing preferences version 2](Prefs2)
 * [support for synchronous GPU apps](GpuSync)
 * [Windows Issues](WindowsIssues)
 * [Project config defaults](ProjectDefaults)
 * [Reduce use of authenticator](Reduce_usage_of_authenticator)
 
-## Design docs for completed development
+## Proposed development (unlikely)
+* [VirtualBox shared directories](Virtualbox-Shared-Directories)
+* [Command-line job submission](Command-line-job-submission)
+* [Support for OpenID](OpenId)
+* [Scientist interface](Scientist-interface).  This is based on and replaces:
+    * [The BOINC out of box experience](The-BOINC-out-of-box-experience)
+    * [The BOINC test drive](The-BOINC-test-drive)
+
+## Completed development
+* [[Batch acceleration]]
+* [Apple Metal Support](Apple-Metal-Support)
 * [Work fetch with max concurrent constraints](WorkFetchMaxConcurrent)
 * [Keywords](DesignKeywords)
 * [Simplified attach process](SimpleAttach)
