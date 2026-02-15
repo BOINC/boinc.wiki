@@ -3,7 +3,36 @@ or to accelerate batch completion by enumerating high-priority jobs first.
 But it has no provision for dividing computing among multiple users (job submitters).
 The new feeder (sched/feeder_user.php) provides this function.
 
-Implementation notes:
+## Allocation
+
+Each user has a 'resource share' (arbitrary units).
+The user's job stream has a 'usage'.
+When we send a job we increment this by 1/share.
+We pick job from the user with the lowest usage.
+
+Say e.g. users A and B have shares 4 and 10.
+Initially usages are zero.
+Pick a job for user A. A.usage is .25
+Pick a job for user B. B.usage is .1
+Pick a job for user B. B.usage is .2
+Pick a job for user B. B.usage is .3
+Pick a job for user A. A.usage is .5
+.. and so on; A and B will leapfrog each other in the right ratio.
+
+This works fine for users with lots of jobs.
+What if there's a user C, initially with no jobs.
+If we've been going for a while, A and B will have high usages.
+If user C submits lots of jobs, we'd pick ONLY jobs from C for a long time.
+
+Solution: let N = ~1000.
+N is the max # of jobs a newly active user will get
+before entering round-robin w/ other users.
+
+Let X be the largest share, and let Y be 1000/X.
+When a usage exceeds Y by an amount Z,
+subtract Z from all usages that are > Z
+
+## Implementation notes
 
 * there are lots of jobs to send.
 when a job is needed, we get one from the enumerator.
@@ -23,7 +52,7 @@ Enums will return nothing, so they're cheap.
 When a new job arrives we want to send it out fairly quickly,
 like 10 sec or at most a minute
 
-Logic:
+## Logic
 ```
 JOB_STREAM fields
     bool paused
