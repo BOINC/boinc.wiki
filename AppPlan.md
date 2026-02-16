@@ -32,8 +32,9 @@ Plan class names encode information as follows:
 * The name includes "apple_gpu" if and only if the app uses an Apple GPU.
 * The name includes "vbox" if and only if the app is a VM app and requires [VirtualBox](VirtualBox).
 * The name includes "wsl" if and only if the app uses Windows Subsystem for Linux.
+* The name includes "docker" if and only if the app uses Docker/Podman.
 
-This is a bit ugly, but plan class names are interpreted according to these rules
+This is ugly, but plan class names are interpreted according to these rules
 in both the client and the PHP code, so we can't change this for now.
 
 ## Predefined plan classes
@@ -92,3 +93,13 @@ In all cases (NVIDIA and ATI), the application is assumed to use 1 GPU,
 and the CPU usage is assumed to be 0.5% the FLOPS of the GPU.
 If there is a choice, the scheduler will give preference to later classes,
 i.e. it will pick cuda23 over cuda.
+
+### **wsl**
+
+Windows apps that run in a WSL container,
+typically using the [WSL wrapper](WSL-apps).
+
+### **docker**
+
+Apps that run in a Docker/Podman container,
+typically using the [Docker wrapper](Docker-apps).

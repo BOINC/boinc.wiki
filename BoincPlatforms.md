@@ -9,8 +9,8 @@ participate in your project.
 
 A given BOINC client supports one or more platforms
 (e.g., a Win64 client can run Win64 or Win32 applications).
-The client reports its platform to the scheduling server,
-and the scheduling server sends work to the client only
+The client reports its platform to the scheduler,
+and the scheduler sends work to the client only
 if there is an application version for one of its platforms.
 
 BOINC defines a set of platforms (see below).
@@ -18,7 +18,7 @@ Platforms are maintained in the **platform** table in the BOINC database.
 This is pre-populated with the 10 or so most common platforms.
 To create more, edit **project.xml** and add them using [xadd](XaddTool).
 
-Each platform has a **name** and a **description** of the range of computers it can handle.
+Each platform has a **name**, and a **description** of the computers it represents.
 For coherence between projects, use only the following platforms.
 If you want to add a different platform, please [contact us](Contact-BOINC).
 

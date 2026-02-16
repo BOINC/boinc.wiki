@@ -7,8 +7,9 @@ and you don't have to modify them.
 ## Feeder
 
 This program is supplied by BOINC and is application independent.
-It creates a shared-memory segment used to pass database records to CGI scheduler processes.
-This data includes applications, application versions, and 'work items' (an unsent result and its corresponding workunit).
+It creates a shared-memory segment used to pass database info to scheduler processes.
+This data includes applications, application versions,
+and 'work items' (an unsent result and its corresponding workunit).
 It has the following command-line options:
 
 ### -d N
@@ -38,15 +39,32 @@ and there may be periods when only results from one application are available fo
 ### --by_batch
 Interleave work items uniformly across batches.
 ### --purge_stale X
-remove work items from the shared memory segment that have been there for longer than x minutes but haven't been assigned
+remove work items from the shared memory segment
+that have been there for longer than X minutes.
 ### --appids N1, N2, ...
 Get work only for the given apps.
 Useful if your project uses both locality and job-cache scheduling.
-Can't be used in combination with -allapps,
-but you can get the same effect by using -allapps and assigning nonzero weights
-only to the apps you want.
+Can't be used in combination with `--allapps`,
+but you can get the same effect by using `--allapps`
+and assigning nonzero weights only to the apps you want.
 
 If a user's project preferences include elements of the form `<app_id>N</app_id>` then the scheduler will send the user work only from those applications.
+
+## Feeder_user
+
+This has the same function as the feeder,
+but it's designed for batch-oriented [multi-user projects](MultiUser).
+It divides computing power among users based on their quotas,
+and (for a given user) it orders jobs as required
+for [[Batch-acceleration]].
+
+Options:
+
+### -d N
+Sets the verbosity level. 1=low ... 4=high.
+### --purge_stale X
+remove work items from the shared memory segment
+that have been there for longer than X minutes.
 
 ## Transitioner
 
@@ -70,6 +88,6 @@ and in high-load situations it can fall behind
 The transitioner backlog is shown in the server status page.
 If the backlog becomes large (> 1 hour) you can do the following:
 
-* stop the project
-* run **sched/transitioner_catchup.php**
-* start the project
+* Stop the project
+* Run **sched/transitioner_catchup.php**
+* Start the project
