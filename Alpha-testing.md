@@ -1,12 +1,14 @@
 Because of the diversity of computer hardware and software,
 we rely on volunteers to test the BOINC client software.
-We call this the Alpha test project,
+We call this Alpha testing,
 though it's actually more like beta/release testing.
-
-## Becoming an Alpha tester
 
 The Alpha test system helps us find and fix bugs in the BOINC software before we release it to the public.
 Testing is vital to the success of BOINC.
+
+## Becoming an Alpha tester
+
+Interested in becoming an Alpha tester?
 We ask that testers:
 
 * spend about 1 hour per month doing testing;
