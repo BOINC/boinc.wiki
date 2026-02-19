@@ -1,12 +1,11 @@
-# BOINC client software testing
-
 Because of the diversity of computer hardware and software,
 we rely on volunteers to test the BOINC client software.
-We call this the Alpha test project, though it's actually more like beta/release testing.
+We call this the Alpha test project,
+though it's actually more like beta/release testing.
 
 ## Becoming an Alpha tester
 
-The BOINC testing program helps us find and fix bugs in the BOINC software before we release it to the public.
+The Alpha test system helps us find and fix bugs in the BOINC software before we release it to the public.
 Testing is vital to the success of BOINC.
 We ask that testers:
 
@@ -24,13 +23,11 @@ Testers must subscribe to the [boinc_alpha email list](https://groups.google.com
 
 ## When to test
 
-Periodically (every few months, sometimes more) we'll send an announcement on the email list,
+Periodically (every few months or so) we'll send an announcement on the email list,
 asking alpha testers to download and test a specific new release of BOINC.
-Please try to report test results within a few days of receiving the email.
-
-## Installing test software
-
 Download test software from the [BOINC download page](https://boinc.berkeley.edu/download_all.php?dev=1).
+
+Please try to report test results within a few days of receiving the email.
 
 ## How to test
 
