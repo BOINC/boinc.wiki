@@ -566,31 +566,22 @@ the changes will take effect only if you select the
 **Advanced / Read config file** menu item.
 (Note: some changes in the `<options>` section take effect only when you restart the BOINC client).
 
-The flags within `<log_flags>` are used to selectively turn
-different types of messages on and off
-(`<tag>0</tag>` for off, `<tag>1</tag>` for on).
+The flags within `<log_flags>` are used to selectively show
+(`<tag>1</tag>` or `<tag/>`) or not show (`<tag>0</tag>`)
+different types of messages
 The following messages are enabled by default:
 
-- `<task>`
+- `<task/>`
 
-    The start and completion of compute jobs (should get two messages per job).
+    Show the start and completion of jobs (should get two messages per job).
 
-**\<file_xfer>**
-</dt>
-<dd>
-The start and completion of file transfers.
-</dd>
-</dl>
+- `<file_xfer/>`
 
-<dl><dt>
+    Show the start and completion of file transfers.
 
-**\<sched_ops>**
-</dt>
-<dd>
-Connections with scheduling servers.
-</dd>
-</dl>
+- `<sched_ops/>`
 
+    Show connections with scheduling servers.
 
 The following messages are disabled by default
 (typically they generate lots of output, and are used for debugging):
