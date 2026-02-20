@@ -1,12 +1,3 @@
-foo
-
-   blah blah 
-   blah blah 
-
-fjfjf
-
-...bla
-
 *   [Configuration files](#Configuration-files)
     *   [General configuration](#General-configuration)
         *   [Options](#Options)
