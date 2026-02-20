@@ -568,7 +568,8 @@ the changes will take effect only if you select the
 
 The flags within `<log_flags>` are used to selectively show
 (`<tag>1</tag>` or `<tag/>`) or not show (`<tag>0</tag>`)
-different types of messages
+different types of messages.
+
 The following messages are enabled by default:
 
 - `<task/>`
@@ -583,296 +584,138 @@ The following messages are enabled by default:
 
     Show connections with scheduling servers.
 
-The following messages are disabled by default
-(typically they generate lots of output, and are used for debugging):
+The following messages are disabled by default;
+they are typically used for debugging.
 
 <dl><dt>
 
-**\<app_msg_receive>**
-</dt>
-<dd>
-Shared-memory messages received from applications.
-</dd>
-</dl>
+- `<app_msg_receive/>`
 
-<dl><dt>
+    Show shared-memory messages received from applications.
 
-**\<app_msg_send>**
-</dt>
-<dd>
-Shared-memory messages sent to applications.
-</dd>
-</dl>
+- `<app_msg_send/>`
 
-<dl><dt>
+    Show shared-memory messages sent to applications.
 
-**\<async_file_debug>**
-</dt>
-<dd>
-Asynchronous copy and checksum of large (> 10 MB) files.
-</dd>
-</dl>
+- `<async_file_debug/>`
 
-<dl><dt>
+    Show asynchronous copy and checksum of large (> 10 MB) files.
 
-**\<benchmark_debug>**
-</dt>
-<dd>
-Debugging information about CPU benchmarks.
-</dd>
-</dl>
+- `<benchmark_debug/>`
 
-<dl><dt>
+    Show debugging information about CPU benchmarks.
 
-**\<checkpoint_debug>**
-</dt>
-<dd>
-Show when applications checkpoint.
-</dd>
-</dl>
+- `<checkpoint_debug/>`
 
-<dl><dt>
+    Show when applications checkpoint.
 
-**\<coproc_debug>**
-</dt>
-<dd>
-Show details of coprocessor (GPU) scheduling.
-</dd>
-</dl>
+- `<coproc_debug/>`
 
-<dl><dt>
+    Show details of coprocessor (GPU) scheduling.
 
-**\<cpu_sched>**
-</dt>
-<dd>
-CPU scheduler actions (preemption and resumption).
-</dd>
-</dl>
+- `<cpu_sched/>`
 
-<dl><dt>
+    Show CPU scheduler actions (preemption and resumption).
 
-**\<cpu_sched_debug>**
-</dt>
-<dd>
-Explain CPU scheduler decisions.
-</dd>
-</dl>
+- `<cpu_sched_debug/>`
 
-<dl><dt>
+    Explain CPU scheduler decisions.
 
-**\<cpu_sched_status>**
-</dt>
-<dd>
-Show what tasks are running.
-</dd>
-</dl>
+- `<cpu_sched_status/>`
 
-<dl><dt>
+    Show what tasks are running.
 
-**\<dcf_debug>**
-</dt>
-<dd>
-For seeing changes in DCF.
-</dd>
-</dl>
+- `<dcf_debug/>`
 
-<dl><dt>
+    Show changes in duration correction factor (used for runtime estimation).
 
-**\<disk_usage_debug>**
-</dt>
-<dd>
-Show disk usage info.
-</dd>
-</dl>
+- `<disk_usage_debug/>`
 
-<dl><dt>
+    Show disk usage info.
 
-**\<file_xfer_debug>**
-</dt>
-<dd>
-Show completion status of file transfers.
-</dd>
-</dl>
+- `<file_xfer_debug/>`
 
-<dl><dt>
+    Show completion status of file transfers.
 
-**\<gui_rpc_debug>**
-</dt>
-<dd>
-Debugging information about GUI RPC operations.
-</dd>
-</dl>
+- `<gui_rpc_debug/>`
 
-<dl><dt>
+    Show details of GUI RPC operations.
 
-**\<http_debug>**
-</dt>
-<dd>
-Debugging information about HTTP operations.
-</dd>
-</dl>
+- `<http_debug/>`
 
-<dl><dt>
+    Show details of HTTP operations.
 
-**\<http_xfer_debug>**
-</dt>
-<dd>
-Debugging information about network communication.
-</dd>
-</dl>
+- `<http_xfer_debug/>`
 
-<dl><dt>
+    Show details of file transfers.
 
-**\<mem_usage_debug>**
-</dt>
-<dd>
-Application memory usage.
-</dd>
-</dl>
+- `<mem_usage_debug/>`
 
-<dl><dt>
+    Show application memory usage.
 
-**\<network_status_debug>**
-</dt>
-<dd>
-Network status (whether need physical connection).
-</dd>
-</dl>
+- `<network_status_debug/>`
 
-<dl><dt>
+    Show network status (whether need physical connection).
 
-**\<priority_debug>**
-</dt>
-<dd>
-Changes to project scheduling priority.
-</dd>
-</dl>
+- `<priority_debug/>`
 
-<dl><dt>
+    Show changes to project scheduling priority.
 
-**\<poll_debug>**
-</dt>
-<dd>
-Show what poll functions do.
-</dd>
-</dl>
+- `<poll_debug/>`
 
-<dl><dt>
+    Show actions of client's poll loop.
 
-**\<proxy_debug>**
-</dt>
-<dd>
-Debugging information about HTTP proxy operations.
-</dd>
-</dl>
+- `<proxy_debug/>`
 
-<dl><dt>
+    Show details of HTTP proxy operations.
 
-**\<rr_simulation>**
-</dt>
-<dd>
-Results of the round-robin simulation used by CPU scheduler and work-fetch.
-</dd>
-</dl>
+- `<rr_simulation/>`
 
-<dl><dt>
+    Show results of the round-robin simulation used by CPU scheduler and work-fetch.
 
-**\<sched_op_debug>**
-</dt>
-<dd>
-Details of scheduler RPCs; also shows deferral intervals and other low info.
-</dd>
-</dl>
+- `<sched_op_debug/>`
 
-<dl><dt>
+    Show details of scheduler RPCs; also shows deferral intervals and other low info.
 
-**\<scrsave_debug>**
-</dt>
-<dd>
-Debugging information about the screen saver.
-</dd>
-</dl>
+- `<scrsave_debug/>`
 
-<dl><dt>
+    Show information about the screen saver.
 
-**\<slot_debug>**
-</dt>
-<dd>
-Prints messages about allocation of slots, creating/removing files in slot dirs.
-</dd>
-</dl>
+- `<slot_debug/>`
 
-<dl><dt>
+    Show details of the allocation of slots, and creating/removing files in slot dirs.
 
-**\<state_debug>**
-</dt>
-<dd>
-Show summary of client state after scheduler RPC and garbage collection
-</dd>
-</dl>
+- `<state_debug/>`
 
-<dl><dt>
+    Show summary of client state after scheduler RPC and garbage collection
 
-**\<statefile_debug>**
-</dt>
-<dd>
-Show when and why state file is written.
-</dd>
-</dl>
+- `<statefile_debug/>`
 
-<dl><dt>
+    Show when and why state file is written.
 
-**\<suspend_debug>**
-</dt>
-<dd>
-Show details of processing and network suspend/resume.
-</dd>
-</dl>
+- `<suspend_debug/>`
 
-<dl><dt>
+    Show details of processing and network suspend/resume.
 
-**\<task_debug>**
-</dt>
-<dd>
-Low-level details of process start/end (status codes, PIDs etc.), and when applications checkpoint.
-</dd>
-</dl>
+- `<task_debug/>`
 
-<dl><dt>
+    Show details of process start/end (status codes, PIDs etc.), and when applications checkpoint.
 
-**\<time_debug>**
-</dt>
-<dd>
-Updates to on_frac, active_frac, connected_frac.
-</dd>
-</dl>
+- `<time_debug/>`
 
-<dl><dt>
+    Show updates to on_frac, active_frac, connected_frac.
 
-**\<trickle_debug>**
-</dt>
-<dd>
-Details of trickles.
-</dd>
-</dl>
+- `<trickle_debug/>`
 
-<dl><dt>
+    Show details of trickles.
 
-**\<unparsed_xml>**
-</dt>
-<dd>
-Show any unparsed XML.
-</dd>
-</dl>
+- `<unparsed_xml/>`
 
-<dl><dt>
+    Show any unparsed XML.
 
-**\<work_fetch_debug>**
-</dt>
-<dd>
-Work fetch policy decisions.
-</dd>
-</dl>
+- `<work_fetch_debug/>`
+
+    Show work fetch policy decisions.
 
 ### Project-level configuration
 
