@@ -1406,12 +1406,7 @@ User name for SOCKS authentication.
 </dd>
 </dl>
 
-<dl><dt>
+- `SOCKS5_PASSWD`
 
-SOCKS5_PASSWD
-</dt>
-<dd>
-Password for SOCKS authentication.
-</dd>
-</dl>
+    Password for SOCKS authentication.
 
