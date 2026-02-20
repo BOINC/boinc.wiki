@@ -571,15 +571,9 @@ different types of messages on and off
 (`<tag>0</tag>` for off, `<tag>1</tag>` for on).
 The following messages are enabled by default:
 
-<dl><dt>
-**\<task>**
-</dt>
-<dd>
-The start and completion of compute jobs (should get two messages per job).
-</dd>
-</dl>
+- `<task>`
 
-<dl><dt>
+    The start and completion of compute jobs (should get two messages per job).
 
 **\<file_xfer>**
 </dt>
