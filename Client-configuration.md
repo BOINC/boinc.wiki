@@ -394,6 +394,14 @@ free disk space, and other host-specific information.
 
 ---
 ```xml
+<prioritize_gpu>0|1</prioritize_gpu>
+```
+Prioritize GPU jobs over CPU jobs,
+even if the CPU jobs might miss their deadline
+(in which case you might not get credit for them).
+
+---
+```xml
 <process_priority>N</process_priority>
 <process_priority_special>N</process_priority_special>
 ```
