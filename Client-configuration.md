@@ -1352,61 +1352,30 @@ report the first 64KB (rather than last 64KB) of job stderr to server.
 
 ##  Environment variables 
 
-<dl><dt>
+- `HTTP_PROXY`
 
-HTTP_PROXY
-</dt>
-<dd>
-URL of HTTP proxy.
-</dd>
-</dl>
+    URL of HTTP proxy.
 
-<dl><dt>
+- `HTTP_USER_NAME`
 
-HTTP_USER_NAME
-</dt>
-<dd>
-User name for proxy authentication.
-</dd>
-</dl>
+    User name for proxy authentication.
 
-<dl><dt>
+- `HTTP_USER_PASSWD`
 
-HTTP_USER_PASSWD
-</dt>
-<dd>
-Password for proxy authentication.
-</dd>
-</dl>
+    Password for proxy authentication.
 
-<dl><dt>
+- `SOCKS4_SERVER`
 
-SOCKS4_SERVER
-</dt>
-<dd>
-URL of SOCKS 4 server.
-</dd>
-</dl>
+    URL of SOCKS 4 server.
 
-<dl><dt>
+- `SOCKS5_SERVER`
 
-SOCKS5_SERVER
-</dt>
-<dd>
-URL of SOCKS 5 server.
-</dd>
-</dl>
+    URL of SOCKS 5 server.
 
-<dl><dt>
+- `SOCKS5_USER`
 
-SOCKS5_USER
-</dt>
-<dd>
-User name for SOCKS authentication.
-</dd>
-</dl>
+    User name for SOCKS authentication.
 
 - `SOCKS5_PASSWD`
 
     Password for SOCKS authentication.
-
