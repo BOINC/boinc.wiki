@@ -587,8 +587,6 @@ The following messages are enabled by default:
 The following messages are disabled by default;
 they are typically used for debugging.
 
-<dl><dt>
-
 - `<app_msg_receive/>`
 
     Show shared-memory messages received from applications.
