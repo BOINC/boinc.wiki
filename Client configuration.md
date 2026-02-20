@@ -33,11 +33,22 @@ There are several XML-format configuration files:
 and (for each project) `app_config.xml`.
 If the file is absent, the default configuration is used.
 To create or edit a file, use a text editor such as Notepad,
-and save it in your [BOINC Data directory](BOINC_Data_directory) or project directory.
+and save it in your [BOINC Data directory](BOINC_Data_directory)
+or project directory.
+
+Boolean options can be written either as
+```xml
+<example>0|1</example>
+```
+(where 0 means false and 1 means true) or as
+```xml
+<example/>
+```
+(which means true).
 
 ### General configuration
 
-The``cc_config.xml` file has the format:
+The `cc_config.xml` file has the format:
 ```xml
 <cc_config>
 <options>
@@ -538,7 +549,7 @@ edit cc_config.xml so that it contains:
 ```xml
 <cc_config>
     <log_flags>
-        <cpu_sched>1</cpu_sched>
+        <cpu_sched/>
     </log_flags>
 </cc_config>
 ```
@@ -547,7 +558,8 @@ the changes will take effect only if you select the
 **Advanced / Read config file** menu item.
 (Note: some changes in the `<options>` section take effect only when you restart the BOINC client).
 
-The flags within `<log_flags>` are used to selectively turn different types of messages on and off
+The flags within `<log_flags>` are used to selectively turn
+different types of messages on and off
 (`<tag>0</tag>` for off, `<tag>1</tag>` for on).
 The following messages are enabled by default:
 
