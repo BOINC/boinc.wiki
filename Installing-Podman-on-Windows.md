@@ -7,6 +7,12 @@
 
 That's it!  You're done.
 
+In case of problems:
+
+* Create an issue [here](https://github.com/BOINC/boinc-buda-runner-wsl-installer/issues)
+* After the installer finishes, click the 'Open Log' button.
+Copy and paste the log contents into the issue.
+
 ## Manual steps (for advanced users only)
 
 NOTE: instructions for updating the BOINC WSL distro are

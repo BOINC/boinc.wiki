@@ -1,10 +1,10 @@
 ## Automatic
 
-To update the BOINC WSL distro, we recommend you are using our installer:
+To update the BOINC WSL distro, we recommend that you use our installer:
 
 * Quit the BOINC client
 * Download the installer from https://github.com/BOINC/boinc-buda-runner-wsl-installer/releases
-* Run the installer and press the 'Install' button
+* Run the installer and click the 'Install' button
 * Check that all steps in the installer are green and the process finished successfully.
 * Restart BOINC
 
