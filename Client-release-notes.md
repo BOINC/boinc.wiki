@@ -1,5 +1,26 @@
 Download client software [here](https://boinc.berkeley.edu/download.php).
 
+Win:
+- Measure and show WSL disk usage; include in prefs calculation.
+- Don't use VBox if Podman is present; it won't work.
+- Add 'prioritize_gpu' config option; use GPUs even if it means
+missing deadlines of CPU jobs.
+- Run Podman commands as root (in WSL).
+- If not using our WSL distro, or not current version, show Notice.
+
+Mac:
+- Suspend only Podman jobs while Podman machine is initing.
+- Don't report Podman to scheduler while Podman machine is initing.
+- If Manager is hidden on system dark mode switch, don't hide.
+
+Win/Mac/Linux:
+- Fix problem with Podman container cleanup.
+- Allow projects to dynamically change resource usage of app versions.
+- If client has a Podman job but no Podman, don't try to run it.
+- Make Podman jobs pause (not quit) when quit the client.
+- Show resuming-computation message even if throttled.
+- Fix wrong suspend reason messages in Manager.
+
 ## Changes in 8.2.8
 
 Win/Mac/Linux:
