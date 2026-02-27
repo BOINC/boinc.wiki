@@ -1,5 +1,7 @@
 Download client software [here](https://boinc.berkeley.edu/download.php).
 
+## Changes in 8.2.9
+
 Win:
 - Measure and show WSL disk usage; include in prefs calculation.
 - Don't use VBox if Podman is present; it won't work.
