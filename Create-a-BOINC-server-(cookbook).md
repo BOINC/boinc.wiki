@@ -129,6 +129,7 @@ sudo apt-get -y install pkg-config
 sudo apt-get -y install libtool
 sudo apt-get -y install libcurl4-openssl-dev
 sudo apt-get -y install nlohmann-json3-dev
+sudo apt-get -y install libzip-dev
 sudo apt-get -y install python3-pip
 sudo apt-get -y install python-is-python3
 sudo apt-get -y install libapache2-mod-php
