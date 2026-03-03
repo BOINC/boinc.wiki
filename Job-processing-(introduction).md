@@ -24,7 +24,7 @@ In some cases other configuration is needed as well.
 
 You can set things up so that there are multiple job submitters,
 sharing (and competing for) computing power.
-Each job submitters is identified by a user account on the project.
+Each job submitter is identified by a user account on the project.
 
 This is typically used with remote or web-based job submission (see below).
 It's used in BOINC Central.
@@ -37,8 +37,8 @@ how much computing each user gets.
 
 ## 2) Are jobs are collected into batches?
 
-BOINC allows jobs to be collected into 'batches'.
-Batches can be monitored and controlled as a unit.
+BOINC allows jobs to be collected into 'batches',
+which can be monitored and controlled as a unit.
 Job 'ownership' is at the level of batches (not individual jobs)
 so batches are needed for the multi-submitter scenario.
 BOINC's web interfaces for controlling batches and downloading outputs
@@ -81,12 +81,12 @@ create and run another instance, up to a specified limit.
 and select one (the 'canonical instance') as being correct.
 
 * BOINC-supplied validators
-    * trivial: all jobs valid
-    * bitwise: must agree exactly
+    * trivial: all jobs are valid
+    * bitwise: outputs must agree exactly
 * App-specific: have thresholds for fuzzy comparison.
 
 In general app-specific is needed for jobs with floating-point arithmetic;
-however, [homogeneous redundancy](Homogeneous redundancy) may let you use bitwise validation.
+however, [homogeneous redundancy](Homogeneous-redundancy) may let you use bitwise validation.
 
 ## 6) Output file paradigm
 
@@ -102,7 +102,7 @@ and are deleted after the job is assimilated.
 * Batch-static: output files remain in the upload hierarchy
 and are deleted after the batch is retired.
 
-This are described in more detail [here](Output-file-paradigms).
+This is described in more detail [here](Output-file-paradigms).
 
 ## 7) Input file paradigm
 
@@ -125,4 +125,4 @@ The other paradigms require file immutability
 (you can't reused filenames);
 the sandbox model paradigm does not.
 
-This are described in more detail [here](Input-file-paradigms).
+This is described in more detail [here](Input-file-paradigms).
