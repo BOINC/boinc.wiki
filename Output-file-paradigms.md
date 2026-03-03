@@ -15,9 +15,9 @@ batch_2181__job_orb_id_499250_to_499299_0_r1933309611_0
 
 ## Stream paradigm
 
-* assimilator leaves output files in the upload hierarchy
-* transitioner sets FILE_DELETE_READY
-* file_deleter deletes files
+* The assimilator leaves output files in the upload hierarchy
+* The transitioner sets FILE_DELETE_READY
+* The file_deleter deletes files
 
 ## Batch-collect paradigm
 
@@ -41,9 +41,7 @@ batch_2177__job_orb_id_449550_to_449599__file_output.json
 * the file deleter deletes input files and output files of extra instances;
 it doesn't find output files of the canonical result.
 
-This is used in BUDA and (on BOINC Central) in web-based Autodock interface.
-
-tools/query_job assumes this.
+This is used in BUDA and (on BOINC Central) in the web-based Autodock interface.
 
 Use `get_output3.php` (RPC or web) for downloading output files or tars.
 

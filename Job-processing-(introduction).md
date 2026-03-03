@@ -1,7 +1,7 @@
-BOINC has evolved to handle a wide range of high-throughput computing
-use cases.
+BOINC has evolved over 20+ years
+to handle a wide range of high-throughput computing use cases.
 
-As a result BOINC provides lots of options.
+As a result, BOINC provides lots of options.
 There are 7 degrees of freedom, or 'choice points',
 in a BOINC job-processing pipeline.
 BOINC offers multiple choices for each point.
@@ -20,7 +20,7 @@ The choices for a given app are embodied
 in the set of daemons and tasks in your `config.xml` file.
 In some cases other configuration is needed as well.
 
-## 1) Multiple job submitters
+## 1) Whether there are multiple job submitters
 
 Some projects (like BOINC Central) have multiple job submitters,
 sharing (and competing for) computing power.
@@ -38,8 +38,7 @@ how much computing each user gets.
 
 ## 2) Whether jobs are collected into batches
 
-BOINC allows jobs to be collected into 'batches',
-which are DB records.
+BOINC allows jobs to be collected into 'batches'.
 Batches can be monitored and controlled as a unit.
 Job 'ownership' is at the level of batches (not individual jobs)
 so batches are needed for the multi-submitter scenario.
@@ -47,7 +46,7 @@ BOINC's web interfaces for controlling batches and downloading outputs
 do access control based on batch ownership.
 
 In the 'stream model', jobs don't belong to batches.
-In this case you're trying to keep a pipeline full but not overfull.
+In this case you're typically trying to keep the pipeline full but not overfull.
 
 ## 3) How jobs are submitted
 
@@ -63,6 +62,7 @@ to process jobs without logging into the BOINC server.
 * Web interfaces
     * [BUDA](Buda-overview) (BOINC-supplied).
     * App-specific (user-supplied).
+
     Both use ownership and batches.
 * CLI program (tools/submit_job, tools/submit_batch)
 
@@ -103,7 +103,7 @@ and are deleted after the job is assimilated.
 * Batch-static: output files remain in the upload hierarchy
 and are deleted after the batch is retired.
 
-These are described in more detail [here](Output-file-paradigms.md).
+These are described in more detail [here](Output-file-paradigms).
 
 ## 4) Input file paradigm
 
@@ -126,4 +126,4 @@ The other paradigms require file immutability
 (you can't reused filenames);
 the sandbox model paradigm does not.
 
-These are described in more detail [here](Input-file-paradigms.md).
+These are described in more detail [here](Input-file-paradigms).
