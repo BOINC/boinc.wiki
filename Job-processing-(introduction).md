@@ -20,23 +20,22 @@ The choices for a given app are embodied
 in the set of daemons and tasks in your `config.xml` file.
 In some cases other configuration is needed as well.
 
-## 1) Whether there are multiple job submitters
+## 1) Are there are multiple job submitters?
 
-Some projects (like BOINC Central) have multiple job submitters,
+You can set things up so that there are multiple job submitters,
 sharing (and competing for) computing power.
-Job submitters are identified by user accounts on the project.
+Each job submitters is identified by a user account on the project.
 
-This is typically used with remote or web-based job submission (see below),
-in which users don't log into the server.
+This is typically used with remote or web-based job submission (see below).
+It's used in BOINC Central.
 
-BOINC has an
-[access control system](MultiUser) that lets project admins
-limit what apps a user can submit jobs to.
+BOINC has an [access control system](MultiUser)
+that lets project admins limit what apps a user can submit jobs to.
 Admins can also assign quotas that determine
 how much computing each user gets.
 (This requires using a special feeder, [`feeder_user`](Multi-user-feeder)).
 
-## 2) Whether jobs are collected into batches
+## 2) Are jobs are collected into batches?
 
 BOINC allows jobs to be collected into 'batches'.
 Batches can be monitored and controlled as a unit.
@@ -89,7 +88,7 @@ and select one (the 'canonical instance') as being correct.
 In general app-specific is needed for jobs with floating-point arithmetic;
 however, [homogeneous redundancy](Homogeneous redundancy) may let you use bitwise validation.
 
-## 7) Output file paradigm
+## 6) Output file paradigm
 
 When a client finishes a job, it uploads the output files
 into an 'upload hierarchy' (4096 directories).
@@ -103,11 +102,11 @@ and are deleted after the job is assimilated.
 * Batch-static: output files remain in the upload hierarchy
 and are deleted after the batch is retired.
 
-These are described in more detail [here](Output-file-paradigms).
+This are described in more detail [here](Output-file-paradigms).
 
-## 4) Input file paradigm
+## 7) Input file paradigm
 
-Similarly, input files are stored in a 4096-directory 'download hierarchy',
+Similarly, input files are stored in a 'download hierarchy',
 from which they are downloaded by clients.
 Choices for how the files get there and are deleted:
 
@@ -126,4 +125,4 @@ The other paradigms require file immutability
 (you can't reused filenames);
 the sandbox model paradigm does not.
 
-These are described in more detail [here](Input-file-paradigms).
+This are described in more detail [here](Input-file-paradigms).
