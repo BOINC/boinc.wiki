@@ -1,6 +1,7 @@
 BOINC has evolved to handle a wide range of high-throughput computing
 use cases.
 
+As a result BOINC provides lots of options.
 There are 7 degrees of freedom, or 'choice points',
 in a BOINC job-processing pipeline.
 BOINC offers multiple choices for each point.
@@ -15,11 +16,11 @@ Some of the choices require you to write programs
 In general each BOINC app has its own pipeline,
 and you can make different choices for each app.
 
-The pipeline choices for a given app are embodied
+The choices for a given app are embodied
 in the set of daemons and tasks in your `config.xml` file.
 In some cases other configuration is needed as well.
 
-## Multiple job submitters
+## 1) Multiple job submitters
 
 Some projects (like BOINC Central) have multiple job submitters,
 sharing (and competing for) computing power.
@@ -28,13 +29,14 @@ Job submitters are identified by user accounts on the project.
 This is typically used with remote or web-based job submission (see below),
 in which users don't log into the server.
 
-BOINC has an access control system that lets project admins
+BOINC has an
+[access control system](MultiUser) that lets project admins
 limit what apps a user can submit jobs to.
 Admins can also assign quotas that determine
 how much computing each user gets.
-(This requires using a special feeder, `feeder_user`).
+(This requires using a special feeder, [`feeder_user`](Multi-user-feeder)).
 
-## Whether jobs are collected into batches
+## 2) Whether jobs are collected into batches
 
 BOINC allows jobs to be collected into 'batches',
 which are DB records.
@@ -44,34 +46,37 @@ so batches are needed for the multi-submitter scenario.
 BOINC's web interfaces for controlling batches and downloading outputs
 do access control based on batch ownership.
 
-Jobs don't need to belong to batches.
-This is typically used for 'stream model' where you're trying
-to keep a pipeline full but not overfull.
+In the 'stream model', jobs don't belong to batches.
+In this case you're trying to keep a pipeline full but not overfull.
 
-## How jobs are submitted
-* A user-supplied program running on the server (stream model).
+## 3) How jobs are submitted
+
+Choices:
+
+* A user-supplied [work generator](WorkGeneration)
+program running on the server (stream model).
 This typically means that job submitters log into the server.
-* Web RPCs: uses batches and ownership.
+* [Web RPCs](RemoteJobs): uses batches and ownership.
 These RPCs have PHP and Python bindings.
 This makes it possible create systems that allow scientists
 to process jobs without logging into the BOINC server.
 * Web interfaces
-    * [BUDA](Buda-overview) (BOINC-supplied)
-    * App-specific (user-supplied)
+    * [BUDA](Buda-overview) (BOINC-supplied).
+    * App-specific (user-supplied).
     Both use ownership and batches.
 * CLI program (tools/submit_job, tools/submit_batch)
 
-## Whether to use replication-based validation
+## 4) Whether to use replication-based validation
 
 This provides protection against hardware errors
-and cheating (intentionally returning wrong results).
+and cheating (volunteers intentionally returning wrong results).
 But it adds complexity and reduces throughput.
 
 Note: this should not be confused with failure retry.
 If an instance of a job fails, BOINC will automatically
 create and run another instance, up to a specified limit.
 
-## How jobs are validated
+## 5) How jobs are validated
 
 'Validators' examine the outputs of one or more job instances,
 and select one (the 'canonical instance') as being correct.
@@ -79,16 +84,16 @@ and select one (the 'canonical instance') as being correct.
 * BOINC-supplied validators
     * trivial: all jobs valid
     * bitwise: must agree exactly
-* App-specific: have thresholds for fuzzy comparison
+* App-specific: have thresholds for fuzzy comparison.
 
 In general app-specific is needed for jobs with floating-point arithmetic;
-however homogeneous redundancy may let you use bitwise validation.
+however, [homogeneous redundancy](Homogeneous redundancy) may let you use bitwise validation.
 
-## Output file paradigm
+## 7) Output file paradigm
 
 When a client finishes a job, it uploads the output files
 into an 'upload hierarchy' (4096 directories).
-There are three options for how these files are accessed
+There are three choices for how these files are accessed
 and eventually deleted:
 
 * Stream-oriented: output files remain in the upload hierarchy.
@@ -98,7 +103,9 @@ and are deleted after the job is assimilated.
 * Batch-static: output files remain in the upload hierarchy
 and are deleted after the batch is retired.
 
-## Input file paradigm (upload/staging; deletion)
+These are described in more detail [here](Output-file-paradigms.md).
+
+## 4) Input file paradigm
 
 Similarly, input files are stored in a 4096-directory 'download hierarchy',
 from which they are downloaded by clients.
@@ -118,3 +125,5 @@ This is used by [BUDA](Buda-overview).
 The other paradigms require file immutability
 (you can't reused filenames);
 the sandbox model paradigm does not.
+
+These are described in more detail [here](Input-file-paradigms.md).
