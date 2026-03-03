@@ -1,160 +1,120 @@
-BOINC is designed for processing large numbers of jobs -
-possibly millions per project per day.
-It supports two general approaches to job processing:
+BOINC has evolved to handle a wide range of high-throughput computing
+use cases.
 
-* Stream-oriented:
-jobs are submitted one at a time,
-typically by a program that you supply.
-When each job is completed, its output is "assimilated"
-by a program that you supply
-(for example, by adding the output to a database).
-The input and output files, and the BOINC DB records of the job,
-are deleted.
+There are 7 degrees of freedom, or 'choice points',
+in a BOINC job-processing pipeline.
+BOINC offers multiple choices for each point.
+You (the BOINC project admin) must pick one.
+These choices are mostly independent,
+though in some cases your choice at one point limits
+the available choices at others.
 
-* Batch-oriented:
-jobs are submitted in "batches", typically via a web interface.
-As jobs are completed, their output files are moved
-to a server directory, from which you can download them.
-Nothing is deleted until your "retire" the batch.
+Some of the choices require you to write programs
+(usually in C++, sometimes in Python) that run on the server.
 
-Originally, BOINC had only the stream-oriented model.
-It's efficient but cumbersome:
-job submitters have to write code,
-and they have to log in to the server.
+In general each BOINC app has its own pipeline,
+and you can make different choices for each app.
 
-The batch-oriented model is designed for systems
-like [BUDA](Buda-overview) in which job submitters
-don't log in to the server and don't write code.
+The pipeline choices for a given app are embodied
+in the set of daemons and tasks in your `config.xml` file.
+In some cases other configuration is needed as well.
 
+## Multiple job submitters
 
-## The stream-oriented model
+Some projects (like BOINC Central) have multiple job submitters,
+sharing (and competing for) computing power.
+Job submitters are identified by user accounts on the project.
 
-In the stream-oriented model, jobs move through a software pipeline:
+This is typically used with remote or web-based job submission (see below),
+in which users don't log into the server.
 
-[[images/pipeline.svg|width=690px]]
+BOINC has an access control system that lets project admins
+limit what apps a user can submit jobs to.
+Admins can also assign quotas that determine
+how much computing each user gets.
+(This requires using a special feeder, `feeder_user`).
 
-<p style="text-align: center;">The job-processing pipeline.  Application-specific components are in heavy boxes.</p>
+## Whether jobs are collected into batches
 
-***
+BOINC allows jobs to be collected into 'batches',
+which are DB records.
+Batches can be monitored and controlled as a unit.
+Job 'ownership' is at the level of batches (not individual jobs)
+so batches are needed for the multi-submitter scenario.
+BOINC's web interfaces for controlling batches and downloading outputs
+do access control based on batch ownership.
 
-The pipeline stages:
+Jobs don't need to belong to batches.
+This is typically used for 'stream model' where you're trying
+to keep a pipeline full but not overfull.
 
-* A **work generator** creates jobs
-and moves their input files into a 'staging area'
-from which they can be accessed via HTTP by worker nodes.
-Work generators are application specific.
-They may work by creating batches of jobs,
-or by 'streaming' jobs into the pipeline
-in a way that keeps it full but not overflowing.
-* The **scheduler** (part of BOINC)
-dispatches jobs to clients.
-* The client downloads input files as needed,
-runs the application program,
-and uploads output files when the job is completed.
-* A **validator** examines output files
-and tries to verify that they are correct.
-These are in general application-specific.
-They may syntax-check individual output files,
-or they may compare pairs of output files
-to do replication-based validation.
-* An **assimilator** handles a completed and validated job.
-It's application-specific.
-It may move output files from BOINC's staging area
-to a final destination,
-or it may parse output files and insert their information
-into a database.
-
-The application-specific parts of the pipeline
-can be written in C++ (for maximum performance)
-or in scriptng languages like Python and PHP.
-
-## Staging input and output files
-
-BOINC stores input and output files in
-**staging areas** on the server,
-which can be accessed via HTTP by clients.
-These area are 2-level directory hierarchies,
-one for uploads, one for downloads.
-Each hierarchy has 1024 subdirectories (named '0' to '3ff').
-A file is placed in a subdirectory based
-on the MD5 hash of its filename.
-
-This was done because projects can have large numbers (millions)
-of files at a given time,
-and some filesystems become extremely slow
-when a single directory contains that many files.
-
-Before a job is submitted, its input files are moved
-or copied to the download staging area.
-When a client completes a job, it uploads the output files
-to the appropriate place in the upload staging area.
-
-## Identity of job submitters
-
-In projects with multiple job submitters,
-job submitters are identified by their user account on the project
-(the same kind of accounts as volunteers;
-job submitters can also act as resource providers).
-
-The administrator of a BOINC project can grant
-(using the admin web interface)
-job-submission privileges to users,
-either for particular apps or for all apps.
-Job submitters can be given different 'resource shares'
-(e.g. one user gets 50% of the project's computing,
-another 20%, another 30%)
-and the scheduler enforces these shares.
-
-## Batches
-
-For convenience, jobs may be collected into **batches**.
-Batches may be monitored and controlled as a unit.
-A batch is associated with the user ID of its submitter.
-
-## Interfaces for job submission and file management
-
-There are three general ways to submit jobs and manage the associated files:
-
-### Server-level
-
-In this approach, job submitters (scientists)
-log in to the server and submit jobs
-by running command-line programs.
-
-### Remote via RPC
-
-BOINC provides a set of XML/HTTP RPCs for managing
-files and submitting jobs.
-These RPCs have Python bindings.
+## How jobs are submitted
+* A user-supplied program running on the server (stream model).
+This typically means that job submitters log into the server.
+* Web RPCs: uses batches and ownership.
+These RPCs have PHP and Python bindings.
 This makes it possible create systems that allow scientists
 to process jobs without logging into the BOINC server.
+* Web interfaces
+    * [BUDA](Buda-overview) (BOINC-supplied)
+    * App-specific (user-supplied)
+    Both use ownership and batches.
+* CLI program (tools/submit_job, tools/submit_batch)
 
-### Remote via web interface
+## Whether to use replication-based validation
 
-You can develop application-specific
-web interfaces that run on the BOINC project server,
-and that allow scientists to manage files and
-submit jobs remotely via a web browser.
+This provides protection against hardware errors
+and cheating (intentionally returning wrong results).
+But it adds complexity and reduces throughput.
 
-## Failures and retries
+Note: this should not be confused with failure retry.
+If an instance of a job fails, BOINC will automatically
+create and run another instance, up to a specified limit.
 
-A job can fail on a BOINC worker node for a variety of reasons:
+## How jobs are validated
 
-* The application crashes.
-* The user on that node aborts the job.
-* The job exceeds its memory or disk space limits.
-* The job times out.
+'Validators' examine the outputs of one or more job instances,
+and select one (the 'canonical instance') as being correct.
 
-In some cases the job would succeed if
-it were run on a different node.
+* BOINC-supplied validators
+    * trivial: all jobs valid
+    * bitwise: must agree exactly
+* App-specific: have thresholds for fuzzy comparison
 
-By default jobs are not retried.
-But you can
-[configure an app](Job-processing-(cookbook)#retrying-failed-jobs) so that
-jobs are retried up to some limit:
-if a job fails on a node, a second copy (or 'instance')
-of the job is sent to a different node.
-This is repeated until an instance succeeds,
-or until the limit is reached,
-in which case the job is marked as failing
-and no further instances are created.
+In general app-specific is needed for jobs with floating-point arithmetic;
+however homogeneous redundancy may let you use bitwise validation.
+
+## Output file paradigm
+
+When a client finishes a job, it uploads the output files
+into an 'upload hierarchy' (4096 directories).
+There are three options for how these files are accessed
+and eventually deleted:
+
+* Stream-oriented: output files remain in the upload hierarchy.
+and are deleted after the job is assimilated.
+* Batch-collect: output files of the canonical result are moved
+('collected') into a per-batch directory.
+* Batch-static: output files remain in the upload hierarchy
+and are deleted after the batch is retired.
+
+## Input file paradigm (upload/staging; deletion)
+
+Similarly, input files are stored in a 4096-directory 'download hierarchy',
+from which they are downloaded by clients.
+Choices for how the files get there and are deleted:
+
+* Stream-oriented: files are 'staged' (placed the download hierarchy)
+by the work generator.
+* Job-file system: the DB stores a description of each input file,
+and the associations between batches and files.
+Files are deleted when there are no associations
+and an expiration time has passed.
+Implemented by a web RPC system.
+* User file sandbox: using a web interface,
+job submitters upload files to a 'sandbox' on the server.
+Job submission systems copy these to the download hierarchy.
+This is used by [BUDA](Buda-overview).
+The other paradigms require file immutability
+(you can't reused filenames);
+the sandbox model paradigm does not.
