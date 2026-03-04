@@ -2,15 +2,18 @@ BOINC is a platform for 'volunteer computing',
 in which consumer devices (desktops, laptops, tables, phones)
 are used for high-throughput scientific computing.
 
-The goal of BOINC is to provide large computing power at small cost.
+The goal of BOINC is to provide researchers
+with lots of computing power at a small (or zero) cost.
 
-For help with BOINC, post to the
+For more information, [contact BOINC staff](Contact-BOINC).
+To contact admins of existing BOINC projects,
+post to the
 [BOINC projects email list](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects).
 
 * [BOINC overview](BOINC-overview)
 * [BOINC projects and account managers](BOINC-projects)
 
-## BOINC Central
+## 1. Use BOINC Central if possible
 
 By far the easiest way to compute with BOINC is to
 use [BOINC Central](https://boinc.berkeley.edu/central).
@@ -19,7 +22,7 @@ All you need to do is register,
 package your application using Docker,
 and submit jobs through [a simple web interface](BUDA-job-submission).
 
-## Create your own BOINC project
+## 2. ... or create your own BOINC project
 
 Alternatively, you can create and operate your own BOINC project.
 This can potentially give you more computing power than BOINC Central.
@@ -27,16 +30,16 @@ However, it requires that buy or rent server hardware,
 and that your team has various technical skills
 (Linux sysadmin, MySQL, network management).
 
-* [Create a BOINC server (cookbook)](Create-a-BOINC-server-(cookbook)) &middot; [<img src=" https://github.com/BOINC/boinc/wiki/images/video-icon-8040.png" width=30px valign=bottom title="Watch video">](https://www.youtube.com/watch?v=mbAM-T09Tkk)
+[[Creating a BOINC project new]]
 
-## Use BUDA if possible
+### 3.1 Use BUDA if possible
 
 We recommend that your project use BUDA to package
 applications and handle job processing.
 
 * [Setting up BUDA](BUDA-setup)
 
-## If you don't use BUDA
+### 3.2 ... or use lower-level systems
 
 However, BUDA has some limitations,
 and it can only use volunteer computers that have Docker installed.
@@ -48,7 +51,9 @@ and process jobs.
 * [[Input file management new]]
 * [[Output file management new]]
 
-## Project operation and maintenance
+## 3.3 Project operation and maintenance
 
-* [Technical](Project-technical-issues-new)
-* [Volunteer](Project-volunteer-issues-new)
+Once your project is operational, you'll need to deal with
+
+* [Technical issues](Project-technical-issues-new)
+* [Volunteer issues](Project-volunteer-issues-new)
