@@ -18,9 +18,11 @@ post to the
 By far the easiest way to compute with BOINC is to
 use [BOINC Central](https://boinc.berkeley.edu/central).
 BOINC Central uses a Docker-based system called [BUDA](BUDA-overview).
-All you need to do is register,
-package your application using Docker,
-and submit jobs through [a simple web interface](BUDA-job-submission).
+To use it, all you need to do is:
+
+* register with BOINC Central
+* package your application using Docker
+* manage your apps and submit jobs through [a simple web interface](BUDA-job-submission).
 
 ## 2. ... or create your own BOINC project
 
