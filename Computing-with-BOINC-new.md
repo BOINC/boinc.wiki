@@ -32,7 +32,7 @@ However, it requires that buy or rent server hardware,
 and that your team has various technical skills
 (Linux sysadmin, MySQL, network management).
 
-[[Creating a BOINC project new]]
+* [[Creating a BOINC project new]]
 
 ### 3.1 Use BUDA if possible
 
@@ -50,10 +50,10 @@ and process jobs.
 
 * [[Developing and deploying apps new]]
 * [[Job submission and control new]]
-* [[Input file management new]]
-* [[Output file management new]]
+* [[Input file paradigms]]
+* [[Output file paradigms]]
 
-## 3.3 Project operation and maintenance
+### 3.3 Project operation and maintenance
 
 Once your project is operational, you'll need to deal with
 
