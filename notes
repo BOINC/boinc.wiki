@@ -220,3 +220,47 @@ GPUApp (Building BOINC applications with Cuda and OpenCL)
 
 SoftwarePrereqsUnix
     list of packages for Unix
+
+---------------------
+audiences
+    1st-time potential BOINC users (scientists)
+        help them pick a use case
+    returning BOINC users (scientists, project admins)
+        they shouldn't have to drill down too far
+
+goals
+    steer user toward what they need for their use case
+    don't show them other stuff
+        but allow them to discover it
+
+- use BOINC Central
+- create a project
+    app packaging
+        - use BUDA
+        - use wrappers
+        - use native apps
+        - use specialized apps
+    job processing
+
+
+Computing with BOINC
+
+-> volunteer computing
+-> projects and account managers
+
+1) use BOINC Central
+    pros and cons
+    -> BUDA user guide
+
+2) create a project
+    -> server setup (minimal)
+    2a) using BUDA
+        -> BUDA admin guide
+    2b) not using BUDA
+        -> developing and deploying apps
+        -> job submission and control
+        -> input file management
+        -> output file management
+    -> server operation (technical)
+    -> server operation (volunteer issues)
+
