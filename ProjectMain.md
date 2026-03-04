@@ -181,7 +181,7 @@ most of it is for advanced features that you probably won't need.
 
 * [Accepting donations through PayPal](PayPalDonations)
 * [Blacklisting hosts](BlackList)
-* [Campus-level BOINC projects](VirtualCampusSupercomputerCenter)
+* [Campus-level BOINC projects](virtual-campus-computing-center)
 * [Code signing using X509 certificates](CertSig)
 * [Combining BOINC with Grids and clusters](GridIntegration)
 * [Configuring MySQL for BOINC](MysqlConfig)

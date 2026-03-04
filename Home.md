@@ -1,6 +1,6 @@
-### [Scientists](Computing-with-boinc)
+### [Computational scientists](Computing-with-boinc)
 
-Use volunteer computing to get big computing power at little cost
+Use BOINC to get lots of computing power at little or no cost.
 
 ### [Volunteers](Volunteer)
 
@@ -14,15 +14,15 @@ Help develop and maintain BOINC
 
 ### [Add-on developers](SoftwareAddon)
 
-Develop systems that interface to BOINC via APIs
+Develop systems that interface to BOINC via APIs.
 
 ### [BOINC admin](AdminTasks)
 
-Release management, packaging, and other processes
+Release management, packaging, and other processes.
 
 ### [Community](BOINC-community)
 
-Email lists, workshops, papers
+Email lists, workshops, papers.
 
 ## Downloads and release notes
 

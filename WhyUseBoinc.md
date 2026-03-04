@@ -64,4 +64,4 @@ LHC@home servers multiple groups at CERN
 ### Umbrella organization
 IBM World Community Grid handles applications from ~8 different research groups.
 ### Campus-level project
-This would provide a [Virtual Campus Supercomputing Center](VirtualCampusSupercomputerCenter).
+This would provide a [[Virtual Campus Computing Center]].
