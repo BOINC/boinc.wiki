@@ -1,5 +1,5 @@
 BOINC is a platform for 'volunteer computing',
-in which consumer devices (desktops, laptops, tables, phones)
+in which consumer devices (desktops, laptops, tablets, smartphones)
 are used for high-throughput scientific computing.
 
 The goal of BOINC is to provide researchers
@@ -13,23 +13,23 @@ post to the
 * [BOINC overview](BOINC-overview)
 * [BOINC projects and account managers](BOINC-projects)
 
-## 1. Use BOINC Central if possible
+## 1. Use BOINC Central
 
 By far the easiest way to compute with BOINC is to
 use [BOINC Central](https://boinc.berkeley.edu/central).
 BOINC Central uses a Docker-based system called [BUDA](BUDA-overview).
 To use it, all you need to do is:
 
-* register with BOINC Central
-* package your application using Docker
-* manage your apps and submit jobs through [a simple web interface](BUDA-job-submission).
+* Register with BOINC Central.
+* Package your application using Docker.
+* Manage your apps and submit jobs through [a simple web interface](BUDA-job-submission).
 
 ## 2. ... or create your own BOINC project
 
 Alternatively, you can create and operate your own BOINC project.
 This can potentially give you more computing power than BOINC Central.
-However, it requires that buy or rent server hardware,
-and that your team has various technical skills
+However, it requires that you buy or rent server hardware,
+and that you have various technical skills
 (Linux sysadmin, MySQL, network management).
 
 * [[Creating a BOINC project new]]
@@ -45,8 +45,7 @@ applications and handle job processing.
 
 However, BUDA has some limitations,
 and it can only use volunteer computers that have Docker installed.
-BOINC provides many other ways to package applications
-and process jobs.
+BOINC provides other ways to package applications and process jobs.
 
 * [[Developing and deploying apps new]]
 * [[Job submission and control new]]

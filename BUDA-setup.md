@@ -29,19 +29,22 @@ In each of these directories, create a file `version.inc` containing
 ```
 with the filename of the Docker wrapper for that platform.
 
-## Web coniguration
+## Web configuration
 
-In your project's `html/project/project.inc`, add
+In your project's `html/project/remote_projects.inc`, add
 ```
-$web_apps = [];
-function web_app($appname, $submit_url, $assim_move) {
-    global $web_apps;
-    $x = new StdClass;
-    $x->submit_url = $submit_url;
-    $x->assim_move = $assim_move;
-    $web_apps[$appname] = $x;
-}
-web_app("buda", "buda.php", true);
+<?php
+
+$buda = new StdClass;
+$buda->app_name = 'buda';
+$buda->form = 'buda_submit.php';
+$buda->batch_collect = true;
+$buda->long_name = "BOINC Universal Docker App";
+
+$remote_apps = [
+    'Docker apps' => [$buda]
+];
+?>
 ```
 
 This will add a BUDA link on your web site's
@@ -53,10 +56,14 @@ Edit your project's `config.xml`
 and add the following to the `<daemons>` section:
 ```
 <daemon>
-  <cmd>script_validator --app buda --init_script "validate_init.py" --compare_script "validate_compare.py"</cmd>
+    <cmd>sample_trivial_validator --app buda </cmd>
+    <output>buda_validator.out</output>
+    <pid_file>buda_validator.pid</pid_file>
 </daemon>
 <daemon>
-  <cmd>script_assimilator -d 3 --app buda --script "sample_assimilate.py wu_name batch_id files"</cmd>
+    <cmd>script_assimilator -d 3 --app buda --script "batch_collect_assimilate.py wu_name batch_id files2"</cmd>
+    <output>buda_assimilator.out</output>
+    <pid_file>buda_assimilator.pid</pid_file>
 </daemon>
 ```
 
@@ -66,8 +73,8 @@ and add the following to the `<daemons>` section:
 
 * Stop the project.
 
-* Run `bin/upgrade`.
+* In the BOINC source directory, run `bin/upgrade`.
 
-* Run `bin/update_versions`.
+* In the project directory, run `bin/update_versions`.
 
 * Start the project.
