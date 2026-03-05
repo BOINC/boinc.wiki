@@ -257,10 +257,26 @@ Computing with BOINC
     2a) using BUDA
         -> BUDA admin guide
     2b) not using BUDA
-        -> developing and deploying apps
-        -> job submission and control
-        -> input file management
-        -> output file management
+        -> BOINC apps
     -> server operation (technical)
     -> server operation (volunteer issues)
+------
+BOINC apps:
+
+    -> platforms
+    -> plan classes
+    apps and app versions
+    jobs are submitted to apps
+
+    a project can have multiple apps.
+
+    -> building, packaging and deploying app versions
+        wrappers
+        update_versions
+
+    for each app you have to decide on:
+    -> job submission and control
+    -> retries and result validation
+    -> input file management
+    -> output file management
 

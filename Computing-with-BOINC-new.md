@@ -8,14 +8,18 @@ If you have questions, [contact us](Contact-BOINC).
 To contact admins of existing BOINC projects, post to the
 [BOINC projects email list](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects).
 
-* [BOINC overview](BOINC-overview)
-* [BOINC projects and account managers](BOINC-projects)
+* See [an overview of BOINC](BOINC-overview).
+* At the highest level, the BOINC world consists of
+independent 'projects' (like LHC@home and Einstein@home).
+Volunteers can donate computing power to one or more projects,
+and can use 'account managers' to simplify this.
+[Details](BOINC-projects).
 
 ## 1. Use BOINC Central
 
 By far the easiest way to compute with BOINC is to
 use [BOINC Central](https://boinc.berkeley.edu/central),
-which is a BOINC project operated by us.
+which is a project operated by us.
 It uses a Docker-based system called [BUDA](BUDA-overview).
 To use BOINC Central, all you need to do is:
 
@@ -33,34 +37,44 @@ you don't have to use BUDA.
 However, it requires that you buy or rent server hardware,
 and that you have various technical skills
 (Linux sysadmin, MySQL, network management).
+You may also need to work to attract and retain volunteers.
 
 A BOINC project can serve more than one researcher.
 There are various [[organizational options]].
-For example, a project could serve as a
-[[virtual campus computing center]].
+For example, a project could serve as a [[virtual campus computing center]].
 
 * [[Creating a BOINC project new]]
 
-### 3.1 Use BUDA if possible
+### 2.1 Use BUDA if possible
 
 If you create your own project,
-We recommend that you use BUDA to package
+we recommend that you use BUDA to package
 applications and handle job processing.
+BUDA makes things simple both for project admins
+and for users (job submitters).
+It allows users to add new applications without
+involvement of admins.
 
 * [Setting up BUDA](BUDA-setup)
 
-### 3.2 ... or use lower-level systems
+### 2.2 ... or use powerful but more complex mechanisms.
 
-However, BUDA has some limitations,
+However, BUDA has limitations,
 and it can only use volunteer computers that have Docker installed.
 BOINC provides other ways to package applications and process jobs.
 
-* [[Developing and deploying apps new]]
-* [[Job submission and control new]]
-* [[Input file paradigms]]
-* [[Output file paradigms]]
+* [[BOINC apps new]]
 
-### 3.3 Project operation and maintenance
+Note: in general, files that are sent to clients
+(application files and input files) are 'immutable':
+once you've used a name for a given file,
+you can't use the same name for a file with different contents.
+To enforce this, files typically have version numbers or timestamps.
+
+BUDA hides this from users by automatically generating
+unique internal names for files.
+
+### 2.3 Project operation and maintenance
 
 Once your project is operational, you'll need to deal with
 

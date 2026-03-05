@@ -1,6 +1,6 @@
 
 * [What is a project?](ServerComponents)
-  * [The master URL](MasterUrl)
+  * [The master URL](Master-Url)
   * [Directory structure](ServerDirs)
 
 * [Create a BOINC server (cookbook)](Create-a-BOINC-server-(cookbook)) &middot; [<img src=" https://github.com/BOINC/boinc/wiki/images/video-icon-8040.png" width=30px valign=bottom title="Watch video">](https://www.youtube.com/watch?v=mbAM-T09Tkk)
