@@ -42,7 +42,7 @@ and only beta-test users will be sent jobs for these apps.
 To do this:
 
 * Create a new [application](AppVersion) using [xadd](XaddTool)
-   or the [admin web interface](HtmlOps).
+   or the [[administrative web interface]].
    Mark the app as "beta", e.g. by including
    `<beta>1</beta>` in the `<app>` element.
 * Add a validator and assimilator for the test application.
@@ -72,4 +72,4 @@ you can examine these workunits and check whether they validated.
 When you create a new app version you can mark it as beta
 by including \<beta/> in its [version.xml file](AppVersionNew).
 You can toggle the beta flag for existing app versions using the
-[admin web interface](HtmlOps).
+[[administrative web interface]].

@@ -22,11 +22,11 @@ To control the verbosity of the log files:
 
 If you're interested in the history of a particular job,
 grep for `WU#12345` or `RESULT#12345` (where 12345 represents the ID) in the log files.
-The [html/ops pages](HtmlOps) also provide an interface for this.
+The [[administrative web interface]] also provide a tool for this.
 
 ## Examining the database
 
-The [admin web interface](HtmlOps) provides a web-based interface for
+The [[administrative web interface]] provides a web-based interface for
 browsing your project's database.
 
 You can also use MySQL tools such as

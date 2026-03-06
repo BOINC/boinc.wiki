@@ -24,4 +24,4 @@ CPU time, exit status, and validation status.
 The database is created by the [make_project](MakeProject) script.
 Normally you don't have to directly examine or manipulate the database.
 If you need to, you can use the MySQL command-line interpreter
-or BOINC's [administrative web interface](HtmlOps).
+or BOINC's [[administrative web interface]].

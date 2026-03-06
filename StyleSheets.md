@@ -1,7 +1,7 @@
 ## Customizing web site appearance with CSS
 
 The appearance of a project web site is controlled by Cascading Style Sheets (CSS).
-The BOINC web code uses Twitter Bootstrap CSS.
+The BOINC web code uses Bootstrap CSS.
 It will use the files
 ```
 bootstrap.min.css
@@ -17,13 +17,13 @@ To customize your web site:
 
 https://bootswatch.com/
 
-   Or make your own:
+    Or make your own:
 
 http://paintstrap.com/
 
 https://pikock.github.io/bootstrap-magic/app/index.html#!/editor
 
-* Add your own CSS,  to be added after Bootstrap.
+* Add your own CSS, to be added after Bootstrap.
    To do this, put
 ```
    define("STYLESHEET", "your_stylesheet.css");`

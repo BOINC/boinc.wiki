@@ -23,14 +23,15 @@ With the **--test_app** option,
 the project will have a [test application](ExampleApps) (uppercase)
 and daemons to generate and handle work for this application.
 This lets you quickly check that the project is working;
-you can remove the test application later by marking it deprecated in your [administrative web interface](HtmlOps).
+you can remove the test application later by marking it deprecated in your
+[[administrative web interface]].
 
 The following steps complete the project setup:
 
 * Insert `cplan.httpd.conf` into `/etc/apache/httpd.conf` (path varies), or [Include](http://httpd.apache.org/docs/2.0/mod/core.html#include) it from that file, or symlink it into `/etc/apache2/sites-enabled` (on Debian) via
 `sudo ln -s /home/boincadm/projects/cplan/cplan.httpd.conf /etc/apache2/sites-enabled`
 .
-* Generate a username/password file for your [administrative web interface](HtmlOps) using:
+* Generate a username/password file for your [[administrative web interface]] using:
 ```
 htpasswd -cb ~/projects/cplan/html/ops/.htpasswd username password
 ```

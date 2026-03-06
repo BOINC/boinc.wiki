@@ -135,5 +135,6 @@ and jobs will be "stranded" in non-existent HR classes.
 Instead, you can either:
 
 * Wait until there are no jobs in progress,
-  either by waiting for them to finish or by canceling workunits using the [administrative web page](HtmlOps)
+  either by waiting for them to finish or by canceling workunits using
+  the [[administrative web interface]].
 * Create a new application.

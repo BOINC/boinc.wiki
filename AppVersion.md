@@ -27,7 +27,7 @@ A project can have many applications.
 Applications can be created using the [xadd](XaddTool) utility,
 based on a description in the **project.xml** file.
 Applications can be created or edited using the Manage Applications page of the
-[administrative web interface](HtmlOps).
+[[administrative web interface]].
 
 ## App versions
 
@@ -51,4 +51,4 @@ Application versions are created using [update_versions](AppVersionNew).
 Descriptions of application versions are stored in the **app_version** table
 in [[the BOINC database]].
 Application versions can be edited using the Manage Application Versions page of the
-[administrative web interface](HtmlOps).
+[[administrative web interface]].

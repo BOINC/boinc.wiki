@@ -47,8 +47,7 @@ For example, a project could serve as a [[virtual campus computing center]].
 
 ### Use BUDA if possible
 
-If you create your own project,
-we recommend that you use BUDA to package
+We recommend that you use BUDA to package
 applications and handle job processing.
 BUDA makes things simple both for project admins
 and for users (job submitters).
@@ -73,9 +72,19 @@ To enforce this, files typically have version numbers or timestamps.
 BUDA hides this from users by automatically generating
 unique internal names for files.
 
-### 2.3 Project operation and maintenance
+### Getting volunteers
 
-Once your project is operational, you'll need to deal with:
+Once your project is working and fully tested, you'll need to get volunteers.
+Here are some steps:
+
+* [Contact us](Contact-BOINC) to get it listed on the BOINC web site
+and on Science United.
+* Publicize it by whatever means are available to you:
+social media, Reddit, alumni magazines, conferences, etc.
+
+### Project operation and maintenance
+
+Once your project is running, you'll need to deal with:
 
 * [Technical issues](Project-technical-issues-new)
 * [Volunteer issues](Project-volunteer-issues-new)

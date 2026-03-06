@@ -16,4 +16,4 @@ A non-CPU-intensive application is treated specially by the client:
 * The client executes this task whenever computation is enabled, bypassing the normal CPU scheduling mechanism.
 
 Applications can be labeled as non-CPU-intensive [when they are created using xadd](XaddTool),
-or using the [admin web interface](HtmlOps).
+or using the [[administrative web interface]].

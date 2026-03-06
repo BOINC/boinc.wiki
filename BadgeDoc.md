@@ -19,7 +19,7 @@ The data associated with a badge includes:
 * A title - a phrase that explains the accomplishment
    for which the badge is granted.
 
-The [administrate web interface](HtmlOps) has a page for administering badges,
+The [[administrate web interface]] has a page for administering badges,
 which lets you add and remove badges.
 
 Badges are typically granted (or removed) by a PHP script that you

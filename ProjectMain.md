@@ -84,7 +84,7 @@ most of it is for advanced features that you probably won't need.
   * [Periodic tasks](ProjectTasks)
 * [Adding applications/platforms](XaddTool)
 * [Adding application versions](AppVersionNew)
-* [Administrative web interface](HtmlOps)
+* [[Administrative web interface]]
 * [Project control](StartTool)
 * [Security issues](SecurityIssues)
   * [Server security](ProjectSecurity)

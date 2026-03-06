@@ -17,7 +17,7 @@ It's possible that job size may change over time,
 or that job sizes on volunteered computers are different
 from those you measure on your own computers.
 To get estimates of job sizes averaged over recent jobs,
-use the script html/ops/job_times.php (the **FLOP count statistics** link on your project's [administrative web interface](HtmlOps)).
+use the script html/ops/job_times.php (the **FLOP count statistics** link on your project's [[administrative web interface]].
 
 **NOTE**: BOINC maintains various statistics, used for runtime estimation and credit,
 that are normalized by **rsc_fpops_est**.

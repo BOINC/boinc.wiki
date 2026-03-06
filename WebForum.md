@@ -24,7 +24,8 @@ $special_user_bitfield[6]="Project scientist";
 $special_user_bitfield[7]="Help desk expert";
 ```
 
-A project administrator can set these attributes using the [administrative web interface](HtmlOps).
+A project administrator can set these attributes using the
+[[administrative web interface]].
 
 ## Moderation
 

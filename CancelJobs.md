@@ -2,7 +2,7 @@
 
 You can cancel jobs in any of three ways:
 
-* Using the [administrative web interface](HtmlOps) (click on **Cancel workunits**).
+* Using the [[administrative web interface]] (click on **Cancel workunits**).
 * Using the utility program **cancel_jobs**; for example,
 ```
 bin/cancel_jobs 100 200

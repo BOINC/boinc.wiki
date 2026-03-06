@@ -38,7 +38,7 @@ The structure of **project.xml** is:
 ```
 
 **xadd** adds new entries, and updates the **user_friendly_name** of existing entries.
-To change other fields, use the [administrative web interface](HtmlOps).
+To change other fields, use the [[administrative web interface]].
 To remove entries, edit the database directly with SQL.
 
 To create [app versions](AppVersion), use [update_versions](AppVersionNew).
