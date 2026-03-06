@@ -10,28 +10,29 @@ and [distributed parallel computing](Sporadic-applications).
 BOINC has a client/server architecture.
 The server distributes jobs,
 while the client runs on 'worker nodes', and execute jobs.
+
+BOINC was designed for [volunteer computing](VolunteerComputing)
+in which the worker nodes are consumer devices
+(desktop and laptop computers, tablets, phones,
+game consoles, appliances) volunteered by their owners.
+
 BOINC can use worker nodes that are:
 
 * Heterogeneous: they have different processor and GPU types
 different operating systems (Windows, Mac OS, Linux, Android).
 * Sporadically available.
 * Untrusted: they may return incorrect computational results.
-* Large scale: millions or more worker nodes.
+* Numerous: millions or more worker nodes.
 
-Hence BOINC is well-suited to [volunteer computing](VolunteerComputing)
-in which the computing resources are consumer devices
-(desktop and laptop computers, tablets, phones,
-game consoles, appliances) volunteered by their owners.
-
-It can also be used with
+BOINC can also be used with
 [organizational desktop resources](DesktopGrid)
 (the PCs in a company or university)
 or with data-center resources (clusters or clouds),
 or with any combination of resources.
 
-BOINC can run most existing HTC applications with minor modifications,
+BOINC can run most existing HTC applications,
 including those that use GPUs and/or multiple CPU cores.
-It can use virtual machines to run unmodified Linux applications
+It can use Docker or VMs to run unmodified Linux applications
 on Windows and Mac worker nodes.
 It efficiently supports applications that use large data files,
 or that require large amounts of memory.
@@ -47,7 +48,11 @@ and can be used with applications that are not open-source.
 
 BOINC was created to provide scientists with large computing power
 at a small cost.
-One study found the following costs for a particular workload:
+The easiest way to use BOINC - BOINC Central - is free.
+
+If you choose to create your own BOINC project,
+it's still cheaper than most alternatives.
+One study found the following costs for a typical workload:
 
 * **Use Amazon's Elastic Computing Cloud: $175 Million**
 * **Build a cluster: $12.4 Million**.

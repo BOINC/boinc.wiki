@@ -2,7 +2,7 @@
 
 A BOINC project consists of the following components:
 
-* A [MySQL database](DataBase)
+* A [MySQL database](the-boinc-database)
 * A [directory structure](ServerDirs)
 * A [configuration file](ProjectConfigFile), which specifies [options](ProjectOptions),
    [daemons](ProjectDaemons), and [periodic tasks](ProjectTasks).

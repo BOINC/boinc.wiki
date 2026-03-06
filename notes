@@ -243,24 +243,26 @@ goals
     job processing
 
 
+----------------
 Computing with BOINC
 
--> volunteer computing
--> projects and account managers
+    -> BOINC overview
+    -> projects and account managers
 
-1) use BOINC Central
-    pros and cons
-    -> BUDA user guide
+    1) use BOINC Central
+        pros and cons
+        -> BUDA user guide
 
-2) create a project
-    -> server setup (minimal)
-    2a) using BUDA
-        -> BUDA admin guide
-    2b) not using BUDA
-        -> BOINC apps
-    -> server operation (technical)
-    -> server operation (volunteer issues)
-------
+    2) create a project
+        -> Creating a BOINC project (new)
+        2a) using BUDA
+            -> Setting up BUDA
+        2b) not using BUDA
+            -> BOINC apps (new)
+        -> Project technical issues (new)
+        -> Project volunteer issues (new)
+
+Creating a BOINC project (new)
 BOINC apps:
 
     -> platforms

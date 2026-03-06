@@ -87,7 +87,7 @@
 * [APIs for remote job submission](RemoteJobs)
 * [Homogeneous app version](Homogeneous-App-Version)
 * [job runtime estimation](RuntimeEstimation)
-* [The BOINC database](DataBase)
+* [[The BOINC database]]
 * [Backend state transitions](BackendState)
 * [The logic of backend programs](BackendLogic)
 * [Debugging server components](Server-trouble-shooting)

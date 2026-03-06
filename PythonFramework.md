@@ -57,7 +57,7 @@ See the source of file `boinc/py/Boinc/boinc_project_path.py` for details.
 ## Python database access
 `Database.py` defines database backend library and database table and object relationships to allow easy data manipulation.
 
-All [database tables](DataBase) have a corresponding class and its rows have classes, where each column is a member of that class. Ids are automatically translated to and from objects. To begin, import the `database` module:
+Most tables in [[the BOINC database]] have a corresponding class and its rows have classes, where each column is a member of that class. Ids are automatically translated to and from objects. To begin, import the `database` module:
 
 ```python
 from Boinc import database

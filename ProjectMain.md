@@ -93,7 +93,7 @@ most of it is for advanced features that you probably won't need.
 * [Launching your project](ProjectLaunch)
 * [Using Secure Socket Layer (SSL)](SecureHttp)
 * Internals
-  * [The BOINC database](DataBase)
+  * [[The BOINC database]]
   * [Other job-processing daemons](BackendPrograms)
   * [Server-side file deletion](FileDeleter)
   * [Database purging utility](DbPurge)

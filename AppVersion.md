@@ -48,6 +48,7 @@ and the following optional properties:
   Specified as an integer, encoded as 10000*major + 100*minor + release.
 
 Application versions are created using [update_versions](AppVersionNew).
-Descriptions of application versions are stored in the **app_version** table in the [BOINC DB](DataBase).
+Descriptions of application versions are stored in the **app_version** table
+in [[the BOINC database]].
 Application versions can be edited using the Manage Application Versions page of the
 [administrative web interface](HtmlOps).

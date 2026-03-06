@@ -15,9 +15,9 @@ Volunteers can donate computing power to one or more projects,
 and can use 'account managers' to simplify this.
 [Details](BOINC-projects).
 
-## 1. Use BOINC Central
+## Use BOINC Central!
 
-By far the easiest way to compute with BOINC is to
+The easiest way to compute with BOINC is to
 use [BOINC Central](https://boinc.berkeley.edu/central),
 which is a project operated by us.
 It uses a Docker-based system called [BUDA](BUDA-overview).
@@ -27,7 +27,7 @@ To use BOINC Central, all you need to do is:
 * Package your application using Docker.
 * Manage your apps and submit jobs through [a simple web interface](BUDA-job-submission).
 
-## 2. ... or create your own BOINC project
+## ... or create your own BOINC project
 
 Alternatively, you can create and operate your own BOINC project.
 This can potentially give you more computing power than BOINC Central.
@@ -45,21 +45,20 @@ For example, a project could serve as a [[virtual campus computing center]].
 
 * [[Creating a BOINC project new]]
 
-### 2.1 Use BUDA if possible
+### Use BUDA if possible
 
 If you create your own project,
 we recommend that you use BUDA to package
 applications and handle job processing.
 BUDA makes things simple both for project admins
 and for users (job submitters).
-It allows users to add new applications without
-involvement of admins.
+It allows users to add new applications without help from admins.
 
 * [Setting up BUDA](BUDA-setup)
 
-### 2.2 ... or use powerful but more complex mechanisms.
+### ... or use powerful but more complex BOINC features.
 
-However, BUDA has limitations,
+BUDA has limitations,
 and it can only use volunteer computers that have Docker installed.
 BOINC provides other ways to package applications and process jobs.
 
@@ -76,7 +75,7 @@ unique internal names for files.
 
 ### 2.3 Project operation and maintenance
 
-Once your project is operational, you'll need to deal with
+Once your project is operational, you'll need to deal with:
 
 * [Technical issues](Project-technical-issues-new)
 * [Volunteer issues](Project-volunteer-issues-new)

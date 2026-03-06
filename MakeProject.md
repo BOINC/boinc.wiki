@@ -15,7 +15,7 @@ More specifically, `make_project` does the following:
 
 * Create the [project directory and its subdirectories](ServerDirs).
 * Create the project's encryption keys if necessary. NOTE: before making the project visible to the public, you must move the code-signing private key to a highly secure (preferably non-networked) host, and delete it from the server host.
-* Create and initialize the [MySQL database](DataBase).
+* Create and initialize [[the BOINC database]].
 * Copy source and executable files.
 * Generate the project's [configuration file](ProjectConfigFile).
 
