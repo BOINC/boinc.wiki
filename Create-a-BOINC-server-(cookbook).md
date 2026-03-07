@@ -15,12 +15,12 @@ This way
 * you can create snapshots, and roll back changes if something goes wrong;
 * you can move the VM image to a different machine if needed.
 
-All these instructions should work on a cloud node or bare hardware
+Instructions in later sections should work on a cloud node or bare hardware
 running Ubuntu;
-in that case, skip this section.
+if you take that approach, skip this section.
 
-* Install VirtualBox 7.0 from virtualbox.org, and download the Guest Additions.
-* Download the Ubuntu 22.04 .iso from ubuntu.com
+* Install VirtualBox 7.0 from https://virtualbox.org, and download the Guest Additions.
+* Download the Ubuntu 22.04 .iso from https://ubuntu.com
 * Create a VM; instructions are [here](https://ubuntu.com/tutorials/how-to-run-ubuntu-desktop-on-a-virtual-machine-using-virtualbox#2-create-a-new-virtual-machine).
 Name it 'BOINC' or whatever you want.  NOTE: only alphanumerics, - and . are allowed in the hostname.
 Give it at least 4 GB RAM, 1 CPU, and 25 GB disk.
@@ -65,8 +65,7 @@ The ```192.168.42.17``` is the IP address of the VM;
 it's accessible from the guest system,
 the host system, and other hosts on the same LAN.
 
-
-## Set up account
+## Set up user account
 
 Log in as boincadm.
 The account should already have sudo permission.
@@ -237,7 +236,7 @@ This does two things:
 
 * It creates a database (named 'test' in this case).
 * It creates a tree of files rooted at ```~/projects/test```.
-This is called the 'project directory'.
+This is called the [[project directory]].
 
 The project directory will contain a file ```test.readme```
 telling you what to do next.

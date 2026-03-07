@@ -4,10 +4,6 @@ are used for high-throughput scientific computing.
 The goal of BOINC is to provide computational scientists
 with lots of computing power at a little or no cost.
 
-If you have questions, [contact us](Contact-BOINC).
-To contact admins of existing BOINC projects, post to the
-[BOINC projects email list](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects).
-
 * See [an overview of BOINC](BOINC-overview).
 * At the highest level, the BOINC world consists of
 independent 'projects' (like LHC@home and Einstein@home).
@@ -15,16 +11,20 @@ Volunteers can donate computing power to one or more projects,
 and can use 'account managers' to simplify this.
 [Details](BOINC-projects).
 
-## Use BOINC Central!
+If you have questions, [contact us](Contact-BOINC).
+To contact admins of existing BOINC projects, post to the
+[BOINC projects email list](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects).
+
+## Use BOINC Central
 
 The easiest way to compute with BOINC is to
 use [BOINC Central](https://boinc.berkeley.edu/central),
-which is a project operated by us.
+a project at UC Berkeley.
 It uses a Docker-based system called [BUDA](BUDA-overview).
-To use BOINC Central, all you need to do is:
+To use BOINC Central, you just need to:
 
 * Register with BOINC Central.
-* Package your application using Docker.
+* Package your application (Linux-based, Intel or ARM) using Docker.
 * Manage your apps and submit jobs through [a simple web interface](BUDA-job-submission).
 
 ## ... or create your own BOINC project
@@ -37,7 +37,7 @@ you don't have to use BUDA.
 However, it requires that you buy or rent server hardware,
 and that you have various technical skills
 (Linux sysadmin, MySQL, network management).
-You may also need to work to attract and retain volunteers.
+You may also need to attract and retain volunteers.
 
 A BOINC project can serve more than one researcher.
 There are various [[organizational options]].
@@ -51,11 +51,12 @@ We recommend that you use BUDA to package
 applications and handle job processing.
 BUDA makes things simple both for project admins
 and for users (job submitters).
-It allows users to add new applications without help from admins.
+It eliminates the need to build Windows and Mac executables,
+and it lets users add new applications without help from admins.
 
 * [Setting up BUDA](BUDA-setup)
 
-### ... or use powerful but more complex BOINC features.
+### ... or build your own platform-specific applications
 
 BUDA has limitations,
 and it can only use volunteer computers that have Docker installed.
@@ -72,19 +73,22 @@ To enforce this, files typically have version numbers or timestamps.
 BUDA hides this from users by automatically generating
 unique internal names for files.
 
-### Getting volunteers
+### Attracting volunteers
 
 Once your project is working and fully tested, you'll need to get volunteers.
 Here are some steps:
 
-* [Contact us](Contact-BOINC) to get it listed on the BOINC web site
+* [Contact us](Contact-BOINC) to get your project listed on the BOINC web site
 and on Science United.
-* Publicize it by whatever means are available to you:
+* Publicize your project by whatever means are available to you:
 social media, Reddit, alumni magazines, conferences, etc.
+
+BOINC provides a number of features for attraction and retaining user:
+
+* [Volunteer issues](Project-volunteer-issues-new)
 
 ### Project operation and maintenance
 
 Once your project is running, you'll need to deal with:
 
 * [Technical issues](Project-technical-issues-new)
-* [Volunteer issues](Project-volunteer-issues-new)

@@ -75,7 +75,7 @@ most of it is for advanced features that you probably won't need.
 
 * [What is a project?](ServerComponents)
   * [The master URL](Master-Url)
-  * [Directory structure](ServerDirs)
+  * [[Project directory]]
 * [Setting up a BOINC server](ServerIntro)
   * [The make_project script](MakeProject)
 * [The project configuration file](ProjectConfigFile)

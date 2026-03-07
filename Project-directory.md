@@ -1,6 +1,4 @@
-# Server directory structure
-
-The directory structure for a typical BOINC project looks like:
+The directory structure for a BOINC project looks like:
 ```
 PROJECT/
     apps/
@@ -19,19 +17,18 @@ PROJECT/
     keys/
     upload/
 ```
-where PROJECT is the name of the project and HOSTNAME is the server host. Each project directory contains:
+where PROJECT is the short name of the project and HOSTNAME is the host name.
+The project directory contains:
 
 * apps: application and core client executables
 * bin: server daemons and programs.
 * cgi-bin: CGI programs
 * log_HOSTNAME: log output
 * pid_HOSTNAME: lock files, pid files
-* download: storage for data server downloads.
+* download: storage for downloads to clients.
+* upload: storage uploads from clients.
 * html: PHP files for public and private web interfaces
 * keys: encryption keys
-* upload: storage for data server uploads.
-
-The upload and download directories may contain large numbers (millions) of files. For efficiency they are normally organized as a hierarchy of subdirectories.
 
 ## Upload and download directory hierarchies
 

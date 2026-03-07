@@ -13,7 +13,7 @@ whose directory structure is rooted at `$HOME/projects/cplan`.
 
 More specifically, `make_project` does the following:
 
-* Create the [project directory and its subdirectories](ServerDirs).
+* Create the [[project directory]] and its subdirectories.
 * Create the project's encryption keys if necessary. NOTE: before making the project visible to the public, you must move the code-signing private key to a highly secure (preferably non-networked) host, and delete it from the server host.
 * Create and initialize [[the BOINC database]].
 * Copy source and executable files.

@@ -2,8 +2,8 @@
 
 At a low level, a BOINC project consists of
 
-* A [MySQL database](DataBase)
-* A [directory structure](ServerDirs)
+* A [MySQL database](the-boinc-database)
+* A [[project directory]]
 * A [configuration file](ProjectConfigFile), which specifies options
    daemons, and periodic tasks.
 
