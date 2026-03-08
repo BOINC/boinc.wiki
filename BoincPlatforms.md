@@ -27,7 +27,7 @@ than that of platform.
 For example, you may have an executable that uses AMD 3DNow instructions.
 There are two ways to arrange this:
 
-* Use the [application planning](AppPlan) mechanism to specify a class of app versions that can be sent only to hosts with particular CPU features;
+* Use the [[Plan classes]] mechanism to specify a class of app versions that can be sent only to hosts with particular CPU features;
 * Make a "fat executable" that recognizes when it's running on a 3DNow machine,
  and branches to the appropriate code.
 

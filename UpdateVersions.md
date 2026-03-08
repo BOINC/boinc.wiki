@@ -1,6 +1,6 @@
 # Releasing application versions
 
-DEPRECATED: see [AppVersionNew](AppVersionNew)
+DEPRECATED: see [[Adding app versions]].
 
 The `update_versions` script releases new application versions. It creates database entries and copies files to the download directory.
 
@@ -17,7 +17,7 @@ astropulse_7.17_windows_intelx86.exe
 * NAME is ignored; typically it is the app name.  It must not contain numbers.
  * VERSION is a string of the form N.M, where N and M are integers with M<100.  This is converted to the single integer N*100 + M, which is used to specify application versions elsewhere in BOINC. M may have a leading zero, which is ignored.
 * PLATFORM is the name of a [platform](BoincPlatforms) in the database (if needed, add the platform to the DB using [xadd](XaddTool)).
-* PLAN-CLASS is an optional [plan class](AppPlan) for the app version.
+* PLAN-CLASS is an optional [plan class](Plan-classes) for the app version.
 
 The file in the example above would have the path
 ```

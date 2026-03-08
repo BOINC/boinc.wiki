@@ -1,14 +1,16 @@
-# Plan classes
+**Plan classes** are descriptions of
 
-**Plan classes** are policies that allow the BOINC scheduler to decide:
+* The hardware and software requirements of an app version,
+at a greater level of detail than just a platform.
+* The resources it will use (# of CPUs and GPUs, optionally memory usage).
 
-* whether an application should run on a particular host;
-* what resources it will use (# of CPUs and GPUs, optionally memory usage)
-* how fast it is expected to run.
+Plan classes allow the BOINC scheduler to decide
+whether an application version should run on a particular host,
+and how fast it is expected to run.
 
 Each app version has an associated plan class;
 multiple app versions may have the same plan class.
-See [how to specify an app version's plan class](AppVersionNew).
+See [how to specify an app version's plan class](Adding-app-versions).
 Each plan class has a textual name.
 The default plan class (whose name is empty) is for
 single-threaded CPU applications.

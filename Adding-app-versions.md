@@ -1,11 +1,9 @@
-# Creating application versions
-
-To create a new applications version:
+To add a new app version:
 
 * Generate [signature files](CodeSigning) for the version's files.
-* Create the directory structure described below
-   to store applications files, and place files and signatures there.
-* From the project's root directory, run **./bin/update_versions**.
+* Create the directory structure described below,
+   and place files and signatures there.
+* From the project's root directory, run `./bin/update_versions`.
    This copies files to the download directory hierarchy,
    and creates database records for new app versions.
 * Restart the project.
@@ -13,7 +11,7 @@ To create a new applications version:
 ## Application directory hierarchy
 
 Store application version files in a directory hierarchy
-under **apps/** in the project root directory.
+under `apps/` in the project root directory.
 The hierarchy has the following structure:
 
 ```
@@ -33,13 +31,13 @@ apps/
   ... other apps
 ```
 
-Each directory under **apps** is the short name of an application.
+Each directory under `apps` is the short name of an application.
 
 The directories under these are version numbers.
 They may be either single integers,
 or have the form MAJOR.MINOR, with MINOR < 100.
 
-The directories within a version correspond to application versions.
+The directories within a version correspond to app versions.
 Their names have the form PLATFORM or PLATFORM__PLANCLASS
 (note that two underscores separate PLATFORM and PLAN_CLASS).
 See [BoincPlatforms](BoincPlatforms) for standardized platform names.
@@ -124,8 +122,9 @@ If your application includes executable files other than the main program,
 make sure that their user execute (u+x) flag is set
 (relevant for Unix and Mac versions).
 
-If your application has a graphics program, it must have the logical name 'graphics_app';
-use an entry such as the following:
+If your application has a graphics program,
+it must have the logical name `graphics_app`;
+use an entry like:
 
 ```xml
   <file>

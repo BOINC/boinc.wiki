@@ -77,7 +77,7 @@ Version.xml:
    <file_prefix>shared</file_prefix>
 </version>
 ```
-Configuration options for version.xml can be found [here](AppVersionNew).
+Configuration options for `version.xml` can be found [here](Adding-app-versions).
 ### Virtual Machine Description
 vbox_job.xml:
 ```

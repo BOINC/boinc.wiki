@@ -46,7 +46,7 @@ There are a number of pre-defined plan classes:
 * cuda: programs that use NVIDIA GPU, compute capability 1.0+
 
 You can define your own plan classes in XML.
-Details are [here](AppPlan).
+Details are [here](AppPlanSpec).
 
 ## Files
 

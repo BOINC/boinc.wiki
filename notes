@@ -270,12 +270,35 @@ outline
         [project configuration file]
     [Setting up BUDA]
     
-    [Custom applications and job processing]
-        [developing and deploying app versions new]
-        [input file handling]
-        [job submission and control new]
-        [handling completed jobs]
-        [output file handling]
+    [Custom applications and job processing] *
+        basic concepts
+            apps, app versions, platforms, plan classes, file immutability
+            workunits, results, batches
+        [developing and deploying apps new] ***
+            lots of links
+        [input file handling] ***
+        [job submission and control new] ***
+            input and output templates
+            local job submission
+            remote job submission
+            job keywords
+            multiple job submitters
+            canceling jobs
+            job dispatch
+        [handling completed jobs] ***
+            replication
+            validation
+            assimilation
+        [output file handling] **
     [project volunteer issues new]
     [project technical issues new]
 
+----------
+new files that are useful but we're not going to use them
+
+Job processing (introduction)
+----------
+old files we aren't going to use (but should cover)
+BasicConcepts
+AppVersion
+AppIntro

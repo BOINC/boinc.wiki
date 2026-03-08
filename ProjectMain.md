@@ -50,7 +50,7 @@ most of it is for advanced features that you probably won't need.
   * [Using OpenGL](GraphicsApi)
   * [Using HTML](GraphicsHtml)
 * Customized scheduling
-  * [Plan classes](AppPlan)
+  * [[Plan classes]]
     * [Specifying plan classes in XML](AppPlanSpec)
     * [Specifying plan classes in C++](PlanClassFunc)
   * [Job-level scheduler customization](JobSched)
@@ -83,7 +83,7 @@ most of it is for advanced features that you probably won't need.
   * [Daemons](ProjectDaemons)
   * [Periodic tasks](ProjectTasks)
 * [Adding applications/platforms](XaddTool)
-* [Adding application versions](AppVersionNew)
+* [[Adding app versions]]
 * [[Administrative web interface]]
 * [Project control](StartTool)
 * [Security issues](SecurityIssues)

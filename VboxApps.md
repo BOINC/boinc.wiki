@@ -47,11 +47,11 @@ have [BOINC-specific meanings](AppVersion);
 
 ## Creating app versions
 
-You must [create app versions](AppVersionNew)
+You must [create app versions](Adding-app-versions)
 for each platform you want to support;
 the app versions differ in which **vboxwrapper** executable they use.
 
-You must associate a [plan class](AppPlan) with each app version,
+You must associate a [plan class](Plan-classes) with each app version,
 such as "vbox64" (for 64-bit machines).
 To enable multiple cores use "vbox64_mt".
 By default this will assign 2 threads (virtual cores) per VM task.
@@ -78,7 +78,7 @@ For multi-purpose apps, any of these files except **vboxwrapper** may
 be included in the workunit instead of the app version.
 
 Include **\<dont_throttle/>** in the
-[version.xml file](AppVersionNew#Theversiondescriptionfile);
+[version.xml file](Adding-app-versions#Theversiondescriptionfile);
 VirtualBox does its own CPU throttling.
 
 Typically you can use the same VM image for multiple applications.

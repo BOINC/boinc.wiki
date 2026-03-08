@@ -257,7 +257,7 @@ We assume that you have already [created a project](MakeProject) with root direc
     </file_ref>
 </result>
 ```
-* Run [bin/update_versions](UpdateVersions) to create an app version and to copy the application files to the 'PROJECT/download' directory.
+* Run [bin/update_versions](Adding-app-versions) to create an app version and to copy the application files to the 'PROJECT/download' directory.
 * Run ['bin/start'](StartTool) to start the daemons.
 * To generate a workunit, run a script like:
 ```

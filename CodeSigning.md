@@ -38,7 +38,7 @@ make a permanent, secure copy of the key pair
 * To sign an executable file, move it to the code-signing machine,
 run `crypt_prog -sign` to produce the signature file,
 then move the signature file to your server.
-* Use [update_versions](AppVersionNew) to install your application,
+* Use [update_versions](Adding-app-versions) to install your application,
 including its signature files, in the download directory and database.
 
 ## Changing your code-signing key

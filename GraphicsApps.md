@@ -15,7 +15,7 @@ This graphics app must have the properties that:
 * Otherwise it opens a standard window, and may handle mouse/keyboard input.
 
 The logical name of the program must be 'graphics_app'.
-When you set up your [application version directory](AppVersionNew), use an entry like
+When you set up your [application version directory](Adding-app-versions), use an entry like
 ```xml
 <file>
    <physical_name>uppercase_graphics_6.14_windows_intelx86.exe</physical_name>

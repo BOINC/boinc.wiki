@@ -7,7 +7,7 @@ using both the mod_gzip and mod_deflate mechanisms provided by Apache.
 However, resumption of interrupted downloads doesn't work
 with either of these methods, so we don't recommend using them.
 
-For [application version files](AppVersionNew), you can specify a **\<gzip/>** flag.
+For [application version files](Adding-app-versions), you can specify a **\<gzip/>** flag.
 This will cause the file to be transferred in compressed form to 7.0+ clients.
 
 If there is demand, we will extend this mechanism to

@@ -172,7 +172,7 @@ If your app complains that it can't find its input files,
 or the BOINC complains that it can't find the output files,
 there's most likely a problem with your [input/output template files](JobSubmission).
 If your app can't find the libraries it expects,
-there's most likely a problem with your [application file setup](UpdateVersions).
+there's most likely a problem with your [application file setup](Adding-app-versions).
 
 These problems can be debugged by running the client with these command-line options:
 

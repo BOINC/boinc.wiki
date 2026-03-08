@@ -33,6 +33,7 @@
 
 ## Miscellaneous
 
+* [Adding graphics to the manager's simple view](ProjectSkin)
 * [Blacklisting hosts](BlackList)
 * [Export credit data as XML](DbDump)
 * [Importing BOINC-wide teams](TeamImport)

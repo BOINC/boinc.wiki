@@ -67,7 +67,7 @@ boinc_end_critical_section();
 
 ## Plan classes
 
-All GPU applications must use a [plan class](AppPlan) to specify their properties.
+All GPU applications must use a [plan class](Plan-classes) to specify their properties.
 You may be able use one of the predefined plan classes;
 otherwise you must define your own plan class,
 using either [XML](AppPlanSpec) or [C++](PlanClassFunc).

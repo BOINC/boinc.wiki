@@ -1,6 +1,6 @@
 # Specifying plan classes in XML
 
-You can specify plan classes using an XML configuration file with the format
+You can specify plan classes using an XML file with the format
 ```xml
 <plan_classes>
    <plan_class>
@@ -14,7 +14,7 @@ Name this file ```plan_class_spec.xml``` and put it in your project directory.
 This will replace the built-in plan classes.
 
 An example configuration file is [here](https://github.com/BOINC/boinc/blob/master/sched/plan_class_spec.xml.sample).
-This file specifies the [predefined plan classes](AppPlan#Predefinedplanclasses).
+This file specifies the [predefined plan classes](Plan-classes#predefinedplanclasses).
 
 The specification of a plan class has the following format.
 All elements except ```<name>``` are optional.
@@ -25,7 +25,7 @@ In version numbers, MM is major, mm is minor, RR is release.
 ```xml
 <name>X</name>
 ```
-the name of the plan class; must obey the [rules for names](AppPlan#Planclassnames).
+the name of the plan class; must obey the [rules for names](Plan-classes#Planclassnames).
 ```xml
 <disabled/>
 ```

@@ -40,8 +40,8 @@ and setThreadPriority() is then called by each worker thread.
 
 ## Specifying a plan class
 
-Multicore apps must use the [plan class](AppPlan) mechanism to specify their properties.
-You may be able to use the [predefined "mt" class](AppPlan).
+Multicore apps must use the [plan class](Plan-classes) mechanism to specify their properties.
+You may be able to use the [predefined "mt" class](Plan-classes).
 Otherwise you must specify your own,
 using either [XML](AppPlanSpec) or [C++](PlanClassFunc).
 

@@ -47,7 +47,7 @@ and the following optional properties:
 * Min and max client version: don't send jobs to clients outside this range.
   Specified as an integer, encoded as 10000*major + 100*minor + release.
 
-Application versions are created using [update_versions](AppVersionNew).
+Application versions are created using [update_versions](Adding-app-versions).
 Descriptions of application versions are stored in the **app_version** table
 in [[the BOINC database]].
 Application versions can be edited using the Manage Application Versions page of the

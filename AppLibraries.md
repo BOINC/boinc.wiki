@@ -32,7 +32,7 @@ To avoid this, include something like
     <copy_file/>
   </file>
 ```
-in your [version description file](AppVersionNew#Theversiondescriptionfile).
+in your [version description file](Adding-app-versions#Theversiondescriptionfile).
 This tells the BOINC client to copy the library to
 the application's slot directory with the name **example.dll**.
 When the application tries to load **example.dll**,

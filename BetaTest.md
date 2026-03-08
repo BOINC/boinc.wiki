@@ -70,6 +70,6 @@ usually the other replicas will be processed using non-beta app versions;
 you can examine these workunits and check whether they validated.
 
 When you create a new app version you can mark it as beta
-by including \<beta/> in its [version.xml file](AppVersionNew).
+by including \<beta/> in its [version.xml file](Adding-app-versions).
 You can toggle the beta flag for existing app versions using the
 [[administrative web interface]].

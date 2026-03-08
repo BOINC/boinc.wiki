@@ -270,7 +270,7 @@ apps/
     </file_ref>
 </result>
 ```
-* Run [bin/update_versions](UpdateVersions) to create an app version.
+* Run [bin/update_versions](Adding-app-versions) to create an app version.
 * Run ['bin/start'](StartTool) to start the daemons.
 * Create an input file **input**, and run a script like
 ```

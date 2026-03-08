@@ -1,23 +1,22 @@
 Job processing in BOINC involves several parts:
 
-* The programs that run on clients
-* The way jobs are submitted and controlled
+* Applications (the programs that run on volunteers' computers)
+* Job submission and control
 * Handling completed and timed-out jobs
-* The way input and output files are handled
+* Input and output files handling
 
 BOINC provides various alternatives for each of these.
-
-To start with:
 
 ## Basic concepts and terms
 
 ### Applications and app versions
 
-In BOINC terminology, an **application** is not a single program;
+In BOINC terminology, an **application** (or 'app') is not a single program;
 it's a set of programs (for different platforms and processor types)
 that do the same computation.
 These programs are called **app versions**.
 
+A project can have multiple applications.
 You can create applications using the
 [[administrative web interface]],
 or using a CLI tool called [[xadd]].
@@ -28,6 +27,7 @@ BOINC decides what app version to use when sending a job to a host.
 ### Platforms and plan classes
 
 A **platform** is the combination of an operating and processor type.
+BOINC defines [a set of platforms](BoincPlatforms).
 App versions are associated with platforms.
 
 Some app version have more specific requirements;
