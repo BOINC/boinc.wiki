@@ -12,7 +12,7 @@ Initially you can deal with log files by hand, but eventually you may want an au
 ## Log Compression
 Here's a shell script (from Nicolas Alvarez) that tars and compresses log files
 (you'll still need to eventually deal with the compressed files).
-You can run this script as a periodic task in [config.xml](ProjectConfigFile).
+You can run this script as a periodic task in [[project configuration file]].
 
 ```/bin/bash
 cd ..

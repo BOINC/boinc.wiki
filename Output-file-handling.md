@@ -23,8 +23,10 @@ batch_2181__job_orb_id_499250_to_499299_0_r1933309611_0
 
 So called because we collect the output files of a batch in a single place.
 
-The assimilator (`tools/sample_assimilate.py`, `sched/sample_assimilator.cpp`)
-moves output files of the canonical instance to
+The two assimilators
+* `tools/batch_collect_assimilate.py` (script-based)
+* `sched/batch_collect_assimilator.cpp` (standalone)
+Do the same thing: they moves output files of the canonical instance to
 ```
 <project>/results/<batchid>/
 ```
@@ -34,7 +36,8 @@ batch_2177__job_orb_id_449550_to_449599__file_output.json
 ```
 (`batch_<batchid>__<wu_name>__file_<log_name>`)
 
-... which are designed to be comprehensible to the user (no MD5 or random stuff)
+... which are designed to be comprehensible to the user
+(no MD5 or random stuff).
 
 * the assimilator triggers transition of the WU
 * the transitioner sets WU and result FILE_DELETE_READY

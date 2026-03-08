@@ -30,7 +30,7 @@ You can enable HR for a project by including the line
 ```xml
 <homogeneous_redundancy>N</homogeneous_redundancy>
 ```
-in the [config.xml](ProjectConfigFile) file, where N is the "HR type" to use (see below).
+in the [[project configuration file]], where N is the "HR type" to use (see below).
 
 Alternatively, you can enable HR for a single application by setting the `homogeneous_redundancy` field
 in its database record to the HR type for use with that application.

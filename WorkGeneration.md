@@ -56,11 +56,13 @@ The program must be run in the project directory.
 
 ## Making lots of jobs
 
-If you're making lots of jobs (e.g. to do the various parts of a parallel computation)
-you'll want the jobs to differ in their input files and/or their command-line arguments.
+If you're making lots of jobs
+(e.g. to do the various parts of a parallel computation)
+you'll want the jobs to differ in their input files
+and/or their command-line arguments.
 
-
-For example, let's say you want to run a program on ten input files 'file0', 'file1', ..., 'file9'.
+For example, let's say you want to run a program on ten input files
+'file0', 'file1', ..., 'file9'.
 You might modify the above program with the following code:
 ```c
     char filename[256];
@@ -84,8 +86,9 @@ You might modify the above program with the following code:
 Note that you only need one workunit template file and one result template file.
 
 Now suppose you want to run a program against a single input file,
-but with ten command lines, '-flag 0', '-flag 1', ..., '-flag 9'.
-You might modify the above program with the following code:
+but with ten different command lines,
+'-flag 0', '-flag 1', ..., '-flag 9'.
+You might modify the above program as follows:
 ```c
     char command_line[256];
     ...
@@ -110,22 +113,22 @@ Again, you only need one input template file and one output template file.
 
 Two work generator programs are supplied with BOINC.
 
-### Sample work generator
-Many projects have an essentially infinite supply of work.
-This can be handled by a 'flow-controlled work generator'
+### Flow-controlled work generator
+
+Some projects have an essentially infinite supply of work.
+This can use a 'flow-controlled work generator'
 that tries to maintain a constant number of unsent jobs
 (typically a few hundred or thousand).
 It does this by periodically querying the BOINC database
 to find the number of unsent jobs.
 An example of this is ```sched/sample_work_generator.cpp```.
-You can easily modify this program to suit your application.
-
-In order to scan a directory for input files and create jobs therefrom,
-the default sample work generator can be adapted with a patch provided [here](https://boinc.berkeley.edu/trac/ticket/1202).
+You can modify this program to suit your application.
 
 ### make_work
+
 During the testing phase of a project,
-you may want to copy a given workunit as needed to maintain a constant supply of work.
+you may want to copy a given workunit as needed to maintain
+a constant supply of work.
 The daemon program
 ```
 make_work --wu_name name [--wu_name name2 ... ] --cushion N
@@ -133,19 +136,26 @@ make_work --wu_name name [--wu_name name2 ... ] --cushion N
 does this;
 it creates copies of the given workunits (cyclically) as needed to maintain a supply of at least N unsent results.
 Other command-line arguments:
-### **--max_wus N**
-exit after creating N workunits
-### **--one_pass**
-check if workunits are needed, if so create them, and exit.
+```
+--max_wus N
+```
+Exit after creating N workunits.
+```
+--one_pass
+```
+Check if workunits are needed, and if so create them.
+Then exit.
 
 Note: if you run the file_deleter and/or db_purge,
-the master workunit or its input files may be deleted (which will cause make_work to fail).
-To avoid this, give the master workunit a name that contains 'nodelete' as a substring.
+the master workunit or its input files may be deleted
+(which will cause make_work to fail).
+To avoid this, give the master workunit a name that contains 'nodelete'
+as a substring.
 This causes the file_deleter and db_purge to skip over it.
 
 It may be convenient to have a script that recreates the master workunit.
 For example:
 ```
 cp test_workunits/12ja04aa `bin/dir_hier_path 12ja04aa`
-bin/create_work -appname setiathome -wu_name sah_nodelete -wu_template templates/setiathome_wu_0 -result_template templates/setiathome_result_0 12ja04aa
+bin/create_work --appname setiathome --wu_name sah_nodelete --wu_template templates/setiathome_wu_0 --result_template templates/setiathome_result_0 12ja04aa
 ```

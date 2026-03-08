@@ -9,7 +9,7 @@ Users can create profiles containing text and/or pictures. These profiles are di
 ```xml
 <profile_screening>1</profile_screening>
 ```
- in your [config.xml file](ProjectConfigFile).
+ in your [[project configuration file]].
 
 You can customize the database queries used to select profiles for screening and for UOTD candidacy. To do so, define either of the functions
 

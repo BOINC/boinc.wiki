@@ -1,6 +1,6 @@
 BOINC has three paradigms for handling job input files.
 
-## Stream model
+## Local model
 
 For local job submission, like SETI@home.
 

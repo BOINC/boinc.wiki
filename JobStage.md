@@ -26,12 +26,6 @@ generate verbose output.
 **path** is the file to be staged.
 If **path** is a directory, all the files in that directory are staged.
 
-Note: **stage_file** was added to the BOINC trunk on 16 Oct 2012.
-If your server code is older than that, use
-```
-cp file_path `bin/dir_hier_path file_name`
-```
-
 You may also put input files on Web servers other than your BOINC server.
 In that case you must specify the URL, file size, and MD5 either in the [input template](JobTemplates)
 or as an argument to the **create_work** function or script.

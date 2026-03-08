@@ -1,5 +1,6 @@
 # Project configuration
-The following elements in the `<config>` section of your [config.xml](ProjectConfigFile) file
+The following elements in the `<config>` section of your
+[[project configuration file]]
 control various aspects of your project.
 Booleans default to false, and can be expressed as
 

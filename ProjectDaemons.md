@@ -1,7 +1,8 @@
 # Daemons
 
 **Daemons** are server programs that normally run continuously.
-Your project's daemons are described in its [config.xml](ProjectConfigFile) file, with elements of the form:
+Your project's daemons are described in its [[project configuration file]],
+with elements of the form:
 
 ```xml
 <daemon>

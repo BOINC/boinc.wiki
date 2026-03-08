@@ -54,24 +54,21 @@ and for users (job submitters).
 It eliminates the need to build Windows and Mac executables,
 and it lets users add new applications without help from admins.
 
+BUDA is a complete job-processing system,
+including job submission and input/output file handling.
+
 * [Setting up BUDA](BUDA-setup)
 
-### ... or build your own platform-specific applications
+### ... or build your own applications and job-processing systems
 
 BUDA has limitations,
 and it can only use volunteer computers that have Docker installed.
+
 BOINC provides other ways to package applications and process jobs.
+These are more powerful but also more complex;
+most of them involve programming (C++, Python, and/or PHP).
 
-* [[BOINC apps new]]
-
-Note: in general, files that are sent to clients
-(application files and input files) are 'immutable':
-once you've used a name for a given file,
-you can't use the same name for a file with different contents.
-To enforce this, files typically have version numbers or timestamps.
-
-BUDA hides this from users by automatically generating
-unique internal names for files.
+* [[Custom applications and job processing]]
 
 ### Attracting volunteers
 
@@ -83,7 +80,7 @@ and on Science United.
 * Publicize your project by whatever means are available to you:
 social media, Reddit, alumni magazines, conferences, etc.
 
-BOINC provides a number of features for attraction and retaining user:
+BOINC provides a number of features for attracting and retaining user:
 
 * [Volunteer issues](Project-volunteer-issues-new)
 

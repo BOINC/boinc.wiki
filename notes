@@ -244,41 +244,38 @@ goals
 
 
 ----------------
-Computing with BOINC
-
-    -> BOINC overview
-    -> projects and account managers
+outline
+[Computing with BOINC new]
+    [BOINC overview]
+        volunteer computing
+        economics
+    [BOINC projects]
+        projects, account managers
 
     1) use BOINC Central
-        pros and cons
-        -> BUDA user guide
+    [BOINC Central]
+    [BUDA overview]
+        [BUDA job submission]
+            [user file sandbox]
+        [BUDA setup]
+        [BUDA implementation]
+    [BUDA job submission]
 
-    2) create a project
-        -> Creating a BOINC project (new)
-        2a) using BUDA
-            -> Setting up BUDA
-        2b) not using BUDA
-            -> BOINC apps (new)
-        -> Project technical issues (new)
-        -> Project volunteer issues (new)
-
-Creating a BOINC project (new)
-BOINC apps:
-
-    -> platforms
-    -> plan classes
-    apps and app versions
-    jobs are submitted to apps
-
-    a project can have multiple apps.
-
-    -> building, packaging and deploying app versions
-        wrappers
-        update_versions
-
-    for each app you have to decide on:
-    -> job submission and control
-    -> retries and result validation
-    -> input file management
-    -> output file management
+    2) create your own a project
+    [organizational options]
+    [virtual campus computing center]
+    [Creating a BOINC project (new)]
+        [the BOINC database]
+        [project directory]
+        [project configuration file]
+    [Setting up BUDA]
+    
+    [Custom applications and job processing]
+        [developing and deploying app versions new]
+        [input file handling]
+        [job submission and control new]
+        [handling completed jobs]
+        [output file handling]
+    [project volunteer issues new]
+    [project technical issues new]
 

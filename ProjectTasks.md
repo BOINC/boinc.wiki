@@ -7,7 +7,9 @@
 
 Periodic tasks are short-running, but in case they aren't, the 'start' script detect when an instance is still running and won't start another instance.
 
-Your project's periodic tasks are described in its [config.xml](ProjectConfigFile) file, with elements of the following form:
+Your project's periodic tasks are described in its
+[[project configuration file]],
+with elements of the following form:
 
 ```xml
 <task>

@@ -88,7 +88,7 @@ and select one (the 'canonical instance') as being correct.
 In general app-specific is needed for jobs with floating-point arithmetic;
 however, [homogeneous redundancy](Homogeneous-redundancy) may let you use bitwise validation.
 
-## 6) Output file paradigm
+## 6) Output file handling
 
 When a client finishes a job, it uploads the output files
 into an 'upload hierarchy' (4096 directories).
@@ -102,9 +102,9 @@ and are deleted after the job is assimilated.
 * Batch-static: output files remain in the upload hierarchy
 and are deleted after the batch is retired.
 
-This is described in more detail [here](Output-file-paradigms).
+This is described in more detail [here](Output-file-handling).
 
-## 7) Input file paradigm
+## 7) Input file handling
 
 Similarly, input files are stored in a 'download hierarchy',
 from which they are downloaded by clients.
@@ -125,4 +125,4 @@ The other paradigms require file immutability
 (you can't reused filenames);
 the sandbox model paradigm does not.
 
-This is described in more detail [here](Input-file-paradigms).
+This is described in more detail [here](Input-file-handling).

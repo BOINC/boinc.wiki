@@ -25,7 +25,8 @@ Each daemon handles messages of a particular variety.
 
 To create a trickle handler daemon, modify the program sched/trickle_handler.cpp,
 replacing the function handle_trickle() with your own function.
-Add an entry in your [config.xml](ProjectConfigFile) to run this program as a daemon.
+Add an entry in your [[project configuration file]]
+to run this program as a daemon.
 
 ## Trickle-down messages
 

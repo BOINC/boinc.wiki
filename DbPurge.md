@@ -10,7 +10,7 @@ So when a workunit is purged, all its results are purged too.
 
 db_purge creates an archive/ directory and stores archive files there.
 
-db_purge is normally run as a daemon, specified in the [config.xml](ProjectConfigFile) file.
+db_purge is normally run as a daemon, specified in the [[project configuration file]].
 It has the following command-line options:
 
 ### **--app appname**

@@ -19,7 +19,7 @@ Typically validators and assimilators are application-specific,
 and you'll need to develop them (usually in C++) using
 frameworks supplied by BOINC.
 In some cases you may be able to use sample versions that are part of BOINC.
-Each program should be listed as a [daemon](ProjectDaemons) in the [config.xml](ProjectConfigFile) file.
+Each program should be listed as a [daemon](ProjectDaemons) in the [[project configuration file]].
 
 ## Submitting jobs
 

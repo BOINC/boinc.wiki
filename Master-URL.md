@@ -88,7 +88,7 @@ but it's probably more trouble than it's worth,
 and won't help with workunits that people already have
 in their client queue.
 1. Stop the project. Take the website down too.
-1. Replace the URL everywhere in [config.xml](ProjectConfigFile)
+1. Replace the URL everywhere in [[project configuration file]].
 1. Replace the scheduler URL in `html/users/schedulers.txt`.
 Its prefix should match the URL in [\<cgi_url> in config.xml](ProjectOptions#dirs).
 1. If you have [project-wide files](ProjectSkin),
