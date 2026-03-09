@@ -43,7 +43,7 @@ A BOINC project can serve more than one researcher.
 There are various [[organizational options]].
 For example, a project could serve as a [[virtual campus computing center]].
 
-* [[Creating a BOINC project new]]
+* [[Creating a BOINC project]]
 
 ### Use BUDA if possible
 
@@ -80,12 +80,12 @@ and on Science United.
 * Publicize your project by whatever means are available to you:
 social media, Reddit, alumni magazines, conferences, etc.
 
-BOINC provides a number of features for attracting and retaining user:
+BOINC provides a number of features for
 
-* [Volunteer issues](Project-volunteer-issues-new)
+* [[Volunteer recruitment and retention]]
 
 ### Project operation and maintenance
 
 Once your project is running, you'll need to deal with:
 
-* [Technical issues](Project-technical-issues-new)
+* [[Project operation and maintenance]]

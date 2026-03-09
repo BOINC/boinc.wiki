@@ -63,7 +63,7 @@ unique internal names for files.)
 
 BOINC provides several ways to build and package your applications.
 
-* [[Developing and deploying apps versions new]]
+* [[Developing and deploying appss]]
 
 ## Handling input files
 
@@ -76,7 +76,7 @@ and 'stage' them for downloading by clients:
 
 There are several options for submitting jobs:
 
-* [[Job submission and control new]]
+* [[Job submission and control]]
 
 ## Handling completed and timed-out jobs
 
