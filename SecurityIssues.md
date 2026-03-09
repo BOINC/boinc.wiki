@@ -19,7 +19,7 @@ These can be reduced using [replication or other result validation methods](Job-
 
 ## Malicious executable distribution
 
-BOINC uses [code signing](CodeSigning) to prevent this.
+BOINC uses [[Code signing]] to prevent this.
 Even if attackers break into a project's BOINC server,
 they will not be able to cause clients to accept a false code file.
 

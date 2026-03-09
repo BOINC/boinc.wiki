@@ -1,33 +1,39 @@
-BOINC has three paradigms for handling job input files.
+BOINC offers three paradigms for handling job input files.
 
 ## Local model
 
-For local job submission, like SETI@home.
+In this paradigm (typically used with local job submission)
+input files exist on the server prior to job submission.
+The programs or scripts that create jobs
+copy or move them to the download hierarchy,
+typically using [stage_file](JobStage).
 
-* Work generators create input files,
-stage them, and create jobs with them.
-* Transitioner mark WUs as FILE_DELETE_READY
-* File deleter deletes files.
+Files are deleted automatically after jobs are completed.
 
-This assumes each file is used by a single WU.
+This model assumes each file is used by a single job;
+otherwise a file could be deleted while still in use by
+a second job.
 
-## Job-file system
+## Remote input file management
 
-A more flexible system, used with remote job creation.
+In this model, input files are uploaded to the BOINC server
+via web RPCs.
+Files can be used by multiple jobs.
+This model is used with batch-oriented remote job submission.
+It uses two database tables:
 
-DB tables:
+* `job_file`: describes an input file;
+keeps track of what files are on the server.
+* `job_batch_assoc`: links a batch to an input file;
+a file is deleted only when all batches linked to it are retired.
 
-* job_file: describes an input file
-* job_batch_assoc: links batch and input file; deleted when batch is retired.
+Details are [here](Remote-input-file-management).
 
-Web RPCs
+## User file sandbox
 
-* query_file(): given a list of files, sees which are on server; creates associations.
-* upload_file(): uploads file, creates association.
-
-The user has to enforce immutability.
-
-## Sandbox system.
-
-Used for BUDA and other web-based job submission.
+In this model, job submitters can upload and manage files
+on the server, via a web interface.
+This is used for BUDA and other web-based job submission systems.
 Eliminates the need to think about immutability.
+
+Details are [here](User-file-sandbox).

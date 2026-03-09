@@ -4,9 +4,8 @@ Before launching your project (i.e. making it available for public participation
 make sure you have completed the following steps:
 
 * Test your application(s) on as wide a range of platforms as possible.  Just because it runs on your Windows box doesn't mean it will run on all Windows; same for Linux.  Do [beta testing](BetaTest) if possible.
-* Set up your [code signing system](CodeSigning).
+* Set up [[code signing system]].
 * Set up your [web configuration file](WebConfig).
-* Start following strict security practices: use an offline code signing machine, and [generate a new code-signing key](CodeSigning).
 * Set the [fp_benchmarks_weight](ProjectOptions#Credit) setting based on your application's characteristics.
 * Create [message boards](WebForum) as appropriate for your project.
 

@@ -1,6 +1,5 @@
 To add a new app version:
 
-* Generate [signature files](CodeSigning) for the version's files.
 * Create the directory structure described below,
    and place files and signatures there.
 * From the project's root directory, run `./bin/update_versions`.
@@ -44,7 +43,6 @@ See [BoincPlatforms](BoincPlatforms) for standardized platform names.
 The contents of a particular directory are:
 
 * Application files
-* Signature files (FILENAME.sig) (see [CodeSigning](CodeSigning))
 * A "version description file", **version.xml**
 
 ## The version description file
@@ -132,3 +130,13 @@ use an entry like:
     <logical_name>graphics_app</logical_name>
   </file>
 ```
+
+## Code signing
+
+If `update_versions` finds a code-signing private key in your `keys/` directory,
+it will use it to generate file signatures,
+and will print a warning about protecting the key.
+
+If you do code-signing on a separate machine,
+you must generate a signature file for each file in the app version.
+These files have names of the form `FILENAME.sig` (see [[Code signing]]).

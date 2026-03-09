@@ -1,29 +1,14 @@
-# Job-based input file management
-
-Input files of BOINC jobs must be available on a public web server.
-For projects that use [remote job submission](RemoteJobs),
-job submitters generally don't have login access to the BOINC server,
-so they can't store files there directly.
-
-There are several options:
-
-* Files are served from a publicly-accessible server,
-  possibly other than the BOINC server.
-  They must be managed, and file immutability enforced,
-  by a mechanism outside BOINC.
-* [[User file sandbox]]: job submitters maintain,
-  via a web interface, a set of files on the server.
-* **Job-based file management**: files are automatically transferred
-  from the submission machine to the BOINC server via Web RPCs.
-
-This document describes the latter mechanism.
+This document describes a system
+in which input files are transferred
+to the BOINC server via Web RPCs.
 
 In this system, you must supply physical names of files
 that are globally unique.
-The easiest way to do this is to include a hash of the file contents in the name.
+The easiest way to do this is to include
+a hash of the file contents in the name.
 
 File cleanup is based on file/batch associations.
-You must create a batch (with create_batch())
+You must create a batch (typically with the `create_batch()` RPC)
 before querying or uploading files.
 Each file can be associated with one or more batches.
 Files that are no longer associated with an active batch are
@@ -35,8 +20,7 @@ the RPC handler is html/user/job_files.php.
 
 ## Python binding
 
-The Python binding is part of the
-'BOINC_SERVER' class described in
+The Python binding is part of the 'BOINC_SERVER' class described in
 [remote job submission](RemoteJobs).
 This class provides two functions:
 ```python
@@ -49,12 +33,13 @@ are not currently on the server:
 {'absent_files': {'file': '1'}}
 ```
 For the other files, it creates batch/file associations as needed.
+
 ```python
 upload_files(local_names, phys_names, batch_id=0, delete_time=0)
 ```
 This first calls `query_files` to get a list of missing files.
 Then it uploads these files and creates batch/file associations.
-```python
+```
 
 ## C++ interface
 
@@ -73,11 +58,11 @@ extern int query_files(
 ```
 
 Inputs:
-* **project_url**: the project's master URL
-* **authenticator**: the job submitter's authenticator.
-* **boinc_names**: a duplicate-free list of the BOINC's physical names of the files.
+* `project_url`: the project's master URL
+* `authenticator`: the job submitter's authenticator.
+* `boinc_names`: a duplicate-free list of the BOINC's physical names of the files.
   These typically will include a hash (e.g. MD5) of the file contents.
-* **batch_id**: the ID of a batch whose jobs will reference the files
+* `batch_id`: the ID of a batch whose jobs will reference the files
   (these jobs need not exist yet).
   The operation will fail if the user is not authorized to
   submit jobs to the batch's application.
@@ -87,9 +72,9 @@ If it does, create an association to the given batch.
 
 Output:
 * return value: nonzero on error
-* **absent_files**: a list of files not present on the server
+* `absent_files`: a list of files not present on the server
   (represented as indices into the boinc_names vector).
-* **error_message**: if error, an explanatory string.
+* `error_message`: if error, an explanatory string.
 
 ```c
 extern int upload_files (
@@ -103,20 +88,20 @@ extern int upload_files (
 ```
 
 Inputs:
-* **project_url, authenticator, batch_id**: as above.
-* **paths**: a list of paths of files to be uploaded
-* **boinc_names**: a list of BOINC names of these files (see above).
-* **batch_id**: the ID of a batch with which the files are associated.
+* `project_url, authenticator, batch_id`: as above.
+* `paths`: a list of paths of files to be uploaded
+* `boinc_names`: a list of BOINC names of these files (see above).
+* `batch_id`: the ID of a batch with which the files are associated.
   The operation will fail if the user is not authorized to submit jobs to the batch's application.
 
 Action: Upload the files, and create associations to the given batch.
 
 Output:
 * return value: nonzero on error
-* **error_message**: if error, an explanatory string.
+* `error_message`: if error, an explanatory string.
 
 If you use this system, periodically run the script
-**html/ops/delete_job_files**.
+`html/ops/delete_job_files`.
 This will delete files that are no longer associated with an active batch.
 
 ## File size limits

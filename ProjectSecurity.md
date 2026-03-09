@@ -22,6 +22,4 @@ Secure your source-code repository, and examine all checkins.
 If your application uses third-party libraries, make sure they're safe.
 Read about [Secure Programming for Linux and Unix](http://www.dwheeler.com/secure-programs/Secure-Programs-HOWTO/index.html),
 especially if your application does network communication.
-* Use BOINC's [code-signing mechanism](CodeSigning),
-and use a disconnected and physically secure code-signing computer.
-
+* Use BOINC's [[Code signing]] mechanism.

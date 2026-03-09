@@ -13,13 +13,12 @@ and
 [C++](RemoteJobs#c-binding).
 These bindings differ slightly; they expose different details of the Web RPCs.
 
-APIs for [staging input files](RemoteInputFiles)
-and [fetching output files](RemoteOutputFiles)
+APIs for [fetching output files](RemoteOutputFiles)
 are described elsewhere.
 
 There are various options for managing input files.
-For example,
-[job-based file management](RemoteInputFiles#Job-basedfilemanagement),
+For example, the
+[[remote input file management]] system
 maintains batch/file associations, allowing the deletion of
 files when they are no longer used.
 In this case the order of operations is:
@@ -204,7 +203,7 @@ Return counts of jobs in various states:
 ```
 
 The `BOINC_SERVER` class also provides functions for
-[uploading input files](RemoteInputFiles).
+[[remote input file management]].
 
 An example of uploading input files and submitting jobs:
 ```python

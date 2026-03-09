@@ -5,10 +5,10 @@ BOINC applications run in an unprivileged user account,
 to limit the ability of project applications to access
 files outside of the BOINC directory or to cause other problems.
 
-Starting with version 5.5.4, the Macintosh version of BOINC does account-based sandboxing.
-Account-based sandboxing will be added to the Windows version starting in version 6.0.
+Account-based sandboxing was introduced in
+Mac version 5.5.4 and Windows version 6.0.
 
-On Linux and Windows, you can implement account-based sandboxing
+On Linux, you can implement account-based sandboxing
 by creating a new, unprivileged account,
 and installing BOINC under that account.
 

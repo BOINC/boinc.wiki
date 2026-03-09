@@ -1,5 +1,3 @@
-# Code signing
-
 When a project is created, an RSA key pair is created
 in the project's `key/` directory.
 The public key is sent to clients when they attach to the project.
@@ -13,30 +11,41 @@ from using your project to distribute malware.
 This could result in the end of your project,
 and would negatively impact all BOINC projects.
 
-This system is significantly weakened if the private key
+This system is weakened if the private key
 is left unencrypted on your server.
+We suggest that you keep the private key file encrypted:
+```
+gpg --symmetric --cipher-algo AES256 keys/code_sign_private
+(enter passphrase)
+rm keys/code_sign_private
+```
+Before adding app versions, decrypt it:
+```
+gpg -o keys/code_sign_private --decrypt keys/code_sign_private.gpg
+```
+... and encrypt it again when you're done.
+Keep the passphrase secure, and don't lose it.
 
-At the minimum, you should keep the private key file encrypted
-(with a password, perhaps using gpg).
-When you are adding app versions, decrypt it,
-then encrypt it again when you're done.
+## Using a separate code signing machine.
 
-This can potentially be broken with a key sniffer.
-If you want to be extremely secure:
+The above can potentially be broken with a key sniffer.
+If you want to be extremely secure,
+you can do signing on a separate computer.
 
-* Use a separate "code signing machine".
-After being set up,
-this computer must remain physically secure and disconnected from the network.
+* Install [crypt_prog](KeySetup) on the code signing machine.
+
+* Disconnect the computer.
+It must remain physically secure and disconnected from the network.
 You'll need a mechanism for moving files to and from the code-signing machine.
 such as a USB memory stick.
-* Install [crypt_prog](KeySetup) on the code signing machine.
-* Run `crypt_prog -genkey` to create a code-signing key pair.
+
+* Run `crypt_prog --genkey` to create a code-signing key pair.
 Copy the public key to your server.
 Keep the private key on the code-signing machine,
-make a permanent, secure copy of the key pair
-(e.g. on a USB stick) and delete all other copies of the private key.
+make a permanent, secure copy of the key pair (e.g. on a USB stick).
+
 * To sign an executable file, move it to the code-signing machine,
-run `crypt_prog -sign` to produce the signature file,
+run `crypt_prog --sign` to produce the signature file,
 then move the signature file to your server.
 * Use [update_versions](Adding-app-versions) to install your application,
 including its signature files, in the download directory and database.

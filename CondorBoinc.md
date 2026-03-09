@@ -224,11 +224,10 @@ project URL and authenticator as an argument to each GAHP request.
 ## Data model
 
 The BOINC GAHP uses BOINC's
-[content-based file management system](RemoteInputFiles#Content-basedfilemanagement)
-to manage input files.
+[[Remote input file management]] system.
 In this system, files are stored on the BOINC server
 with names based on their MD5.
-This provides automatic file immutability
+This provides automatic file immutability.
 It minimizes server disk usage and network transfer in cases where
 a given file is used by many jobs or batches.
 

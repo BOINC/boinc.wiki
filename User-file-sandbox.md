@@ -14,6 +14,15 @@ Unlike most files in BOINC, sandbox files are not immutable.
 You can delete a file,
 then upload a different file with the same name.
 
+## Using sandbox files in job submission
+
+Web-based job submission systems written in PHP
+can use a set of utility functions in `html/inc/sandbox.inc`
+to enumerate sandbox files, get their paths, and stage them.
+
+When copying a sandbox file, these systems should rename them
+with a descriptive and unique names (e.g. include the file's MD5 in the name).
+
 ## Implementation
 
 The files are stored in a "sandbox directory"

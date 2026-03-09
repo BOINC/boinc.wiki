@@ -27,7 +27,7 @@ Each
 ## Remote job submission
 
 * [[Remote job submission]]
-  * [Job-based input file management](RemoteInputFiles)
+  * [[Remote input file management]]
   * [Remote access to output files](RemoteOutputFiles)
   * [Job submission, monitoring, and control](RemoteJobs)
   * [Logging of remote job submission](RemoteLogs)

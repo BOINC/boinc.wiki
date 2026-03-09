@@ -71,14 +71,7 @@ contain authentication information.
 
 ## Do code signing
 
-If hackers break into your server, and your code-signing private key
-is there, they could in theory use your project to
-distribute malware all your volunteers.
-That would be the end of your project,
-and a PR disaster for BOINC and volunteer computing.
-
-You can prevent this by code-signing your executables
-on a secure, unconnected machine, as described [here](CodeSigning).
+... and protect your signing key as described [here](Code-signing).
 
 ## Get listed
 [Contact us](Contact-BOINC) and ask to have your project listed by BOINC.

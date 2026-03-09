@@ -9,7 +9,9 @@ that interact with BOINC components:
 * [Aggregate credit statistics](StatsXml): Web RPCs for getting cross-project credit data for hosts, teams and users.
 * [Web RPCs](WebRpc): These interfaces let a program or web site obtain information about projects, and create/edit entities (users, teams, hosts) on projects.
 * [Local editing of preferences](PrefsOverride): This mechanism lets you write programs for local editing of preferences.
-* APIs for [remote job submission](RemoteJobs), [management of input files](RemoteInputFiles), and [fetching output files](RemoteOutputFiles).
+* APIs for [remote job submission](RemoteJobs),
+[[remote input file management]],
+and [fetching output files](RemoteOutputFiles).
 * [Cross-project user identification](CrossProjectUserId)
 * [Keywords](DesignKeywords)
 * [Specialized download pages](DownloadInfo)

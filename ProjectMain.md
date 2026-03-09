@@ -89,7 +89,7 @@ most of it is for advanced features that you probably won't need.
 * [Security issues](SecurityIssues)
   * [Server security](ProjectSecurity)
   * [Encryption utility program](KeySetup)
-  * [Code signing](CodeSigning)
+  * [[Code signing]
 * [Launching your project](ProjectLaunch)
 * [Using Secure Socket Layer (SSL)](SecureHttp)
 * Internals
@@ -110,7 +110,7 @@ most of it is for advanced features that you probably won't need.
   * [[User file sandbox]]
   * Examples: [LAMMPS](LammpsRemote), [Tree threader](TreeThreader)
 * [Remote job submission](RemoteOverview)
-  * [Job-based input file management](RemoteInputFiles)
+  * [[Remote input file management]]
   * [Remote access to output files](RemoteOutputFiles)
   * [Job submission, monitoring, and control](RemoteJobs)
   * [Logging of remote job submission](RemoteLogs)
