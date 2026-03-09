@@ -1,39 +1,91 @@
-BOINC is a platform for 'volunteer computing':
-using lots of consumer devices (desktops, laptops, tables, phones)
-to do scientific computing.
-The goal of BOINC is to provide large computing power at small cost.
+BOINC is a platform for 'volunteer computing',
+in which consumer devices (desktops, laptops, tablets, smartphones)
+are used for high-throughput scientific computing.
+The goal of BOINC is to provide computational scientists
+with lots of computing power at a little or no cost.
 
-For help with BOINC, post to the
+* See [an overview of BOINC](BOINC-overview).
+* At the highest level, the BOINC world consists of
+independent 'projects' (like LHC@home and Einstein@home).
+Volunteers can donate computing power to one or more projects,
+and can use 'account managers' to simplify this.
+[Details](BOINC-projects).
+
+If you have questions, [contact us](Contact-BOINC).
+To contact admins of existing BOINC projects, post to the
 [BOINC projects email list](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects).
 
-## Introductory docs
+## Use BOINC Central
 
-* [BOINC overview](BOINC-overview)
-* [BOINC projects](BOINC-projects)
-* [Create a BOINC server (cookbook)](Create-a-BOINC-server-(cookbook)) &middot; [<img src=" https://github.com/BOINC/boinc/wiki/images/video-icon-8040.png" width=30px valign=bottom title="Watch video">](https://www.youtube.com/watch?v=mbAM-T09Tkk)
-* [BOINC apps (introduction)](BOINC-apps-(introduction))
-* [[Running Linux apps on BOINC]]
-  * [BOINC Universal Docker App](BUDA-overview) &middot; [job submission](BUDA-job-submission) &middot; [setup](BUDA-setup) &middot; [implementation](BUDA-implementation)
-  * [[Docker apps]] &middot; [Cookbook](Docker-app-cookbook)
-  * [[WSL apps]] &middot; [Cookbook](WSL-cookbook)
-  * [VirtualBox apps](VboxApps) &middot; [Cookbook](Deploy-Linux-apps-using-VirtualBox-(cookbook))
-* Job processing
-  * [Introduction](Job-processing-(introduction)) &middot; [Cookbook](Job-processing-(cookbook))
-* Error handling
-  * [Introduction](Error-handling-(introduction)) &middot; [Cookbook](Error-handling-(cookbook))
-* [Going public](Going-public)
+The easiest way to compute with BOINC is to
+use [BOINC Central](https://boinc.berkeley.edu/central),
+a project at UC Berkeley.
+It uses a Docker-based system called [BUDA](BUDA-overview).
+To use BOINC Central, you just need to:
 
-## Advanced docs
+* Register with BOINC Central.
+* Package your application (Linux-based, Intel or ARM) using Docker.
+* Manage your apps and submit jobs through [a simple web interface](BUDA-job-submission).
 
-* [Documentation index](ProjectMain)
+## ... or create your own BOINC project
 
-***
+Alternatively, you can create and operate your own BOINC project.
+This can potentially give you more computing power than BOINC Central.
+It also gives you control over apps and job submission;
+you don't have to use BUDA.
 
-Old (mostly outdated) docs:
+However, it requires that you buy or rent server hardware,
+and that you have various technical skills
+(Linux sysadmin, MySQL, network management).
+You may also need to attract and retain volunteers.
 
-* [Create a BOINC server using a VM image with BOINC software pre-installed](CreateProjectCookbook).
-Note: this image is out of date.
-* [Create a BOINC server on AWS](QuickStart) using the same VM image.
-* [Create a BOINC server using Docker](https://github.com/marius311/boinc-server-docker/blob/master/docs/cookbook.md)
-Note: the Docker images are out of date.
-* [External docs](OtherProjectDocs)
+A BOINC project can serve more than one researcher.
+There are various [[organizational options]].
+For example, a project could serve as a [[virtual campus computing center]].
+
+* [[Creating a BOINC project new]]
+
+### Use BUDA if possible
+
+We recommend that you use BUDA to package
+applications and handle job processing.
+BUDA makes things simple both for project admins
+and for users (job submitters).
+It eliminates the need to build Windows and Mac executables,
+and it lets users add new applications without help from admins.
+
+BUDA is a complete job-processing system,
+including job submission and input/output file handling.
+
+* [Setting up BUDA](BUDA-setup)
+
+### ... or build your own applications and job-processing systems
+
+BUDA has limitations,
+and it can only use volunteer computers that have Docker installed.
+
+BOINC provides other ways to package applications and process jobs.
+These are more powerful but also more complex;
+most of them involve programming (C++, Python, and/or PHP).
+
+* [[Custom applications and job processing]]
+
+### Attracting volunteers
+
+Once your project is working and fully tested, you'll need to get volunteers.
+Here are some steps:
+
+* [Contact us](Contact-BOINC) to get your project listed on the BOINC web site
+and on Science United.
+* Publicize your project by whatever means are available to you:
+social media, Reddit, alumni magazines, conferences, etc.
+
+BOINC provides a number of features for attracting and retaining user:
+
+* [Volunteer issues](Project-volunteer-issues-new)
+
+### Project operation and maintenance
+
+Once your project is running, you'll need to deal with:
+
+* [Technical issues](Project-technical-issues-new)
