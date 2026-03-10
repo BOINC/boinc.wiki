@@ -14,7 +14,7 @@ buda/
         x86_64-pc-linux-gnu__docker/
 ```
 
-Download the current version of the Docker wrapper
+[Download the current version of the Docker wrapper](Docker-wrapper-release-notes)
 for each platform and put it in the corresponding directory.
 
 In each of these directories, create a file `version.inc` containing
