@@ -1,37 +1,5 @@
-# Web site customization
-
-## Customizing the default web site
-When you create a BOINC project using [make_project](MakeProject),
-a web site is created for you.
-This consists of a front page (`html/user/index.php`),
-which links to pages where users can log in,
-edit preferences, create profiles, and so on.
-
-Before your project goes public,
-you'll want to change this web site as follows:
-* Add and alter content:
-  * Edit the main page (`index.php`).
-  * Add new pages, linked to from the main page.
-     These might describe your project's research, its leadership team, etc.
-     Typically these are .php files of the form
-```php
-<?php
-require_once("../inc/util.inc");
-page_head("Title");
-... content
-page_tail();
-?>
-```
-* Customize page headers and footers (see below).
-* Set config options (see below).
-
-* Give the web site a graphical identity (fonts, color scheme).
- Do this [using CSS stylesheets](StyleSheets).
-
-Your web site has a large impact on your project's ability to
-[recruit and retain participants](VolunteerRecruit).
-
 ## Web configuration file
+
 The file `html/project/project.inc` serves as a configuration file for your web site.
 It exists in a separate directory (html/project) so that you can put all project-specific web files there
 (create symbolic links from `html/inc` and `html/user`).

@@ -1,12 +1,28 @@
+Much of this is based on [the results of the BOINC user survey](https://boinc.berkeley.edu/poll/poll_results.php);
+study this yourself.
+
+Most of these suggestions involve writing prose to be read
+by the general public.
+Find a good writer.
+This could be one of your students,
+a friend, or a professional writer.
+
+English is the most widely-spoken language among BOINC participants;
+you should probably use it as the main language for web materials and email.
+BOINC provides mechanisms for [Web site translation](TranslateIntro);
+it's generally easy to get volunteers to do this.
+
+## Publicity
+
+* [Getting publicity](Publicity)
+
 ## Project web site
 
-* [Customize web site content](WebConfig)
+* [Goals](Project-web-site)
+* [Web configuration file](WebConfig)
 * [Customize web site appearance with CSS](StyleSheets)
-* [Creating and managing message boards](WebForum)
-* [Project news](ProjectNews)
 * [Web site translation](TranslateProject)
 * [Server status page](ServerStatus)
-* [Profile screening](ProfileScreen)
 * [Caching](WebCache)
 
 ## Web features
@@ -16,23 +32,20 @@
 * [Badges](BadgeDoc)
 * [Accepting donations through PayPal](PayPalDonations)
 * [Controlling account creation](AccountControl)
-
-## Integration with other web frameworks (unsupported)
-
-* [Integration with MediaWiki](MediaWiki)
-* [Integration with WordPress](WordPressInt)
-* [Integration with Drupal](DrupalIntegration)
+* [Profile screening](ProfileScreen)
 
 ## Communicating with volunteers
 
-* [Dealing with spam](ProtectionFromSpam)
-* [Recruiting and retaining volunteers](VolunteerRecruit)
+* [[Mass emails]]
+* [Creating and managing message boards](WebForum)
+* [Project news](ProjectNews)
 * [GUI URLs](GuiUrls)
 * [Notices](ProjectNotices)
 * [Requiring that volunteers accept Terms of Use](TermsOfUse)
 
 ## Miscellaneous
 
+* [Dealing with spam](ProtectionFromSpam)
 * [Adding graphics to the manager's simple view](ProjectSkin)
 * [Blacklisting hosts](BlackList)
 * [Export credit data as XML](DbDump)

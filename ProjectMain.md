@@ -172,7 +172,7 @@ most of it is for advanced features that you probably won't need.
 
 ## Communicating with volunteers
 
-* [Recruiting and retaining volunteers](VolunteerRecruit)
+* [[Volunteer recruitment and retention]
 * [GUI URLs](GuiUrls)
 * [Notices](ProjectNotices)
 * [Requiring that volunteers accept Terms of Use](TermsOfUse)

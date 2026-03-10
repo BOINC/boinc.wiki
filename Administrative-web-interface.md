@@ -1,5 +1,3 @@
-# Administrative web interfaces
-
 ## Server status page
 
 Each project has a **server status page** (project_url/server_status.php).
@@ -22,7 +20,7 @@ not visible to the public, that lets project administrators
 * [Screen user profiles](ProfileScreen)
 * Administer "special users" (e.g., forum moderators)
 * Create and edit applications and app versions
-* Send mass email to users (note: a more flexible way of doing this is described [here](VolunteerRecruit)).
+* Send mass email to users (note: a more flexible way of doing this is described [here](Mass-emails)).
 * Send emails to users with malfunctioning hosts.
 * See a distribution of how many FLOPs results are using.
 * Cancel workunits

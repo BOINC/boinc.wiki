@@ -78,11 +78,8 @@ Here are some steps:
 
 * [Contact us](Contact-BOINC) to get your project listed on the BOINC web site
 and on Science United.
-* Publicize your project by whatever means are available to you:
-social media, Reddit, alumni magazines, conferences, etc.
-
-BOINC provides a number of features for
-
+Contact BAM! go get listed there
+.
 * [[Volunteer recruitment and retention]]
 
 ### Project operation and maintenance

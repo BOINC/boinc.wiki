@@ -62,15 +62,22 @@ Write [statistics data to XML files](DbDump) for export. Recommended period: 1 d
 ### update_profile_pages.php
 Generate HTML files with lists of links to user profiles, organized alphabetically and by country. Recommended period: a few days.
 ### update_stats
-Update the recent average credit fields of users, teams, and hosts. This is important if you use send personalized [mass emails](VolunteerRecruit) or [reminder emails](VolunteerRecruit), or use recent credit to enable message-board posting. Recommended period: daily.
+Update the recent average credit fields of users, teams, and hosts. This is important if you use send personalized [mass emails](Mass-emails) or [reminder emails](Mass-emails),
+or use recent credit to enable message-board posting.
+Recommended period: daily.
+
 ### update_uotd.php
 Select a new User of the Day. Period: 1 day.
+
 ### update_forum_activities.php
 Recompute 'popularity' estimates for threads and posts in the Questions and Answers message boards. Recommended period: 1 hour.
+
 ### team_import.php
 Import new [BOINC-wide teams](TeamImport) from a central repository.
+
 ### notify.php
 Send notification digest emails to users.  Recommended period: 1 day
+
 ### delete_expired_tokens.php
 Delete tokens stored on the token table (such as tokens used in confirming email address change or confirming the user wants to delete their account).  Recommended period: 1 day
 ### delete_expired_users_and_hosts.php
