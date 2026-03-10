@@ -171,7 +171,7 @@ To not receive future emails from Test Project,
 </html>
 ```
 ```
-failed_text`
+failed_text
 ```
 Text message sent to failed users. Example:
 ```

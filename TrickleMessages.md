@@ -19,7 +19,7 @@ Each daemon handles messages of a particular variety.
 (This is used, typically, to distinguish different applications.) Example uses:
 * The application sends a trickle-up message containing its current runtime,
    so that users can be granted credit incrementally (rather than waiting until the end of the work unit).
-   BOINC supplies [a trickle handler for this purpose](CreditOptions).
+   BOINC supplies [a trickle handler for this purpose](Credit-options).
 * The application sends a trickle-up message containing a summary of the computational state,
    so that server logic can decide if the computation should be aborted.
 

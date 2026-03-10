@@ -1,5 +1,3 @@
-# Credit options
-
 "Credit" is a number associated with completed jobs,
 reflecting how much floating-point computation was (or could have been) done.
 For CPU applications the basic formula is:

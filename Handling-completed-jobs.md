@@ -1,17 +1,17 @@
 
 * [Job replication](Job-replication)
-  * [Homogeneous redundancy](Homogeneous-Redundancy)
-  * [Homogeneous App Version](Homogeneous-App-Version)
-  * [Adaptive replication ](Adaptive-Replication)
+  * [[Homogeneous redundancy]]
+  * [[Homogeneous App Version]]
+  * [[Adaptive replication ]]
 * [Validators](Validators)
-  * [Standard validators](Standard-validators)
-  * [Validators in scripting languages](Validators-in-scripting-languages)
-  * [Validators in C](Validators-in-c)
-  * [Assigning credit to jobs](CreditOptions)
+  * [[Standard validators]]
+  * [[Validators in scripting languages]]
+  * [[Validators in C]]
+  * [[Credit options]]
 * [Handling completed jobs (assimilation)](Assimilation-introduction)
-  * [Standard assimilators](Standard-assimilators)
-  * [Assimilators in scripting languages](Assimilators-in-scripting-languages)
-  * [Assimilators in C](Assimilators-in-c)
+  * [[Standard assimilators]]
+  * [[Assimilators in scripting languages]]
+  * [[Assimilators in C]]
 
 * [APIs for job-processing programs](BackendUtilities)
 * [The status of completed jobs](JobStatus)

@@ -51,7 +51,7 @@ If not specified, the given defaults will be used.
 
 ### --command_line "-flags foo"
 ### --credit X
-Set the [pre-assigned credit](CreditOptions) for this job.
+Set the [pre-assigned credit](Credit-options) for this job.
 ### --delay_bound x
 default 1 week
 ### --hr_class N

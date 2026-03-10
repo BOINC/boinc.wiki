@@ -138,7 +138,7 @@ most of it is for advanced features that you probably won't need.
 * [Multi-size applications](MultiSize)
 * [Condor/BOINC integration](CondorBoinc)
 * [Pinning jobs to app version numbers](JobPinning)
-* [Assigning credit to jobs](CreditOptions)
+* [[Credit options]]
 * [Accelerated batch completion](Batch-acceleration)
 * [Batch auto-retire](Batch-auto-retire)
 

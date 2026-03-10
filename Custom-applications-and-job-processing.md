@@ -63,7 +63,7 @@ unique internal names for files.)
 
 BOINC provides several ways to build and package your applications.
 
-* [[Developing and deploying appss]]
+* [[Developing and deploying apps]]
 
 ## Handling input files
 
