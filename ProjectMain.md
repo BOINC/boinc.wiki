@@ -146,10 +146,10 @@ most of it is for advanced features that you probably won't need.
 
 * [Server trouble-shooting](Server-trouble-shooting)
 * [Upgrading a project's server software](ToolUpgrade)
-  * [Server software change log](ServerUpdates)
+  * [[Server release notes]]
 * [Increasing server capacity](MultiHost)
 * [Log rotation](LogRotate)
-* [Watchdogs](WatchDog)
+* [[Watchdogs]]
 * [Stripcharts](StripChart)
 
 ## Project web site

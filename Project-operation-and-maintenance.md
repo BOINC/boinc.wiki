@@ -16,7 +16,7 @@
 * [Upgrading a project's server software](ToolUpgrade)
 * [Increasing server capacity](MultiHost)
 * [Log rotation](LogRotate)
-* [Watchdogs](WatchDog)
+* [[Watchdogs]]
 
 ## Miscellaneous
 

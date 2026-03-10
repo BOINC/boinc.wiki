@@ -5,7 +5,7 @@ The goal of BOINC is to provide computational scientists
 with lots of computing power at a little or no cost.
 
 * See [an overview of BOINC](BOINC-overview).
-* At the highest level, the BOINC world consists of
+* The BOINC world consists of
 independent 'projects' (like LHC@home and Einstein@home).
 Volunteers can donate computing power to one or more projects,
 and can use 'account managers' to simplify this.
@@ -44,11 +44,12 @@ There are various [[organizational options]].
 For example, a project could serve as a [[virtual campus computing center]].
 
 * [[Creating a BOINC project]]
+* Cookbook video: <img src=" https://github.com/BOINC/boinc/wiki/images/video-icon-8040.png" width=30px valign=bottom title="Watch video">](https://www.youtube.com/watch?v=mbAM-T09Tkk)
 
 ### Use BUDA if possible
 
 We recommend that you use BUDA to package
-applications and handle job processing.
+applications and do job processing.
 BUDA makes things simple both for project admins
 and for users (job submitters).
 It eliminates the need to build Windows and Mac executables,
@@ -66,7 +67,7 @@ and it can only use volunteer computers that have Docker installed.
 
 BOINC provides other ways to package applications and process jobs.
 These are more powerful but also more complex;
-most of them involve programming (C++, Python, and/or PHP).
+most of them involve programming (in C++, Python, and/or PHP).
 
 * [[Custom applications and job processing]]
 

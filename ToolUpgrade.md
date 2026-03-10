@@ -1,9 +1,11 @@
 # Upgrading server software
 
-The BOINC server software (scheduler, daemons, web pages) is continually improved and debugged.
-We recommend that projects upgrade whenever a new server_stable version is released.
-There may also be points where upgrades are mandatory to continue working with current client software.
-We maintain a list of [recent changes](ServerUpdates).
+The BOINC server software (scheduler, daemons, web pages)
+is continually improved and debugged.
+We recommend that projects upgrade whenever a new version is released.
+There may also be points where upgrades are needed
+to continue working with current client software.
+We maintain a set of [[Server release notes]].
 
 The steps required to upgrade are as follows:
 

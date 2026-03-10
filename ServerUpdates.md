@@ -1,3 +1,5 @@
+DEPRECATED; see [[Server release notes]]
+
 The following briefly describe major additions to the API and server code.
 There are also frequent bug fixes, which are not shown here.
 See the git commit log for these.
