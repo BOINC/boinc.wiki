@@ -1,25 +1,35 @@
-# The BOINC database
-
 BOINC stores information in a MySQL database. The main tables are:
 
-### platform
-Compilation targets of the core client and/or applications.
-### app
+```
+platform
+```
+See [[BOINC platforms]].
+```
+app
+```
 Applications.
-### app_version
+```
+app_version
+```
 Application versions
-### user
+```
+user
+```
 Describes users, including their email address, name, encrypted password, and authenticator.
-### host
+```
+host
+```
 Describes hosts.
-### workunit
+```
+workunit
+```
 Describes workunits.
 The input file descriptions are stored in an XML document in a blob field.
-### result
+```
+result
+```
 Describes results.
-Includes a 'state' (whether the result has been dispatched).
-Stores a number of items relevant only after the result has been returned:
-CPU time, exit status, and validation status.
+The output file descriptions are stored in an XML document in a blob field.
 
 The database is created by the [make_project](MakeProject) script.
 Normally you don't have to directly examine or manipulate the database.

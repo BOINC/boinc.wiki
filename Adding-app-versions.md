@@ -39,7 +39,7 @@ or have the form MAJOR.MINOR, with MINOR < 100.
 The directories within a version correspond to app versions.
 Their names have the form PLATFORM or PLATFORM__PLANCLASS
 (note that two underscores separate PLATFORM and PLAN_CLASS).
-See [BoincPlatforms](BoincPlatforms) for standardized platform names.
+See [[BOINC platforms]] for standardized platform names.
 The contents of a particular directory are:
 
 * Application files

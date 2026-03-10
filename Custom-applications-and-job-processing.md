@@ -27,7 +27,7 @@ BOINC decides what app version to use when sending a job to a host.
 ### Platforms and plan classes
 
 A **platform** is the combination of an operating and processor type.
-BOINC defines [a set of platforms](BoincPlatforms).
+BOINC defines [a set of platforms](BOINC-platforms).
 App versions are associated with platforms.
 
 Some app version have more specific requirements;

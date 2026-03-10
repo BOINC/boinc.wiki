@@ -40,7 +40,7 @@ The easiest way to do this is to change the project.xml, e.g.
         <min_version>415</min_version>
     </app>
 ```
-and then run [xadd](XaddTool).
+and then run [[xadd]].
 
 This, however, requires you to specify exactly one app version that is to be used for a given workunit at the time when the work is generated. This migth not work in all cases, e.g. if you issue a new app version (possibly for a few platforms only) that is compatible to the previous one, but not to the pre-previous one, and you have still workunits for the oldest app version in the DB. Another issue might be that you are using some other workunit generator than BOINC's create_work tool, and thus the Workunit DB field is not (easily) accessible to you when you create the workunit.
 

@@ -82,7 +82,7 @@ most of it is for advanced features that you probably won't need.
   * [Project options](ProjectOptions)
   * [Daemons](ProjectDaemons)
   * [Periodic tasks](ProjectTasks)
-* [Adding applications/platforms](XaddTool)
+* [Adding applications/platforms](xadd)
 * [[Adding app versions]]
 * [[Administrative web interface]]
 * [Project control](StartTool)

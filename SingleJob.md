@@ -23,7 +23,7 @@ specifies an output file.
 ### **--stdout name**
 direct the program's stdout to the given file.
 ### **--platform**
-the [platform](BoincPlatforms) on which the program is to be run (default: the server's platform; assumed to be Linux).
+the [platform](BOINC-platforms) on which the program is to be run (default: the server's platform; assumed to be Linux).
 
 You can include as many --infile and --outfile options as you want,
 and at most one of others.

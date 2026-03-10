@@ -41,7 +41,7 @@ You can designate application as "beta",
 and only beta-test users will be sent jobs for these apps.
 To do this:
 
-* Create a new [application](AppVersion) using [xadd](XaddTool)
+* Create a new [application](AppVersion) using [[xadd]].
    or the [[administrative web interface]].
    Mark the app as "beta", e.g. by including
    `<beta>1</beta>` in the `<app>` element.

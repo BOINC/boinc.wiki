@@ -1,15 +1,15 @@
-# xadd - tool for adding database items
-
-**xadd** adds [platform](BoincPlatforms) and [application](AppVersion) records to the BOINC database.
-Information is read from an XML file **project.xml** in the project's root directory.
-Run **xadd** from the project root directory, i.e.:
+**xadd** adds [[BOINC platforms]] and [application](AppVersion)
+records to the BOINC database.
+Information is read from an XML file `project.xml`
+in the project's root directory.
+Run `xadd` from the project root directory, i.e.:
 
 ```
 cd ~/projects/project_name
 ./bin/xadd
 ```
 
-The structure of **project.xml** is:
+The structure of `project.xml` is:
 ```xml
   <boinc>
     <app>
@@ -37,7 +37,7 @@ The structure of **project.xml** is:
   </boinc>
 ```
 
-**xadd** adds new entries, and updates the **user_friendly_name** of existing entries.
+`xadd` adds new entries, and updates the `user_friendly_name` of existing entries.
 To change other fields, use the [[administrative web interface]].
 To remove entries, edit the database directly with SQL.
 

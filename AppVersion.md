@@ -24,8 +24,8 @@ Optional properties:
 * Whether the application is [non-CPU-intensive](NonCpuIntensive).
 
 A project can have many applications.
-Applications can be created using the [xadd](XaddTool) utility,
-based on a description in the **project.xml** file.
+Applications can be created using [[xadd]].
+based on a description in the `project.xml` file.
 Applications can be created or edited using the Manage Applications page of the
 [[administrative web interface]].
 

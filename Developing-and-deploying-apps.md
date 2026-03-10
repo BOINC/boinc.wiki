@@ -25,7 +25,7 @@ These needs are described by 'plan classes'.
 
 ## Tools
 
-* [Adding applications/platforms](XaddTool)
+* [Adding applications and platforms](xadd)
 * [[Adding app versions]]
 
 Native apps

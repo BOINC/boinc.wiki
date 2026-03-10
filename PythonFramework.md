@@ -35,7 +35,7 @@ See the source of file `boinc/py/Boinc/boinc_project_path.py` for details.
 | --- | --- |
 |boinc/py/Boinc/*.py|Main BOINC python modules|
 |[boinc/sched/start](StartTool)|BOINC start / Super Cron program|
-|[boinc/tools/xadd](XaddTool)|Adds objects to the database|
+|[boinc/tools/xadd](xadd)|Adds objects to the database|
 |[boinc/tools/make_project](MakeProject)|Creates a project|
 |boinc/test/test*.pycgiserver.py|Test scripts: see the [testing framework](https://boinc.berkeley.edu/test.php).|
 

@@ -14,20 +14,23 @@ buda/
         x86_64-pc-linux-gnu__docker/
 ```
 
-[Download the current version of the Docker wrapper](Docker-wrapper-release-notes)
-for each platform and put it in the corresponding directory.
+Go to [[Docker-wrapper-release-notes]].
+For each platform:
 
-In each of these directories, create a file `version.inc` containing
+* Download the current version of the Docker wrapper;
+put it in the corresponding directory.
+
+* Create a file `version.inc` containing e.g.
 ```
 <version>
     <file>
-        <physical_name>docker_wrapper_3_windows_x86_64.exe</physical_name>
+        <physical_name>docker_wrapper_18_windows_x86_64.exe</physical_name>
         <main_program/>
     </file>
     <is_wrapper/>
 </version>
 ```
-with the filename of the Docker wrapper for that platform.
+where the filename is that of the Docker wrapper for that platform.
 
 ## Web configuration
 
@@ -73,7 +76,10 @@ and add the following to the `<daemons>` section:
 
 * Stop the project.
 
-* In the BOINC source directory, run `bin/upgrade`.
+* In the BOINC source directory, run
+```
+bin/upgrade <project-name>
+```
 
 * In the project directory, run `bin/update_versions`.
 

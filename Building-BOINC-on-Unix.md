@@ -157,8 +157,8 @@ Configure options:
   It is therefore recommended to use CC=gcc-3.0 and CXX=g++-3.0 for this. (Default = no)
 
 ```--with-boinc-platform=NAME```:
-Override the BOINC [platform](BoincPlatforms) name determined by autoconf;
-i.e. Use NAME as [platform](BoincPlatforms) to compile into the client.
+Specify the platform name if the one determined by autoconf
+doesn't match [[BOINC platforms]].
 Only necessary if configure does not recognize your platform
 correctly by default.
 You can check the platform after the configure step by
