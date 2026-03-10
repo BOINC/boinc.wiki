@@ -1,16 +1,14 @@
-# User app filtering
-
 BOINC offers two mechanisms allowing users to control the set of apps for which they get jobs.
 The first, described [here](BetaTest), lets you designate apps as "beta test", and lets users opt-in to getting jobs for these apps.
-The second, "app filtering", lets users select apps individually.
+The second, "user app selection", lets users select apps individually.
 
-App filtering is disabled by default.
+App selection is disabled by default.
 To enable it, add to your html/project/project_specific_prefs.inc:
 ```php
 define ('APP_SELECT_PREFS', true);
 ```
 
-The app filtering user interface is part of [project-specific preferences](ProjectSpecificPrefs)
+The app selection user interface is part of [project-specific preferences](ProjectSpecificPrefs)
 (i.e., the "Preferences for this project" link on their account page).
 If the feature is enabled, users are shown:
 * A list of apps and check boxes.
@@ -20,9 +18,9 @@ Users can specify project preferences separately for each host "venue" (default,
 allowing them to control which apps run on each host.
 
 If no apps are selected, there is no restriction: the user can be sent jobs for any app.
-When you first enable app filtering, no apps are selected.
+When you first enable app selection, no apps are selected.
 Hence all users can get all apps.
-Post a news item to notify users that app filtering is available.
+Post a news item to notify users that app selection is available.
 
 ## Defining default app selection
 
@@ -54,17 +52,19 @@ We recommend that you test this script for a few individual users
 before running it on your whole database;
 see the bottom of the script for details on how to do this.
 
-## Disabling app filtering
+## Disabling app selection
 
-Currently there's no way to disable app filtering;
+Currently there's no way to disable app selection;
 if you undefine APP_SELECT_PREFS, the GUI will go away
 but existing prefs will continue to be enforced.
-To fix this we'll need to add a scheduler flag to disable app filtering;
-if you need this, ask me (David Anderson).
+To fix this we'll need to add a scheduler flag to disable app selection;
+if you need this, [[contact BOINC]].
 
 ## Implementation
 
-Each user's list of selected apps is stored in the user.project_specific_prefs database field.
-Each 'allowed' application is represented by an element ```<app_id>N</app_id>```,
+Each user's list of selected apps is stored in the
+`user.project_specific_prefs` database field.
+Each 'allowed' application is represented by an element
+`<app_id>N</app_id>`,
 where N is the database ID of the application.
 

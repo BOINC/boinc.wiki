@@ -191,7 +191,7 @@ most of it is for advanced features that you probably won't need.
 * [Including opaque data in scheduler request messages](ClientOpaque)
 * [LDAP authentication](LdapSupport)
 * [Per-app credit](PerAppCredit)
-* [User app selection](AppFiltering)
+* [[User app selection]]
 * [Volunteer storage](VolunteerStorage)
 * [Volunteer data archival](VolunteerDataArchival)
 * [What to do when you run out of database IDs](DbIds)

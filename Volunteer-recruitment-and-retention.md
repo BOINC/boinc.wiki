@@ -28,7 +28,7 @@ it's generally easy to get volunteers to do this.
 ## Web features
 * [Simplified registration/download](SimpleAttach)
 * [Project-specific preferences](ProjectSpecificPrefs)
-* [User app selection](AppFiltering)
+* [[User app selection]]
 * [Badges](BadgeDoc)
 * [Accepting donations through PayPal](PayPalDonations)
 * [Controlling account creation](AccountControl)

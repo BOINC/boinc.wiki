@@ -9,7 +9,7 @@ The sample code contains a number of preferences that you can enable
 by setting the corresponding constant to true in your html/project/project.inc:
 
 * APP_SELECT_PREFS:
-   [Application selection](AppFiltering): users can select which of your applications they will be sent work for.
+   [[User app selection]]: users can select which of your applications they will be sent work for.
 * MAX_JOBS_PREFS: users can limit the number of this project's jobs in progress
 * MAX_CPUS_PREFS: users can limit the number of CPUs used by this project.
 * NON_GRAPHICAL_PREF: users can choose to run non-graphical versions of apps if available.

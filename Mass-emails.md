@@ -1,6 +1,4 @@
-## Email-based mechanisms
-
-BOINC provides PHP-based tools for sending three types of email to participants:
+BOINC provides tools for sending three types of email to participants:
 
 * *Newsletters*. These are periodic (perhaps every few months)
   and are sent to all participants.
@@ -61,17 +59,29 @@ manually if you're not running it as a periodic task.
 The newsletter and reminder scripts replace the following macros in your email bodies
 (both HTML and text):
 
-### `<name/>`
+```
+<name/>
+```
 User name
-### `<create_time/>`
+```
+<create_time/>
+```
 When account was created (D M Y)
-### `<total_credit/>`
+```
+<total_credit/>
+```
 User's total credit
-### `<opt_out_url/>`
+```
+<opt_out_url/>
+```
 URL for opting out (this URL includes a salted version of the participant's account key, and so is different for every participant).
-### `<lapsed_interval/>`
+```
+<lapsed_interval/>
+```
 The number of days since user's client contacted server (defined only for lapsed users, see below).
-### `<user_id/>`
+```
+<user_id/>
+```
 The user ID (use this to form URLs)
 
 ### Avoiding spam filtering

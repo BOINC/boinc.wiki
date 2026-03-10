@@ -35,7 +35,8 @@ This is a POSIX extended regular expression.
 ```xml
 <distinct_beta_apps>0|1</distinct_beta_apps>
 ```
-If set, [user application selection](AppFiltering) applies to [beta test applications](BetaTest) as well as others.
+If set, [[user app selection]] applies to [beta test applications](BetaTest)
+as well as others.
 
 ```xml
 <ignore_delay_bound/>
