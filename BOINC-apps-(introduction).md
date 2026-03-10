@@ -46,7 +46,7 @@ There are a number of pre-defined plan classes:
 * cuda: programs that use NVIDIA GPU, compute capability 1.0+
 
 You can define your own plan classes in XML.
-Details are [here](AppPlanSpec).
+Details are [here](Specifying-plan-classes-in-XML).
 
 ## Files
 
@@ -116,7 +116,7 @@ There are several ways to do this:
 
 There are several ways to 'package' an application for use with BOINC:
 
-* **Native app**: add [BOINC API](BasicApi) calls to the program source code,
+* **Native app**: add [BOINC API](API-for-native-apps) calls to the program source code,
 then compile it (for a given platform) and link it to the BOINC runtime library.
 * Wrapper: use a BOINC-supplied program ([wrapper](WrapperApp)) that interfaces
 between the BOINC client and an unmodified executable.

@@ -14,8 +14,8 @@ or libraries of multi-threaded numerical "kernels", to develop a multi-threaded 
 
 ## Initialization
 
-You will need to use
-[the appropriate initialization function](BasicApi#Parallelapps).
+Use the appropriate initialization function
+from the [[API for native apps]].
 
 ## Waiting for children
 
@@ -43,5 +43,5 @@ and setThreadPriority() is then called by each worker thread.
 Multicore apps must use the [plan class](Plan-classes) mechanism to specify their properties.
 You may be able to use the [predefined "mt" class](Plan-classes).
 Otherwise you must specify your own,
-using either [XML](AppPlanSpec) or [C++](PlanClassFunc).
+using either [XML](Specifying-plan-classes-in-XML) or [C++](PlanClassFunc).
 

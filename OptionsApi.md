@@ -38,7 +38,7 @@ struct BOINC_OPTIONS {
 };
 ```
 
-The first three options are described [here](BasicApi#init).
+The first three options are described [here](API-for-native-apps).
 
 The remaining options determine what runtime system functions will be performed by this program.
 In developing a wrapper application you must decide whether these functions

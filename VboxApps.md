@@ -234,7 +234,7 @@ If present, create a directory that is shared
 
 ```enable_graphics_support```
 
-If present, creates and updates a [graphics status](BasicApi#GraphicsStatus) file.
+If present, creates and updates a [graphics status](GraphicsApps) file.
    This is used by [HTMLGfx](HTMLGfx). (v26155+)
 
 ```boot_iso```

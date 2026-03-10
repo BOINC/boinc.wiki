@@ -1,6 +1,4 @@
-# The BOINC application programming interface (API)
-
-The BOINC API is a set of C++ functions.
+The BOINC API for native apps is a set of C++ functions.
 Most of the functions have a C interface,
 so that they can be used from programs written in C and other languages.
 Unless otherwise specified, the functions return an integer error code;
@@ -12,7 +10,7 @@ To use the API include the header file:
 
 BOINC applications may have an associate graphics program,
 which can act as a screensaver.
-The API for these graphics apps is [here](GraphicsApps).
+The API for these programs is [here](GraphicsApps).
 
 ## Initialization
 

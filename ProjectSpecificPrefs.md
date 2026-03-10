@@ -14,7 +14,7 @@ by setting the corresponding constant to true in your html/project/project.inc:
 * MAX_CPUS_PREFS: users can limit the number of CPUs used by this project.
 * NON_GRAPHICAL_PREF: users can choose to run non-graphical versions of apps if available.
 * COLOR_PREFS: let the user select a color scheme for your application graphics.
-  (On the client, the XML is passed to your applications in the [APP_INIT_DATA structure](BasicApi#Communicatingwiththecoreclient);
+  (On the client, the XML is passed to your applications in the [APP_INIT_DATA structure](API-for-native-apps);
   your graphics app can parse this and changes it colors accordingly).
 * GFX_CPU_PREFS: the user can limit the % of CPU used by the graphics app.
 

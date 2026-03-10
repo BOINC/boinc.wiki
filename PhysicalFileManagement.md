@@ -14,5 +14,5 @@ Some cases where you might want to do this:
 * Your application generates a lot of files that are shared between workunits.
 
 In order to put files in the project directory, you need to know where it is.
-This can be found by calling [boinc_get_init_data()](BasicApi#Communicatingwiththecoreclient);
+This can be found by calling [boinc_get_init_data()](API-for-native-apps);
 the directory is in `APP_INIT_DATA.project_dir`.

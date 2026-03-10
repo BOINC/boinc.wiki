@@ -18,7 +18,7 @@ single-threaded CPU applications.
 There are a number of predefined plan classes (see below).
 In addition, you can define your own plan classes in two ways:
 
-* using an [XML configuration file](AppPlanSpec)
+* using an [XML configuration file](Specifying-plan-classes-in-XML)
 * by [expressing the policy in C++ code](PlanClassFunc).
 
 ## Plan class names

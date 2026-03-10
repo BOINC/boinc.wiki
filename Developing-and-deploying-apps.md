@@ -3,7 +3,7 @@
 The BOINC client runs apps in a particular way.
 Each job runs in its own directory;
 its input and output files either reside in that directory,
-or are linked to a shared directory where jobs can share files.
+or are linked to a 'project directory' where jobs can share files.
 The app communicates with the BOINC client by
 sending messages via shared memory.
 
@@ -21,24 +21,31 @@ they may use multiple CPUs, or they may require a particular GPU.
 These needs are described by 'plan classes'.
 
 * [[Plan classes]]
-* [Specifying plan classes in XML](AppPlanSpec)
+* [[Specifying plan classes in XML]]
 
 ## Tools
 
 * [Adding applications and platforms](xadd)
 * [[Adding app versions]]
 
-Native apps
-* [API for native apps](BasicApi)
+## Native apps
+
+A `native app` is linked with the BOINC runtime library.
+
+* [[API for native apps]]
 * [Cross-platform utility functions](AppDev)
 * [Example applications](ExampleApps)
 
 ## Wrappers
+
+'Wrappers' let you run existing executables under BOINC.
+
 * [The BOINC wrapper](WrapperApp)
-* [Apps that run in VirtualBox virtual machines](VboxApps)
 * [Apps that run in Docker containers](BoincDocker)
+* [Apps that run in VirtualBox virtual machines](VboxApps)
 
 ## Multicore applications
+
 * [Multicore applications](AppMultiThread)
 * [OpenCL CPU applications](OpenCL-cpu-applications)
 * [MPI applications](MpiApps)
@@ -56,6 +63,9 @@ Native apps
 ## Nonstandard application types
 * [Non-CPU-intensive applications](NonCpuIntensive)
 * [Sporadic applications](Sporadic-Applications)
+* [Apps that do network communication](NetworkApps)
+* [Intermediate upload](IntermediateUpload)
+* [[Trickle messages]]
 
 ## Languages other than C/C++
 * [FORTRAN](FortranApps)
@@ -66,9 +76,7 @@ Native apps
 ## Low-level APIs
 * [Startup and status data](StatusApi)
 * [Diagnostics](DiagnosticsApi)
-* [Trickle messages](TrickleApi)
-* [Intermediate upload](IntermediateUpload)
-* [Apps that do network communication](NetworkApps)
+* [Trickle messages API](TrickleApi)
 * [API for wrappers](OptionsApi)
 
 ## Building applications

@@ -1,7 +1,7 @@
 # Specifying plan classes in C++
 
 If you need more generality than is provided by
-[XML-based plan class specification](AppPlanSpec),
+[[Specifying plan classes in XML]],
 you can specify plan classes in C++.
 
 The scheduler is linked with a function

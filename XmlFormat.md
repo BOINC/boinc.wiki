@@ -86,7 +86,7 @@ Each such association is represented by an XML element of the form:
 ### file_name
 Specifies a file.
 ### open_name
-The name by which the application will refer to the file. Applications access files using [the following functions](BasicApi):
+The name by which the application will refer to the file. Applications access files using [the following functions](API-for-native-apps):
 ```c
 char physical_name[256];
 boinc_resolve_filename("input", physical_name, 256);

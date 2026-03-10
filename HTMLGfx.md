@@ -198,7 +198,7 @@ document to display before the task exits in 5 seconds or less.
 It is read once a second and is generally managed via the worker applications via
 the boinc_write_graphics_status() BOINC API.
 
-Reference: [graphics_status.xml](BasicApi#GraphicsStatus)
+Reference: [graphics_status.xml](GraphicsApps)
 
 ### Vboxwrapper WebAPI Port
 Reference: [vbox_webapi.xml](VboxApps#WebAPIstatefile)

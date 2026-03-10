@@ -71,7 +71,7 @@ struct UC_SHMEM {
 ```
 
 These items should be updated by the main app once per second,
-using [boinc_set_timer_handler()](BasicApi#timer).
+using [boinc_set_timer_handler()](API-for-native-apps).
 The items are:
 ### update_time
 The current time (dtime()).

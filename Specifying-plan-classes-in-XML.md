@@ -1,5 +1,3 @@
-# Specifying plan classes in XML
-
 You can specify plan classes using an XML file with the format
 ```xml
 <plan_classes>

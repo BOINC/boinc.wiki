@@ -12,7 +12,7 @@ most of it is for advanced features that you probably won't need.
   * [Redundancy and errors](JobReplication)
   * [Work distribution](WorkDistribution)
   * [Locality scheduling](LocalityScheduling)
-  * [Trickle messages](TrickleMessages)
+  * [[Trickle messages]]
 * Data management
   * [Files and file references](BoincFiles)
   * [File compression](FileCompression)
@@ -26,7 +26,7 @@ most of it is for advanced features that you probably won't need.
   * [Apps that run in Docker containers](BoincDocker)
   * [Example applications](ExampleApps)
 * Basic APIs
-  * [API for native apps](BasicApi)
+  * [[API for native apps]]
   * [Cross-platform utility functions](AppDev)
 * Special types of applications
   * [Multicore applications](AppMultiThread)
@@ -51,7 +51,7 @@ most of it is for advanced features that you probably won't need.
   * [Using HTML](GraphicsHtml)
 * Customized scheduling
   * [[Plan classes]]
-    * [Specifying plan classes in XML](AppPlanSpec)
+    * [[Specifying plan classes in XML]]
     * [Specifying plan classes in C++](PlanClassFunc)
   * [Job-level scheduler customization](JobSched)
 * Languages other than C/C++

@@ -36,4 +36,4 @@ Daemons are started when you run the [bin/start](StartTool) script,
 and killed (by a SIGHUP signal) when you run [bin/stop](StartTool).
 
 Typically, this mechanism is used to run [work handling daemons](BackendPrograms).
-Projects that use trickle-up messages will also need to have a [trickle-up handler](TrickleMessages).
+Projects that use trickle-up messages will also need to have a [trickle-up handler](Trickle-messages).

@@ -98,4 +98,3 @@ perhaps by transferring them from the server to another computer.
 There are several options:
 
 * [[Output file handling]]
-

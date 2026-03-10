@@ -1,6 +1,6 @@
 # Trickle message API
 
-The interface for [trickle messages](TrickleMessages) includes both client-side and server-side components.
+The interface for [[trickle messages]] includes both client-side and server-side components.
 
 ## Client-side API
 

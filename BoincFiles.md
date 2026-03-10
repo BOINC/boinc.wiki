@@ -48,7 +48,7 @@ The slot directory contains links to the job's input and output files.
 The name of each link is a **logical name**.
 (These links aren't symbolic or hard links, because Windows doesn't have them;
 rather, they're XML files containing the path of the file in the project directory).
-Applications call a BOINC API function [boinc_resolve_filename()](BasicApi#filenames)
+Applications call a BOINC API function [boinc_resolve_filename()](API-for-native-apps)
 to map logical names to physical names prior to opening them.
 
 This architecture provides two advantages:
