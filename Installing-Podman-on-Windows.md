@@ -16,7 +16,7 @@ Copy and paste the log contents into the issue.
 ## Manual steps (for advanced users only)
 
 NOTE: instructions for updating the BOINC WSL distro are
-[here](Updating-the-BOINC-WSL-distro).
+[here](Updating the BOINC WSL distro).
 
 ### Windows 10: enable WSL
 
