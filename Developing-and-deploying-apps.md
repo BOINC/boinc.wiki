@@ -56,9 +56,9 @@ A `native app` is linked with the BOINC runtime library.
 * [OpenCL applications](OpenCL-Applications)
 
 ## Adding graphics
-  * [Graphics apps](GraphicsApps)
-  * [Using OpenGL](GraphicsApi)
-  * [Using HTML](GraphicsHtml)
+  * [[Graphics apps]]
+  * [[API for graphics apps]]
+  * [[Graphics apps using HTML]]
 
 ## Nonstandard application types
 * [Non-CPU-intensive applications](NonCpuIntensive)

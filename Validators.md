@@ -48,7 +48,8 @@ Process only WUs with id >= n
 Grant no more than this amount of credit to a job.
 ### [ --update_credited_job ]
 For each valid result, create an entry in the credited_job database table.
-  This lets you keep track of which user contributed to each WU, even if you use [db_purge](DbPurge).
+  This lets you keep track of which user contributed to each WU,
+  even if you use [db_purge](DbPurge).
 ### [ --wu_id N ]
 Process the WU with the given ID (for debugging).
 
@@ -66,6 +67,10 @@ Grant credit proportional to (runtime * CPU FLOPS).
    e.g. if they exit after a fixed amount of time.
 * [Details](CreditAlt).
 ### [ --credit_from_wu ]
-Grant credits written in WU template. See [CreditAlt](CreditAlt) and [JobSubmission](JobSubmission).
+Grant credits written in WU template.
+See [CreditAlt](CreditAlt) and [JobSubmission](JobSubmission).
 ### [ --check_punitive]
-This will run the validator for failed tasks (Compute error) so the validator can check for known host issues and set the max number of jobs per day to one to avoid that host getting more tasks.
+This will run the validator for failed tasks (Compute error)
+so the validator can check for known host issues
+and set the max number of jobs per day
+to one to avoid that host getting more tasks.

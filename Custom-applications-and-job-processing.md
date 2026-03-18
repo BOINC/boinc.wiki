@@ -81,7 +81,8 @@ There are several options for submitting jobs:
 ## Handling completed and timed-out jobs
 
 You need to tell BOINC how to deal with completed jobs,
-including failures (e.g. if your app exceeds resource limits or crashes on the client),
+including failures
+(e.g. if your app exceeds resource limits or crashes on the client),
 and time outs.
 You can tell BOINC how to 'validate' jobs - perhaps
 by replicating them and comparing the results.

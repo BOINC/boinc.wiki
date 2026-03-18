@@ -8,9 +8,10 @@ To use the API include the header file:
 #include "boinc_api.h"
 ```
 
-BOINC applications may have an associate graphics program,
+BOINC applications may have an associated
+[graphics program](Graphics-apps),
 which can act as a screensaver.
-The API for these programs is [here](GraphicsApps).
+The API for these programs is [here](API-for-graphics-apps).
 
 ## Initialization
 

@@ -46,9 +46,9 @@ most of it is for advanced features that you probably won't need.
   * [API for wrappers](OptionsApi)
 * Adding graphics
   * [Adding graphics to the manager's simple view](ProjectSkin)
-  * [Graphics apps](GraphicsApps)
-  * [Using OpenGL](GraphicsApi)
-  * [Using HTML](GraphicsHtml)
+  * [[Graphics apps]]
+  * [[Graphics apps]]
+  * [[Graphics apps using HTML]]
 * Customized scheduling
   * [[Plan classes]]
     * [[Specifying plan classes in XML]]

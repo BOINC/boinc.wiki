@@ -233,7 +233,7 @@ The elements of our custom Makefile correspond to those described in our script,
 ## Upgrading applications for version 6 graphics
 One of the major changes in BOINC for version 6 was that applications are now expected to generate graphics in a separate executable. The graphics application typically communicates with the worker application using shared memory.
 
-For additional information, please see the [Graphics API](GraphicsApi) page.
+For additional information, please see the [[API for graphics apps]].
 
 ## Adding a Finder icon to your graphics application
 There is an optional API `setMacIcon()` in the `libboinc_api.a` library. This allows science graphics applications to display an application icon in the Dock and in the Finder. (The icon does not appear in the Dock until the application displays graphics.) To implement this, do the following:

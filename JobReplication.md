@@ -1,6 +1,9 @@
 # Redundancy and errors
 
-A BOINC 'result' abstracts an instance of a computation, possibly not performed yet. Typically, a BOINC server sends 'results' to clients, and the clients perform the computation and replies to the server. But many things can happen to a result:
+A BOINC 'result' is an instance of a computation, possibly not performed yet.
+Typically, a BOINC server sends 'results' to clients,
+and the clients perform the computation and replies to the server.
+But many things can happen to a result:
 
 * The client computes the result correctly and returns it.
 * The client computes the result incorrectly and returns it.
@@ -9,12 +12,37 @@ A BOINC 'result' abstracts an instance of a computation, possibly not performed 
 * The client never returns anything because it breaks or stops running BOINC.
 * The scheduler isn't able to send the result because it requires more resources than any client has.
 
-BOINC provides a form of redundant computing in which each computation is performed on multiple clients, the results are compared, and are accepted only when a 'consensus' is reached. In some cases new results must be created and sent.
+BOINC provides a form of redundant computing
+in which each computation is performed on multiple clients,
+the results are compared,
+and are accepted only when a 'consensus' is reached.
+In some cases new results must be created and sent.
 
-BOINC manages most of the details; however, there are two places where the application developer gets involved:
+BOINC manages most of the details;
+however, there are two places where the application developer gets involved:
 
-* **Validation:** This performs two functions. First, when a sufficient number (a 'quorum') of successful results have been returned, it compares them and sees if there is a 'consensus'. The method of comparing results (which may need to take into account platform-varying floating point arithmetic) and the policy for determining consensus (e.g., best two out of three) are supplied by the application. If a consensus is reached, a particular result is designated as the 'canonical' result. Second, if a result arrives after a consensus has already been reached, the new result is compared with the canonical result; this determines whether the user gets credit.
-* **Assimilation:** This is the mechanism by which the project is notified of the completion (success or unsuccessful) of a work unit. It is performed exactly once per work unit. If the work unit was completed successfully (i.e. if there is a canonical result) the project-supplied function reads the output file(s) and handles the information, e.g. by recording it in a database. If the workunit failed, the function might write an entry in a log, send an email, etc.
+* **Validation:** This performs two functions.
+    First, when a sufficient number (a 'quorum')
+    of successful results have been returned,
+    it compares them and sees if there is a 'consensus'.
+    The method of comparing results
+    (which may need to take into account platform-varying
+    floating point arithmetic) and the policy for determining consensus
+    (e.g., best two out of three) are supplied by the application.
+    If a consensus is reached,
+    a particular result is designated as the 'canonical' result.
+    Second, if a result arrives after a consensus has already been reached,
+    the new result is compared with the canonical result;
+    this determines whether the user gets credit.
+* **Assimilation:** This is the mechanism by which the project is notified
+    of the completion (success or unsuccessful) of a work unit.
+    It is performed exactly once per work unit.
+    If the work unit was completed successfully
+    (i.e. if there is a canonical result) the project-supplied function
+    reads the output file(s) and handles the information,
+    e.g. by recording it in a database.
+    If the workunit failed, the function might write an entry in a log,
+    send an email, etc.
 
 
 ----

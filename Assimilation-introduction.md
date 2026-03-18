@@ -27,7 +27,7 @@ the application name
 process only jobs with mod(ID, N) == R.  This lets you run multiple assimilators in parallel to increase throughput.
 
 ### [ -d N ]
-set verbosity level (1 = least, 3 = most)
+set verbosity level (1 = least, 4 = most)
 
 ### [ --dont_update_db ]
 don't mark jobs as assimilated (for testing)

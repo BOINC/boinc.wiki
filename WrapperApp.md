@@ -295,7 +295,7 @@ The support for this is:
 
 ## Graphics
 
-You can include a [graphics app](GraphicsApi) with a wrapper-based application.
+You can include a [graphics app](Graphics-apps) with a wrapper-based application.
 
 ## GenWrapper: A more general BOINC wrapper
 

@@ -7,7 +7,7 @@ In theory, volunteers could even get in on the act and create graphics for whate
 
 **NOTE:** HTMLGfx is only supported on Windows at this time.
 
-References: [Making graphics applications for BOINC](GraphicsApi)
+See the [[API for graphics apps]].
 
 ## System Overview
 HTMLGfx leverages existing operating system dependent libraries for rendering HTML.  By leveraging the operating systems HTML renderer HTMLGfx will be able to support whatever the latest technologies the operating systems browser supports.
@@ -59,7 +59,7 @@ displaying as state changes are detected.
 
 It supports whatever requirements are described for BOINC graphics applications.
 
-Reference: [Making graphics applications for BOINC](GraphicsApi#Graphicsapps)
+See the [[API for graphic apps]].
 
 ### HTTP Server
 This component serves up content from the slot directory running the application.  It should only be
@@ -198,7 +198,7 @@ document to display before the task exits in 5 seconds or less.
 It is read once a second and is generally managed via the worker applications via
 the boinc_write_graphics_status() BOINC API.
 
-Reference: [graphics_status.xml](GraphicsApps)
+See: [[Graphics apps]].
 
 ### Vboxwrapper WebAPI Port
 Reference: [vbox_webapi.xml](VboxApps#WebAPIstatefile)
