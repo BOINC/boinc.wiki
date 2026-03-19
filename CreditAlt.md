@@ -60,7 +60,7 @@ This provides a measure of cheat-proofing.
 ## Explicit credit
 
 You can assign credit to WUs when they are created. The credit is
-specified in the ```<credit>``` tag of the input template (see JobSubmission).
+specified in the ```<credit>``` tag of the input template (see [[Local job submission]]).
 If X is the number of FLOPs that the WU is expected to use,
 the credit should be X*200/(86400*1e9).
 Then run your validator with the

@@ -1,11 +1,12 @@
 To add a new app version:
 
 * Create the directory structure described below,
-   and place files and signatures there.
+   and place files there.
 * From the project's root directory, run `./bin/update_versions`.
    This copies files to the download directory hierarchy,
+   generates signature files,
    and creates database records for new app versions.
-* Restart the project.
+* Stop and restart the project.
 
 ## Application directory hierarchy
 
@@ -36,18 +37,18 @@ The directories under these are version numbers.
 They may be either single integers,
 or have the form MAJOR.MINOR, with MINOR < 100.
 
-The directories within a version correspond to app versions.
+The directories within a version number correspond to app versions.
 Their names have the form PLATFORM or PLATFORM__PLANCLASS
 (note that two underscores separate PLATFORM and PLAN_CLASS).
 See [[BOINC platforms]] for standardized platform names.
 The contents of a particular directory are:
 
 * Application files
-* A "version description file", **version.xml**
+* A "version description file", `version.xml`
 
 ## The version description file
 
-The structure of **version.xml** is:
+The structure of `version.xml` is:
 
 ```xml
 <version>
@@ -73,48 +74,48 @@ The structure of **version.xml** is:
 
 File attributes include:
 
-* **physical_name**: the name of the file on disk.
-* **main_program**: designates the main program.
-* **copy_file**: the file is to be copied into the runtime directory
+* `physical_name`: the name of the file on disk.
+* `main_program`: designates the main program.
+* `copy_file`: the file is to be copied into the runtime directory
   on the client, rather than being linked to.
-* **logical_name**: if **copy_file** is present, the name of the file
+* `logical_name`: if `copy_file` is present, the name of the file
   in the runtime directory.
-* **gzip**: send the file in compressed form to 7.0+ clients
+* `gzip`: send the file in compressed form to 7.0+ clients
   (the file will be sent in uncompressed form to earlier clients).
   [Details here](FileCompression#gzipencoding).
-* **url**: URLs from which the file can be downloaded.
+* `url`: URLs from which the file can be downloaded.
   Use this if you want to mirror your executables on separate servers.
   The executables must be present on the main server,
-  at least while **update_versions** is run.  This should be URL to the exact files, not a folder/directory structure such as used in your boinc server to store the applications.  You do not need to include any .sig signature files generated when the executable is signed.
+  at least while `update_versions` is run.  This should be URL to the exact files, not a folder/directory structure such as used in your boinc server to store the applications.  You do not need to include any .sig signature files generated when the executable is signed.
 
 If a file doesn't require any of the above attributes,
-you don't need to include a **\<file>** element for it.
+you don't need to include a `<file>` element for it.
 
-If you use **\<gzip/>** together with **\<url>**,
+If you use `<gzip/>` together with `<url>`,
 you must create a gzipped version of the file (physical_name.gz)
 and place it alongside each copy of the file.
 
 Other options:
-* **dont_throttle**: set if the app does its own CPU throttling (e.g., the [Virtualbox wrapper](VboxApps)).
-* **file_prefix**: prepend "X/" to the logical names of input and output files,
+* `dont_throttle`: set if the app does its own CPU throttling (e.g., the [Virtualbox wrapper](VboxApps)).
+* `file_prefix`: prepend "X/" to the logical names of input and output files,
   causing them to be placed in subdirectories of the slot directory
   (e.g., "shared" for app versions based on the [Virtualbox wrapper](VboxApps)).
   Works only with 7.0+ clients.
-* **needs_network**: set if the app needs constant network access,
+* `needs_network`: set if the app needs constant network access,
   and hence should not be scheduled if network activity is suspended
   (enforced by client versions 7.0.4+).
-* **is_wrapper**: the main program is a wrapper;
+* `is_wrapper`: the main program is a wrapper;
   hence it uses little CPU time and can be run at above-idle priority
   (this is done by 7.4+ clients).
-* **beta**: the app version should be sent only to users who
+* `beta`: the app version should be sent only to users who
    have agreed (in their project preferences) to accept test app versions.
-* **api_version**: The version number of the BOINC API used by the app.  Notes:
+* `api_version`: The version number of the BOINC API used by the app.  Notes:
   * Normally this is obtained automatically by looking for the string API_VERSION in the main-program executable.
     Use this option if you are compressing or otherwise mangling the executable.
-* The API version number is in your BOINC source tree in version.h (Win) or config.h (Unix).
+  * The API version number is in your BOINC source tree in version.h (Win) or config.h (Unix).
 
 If the application has only one file (the main program),
-you don't need a **version.xml** file.
+you don't need a `version.xml` file.
 
 If your application includes executable files other than the main program,
 make sure that their user execute (u+x) flag is set

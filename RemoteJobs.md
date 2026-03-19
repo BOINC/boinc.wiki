@@ -275,9 +275,9 @@ Result: a 2-element array containing
 
 Input files can be supplied in any of the following ways:
 
-* **local**: the file is on the BOINC server and is not [staged](JobStage).
+* **local**: the file is on the BOINC server and is not [staged](Staging-input-files).
    It's specified by its full path.
-* **local_staged**: the filed has been [staged](JobStage) on the BOINC server.
+* **local_staged**: the filed has been [staged](Staging-input-files) on the BOINC server.
    It's specified by its physical name.
 * **semilocal**: the file is on a data server that's accessible to the BOINC server but not necessarily to the outside world.
    The file is specified by its URL.

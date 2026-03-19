@@ -117,7 +117,7 @@ This may be useful in debugging problems related to HR.
 Normally a job's HR class is determined on the fly;
 it's determined by the host that is issued the first instance of the job.
 
-You can also specify the HR class of jobs [when they're created](JobSubmission).
+You can also specify the HR class of jobs [when they're created](Local-job-submission).
 If you do this, put
 ```xml
 <hr_class_static/>

@@ -43,7 +43,7 @@ The hierarchies are used for input and output files only.
 Executables and other application files are in the top level of the download directory.
 
 Normally you don't need to know about these hierarchies.
-[stage_file](JobStage) automatically puts input files in the right place.
+[stage_file](Staging-input-files) automatically puts input files in the right place.
 If for some reason you want to know what directory an input file is in,
 run the command
 ```

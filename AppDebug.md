@@ -170,7 +170,7 @@ to attach a debugger to it.
 
 If your app complains that it can't find its input files,
 or the BOINC complains that it can't find the output files,
-there's most likely a problem with your [input/output template files](JobSubmission).
+there's most likely a problem with your [input/output template files](Local-job-submission).
 If your app can't find the libraries it expects,
 there's most likely a problem with your [application file setup](Adding-app-versions).
 

@@ -42,7 +42,7 @@ have [BOINC-specific meanings](AppVersion);
 * **Multi-purpose app**: Include the executable in each workunit.
   This allows you to use a single application
   for as many executables as you like.
-  In this case, consider making the executable file [sticky](JobSubmission);
+  In this case, consider making the executable file [sticky](Local-job-submission);
   that way, clients will download it only once.
 
 ## Creating app versions

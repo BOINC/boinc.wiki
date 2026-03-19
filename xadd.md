@@ -1,5 +1,4 @@
-**xadd** adds [[BOINC platforms]] and [application](AppVersion)
-records to the BOINC database.
+**xadd** adds [[BOINC platforms]] to the BOINC database.
 Information is read from an XML file `project.xml`
 in the project's root directory.
 Run `xadd` from the project root directory, i.e.:
@@ -12,11 +11,6 @@ cd ~/projects/project_name
 The structure of `project.xml` is:
 ```xml
   <boinc>
-    <app>
-        <name>setiathome</name>
-        <user_friendly_name>SETI@home</user_friendly_name>
-    </app>
-    ...
     <platform>
         <name>anonymous</name>
         <user_friendly_name>anonymous</user_friendly_name>
@@ -36,9 +30,3 @@ The structure of `project.xml` is:
     ...
   </boinc>
 ```
-
-`xadd` adds new entries, and updates the `user_friendly_name` of existing entries.
-To change other fields, use the [[administrative web interface]].
-To remove entries, edit the database directly with SQL.
-
-To create [app versions](AppVersion), use [update_versions](AppVersionNew).

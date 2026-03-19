@@ -53,7 +53,7 @@ most of it is for advanced features that you probably won't need.
   * [[Plan classes]]
     * [[Specifying plan classes in XML]]
     * [Specifying plan classes in C++](PlanClassFunc)
-  * [Job-level scheduler customization](JobSched)
+  * [[Job level scheduler customization]]
 * Languages other than C/C++
   * [FORTRAN](FortranApps)
   * [Java](JavaApps)
@@ -103,8 +103,8 @@ most of it is for advanced features that you probably won't need.
 * [Introduction](JobIntro)
 * [Input and output templates](JobTemplates)
 * Local job submission
-  * [Staging input files](JobStage)
-  * [Submitting jobs locally](JobSubmission)
+  * [[Staging input files]]
+  * [[Local job submission]]
   * [Work generators](WorkGeneration)
 * [Local web-based job submission](WebSubmit)
   * [[User file sandbox]]

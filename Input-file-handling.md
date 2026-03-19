@@ -6,7 +6,7 @@ In this paradigm (typically used with local job submission)
 input files exist on the server prior to job submission.
 The programs or scripts that create jobs
 copy or move them to the download hierarchy,
-typically using [stage_file](JobStage).
+typically using [stage_file](Staging-input-files).
 
 Files are deleted automatically after jobs are completed.
 

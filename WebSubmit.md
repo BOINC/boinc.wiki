@@ -25,7 +25,7 @@ stage files, authenticate users, create jobs and batches, and so on.
 Input files can be handled in any of several ways:
 
 * Upload them (from the submitter's computer) as part of the submission form.
-   The submission script must then [stage them](JobStage).
+   The submission script must then [stage them](Staging-input-files).
 * Use the [User file sandbox]] mechanism.
 * Serve them from a remote server.
 
@@ -57,7 +57,7 @@ $batch_id = BoincBatch::insert(
 );
 ```
 
-Create jobs using the [create_work script](JobSubmission#creatework-tool).
+Create jobs using the [create_work script](Local-job-submission).
 
 ## Examples
 

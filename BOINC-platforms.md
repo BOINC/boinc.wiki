@@ -1,5 +1,3 @@
-# Platforms
-
 A **platform** is a compilation target for BOINC applications -
 typically a combination of a CPU architecture and an operating system.
 Each [application version](AppVersion) is associated with a particular platform.

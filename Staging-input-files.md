@@ -1,10 +1,17 @@
-# Staging input files
-
 Before using an input file you must "stage" it,
 i.e. put it where it is accessible via HTTP from volunteer computers.
 The default place is on your BOINC server,
 in your project's **download** directory hierarchy.
-To do this, run
+
+You may also put input files on Web servers other than your BOINC server.
+In that case you must specify the URL, file size, and MD5
+either in the [input template](JobTemplates)
+or as an argument to the **create_work** function or script.
+
+## Command-line tool
+
+You can stage a file using
+
 ```
 bin/stage_file [--gzip] [--copy] [--verbose] path
 ```
@@ -26,6 +33,8 @@ generate verbose output.
 **path** is the file to be staged.
 If **path** is a directory, all the files in that directory are staged.
 
-You may also put input files on Web servers other than your BOINC server.
-In that case you must specify the URL, file size, and MD5 either in the [input template](JobTemplates)
-or as an argument to the **create_work** function or script.
+## Staging files from C++
+
+You can stage files from a program either by
+using `system()` to run the above script,
+or by doing it directly; see tools/stage_file_native.cpp for an example.

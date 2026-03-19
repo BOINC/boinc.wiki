@@ -14,7 +14,7 @@ An input template file describes the job's input files, resource requirements, a
 
 "Normal" input files are staged before job submission,
 and their physical names are passed as arguments to the
-job submission interfaces such as [create_work()](JobSubmission#creatework-tool).
+job submission interfaces such as [create_work()](Local-job-submission).
 
 There are also several special types of input files:
 
@@ -82,7 +82,7 @@ Each **\<file_info>** describes an [input file](BoincFiles#Fileproperties):
 
 ### **\<gzip/>**
 transfer the file in gzipped (compressed) format to reduce network usage.
-   You must [stage the file with the --gzip option](JobStage).
+   You must [stage the file with the --gzip option](Staging-input-files).
    Only 7.0+ clients can handle compressed transfers;
    older clients will download the file in uncompressed form.
 ### **\<gzipped_nbytes>**

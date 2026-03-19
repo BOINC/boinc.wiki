@@ -7,7 +7,7 @@ Run it from the project root directory.
 create_work [ arguments ] infile_1 ... infile_n
 ```
 
-Create a job with the given input files (which must already be [staged](JobStage)).
+Create a job with the given input files (which must already be [staged](Staging-input-files)).
 
 Required arguments:
 ### --appname name
@@ -78,7 +78,7 @@ default 5e8
 default 2
 
 ### Remote input files
-By default, input files are [staged](JobStage) locally on the project server,
+By default, input files are [staged](Staging-input-files) locally on the project server,
 and are identified by their filename.
 
 However, you can also use input files that are remote,
@@ -120,7 +120,7 @@ The remaining items specify input files:
 either physical filenames, or **--remote_file** arguments as described above.
 
 For example, suppose you have input files named **file1** ... **filen**
-(already [staged](JobStage)),
+(already [staged](Staging-input-files)),
 and you want to submit a job for each file.
 You could create a file **file_list** containing
 ```

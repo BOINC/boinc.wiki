@@ -7,21 +7,9 @@ or are linked to a 'project directory' where jobs can share files.
 The app communicates with the BOINC client by
 sending messages via shared memory.
 
-* This is described [here](App-runtime-environment).
+The runtime environment is described [here](App-runtime-environment).
 You don't need to know the details but you
 should understand the basic ideas.
-
-## Plan classes
-
-App versions are associated with a 'platform' (CPU type and OS type);
-BOINC will only run them on that kind of computer.
-By default they're assumed to use 1 CPU.
-But some app versions have additional properties and requirements:
-they may use multiple CPUs, or they may require a particular GPU.
-These needs are described by 'plan classes'.
-
-* [[Plan classes]]
-* [[Specifying plan classes in XML]]
 
 ## Tools
 
@@ -30,7 +18,10 @@ These needs are described by 'plan classes'.
 
 ## Native apps
 
-A `native app` is linked with the BOINC runtime library.
+A **native app** is one that uses the runtime system directly.
+You need to make minor modifications to the source code,
+compile it with BOINC header files,
+and link it with the BOINC runtime library.
 
 * [[API for native apps]]
 * [Cross-platform utility functions](AppDev)
@@ -60,7 +51,7 @@ A `native app` is linked with the BOINC runtime library.
   * [[API for graphics apps]]
   * [[Graphics apps using HTML]]
 
-## Nonstandard application types
+## Specialized application types
 * [Non-CPU-intensive applications](NonCpuIntensive)
 * [Sporadic applications](Sporadic-Applications)
 * [Apps that do network communication](NetworkApps)
@@ -71,7 +62,6 @@ A `native app` is linked with the BOINC runtime library.
 * [FORTRAN](FortranApps)
 * [Java](JavaApps)
 * [Python](PythonApps)
-* [PyMW: Python master/worker system](PyMw)
 
 ## Low-level APIs
 * [Startup and status data](StatusApi)
@@ -97,4 +87,4 @@ A `native app` is linked with the BOINC runtime library.
 * [Beta-testing applications](BetaTest)
 
 ## Customizing the scheduler
-* [Job-level scheduler customization](JobSched)
+* [[Job level scheduler customization]]

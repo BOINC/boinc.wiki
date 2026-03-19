@@ -29,7 +29,7 @@ The current list of keywords can be obtained as:
 
 ## Keywords in job submission
 
-The [job submission interfaces](JobSubmission) let you associate keywords with jobs.
+The [job submission interfaces](Local-job-submission) let you associate keywords with jobs.
 
 ## Keyword scheduling
 
