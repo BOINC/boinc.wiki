@@ -2,18 +2,13 @@
 
 A **local web-based job submission system**
 is a set of pages on your BOINC project's web site
-that allow users to submit and monitor jobs (without login access to the BOINC server).
-
-Note: this should be considered deprecated.
-Use [remote job submission](RemoteOverview) instead;
-this lets you put the job-submission web interface on a computer other than the BOINC server,
-and lets you use either Python or PHP.
+that allow users to submit and monitor jobs
+(without login access to the BOINC server).
 
 These scripts are application-specific,
-since the way that users specify parameters and input files depends on the application.
+since the way that users specify parameters and input files
+depends on the application.
 These scripts are easiest to implement in PHP.
-BOINC provides [PHP APIs](RemoteOverview#LocalPHPinterfaces) to
-stage files, authenticate users, create jobs and batches, and so on.
 
 * **inc/util.inc**: utility functions
 * **inc/boinc_db.inc**: access to BOINC database
@@ -24,9 +19,9 @@ stage files, authenticate users, create jobs and batches, and so on.
 
 Input files can be handled in any of several ways:
 
+* Use the [User file sandbox]] mechanism.
 * Upload them (from the submitter's computer) as part of the submission form.
    The submission script must then [stage them](Staging-input-files).
-* Use the [User file sandbox]] mechanism.
 * Serve them from a remote server.
 
 ## Authorizing requests

@@ -106,7 +106,7 @@ most of it is for advanced features that you probably won't need.
   * [[Staging input files]]
   * [[Local job submission]]
   * [[Work generators]]
-* [Local web-based job submission](WebSubmit)
+* [[Web-based job submission]]
   * [[User file sandbox]]
   * Examples: [LAMMPS](LammpsRemote), [Tree threader](TreeThreader)
 * [Remote job submission](RemoteOverview)
@@ -114,7 +114,7 @@ most of it is for advanced features that you probably won't need.
   * [Remote access to output files](RemoteOutputFiles)
   * [Job submission, monitoring, and control](RemoteJobs)
   * [Logging of remote job submission](RemoteLogs)
-* [Job keywords](JobKeywords)
+* [[Job keywords]]
 * Managing multiple job submitters
   * [Access control and quotas](MultiUser)
   * [Prioritizing jobs](MultiUserPriority)
@@ -130,7 +130,7 @@ most of it is for advanced features that you probably won't need.
   * [Standard assimilators](Standard-assimilators)
   * [Assimilators in scripting languages](Assimilators-in-scripting-languages)
   * [Assimilators in C](Assimilators-in-c)
-* [Canceling jobs](CancelJobs)
+* [[Canceling jobs]]
 * [APIs for job-processing programs](BackendUtilities)
 * [Broadcast and targeted jobs](AssignedWork)
 * [The status of completed jobs](JobStatus)
