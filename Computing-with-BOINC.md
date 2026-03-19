@@ -44,7 +44,7 @@ There are various [[organizational options]].
 For example, a project could serve as a [[virtual campus computing center]].
 
 * [[Creating a BOINC project]]
-* Cookbook video: <img src=" https://github.com/BOINC/boinc/wiki/images/video-icon-8040.png" width=30px valign=bottom title="Watch video">](https://www.youtube.com/watch?v=mbAM-T09Tkk)
+* Cookbook video: [<img src=" https://github.com/BOINC/boinc/wiki/images/video-icon-8040.png" width=30px valign=bottom title="Watch video">](https://www.youtube.com/watch?v=mbAM-T09Tkk)
 
 ### Use BUDA if possible
 
