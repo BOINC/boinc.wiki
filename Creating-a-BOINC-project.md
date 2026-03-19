@@ -18,8 +18,8 @@ A single computer can host multiple BOINC projects.
 ## Server hardware and software
 
 The BOINC server must run Linux, preferably a recent version.
-It can run on bare hardware, in a VM on your computer,
-or in a VM in a cloud node.
+It can run on bare hardware, in a VM or container on your computer,
+or in a cloud node.
 
 ## Configure the server
 
@@ -28,7 +28,7 @@ You must:
 * Configure MySQL.
 * Configure Apache.
 * Download and build the BOINC server software.
-* Create a project using the `make_project` script.
+* Create a project using [[the make_project script]].
 
 These steps are detailed in
 [Create a BOINC server (cookbook)](Create-a-BOINC-server-(cookbook)).

@@ -1,7 +1,7 @@
 * [Project control](StartTool)
 * [[Administrative web interface]]
 
-* [[project configuration file]]
+* [[Project configuration file]]
     * [Project options](ProjectOptions)
     * [Daemons](ProjectDaemons)
     * [Periodic tasks](ProjectTasks)

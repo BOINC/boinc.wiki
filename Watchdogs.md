@@ -1,5 +1,3 @@
-# Watchdogs
-
 A **watchdog** is a mechanism for detecting system states
 (e.g. full filesystems, database failures, etc.)
 that require immediate attention by project staff.
