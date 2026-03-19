@@ -45,6 +45,11 @@ By default, results are not sent to hosts too slow to complete them within delay
 If this flag is set, this rule is not enforced.
 
 ```xml
+<keyword_sched>0|1</keyword_sched>
+```
+If set, enforce [[Job keywords]] preferences.
+
+```xml
 <maintenance_delay>nseconds</maintenance_delay>
 ```
 If the project is down, tell clients to delay their next request

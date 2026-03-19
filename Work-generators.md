@@ -1,4 +1,4 @@
-A **work generator ** is a C++ program that
+A **work generator** is a C++ program that
 stages input files and submits jobs.
 Here are some examples.
 

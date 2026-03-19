@@ -75,10 +75,9 @@ Volunteers can express affinity or non-affinity with keywords.
 
 The [create_work script](Local-job-submission) lets you associate
 keywords with jobs.
-The BOINC scheduler can be configured to
-preferentially dispatch jobs to volunteers based
-on keywords.
-
+The BOINC scheduler can be [configured](ProjectOptions) to
+take keyword preferences into account
+when assigning jobs to volunteers.
 
 ## Managing multiple job submitters
 * [Access control and quotas](MultiUser)
