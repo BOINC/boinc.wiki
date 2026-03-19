@@ -46,7 +46,7 @@ the 'user file sandbox' feature of BOINC.
 Examples of this approach include:
 
 * [The job-submission part of BUDA](https://github.com/BOINC/boinc/blob/master/html/user/buda_submit.php)
-* The [Autodock job submission interface]https://github.com/davidpanderson/boinc_central/blob/main/autodock.php) used in BOINC Central.
+* The [Autodock job submission interface](https://github.com/davidpanderson/boinc_central/blob/main/autodock.php) used in BOINC Central.
 
 ## Remote job submission
 
