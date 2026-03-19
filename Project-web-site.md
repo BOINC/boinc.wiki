@@ -1,4 +1,4 @@
-When you create a BOINC project using [make_project](MakeProject),
+When you create a BOINC project using [[the make_project script]],
 a web site is created for you.
 This consists of a front page (`html/user/index.php`),
 which links to pages where users can log in,

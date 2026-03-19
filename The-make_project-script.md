@@ -1,5 +1,3 @@
-# The `make_project` script
-
 The `make_project` script creates the server components of a BOINC project.
 To use it, [set up a BOINC server](ServerIntro).
 Then, for example, type:

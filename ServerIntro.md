@@ -61,7 +61,9 @@ Apache will need to be restarted for this to take effect.
 
 Both `boincadm` and `apache` or `www-data` (depending on your linux flavour) should have [umasks](http://en.wikipedia.org/wiki/Umask) that allow group read and write. The place to set this depends on what distribution is used. Normally you can use a umask of 0002 or 0007.
 
-When you create a BOINC project using [make_project](MakeProject), the critical directories are owned by `boincadm` and have the set-GID bit set; this means that any directories or files created by `apache` or  `www-data` in those directories will have group `boincadm` (not group `apache` or `www-data`). The BOINC software makes all directories group read/write. Thus, both `boincadm` and `apache`  or `www-data`  will have read/write access to all directories and files, but other users will have no access.
+When you create a BOINC project using
+[[the make_project script]],
+the critical directories are owned by `boincadm` and have the set-GID bit set; this means that any directories or files created by `apache` or  `www-data` in those directories will have group `boincadm` (not group `apache` or `www-data`). The BOINC software makes all directories group read/write. Thus, both `boincadm` and `apache`  or `www-data`  will have read/write access to all directories and files, but other users will have no access.
 
 To fix permissions on an existing project, do:
 
@@ -83,7 +85,9 @@ When serving your project files from Apache, note that all directories up to and
 * [Configure and build](Building-boinc-on-unix) the BOINC software.
 
 ### Make Project
-After installation the BOINC software, you should run the [make_project](MakeProject) script to create the project.
+After installation the BOINC software, run
+[[the make_project script]]
+to create the project.
 
 After creating a project, a check_project script is available to check your installation. The script will try to check the permissions of various directories as well as the installation of specific PHP modules which are needed for project operations.
 

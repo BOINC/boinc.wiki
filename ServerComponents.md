@@ -10,5 +10,4 @@ A BOINC project consists of the following components:
 Multiple BOINC projects can exist on the same host.
 This can be handy for creating separate projects for testing and debugging.
 
-The easiest way to create a project is with the [make_project](MakeProject) script,
-which creates all the above components.
+[[The make_project script]] creates all the above components.

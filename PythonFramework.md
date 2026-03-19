@@ -36,7 +36,7 @@ See the source of file `boinc/py/Boinc/boinc_project_path.py` for details.
 |boinc/py/Boinc/*.py|Main BOINC python modules|
 |[boinc/sched/start](StartTool)|BOINC start / Super Cron program|
 |[boinc/tools/xadd](xadd)|Adds objects to the database|
-|[boinc/tools/make_project](MakeProject)|Creates a project|
+|[boinc/tools/make_project](The-make_project-script)|Creates a project|
 |boinc/test/test*.pycgiserver.py|Test scripts: see the [testing framework](https://boinc.berkeley.edu/test.php).|
 
 ## Python modules in **boinc/py/Boinc/**
@@ -48,7 +48,8 @@ See the source of file `boinc/py/Boinc/boinc_project_path.py` for details.
 |`boinc_project_path.py`|sets where `config.xml` et al can be found; see above.|
 |`configxml.py`|reads and writes `config.xml` and `run_state.xml` - see its pydoc for more information|
 |`boinc_db.py`|auto-generated file that contains database constant definitions, e.g. `RESULT_OUTCOME_SUCCESS = 1`|
-|`setup_project.py`|internal module for creating a project. See [make_project](MakeProject) and test scripts.|
+|`setup_project.py`|internal module for creating a project.
+See [[the make_project script]].
 |`database.py`|defines database backend functions and database operations; see below.|
 |`db_mid.py`|'middle-end': optional mix-in to ease debugging by allowing printing of database objects directly|
 |`util.py`|miscellaneous functions|

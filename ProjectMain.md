@@ -77,7 +77,7 @@ most of it is for advanced features that you probably won't need.
   * [The master URL](Master-Url)
   * [[Project directory]]
 * [Setting up a BOINC server](ServerIntro)
-  * [The make_project script](MakeProject)
+  * [[The make_project script]]
 * [[project configuration file]]
   * [Project options](ProjectOptions)
   * [Daemons](ProjectDaemons)

@@ -822,7 +822,8 @@ BoincDb::get(2);
 ```
 
 ## Hosts, directories, and URLs
-(These are created by [make_project](MakeProject); normally you don't need to change them.)
+(These are created by [[the make_project script]];
+normally you don't need to change them.)
 
 ```xml
 <master_url>URL</master_url>

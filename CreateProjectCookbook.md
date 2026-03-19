@@ -3,7 +3,7 @@
 ## Make a project
 
 * [Create a BOINC server](ServerIntro) (preferably using the Server Virtual Machine).
-* Run [make_project](MakeProject):
+* Run [[the make_project script]].
 ```
 cd boinc/tools/
 make_project --test_app myproject

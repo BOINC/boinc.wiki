@@ -55,7 +55,8 @@ Ignore this entry
 ### always_run
 Run this task regardless of whether or not the project is enabled (for example, a script that logs the current CPU load of the host machine).
 
-A project newly created by [make_project](MakeProject) has periodic tasks that run the following:
+A project newly created by [[the make_project script]]
+has periodic tasks that run the following:
 
 ### db_dump
 Write [statistics data to XML files](DbDump) for export. Recommended period: 1 day.

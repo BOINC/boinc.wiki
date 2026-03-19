@@ -196,7 +196,7 @@ Assume you have an executable program for a particular platform
 The program reads from **in** and writes to **out**.
 (You can use the program in **samples/worker/** for this purpose).
 
-We assume that you have already [created a project](MakeProject)
+We assume that you have already [created a project](The-make_project-script)
 with root directory PROJECT/.
 Now
 * Download the wrapper for Win32 (see links above) to your server.

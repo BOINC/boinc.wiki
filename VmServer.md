@@ -5,7 +5,8 @@
 This VM is for use as a BOINC server.
 It has all the BOINC server prerequisites installed, the BOINC software installed and compiled,
 and user accounts and permissions set up.
-It's ready to run ~/boinc-src/tools/[make_project](MakeProject) and go.
+It's ready to run
+[[the make_project script]].
 
 The VM image is for [VirtualBox](http://www.virtualbox.org/), an open-source VM system.
 It is a 64-bit image; you need a 64-bit processor to run it.
