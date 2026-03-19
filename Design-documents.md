@@ -84,7 +84,7 @@
 ### Server: general
 * [Job size matching](JobSizeMatching)
 * [Multi-user project features](MultiUser)
-* [APIs for remote job submission](RemoteJobs)
+* [[Remote job submission RPCs]]
 * [Homogeneous app version](Homogeneous-App-Version)
 * [job runtime estimation](RuntimeEstimation)
 * [[The BOINC database]]

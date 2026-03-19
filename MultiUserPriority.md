@@ -3,7 +3,7 @@
 This document is for projects with [multiple job submitters](MultiUser)
 who use quotas to allocate resources among submitters.
 
-If you use [remote job submission](RemoteJobs), read no further;
+If you use [[Remote job submission RPCs]], read no further;
 those mechanisms automatically prioritize jobs based on quotas.
 
 Otherwise, you'll need to modify your job submission scripts or work generators

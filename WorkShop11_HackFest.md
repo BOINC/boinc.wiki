@@ -41,7 +41,7 @@ Advance preparation:
 
 * Research analogous existing systems
 * Test-drive BOINX's remote job submission system: http://isaac.ssl.berkeley.edu/test/submit_example.php (log in as guest@nowhere.com, password "guest").
-* Read the documentation: [RemoteJobs](RemoteJobs) and [PortalFeatures](PortalFeatures)
+* Read the documentation: [[Remote job submission RPCs]] and [PortalFeatures](PortalFeatures)
 * Review the source code:
   * https://boinc.berkeley.edu/trac/browser/trunk/boinc/html/inc/submit.inc
   * https://boinc.berkeley.edu/trac/browser/trunk/boinc/html/user/submit.php

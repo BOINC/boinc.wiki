@@ -111,8 +111,8 @@ most of it is for advanced features that you probably won't need.
   * Examples: [LAMMPS](LammpsRemote), [Tree threader](TreeThreader)
 * [Remote job submission](RemoteOverview)
   * [[Remote input file management]]
-  * [Remote access to output files](RemoteOutputFiles)
-  * [Job submission, monitoring, and control](RemoteJobs)
+  * [[Remote access to output files]]
+  * [[Remote job submission RPCs]]
   * [Logging of remote job submission](RemoteLogs)
 * [[Job keywords]]
 * Managing multiple job submitters

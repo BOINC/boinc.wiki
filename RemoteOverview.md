@@ -3,7 +3,7 @@
 "Remote job submission" means that jobs are submitted
 by scripts or programs running outside the BOINC server;
 they need not have login access to the BOINC server.
-The scripts use [Web RPCs](RemoteJobs) to create batches and jobs, and to manage input and output files.
+The scripts use [[Remote job submission RPCs]] to create batches and jobs, and to manage input and output files.
 
 Remote job submission differs from local submission in several ways:
 

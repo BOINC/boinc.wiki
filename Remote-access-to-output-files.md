@@ -1,5 +1,3 @@
-# Remote access to output files
-
 ## URLs
 
 Output files of completed jobs can be downloaded using these URLs:
@@ -30,7 +28,7 @@ of a job can download its output files.
 
 The Python binding is part of the
 'BOINC_SERVER' class described in
-[remote job submission](RemoteJobs).
+[[Remote job submission RPCs]].
 This class provides two functions:
 ```python
 get_output_file_url(result_name, file_num)

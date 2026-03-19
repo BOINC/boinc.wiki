@@ -51,7 +51,7 @@ They must also get their authenticators from the admins.
 
 ## Additional APIs
 
-In addition to these APIs, the APIs described [here](RemoteJobs)
+In addition to these APIs, [[Remote job submission RPCs]]
 will be needed to create the job-submission portal.
 In particular, the **boinc_query_batch()**, **boinc_abort_batch()**,
 and **boinc_retire_batch()** APIs may be useful.

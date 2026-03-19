@@ -16,12 +16,12 @@ automatically deleted from the server.
 
 The system uses two Web RPCs.
 These are implemented as XML sent via HTTP POST;
-the RPC handler is html/user/job_files.php.
+the RPC handler is `html/user/job_files.php`.
 
 ## Python binding
 
-The Python binding is part of the 'BOINC_SERVER' class described in
-[remote job submission](RemoteJobs).
+The Python binding is part of the `BOINC_SERVER` class described in
+[[Remote job submission RPCs]].
 This class provides two functions:
 ```python
 query_files(phys_names, batch_id=0, delete_time=0)

@@ -88,7 +88,7 @@ via a web interface.
 
 To enforce quotas, you must either:
 
-* submit job using [remote job submission](RemoteJobs), and include the **allocation_priority**
+* submit jobs using [[Remote job submission RPCs]], and include the **allocation_priority**
    flag in your request objects.
 * otherwise, use [allocation-based prioritization](MultiUserPriority) as part of
   your job-submission process.

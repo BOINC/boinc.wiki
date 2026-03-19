@@ -60,8 +60,8 @@ BOINC provides bindings of the RPCs in several languages
 a language of your choice.
 
 * [[Remote input file management]]
-* [RPCs for Job submission, monitoring, and control](RemoteJobs)
-* [Remote access to output files](RemoteOutputFiles)
+* [[Remote job submission RPCs]]
+* [[Remote access to output files]]
 * [Logging of remote job submission](RemoteLogs)
 
 ## Job keywords

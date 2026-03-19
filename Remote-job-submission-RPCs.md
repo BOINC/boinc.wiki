@@ -6,15 +6,10 @@ The API lets you submit **batches** of jobs,
 which may contain a single job or thousands of jobs.
 
 The API uses Web RPCs (XML over HTTP).
-BOINC provides bindings in
-[Python](RemoteJobs#python-binding),
-[PHP](RemoteJobs#php-binding),
-and
-[C++](RemoteJobs#c-binding).
+BOINC provides bindings in Python, PHP, and C++.
 These bindings differ slightly; they expose different details of the Web RPCs.
 
-APIs for [fetching output files](RemoteOutputFiles)
-are described elsewhere.
+APIs for [[remote access to output files]] are described elsewhere.
 
 There are various options for managing input files.
 For example, the
@@ -36,7 +31,7 @@ Once you have submitted a batch, you can
 
 * **Monitor** the batch with ``query_batches()``, ``query_batch()``, or ``query_job()``.
 * **Abort** the batch (if you see errors, or if enough jobs have been finished) using abort_jobs() or abort_batch().
-* [Download output files](RemoteOutputFiles).
+* [Download output files](Remote-access-to-output-files).
 * **Retire** the batch using retire_batch().
    This tells the server to clean up the files and job records associated with the batch,
    and to mark the batch as "retired"; retired batches are normally not shown in the web interface.

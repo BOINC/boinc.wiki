@@ -1,5 +1,3 @@
-# Local web-based job submission
-
 A **local web-based job submission system**
 is a set of pages on your BOINC project's web site
 that allow users to submit and monitor jobs

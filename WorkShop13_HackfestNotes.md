@@ -368,7 +368,7 @@ JobPrioritization
 * Remote job submission : unification
   Wenjin, Christian, David
 
-  API-doc: [RemoteJobs](RemoteJobs)
+  API-doc: [[Remote job submission RPCs]].
   It would be nice to have a disk quota for each submitter to limit disk usage on the server
   A hook on the server side to allow application specific preparation of batches. Possible implementation: place a file appname.inc in html/project.inc and submit_rpc_handler.php will look for this and call a specific function (prepare_job or prepare_batch) that is returning an XML structure that get's passed back to the submitter. Attention, this preparation could take some time!
   Another hook should make it possible to prepare the output data of a batch. A project might want to zip output files for each submitter on a daily basis before the whole batch is finished so the submitter can download these partial files.

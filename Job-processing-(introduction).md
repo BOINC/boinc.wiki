@@ -54,7 +54,7 @@ Choices:
 * A user-supplied [work generator](Work-generators)
 program running on the server (stream model).
 This typically means that job submitters log into the server.
-* [Web RPCs](RemoteJobs): uses batches and ownership.
+* [Web RPCs](Remote-job-submission-RPCs): uses batches and ownership.
 These RPCs have PHP and Python bindings.
 This makes it possible create systems that allow scientists
 to process jobs without logging into the BOINC server.
