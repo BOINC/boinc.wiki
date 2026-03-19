@@ -303,4 +303,41 @@ BasicConcepts
 AppVersion
 AppIntro
 ------------------
+Project configuration file
+    show syntax of options/daemons/tasks
+    crontab
+    link to the following
 
+daemons
+    mandatory:
+        feeder or feeder_user
+        transitioner
+        file_deleter
+        db_purge
+
+    for each app:
+        possibly a work generator
+        a validator
+        an assimilator
+
+tasks
+    mandatory:
+        update_stats
+        antique_file_deleter
+    if use batches:
+        submit_retire.php
+        delete_batches.php
+        batch_accel.php
+    optional:
+        badge_assign.php
+        clean_cache.php
+        db_dump
+        delete_expired_tokens.php
+        delete_expired_user_and_hosts.php
+        delete_spammers.php
+        get_versions.php (if use autoattach)
+        notify.php
+        team_import.php
+        update_forum_activities.php
+        update_profile_pages.php
+        update_uotd.php

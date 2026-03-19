@@ -79,8 +79,10 @@ This reduces DB load, but it fails to update preferences when users click on Upd
 ```xml
 <project_id>x</project_id>
 ```
-This is used to assign the project id for the auto-attach mechanism.  Project ids are found on here: https://boinc.berkeley.edu/project_list.php.
-In order to enable the auto-attach mechanism, the ops script get_versions.php needs to be run as well.
+This is used to assign the project ID for the auto-attach mechanism.
+Project IDs are found on here: https://boinc.berkeley.edu/project_list.php.
+In order to enable the auto-attach mechanism,
+the script `html/ops/get_versions.php` needs to be run as well.
 
 ```xml
 <report_grace_period>x</report_grace_period>

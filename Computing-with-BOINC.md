@@ -46,6 +46,10 @@ For example, a project could serve as a [[virtual campus computing center]].
 * [[Creating a BOINC project]]
 * Cookbook video: [<img src=" https://github.com/BOINC/boinc/wiki/images/video-icon-8040.png" width=30px valign=bottom title="Watch video">](https://www.youtube.com/watch?v=mbAM-T09Tkk)
 
+Once your project is running, you'll need to deal with:
+
+* [[Project operation and maintenance]]
+
 ### Use BUDA if possible
 
 We recommend that you use BUDA to package
@@ -81,9 +85,3 @@ and on Science United.
 Contact BAM! go get listed there
 .
 * [[Volunteer recruitment and retention]]
-
-### Project operation and maintenance
-
-Once your project is running, you'll need to deal with:
-
-* [[Project operation and maintenance]]
