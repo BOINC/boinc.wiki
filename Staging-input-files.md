@@ -5,7 +5,7 @@ in your project's **download** directory hierarchy.
 
 You may also put input files on Web servers other than your BOINC server.
 In that case you must specify the URL, file size, and MD5
-either in the [input template](JobTemplates)
+either in the [input template](Job-templates)
 or as an argument to the **create_work** function or script.
 
 ## Command-line tool
@@ -17,7 +17,7 @@ bin/stage_file [--gzip] [--copy] [--verbose] path
 ```
 ### --gzip
 send the file in compressed form to 7.0+ clients.
-  Note: you must also include the **\<gzip/>** attribute for this file in the job's [input template](JobTemplates).
+  Note: you must also include the **\<gzip/>** attribute for this file in the job's [input template](Job-templates).
 ### --copy
 copy the file from its current location to the BOINC download directory.
   The default is to move it.

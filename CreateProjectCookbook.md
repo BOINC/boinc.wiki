@@ -82,7 +82,7 @@ Troubleshooting: check the log files of all daemon processes.
 
 ## Develop back end components
 
-* Write a [work generator](WorkGeneration).
+* Write a [work generator](Work-generators).
 * Write a [validator](Validators) if needed.
 * Write an [assimilator](Assimilation-introduction).
 * Edit the [[project configuration file]] to add these daemons.

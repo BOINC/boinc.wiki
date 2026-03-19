@@ -29,7 +29,7 @@ list of keyword IDs
   see --priority_order and --priority_order_create_time options
   on the [feeder](BackendPrograms#feeder)
 ### --result_template filename
-[Output template](JobTemplates#Outputtemplates)
+[Output template](Job-templates#Outputtemplates)
    filename, relative to project root; usually in templates/.
    Default: templates/appname_out.
 ### --stdin
@@ -39,12 +39,12 @@ BUDA app name; displayed in Manager
 ### --wu_name name
 workunit name (default: appname_PID_TIME)
 ### --wu_template filename
-  [Input template](JobTemplates#Inputtemplates)
+  [Input template](Job-templates#Inputtemplates)
   filename relative to project root; usually in templates/.
   Default: templates/appname_in.
 
 The following [job parameters](JobIn) may be passed in the
-[input template](JobTemplates#Inputtemplates),
+[input template](Job-templates#Inputtemplates),
 or as command-line arguments to `create_work`;
 the input template has precedence.
 If not specified, the given defaults will be used.
@@ -152,7 +152,7 @@ int create_work(
 ```
 The *name* and *appid* fields of the DB_WORKUNIT structure must always be initialized.
 Other job parameters may be passed either in the DB_WORKUNIT structure
-or in the [input template file](JobTemplates#Inputtemplates)
+or in the [input template file](Job-templates#Inputtemplates)
 (the latter has priority).
 On a successful return, wu.id contains the database ID of the workunit.
 

@@ -51,7 +51,7 @@ In this case you're typically trying to keep the pipeline full but not overfull.
 
 Choices:
 
-* A user-supplied [work generator](WorkGeneration)
+* A user-supplied [work generator](Work-generators)
 program running on the server (stream model).
 This typically means that job submitters log into the server.
 * [Web RPCs](RemoteJobs): uses batches and ownership.

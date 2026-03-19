@@ -10,8 +10,8 @@ by preferentially sending jobs to hosts that
 already have some or all of the input files required by those jobs.
 
 To use locality scheduling you must declare the large input files as
-[sticky](JobTemplates) (so they're not deleted on the client)
-and [no_delete](JobTemplates) (so they're not deleted on the server).
+[sticky](Job-templates) (so they're not deleted on the client)
+and [no_delete](Job-templates) (so they're not deleted on the server).
 
 There are two variants of locality scheduling:
 

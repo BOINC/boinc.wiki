@@ -32,7 +32,7 @@ You can assign various properties to files, including:
 * **Report on RPC:** include a description of this file in scheduler requests.
 * **Maximum size:** if an output file exceeds its maximum size, the computation is aborted.
 
-File properties are specified in [job input and output templates](JobTemplates).
+File properties are specified in [job input and output templates](Job-templates).
 
 ## File references
 
@@ -57,7 +57,7 @@ This architecture provides two advantages:
 * Applications can contain hardwired (logical) file names, but can be run against different physical files.
 
 The way a job uses a file is called a **file reference**,
-and is specified in [job input and output templates](JobTemplates).
+and is specified in [job input and output templates](Job-templates).
 A file reference includes the logical name.
 It can also specify a **copy file** attribute;
 if present, the linking mechanism described above is not used;

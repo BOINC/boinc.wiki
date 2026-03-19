@@ -8,7 +8,7 @@ A BOINC job has two parts:
 
 These entities are stored in the 'workunit' and 'result' database tables respectively.
 
-BOINC provides a [utility program and C function](WorkGeneration) for creating jobs.
+BOINC provides a [CLI program and C++ function](Local-job-submission) for creating jobs.
 
 ## Workunit attributes
 

@@ -234,8 +234,8 @@ Arguments: a "request object" whose fields include
 * **batch_name**: a symbolic name for the batch.
    Must be unique.
    If omitted, a name of the form "batch_unixtime" will be used.
-* **input_template_filename**: an optional [input template file name](JobTemplates).
-* **output_template_filename**: an optional [output template file name](JobTemplates).
+* **input_template_filename**: an optional [input template file name](Job-templates).
+* **output_template_filename**: an optional [output template file name](Job-templates).
 * **job_params**: optional job parameters (include the ones you want to specify):
   * **rsc_disk_bound**: limit on disk usage in bytes
   * **rsc_fpops_est**: estimated computing in FLOPs
@@ -252,9 +252,9 @@ Arguments: a "request object" whose fields include
 * **rsc_fpops_est**: optional; an estimate of the FLOPs used by the job
 * **command_line**: optional; command-line arguments to the application
 * **priority N**: if present, give this job priority N
-* **input_template**: optional; the [input template](JobTemplates#Inputtemplates)
+* **input_template**: optional; the [input template](Job-templates#Inputtemplates)
      to use for this job, as an XML string.
-* **output_template**: optional; the [output template](JobTemplates#Outputtemplates)
+* **output_template**: optional; the [output template](Job-templates#Outputtemplates)
      to use for this job, as an XML string.
 * **input_files**: an array of input file descriptors, each of which contains
   * **mode**: "local", "semilocal", "local_staged", "inline", or "remote" (see below).

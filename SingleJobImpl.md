@@ -34,7 +34,8 @@ If you want to use other platforms, edit the script.
 * Make a "job directory file", sj_WUID, in the upload directory hierarchy.  This contains the directory from which boinc_submit was run, so that the assimilator can put output files there.
 * Create WU and result template files (sj_wu_template_WUID and sj_result_template_WUID).  The input files include the job.xml file and the program executable.  The executable is declared as sticky.  Its name (logical and physical) is **program_PLATFORM_CKSUM**, where CKSUM is the first 8 characters of the file's MD5.
 * Copy input files and the executable to the download hierarchy.  The physical name of input files is **name_WUID**.
-* Invoke [create_work](WorkGeneration#creatework-tool) to finish creating the job.  Pass a --wu_id flag to tell create_work not to create a new workunit.
+* Invoke [create_work](Local-job-submission) to finish creating the job.
+Pass a --wu_id flag to tell create_work not to create a new workunit.
 
 **single_job_assimilator** does the following:
 

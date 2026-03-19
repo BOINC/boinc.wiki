@@ -87,7 +87,7 @@ This eliminates the need to use the `<copy_file/>` attribute for `foo`.
 if set, wrapper command-line arguments following `--passthrough_child`
 are passed to the worker program, after those in `<command_line>`.
 (the wrapper's command line is specified in the
-[input template](JobTemplates#Inputtemplates)
+[input template](Job-templates#Inputtemplates)
 and/or in the job creation command).
 
 ### **weight**

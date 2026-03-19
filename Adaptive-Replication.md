@@ -38,7 +38,7 @@ To use adaptive replication for a given app:
 <target_nresults>1</target_nresults>
 <min_quorum>1</min_quorum>
 ```
- in the [input template file](WorkGeneration#templates).
+ in the [input template file](Job-templates).
 
 ## Implementation
 

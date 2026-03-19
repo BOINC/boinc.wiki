@@ -4,11 +4,18 @@ The data server for a large project, may store 100Ks or millions of files at any
 ```xml
 <uldl_dir_fanout>1024</uldl_dir_fanout>
 ```
-in your [config.xml file](ProjectOptions) (this is the default for new projects). This causes BOINC to use hierarchical upload/download directories. Each directory will have a set of 1024 subdirectories, named 0 to 3ff. Files are hashed (based on their filename) into these directories.
+in your [config.xml file](ProjectOptions)
+(this is the default for new projects).
+This causes BOINC to use hierarchical upload/download directories.
+Each directory will have a set of 1024 subdirectories, named 0 to 3ff.
+Files are hashed (based on their filename) into these directories.
 
 The hierarchy is used for input and output files only. Executables and other application version files are in the top level of the download directory.
 
-This affects your project-specific code in a couple of places. First, your work generator must put input files in the right directory before calling [create_work()](WorkGeneration). To do this, it can use the function
+This affects your project-specific code in a couple of places.
+First, your work generator must put input files in the right directory
+before calling [create_work()](Local-job-submission).
+To do this, it can use the function
 
 ```c
 int dir_hier_path(

@@ -12,7 +12,7 @@ In most cases, this information is that same for
 all jobs of a given app,
 and is described by per-app **template files**:
 
-* [Input and output templates](JobTemplates)
+* [Input and output templates](Job-templates)
 
 Some forms of job submission allow you to use per-job templates.
 
@@ -22,14 +22,15 @@ These mechanisms require server login access,
 either to run BOINC-supplied CLI programs,
 or to develop and run your own job-submission programs.
 
+* [[Local job submission]]
+* [[Work generators]]
+
 Before submitting a job,
 you must 'stage' its input files:
 moving or copying them to a directory hierarchy from where
 clients can download them.
 
 * [[Staging input files]]
-* [[Local job submission]]
-* [Work generators](WorkGeneration)
 
 ## Web-based job submission
 

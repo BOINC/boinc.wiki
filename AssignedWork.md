@@ -24,7 +24,7 @@ To enable broadcast jobs, add
 to your config.xml file.
 
 To create a broadcast job, run
-the [create_work script](WorkGeneration)
+the [create_work script](Local-job-submission)
 with one of following optional arguments:
 
 ### --broadcast
@@ -67,7 +67,7 @@ to your config.xml file.
 
 There are two ways to target jobs.
 The first is create a job that is targeted from the beginning.
-To do this, run the [create_work script](WorkGeneration)
+To do this, run the [create_work script](Local-job-submission)
 with one of following optional arguments:
 
 ### --target_host ID

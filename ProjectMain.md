@@ -101,11 +101,11 @@ most of it is for advanced features that you probably won't need.
 ## Submitting and handling jobs
 
 * [Introduction](JobIntro)
-* [Input and output templates](JobTemplates)
+* [Input and output templates](Job-templates)
 * Local job submission
   * [[Staging input files]]
   * [[Local job submission]]
-  * [Work generators](WorkGeneration)
+  * [[Work generators]]
 * [Local web-based job submission](WebSubmit)
   * [[User file sandbox]]
   * Examples: [LAMMPS](LammpsRemote), [Tree threader](TreeThreader)

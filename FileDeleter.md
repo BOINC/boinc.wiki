@@ -63,7 +63,7 @@ In some cases you may not want files to be deleted. There are three ways to acco
 
 * Use the --preserve_wu_files and/or the --preserve_result_files command-line options.
 * Include \<no_delete/> in the [\<file_info>](BoincFiles)
- element for a file in a [workunit or result template](WorkGeneration). This lets you suppress deletion on a file-by-file basis.
+ element for a file in a [workunit or result template](Job-templates). This lets you suppress deletion on a file-by-file basis.
 * Include nodelete in the workunit name.
 
 ## The Antique File Deleter

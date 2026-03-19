@@ -1,8 +1,10 @@
-# Work generators
+A **work generator ** is a C++ program that
+stages input files and submits jobs.
+Here are some examples.
 
 ## Submitting one job
 
-Here's a program that submits one job (error-checking is omitted for clarity):
+This program submits one job (error-checking is omitted for clarity):
 ```c
 #include "boinc_db.h"
 #include "backend_lib.h"

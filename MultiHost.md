@@ -65,8 +65,8 @@ When you move daemons and tasks to other hosts, those hosts must satisfy the fol
 Host locations are specified as follows:
 * Scheduling servers are listed in the project's [master page](ServerComponents#ThemasterURL).
 * The hosts on which tasks and daemons are run are specified in the [[project configuration file]].
-* Data servers are listed in [template files](WorkGeneration).
-* File upload handlers are listed in [result template files](WorkGeneration).
+* Data servers are listed in [template files](Job-templates).
+* File upload handlers are listed in [result template files](Job-templates).
 * Your web server runs on the host to which your project URL is mapped.
 
 

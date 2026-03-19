@@ -26,8 +26,8 @@ Each program should be listed as a [daemon](ProjectDaemons) in the [[project con
 To set up for submitting jobs, you must
 
  1. Create an [app](xadd) and [app version](Adding-app-versions).
- 1. Write XML [template files](JobTemplates) that describe the job's input and output files
-  (typically the same template files can be used for many jobs).
+ 1. Write XML [template files](Job-templates) that describe the job's input and output files
+  (typically the same template files can be used for all jobs of a given app).
  1. Set up a validator and assimilator for the application.
 
 Then, for each job, you must
