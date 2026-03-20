@@ -32,7 +32,7 @@ The above can potentially be broken with a key sniffer.
 If you want to be extremely secure,
 you can do signing on a separate computer.
 
-* Install [crypt_prog](KeySetup) on the code signing machine.
+* Install [crypt_prog](file-signing-utilities) on the code signing machine.
 
 * Disconnect the computer.
 It must remain physically secure and disconnected from the network.

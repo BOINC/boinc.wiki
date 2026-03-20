@@ -46,7 +46,7 @@ The public key is distributed with the AM's configuration file and in all RPC re
 The private key should be stored only on a physically secure,
 non-connected host that is used to sign URLs.
 
-To sign URLs, compile [crypt_prog](KeySetup), BOINC's encryption utility program.
+To sign URLs, compile [crypt_prog](file-signing-utilities), BOINC's encryption utility program.
 Generate a key pair and generate signatures for your URLs.
 At some point you'll need to commit to a permanent key pair,
 at which point you should move the private key to the signing machine (disconnected).

@@ -1,7 +1,7 @@
 # Project security
 
 Before creating a BOINC project,
-read about [security issues in volunteer computing](SecurityIssues).
+read about [[security in volunteer computing]].
 BOINC provides mechanisms that address the major issues,
 making volunteer computing safe both for you and for participants.
 

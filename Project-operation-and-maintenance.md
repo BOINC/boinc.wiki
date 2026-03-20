@@ -6,9 +6,9 @@
     * [[Periodic tasks]]
     * [[Daemons]]
 
-* [Security issues](SecurityIssues)
-    * [Server security](ProjectSecurity)
-    * [Encryption utility program](KeySetup)
+* [[Security in volunteer computing]]
+    * [[Server security]]
+    * [[File signing utilities]]
     * [[Code signing]]
 * [Server trouble-shooting](Server-trouble-shooting)
 * [Upgrading a project's server software](ToolUpgrade)

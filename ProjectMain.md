@@ -86,9 +86,9 @@ most of it is for advanced features that you probably won't need.
 * [[Adding app versions]]
 * [[Administrative web interface]]
 * [[Project control]]
-* [Security issues](SecurityIssues)
-  * [Server security](ProjectSecurity)
-  * [Encryption utility program](KeySetup)
+* [[Security in volunteer computing]]
+  * [[Server security]]
+  * [[File signing utilities]]
   * [[Code signing]
 * [Launching your project](ProjectLaunch)
 * [Using Secure Socket Layer (SSL)](SecureHttp)
