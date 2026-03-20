@@ -90,10 +90,10 @@ Don't grant credit (use this if you [grant credit via trickle messages](CreditAl
 Grant credit proportional to (runtime * CPU FLOPS).
   Use this if:
 
-    * the app has only single-threaded CPU versions, and
-    * the app's jobs do different amounts of computation on different hosts,
+  * the app has only single-threaded CPU versions, and
+  * the app's jobs do different amounts of computation on different hosts,
    e.g. if they exit after a fixed amount of time.
-    * [Details](CreditAlt).
+  [Details](CreditAlt).
     
 `--credit_from_wu`
 
