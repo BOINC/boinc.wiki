@@ -95,17 +95,18 @@ To do this, run **crontab -e** and add a line of the form
 ```
 
 Periodic tasks should be short-running,
-but in case they aren't, the 'start' script detects
+but in case they aren't, the `start` script detects
 when an instance is still running and doesn't start another instance.
 
 Tasks are described by XML elements with the following fields:
 
-### cmd
+`cmd`
+
 The command used to perform the task.
-Must be a program in the project's /bin directory.
+Must be a program in the project's `/bin` directory.
 
 You can run PHP scripts as periodic tasks.
-These scripts must be in the html/ops/ directory,
+These scripts must be in the `html/ops/` directory,
 and can be run with a command of the form
 ```
 run_in_ops scriptname
@@ -119,29 +120,29 @@ run_in_ops scriptname
 You must specify the output file for such tasks
 (otherwise it will go to run_in_ops.out).
 
-`host'
+`host`
 
 Specifies where the daemon should run.
 The default is the project's main host, as specified in config.xml.
 
-`period'
+`period`
 
 The interval between executions, expressed as a single number
 (in units of minutes)
 or a number followed by 'seconds', 'minutes', 'hours', or 'days'
 (may be abbreviated to unique initial string).
 
-`output'
+`output`
 
 Specifies the output file to output;
 by default it is COMMAND_BASE_NAME.out.
 Output files are in log_X/, where X is the host.
 
-`disabled'
+`disabled`
 
 Ignore this entry
 
-`always_run'
+`always_run`
 
 Run this task regardless of whether or not the project is enabled
 (for example, a script that logs the current CPU load of the host machine).
