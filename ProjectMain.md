@@ -94,7 +94,7 @@ most of it is for advanced features that you probably won't need.
 * [Using Secure Socket Layer (SSL)](SecureHttp)
 * Internals
   * [[The BOINC database]]
-  * [Other job-processing daemons](BackendPrograms)
+  * [Other job-processing daemons](daemons)
   * [Server-side file deletion](FileDeleter)
   * [Database purging utility](DbPurge)
 

@@ -10,7 +10,7 @@ Booleans default to false, and can be expressed as
 ```
 ## Scheduler
 These options control how jobs are dispatched to clients.
-This is also affected by the parameters you pass to the [feeder](BackendPrograms).
+This is also affected by the parameters you pass to the [feeder](daemons#feeder).
 
 ### General
 

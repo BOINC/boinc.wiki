@@ -49,7 +49,7 @@ To do this:
 * Create application versions for the test application.
 * Create jobs (as needed for testing) for the test application.
    To prevent test jobs from dominating regular work,
-   either use the [--allapps feeder option](BackendPrograms) (and give the test app a small weight)
+   either use the [--allapps feeder option](daemons#feeder) (and give the test app a small weight)
    or make a work generator for the test app that maintains only a small number of unsent results.
 
 Note: for beta applications,

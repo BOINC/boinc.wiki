@@ -93,7 +93,7 @@ To enforce quotas, you must either:
 * otherwise, use [allocation-based prioritization](MultiUserPriority) as part of
   your job-submission process.
 
-You must run the [feeder](BackendPrograms) with the **--priority_order** option.
+You must run the [feeder](daemons#feeder) with the **--priority_order** option.
 Currently this can't be used in combination with the --all_apps option,
 or with homogeneous redundancy.
 

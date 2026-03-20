@@ -27,7 +27,7 @@ list of keyword IDs
 ### --priority n
   high values are assigned before low values;
   see --priority_order and --priority_order_create_time options
-  on the [feeder](BackendPrograms#feeder)
+  on the [feeder](daemons#feeder)
 ### --result_template filename
 [Output template](Job-templates#Outputtemplates)
    filename, relative to project root; usually in templates/.

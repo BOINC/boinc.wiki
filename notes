@@ -329,14 +329,12 @@ daemons
         an assimilator
 
 periodic tasks
-    mandatory:
-        update_stats
-        antique_file_deleter
     if use batches:
         submit_retire.php
         delete_batches.php
         batch_accel.php
     optional:
+        antique_file_deleter
         badge_assign.php
         clean_cache.php
         db_dump
@@ -348,4 +346,5 @@ periodic tasks
         team_import.php
         update_forum_activities.php
         update_profile_pages.php
+        update_stats
         update_uotd.php

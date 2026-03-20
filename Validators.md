@@ -49,7 +49,7 @@ Grant no more than this amount of credit to a job.
 ### [ --update_credited_job ]
 For each valid result, create an entry in the credited_job database table.
   This lets you keep track of which user contributed to each WU,
-  even if you use [db_purge](DbPurge).
+  even if you use [db_purge](daemons#DbPurge).
 ### [ --wu_id N ]
 Process the WU with the given ID (for debugging).
 

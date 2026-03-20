@@ -29,6 +29,31 @@ You must run your feeder with the --batch_accel option.
 
 ## antique_file_deleter
 
+It removes output files that are older than the oldest WU in the database
+(not including "no_delete" WUs).
+These files are typically created when BOINC clients
+return results after the corresponding WU has been deleted from the database.
+
+The antique files are deleted by using a Unix 'find' command to locate files
+that are older than the oldest workunit.
+The find command will work on NFS mounted file systems,
+and will ignore .nfs stale file markers.
+The output of find is limited by a 'head' to 50000 files by default.
+
+If the web-server account on your system is not 'apache',
+add a `<httpd_user>` element to your
+[config.xml](Project-options#file-deletion) file.
+Otherwise antique deletion won't work.
+
+Command-line options:
+
+### -d N
+set debug output level (1/2/3/4)
+### --dry_run
+don't delete any files, just log what would be deleted
+### --usleep N
+sleep this number of usecs after each examined file (Throttles I/O if there are many files.)
+
 ## badge_assign.php
 
 [Assign badges](BadgeDoc) based on credit percentiles.
@@ -43,7 +68,6 @@ Delete files from the web cache until free-space criteria are met.
 ## db_dump
 Write [statistics data to XML files](DbDump) for export.
 Recommended period: 1 day.
-
 
 ## delete_expired_tokens.php
 Delete tokens stored on the token table

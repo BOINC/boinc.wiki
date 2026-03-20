@@ -3,11 +3,8 @@
 
 * [[Project configuration file]]
     * [[Project options]]
-    * [Daemons](ProjectDaemons)
     * [[Periodic tasks]]
-    * [Other job-processing daemons](BackendPrograms)
-    * [Server-side file deletion](FileDeleter)
-    * [Database purging utility](DbPurge)
+    * [[Daemons]]
 
 * [Security issues](SecurityIssues)
     * [Server security](ProjectSecurity)
