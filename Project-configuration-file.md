@@ -47,16 +47,16 @@ These describe a wide range of configuration options.
 Some are created by [[the make_project script]] and you'll
 never change them.
 
-* [[Project options]]
+The list of [[Project options]].
 
 ## Daemons
 
 **Daemons** are server programs that normally run continuously,
 and have to do with job processing.
 Some of them are supplied with BOINC.
-Others are per-application and supplied by you.
+Others are per-application and possibly supplied by you.
 
-* [[Daemons]]
+The list of BOINC-supplied [[daemons]].
 
 The XML entry for a daemon has the following elements:
 
