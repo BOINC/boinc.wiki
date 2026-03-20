@@ -78,19 +78,25 @@ Daemons are started when you run the [bin/start](Project-control) script,
 and killed (by a SIGHUP signal) when you run [bin/stop](Project-control).
 
 ## Periodic tasks
+
 **Periodic tasks** are programs that are run periodically.
-They are executed by the [bin/start --cron](Project-control) program,
+BOINC provides a number of such programs,
+performing a variety of functions:
+
+* BOINC-supplied [[Periodic tasks]]
+
+and you can develop your own if needed.
+
+The tasks are executed by the [bin/start --cron](Project-control) program,
 which you should run from cron.
 To do this, run **crontab -e** and add a line of the form
 ```
 0,5,10,15,20,25,30,35,40,45,50,55 * * * * HOME/projects/PROJECT/bin/start --cron
 ```
 
-Periodic tasks are short-running,
+Periodic tasks should be short-running,
 but in case they aren't, the 'start' script detects
-when an instance is still running and won't start another instance.
-
-* [[Periodic tasks]]
+when an instance is still running and doesn't start another instance.
 
 Tasks are described by XML elements with the following fields:
 
@@ -113,24 +119,29 @@ run_in_ops scriptname
 You must specify the output file for such tasks
 (otherwise it will go to run_in_ops.out).
 
-### host
+`host'
+
 Specifies where the daemon should run.
 The default is the project's main host, as specified in config.xml.
 
-### period
+`period'
+
 The interval between executions, expressed as a single number
 (in units of minutes)
 or a number followed by 'seconds', 'minutes', 'hours', or 'days'
 (may be abbreviated to unique initial string).
 
-### output
+`output'
+
 Specifies the output file to output;
 by default it is COMMAND_BASE_NAME.out.
 Output files are in log_X/, where X is the host.
 
-### disabled
+`disabled'
+
 Ignore this entry
 
-### always_run
+`always_run'
+
 Run this task regardless of whether or not the project is enabled
 (for example, a script that logs the current CPU load of the host machine).
