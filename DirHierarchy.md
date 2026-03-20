@@ -4,7 +4,7 @@ The data server for a large project, may store 100Ks or millions of files at any
 ```xml
 <uldl_dir_fanout>1024</uldl_dir_fanout>
 ```
-in your [config.xml file](ProjectOptions)
+in your [config.xml file](Project-options)
 (this is the default for new projects).
 This causes BOINC to use hierarchical upload/download directories.
 Each directory will have a set of 1024 subdirectories, named 0 to 3ff.
@@ -24,7 +24,7 @@ int dir_hier_path(
 );
 ```
 
-This takes a name of the input file and the absolute path of the root of the download hierarchy (typically the `download_dir` element from [config.xml](ProjectOptions)) and returns the absolute path of the file in the hierarchy. Generally `make_directory_if_needed` should be set to true: this creates a fanout directory if needed to accommodate a particular file.  Secondly, your validator and assimilator should call
+This takes a name of the input file and the absolute path of the root of the download hierarchy (typically the `download_dir` element from [config.xml](Project-options)) and returns the absolute path of the file in the hierarchy. Generally `make_directory_if_needed` should be set to true: this creates a fanout directory if needed to accommodate a particular file.  Secondly, your validator and assimilator should call
 
 ```c
 int get_output_file_path(RESULT const& result, string& path);
@@ -45,7 +45,7 @@ dir_hier_path filename
 
 If you are operating a project with flat directories, you can transition to a hierarchy as follows:
 
-* Stop the project and add `<uldl_dir_fanout>` to [config.xml](ProjectOptions). You may want to locate the hierarchy root at a new place (e.g. download/fanout); in this case update the `<download_dir>` element of config.xml, and add the element
+* Stop the project and add `<uldl_dir_fanout>` to [config.xml](Project-options). You may want to locate the hierarchy root at a new place (e.g. download/fanout); in this case update the `<download_dir>` element of config.xml, and add the element
 ```xml
 <download_dir_alt>old download dir</download_dir_alt>
 ```

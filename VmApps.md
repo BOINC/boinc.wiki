@@ -258,7 +258,7 @@ We assume that you have already [created a project](The-make_project-script) wit
 </result>
 ```
 * Run [bin/update_versions](Adding-app-versions) to create an app version and to copy the application files to the 'PROJECT/download' directory.
-* Run ['bin/start'](StartTool) to start the daemons.
+* Run ['bin/start'](Project-control) to start the daemons.
 * To generate a workunit, run a script like:
 ```
 cp download/in `bin/dir_hier_path in`

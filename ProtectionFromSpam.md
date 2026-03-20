@@ -41,7 +41,7 @@ Add these keys to config.xml:
 
 #### Minimum credit
 You may also require a minimum amount of credit to create or edit a profile.
-To do so, put a ```<profile_min_credit>``` element in your [config.xml](ProjectOptions) file
+To do so, put a ```<profile_min_credit>``` element in your [config.xml](Project-options) file.
 
 ### Spam user accounts using stopforumspam.com
 
@@ -71,8 +71,10 @@ The API key will be emailed to you after you register.
 *Note: If you are a commercial entity or if you are making more than $500 from your website,
 please get a commercial key instead.*
 
-Once you have the key, you have to add a new tag to your [config.xml](ProjectOptions) to enable the system:
-    `<akismet_key>1234567890ab</akismet_key>`
+Once you have the key, you have to add a new tag to your [config.xml](Project-options) to enable the system:
+```xml
+<akismet_key>1234567890ab</akismet_key>
+```
 
 To test if the system is working, create a user with name "*viagra-test-123*"
 (this is an official test string) and try creating a new thread.

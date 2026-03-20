@@ -91,7 +91,7 @@ in their client queue.
 1. Stop the project. Take the website down too.
 1. Replace the URL everywhere in [[project configuration file]].
 1. Replace the scheduler URL in `html/users/schedulers.txt`.
-Its prefix should match the URL in [\<cgi_url> in config.xml](ProjectOptions#dirs).
+Its prefix should match the URL in [\<cgi_url> in config.xml](Project-options).
 1. If you have [project-wide files](ProjectSkin),
 like logos for the simple GUI,
 replace download URLs in `project_files.xml`

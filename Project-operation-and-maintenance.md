@@ -1,13 +1,14 @@
-* [Project control](StartTool)
+* [[Project control]]
 * [[Administrative web interface]]
 
 * [[Project configuration file]]
-    * [Project options](ProjectOptions)
+    * [[Project options]]
     * [Daemons](ProjectDaemons)
-    * [Periodic tasks](ProjectTasks)
+    * [[Periodic tasks]]
     * [Other job-processing daemons](BackendPrograms)
     * [Server-side file deletion](FileDeleter)
     * [Database purging utility](DbPurge)
+
 * [Security issues](SecurityIssues)
     * [Server security](ProjectSecurity)
     * [Encryption utility program](KeySetup)

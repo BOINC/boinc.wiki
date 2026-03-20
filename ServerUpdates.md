@@ -27,12 +27,12 @@ The following changes have been made to the master branch since release 0.9.
 | <!-- --> | <!-- --> | <!-- --> | <!-- --> | <!-- --> |
 | --- | --- | --- | --- | --- |
 | date | github pull request | DB update? | Other updates? | description |
-| 17 May 2018 | [2472](https://github.com/BOINC/boinc/pull/2472) | Yes | Adds [periodic task](ProjectTasks) delete_expired_users_and_hosts.php | web/server: Allow users to delete their account (GDPR related).  Export list of users who have add their account deleted via db_dump for 60 days. See [design details](RightToErasure) |
+| 17 May 2018 | [2472](https://github.com/BOINC/boinc/pull/2472) | Yes | Adds [periodic task](periodic-tasks) delete_expired_users_and_hosts.php | web/server: Allow users to delete their account (GDPR related).  Export list of users who have add their account deleted via db_dump for 60 days. See [design details](RightToErasure) |
 | 15 May 2018 | [2500](https://github.com/BOINC/boinc/pull/2500) | Yes | No | web: Send notification to old email address when email is changed.  Allow user to revert the change. See [design details](EmailChangeNotification) |
 | 30 Apr 2018 | [2445](https://github.com/BOINC/boinc/pull/2445) | No | No | web: Add a mechanism allowing project admins to "delete" a user |
 | 17 Apr 2018 | [2401](https://github.com/BOINC/boinc/pull/2401) | No | No | web: use stronger password hashing.  See [design details](PasswordHash) |
 | 16 Apr 2018 | [2465](https://github.com/BOINC/boinc/pull/2465) | No | No | remote job submission: fix create_batch XML after API change |
-| 16 Apr 2018 | [2453](https://github.com/BOINC/boinc/pull/2453) | Yes | Adds [periodic task](ProjectTasks) delete_expired_tokens.php | web: adds mechanism for generating secure tokens/nonces and storing them in the db for a period of time |
+| 16 Apr 2018 | [2453](https://github.com/BOINC/boinc/pull/2453) | Yes | Adds [periodic task](periodic-tasks) delete_expired_tokens.php | web: adds mechanism for generating secure tokens/nonces and storing them in the db for a period of time |
 
 ### Older Server Code Updates
 

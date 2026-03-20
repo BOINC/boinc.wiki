@@ -81,7 +81,7 @@ and will ignore .nfs stale file markers.
 The output of find is limited by a 'head' to 50000 files by default.
 
 If the web-server account on your system is not 'apache',
-add a ```<httpd_user>``` element to your [config.xml](ProjectOptions#file-deletion) file.
+add a ```<httpd_user>``` element to your [config.xml](Project-options#file-deletion) file.
 Otherwise antique deletion won't work.
 
 Command-line options:

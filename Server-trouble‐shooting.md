@@ -14,8 +14,8 @@ you need to figure it out and fix it.
 In addition, log entries can describe normal events.
 To control the verbosity of the log files:
 
-* Scheduler: set the desired [logging options](ProjectOptions#Logging)
-* File upload handler: set [fuh_debug_level](ProjectOptions#misc).
+* Scheduler: set the desired [logging options](Project-options#Logging)
+* File upload handler: set [fuh_debug_level](Project-options#misc).
 * daemons: pass the cmdline arg "-d N" (1=least verbose, 4=most verbose)
   If you run server components with **-d 4**, their database queries will be logged.
   This is useful for tracking down database-level problems.

@@ -32,4 +32,4 @@ The message XML has the form
 <delete_file_info>file_name</delete_file_info>
 ```
 
-For this to work, you need to include ```<msg_to_host/>``` in [config.xml](ProjectOptions#client-control).
+For this to work, you need to include ```<msg_to_host/>``` in [config.xml](Project-options#client-control).

@@ -20,9 +20,9 @@ Work distribution is constrained by a number of rules:
 * A result is sent only if an application version is available for the host's platform. If the application's min_version field is nonzero, the version number must at least this value.
 * A result is sent only if its disk and memory requirements are met by the host.
 * A result is not sent if the estimated latency (based on the host's CPU speed and usage parameters) exceeds the workunit's latency bound.
-* A result is not sent if the project has specified a [one result per user per workunit](ProjectOptions#Schedulingoptionsandparameters) flag, and a result of the same workunit has already been sent to a host belonging to the same user.
-* A result is not sent if the project has specified a [daily result quota per host](ProjectOptions#Schedulingoptionsandparameters), and the host has already been sent that many results.
-* A project can specify a limit on the [number of results sent per RPC](ProjectOptions#Schedulingoptionsandparameters).
+* A result is not sent if the project has specified a [one result per user per workunit](Project-options) flag, and a result of the same workunit has already been sent to a host belonging to the same user.
+* A result is not sent if the project has specified a [daily result quota per host](Project-options), and the host has already been sent that many results.
+* A project can specify a limit on the [number of results sent per RPC](Project-options).
 * A result is not sent if [homogeneous redundancy](Homogeneous-Redundancy) is enabled and another result of the same workunit has been sent to a different type of host.
 
 In general, the BOINC scheduler responds to a work request by enumerating unsent results from the database,

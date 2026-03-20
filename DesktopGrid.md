@@ -17,7 +17,7 @@ The steps in creating a BOINC-based grid are:
 
 * [Set up a BOINC server](ServerIntro), develop or port applications, and test them. Set [workunit parameters](JobIn) to disable redundancy.
 * Create an account with the [general preferences](Preferences) that you want enforced on your desktop grid.
-* [Configure your project](ProjectOptions) to disable account creation.
+* [Configure your project](Project-options) to disable account creation.
 * [Create a custom installer](Deploying_BOINC_on_networks) that includes the desired [configuration files](UnixClientPackage). Typically, this would include an account file that would attach each client to the account on your project. You might also want to include files that allow clients to be remotely monitored and controlled.
 * Deploy your installer; on Windows networks this can be done using Active Directories.
 

@@ -162,7 +162,7 @@ Notes:
   This requires that you use the same worker program logical names for all platforms.
 * Files opened directly by a worker program must have the \<copy_file/> tag.
   This requires version 5.5 or higher of the BOINC core client (you can specify this limit at either the
-  [application](AppVersion) or [project](ProjectOptions#Clientcontrol) level.
+  [application](AppVersion) or [project](Project-options#Clientcontrol) level.
 * Worker programs must exit with zero status; nonzero values are interpreted as errors by the wrapper.
 * If you run **wrapper** in standalone mode (while debugging),
   you must provide input files with the proper logical, not physical, names.
@@ -271,7 +271,7 @@ apps/
 </result>
 ```
 * Run [bin/update_versions](Adding-app-versions) to create an app version.
-* Run ['bin/start'](StartTool) to start the daemons.
+* Run ['bin/start'](Project-control) to start the daemons.
 * Create an input file **input**, and run a script like
 ```
 bin/stage_file input

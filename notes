@@ -303,12 +303,20 @@ BasicConcepts
 AppVersion
 AppIntro
 ------------------
-Project configuration file
-    show syntax of options/daemons/tasks
-    crontab
-    link to the following
+Computing with BOINC
+    -> project operation and maintenance
+        -> project control
+        -> admin web interface
+        -> project configuration file
+            syntax of entries
+            includes following 3 links
+        -> Project options
+        -> Daemons
+        -> Periodic tasks
+            crontab
 
 daemons
+    (subsumes BackendPrograms)
     mandatory:
         feeder or feeder_user
         transitioner
@@ -320,7 +328,7 @@ daemons
         a validator
         an assimilator
 
-tasks
+periodic tasks
     mandatory:
         update_stats
         antique_file_deleter

@@ -76,7 +76,7 @@ You can modify the pre-defined HR types, or add your own, by editing the file
 When HR is used, once an instance of a job has been sent to a host,
 the job is "committed" to the HR class of that host.
 This can potentially lead to a situation where the scheduler's
-[job cache](ProjectOptions#Job-cachescheduling)
+[job cache](Project-options#Job-cachescheduling)
 contains only jobs committed to a particular HR class,
 and hosts of other HR classes won't get jobs.
 You can use the **show_shmem** command to check whether this is happening.

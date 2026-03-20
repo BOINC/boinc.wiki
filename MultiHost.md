@@ -45,17 +45,19 @@ Use a host with good CPU capacity (dual Xeon or Opteron), at least 2 GB of RAM, 
 ## Run MySQL on a separate host
 When you initially create a BOINC project using
 [[the make_project script]],
-everything runs on a single host: MySQL database server, web server, scheduling server, daemons, tasks, and file upload handler.  Of these tasks, the MySQL server does the most work (typically as much as all the others combined). So, if you need to increase the capacity of your server the first step is to move the MySQL server to a separate host (preferably a fast computer with lots of memory). Specify this host in the [project configuration file](ProjectOptions).
+everything runs on a single host: MySQL database server, web server, scheduling server, daemons, tasks, and file upload handler.  Of these tasks, the MySQL server does the most work (typically as much as all the others combined). So, if you need to increase the capacity of your server the first step is to move the MySQL server to a separate host (preferably a fast computer with lots of memory). Specify this host in the [[project options]].
 
 ## Create a read-only DB replica
 
 You can use MySQL's replication mechanism to create a read-only replica.
-If you [add this to your configuration file](ProjectOptions#db),
+If you [add this to your configuration file](Project-options),
 some high-traffic web pages and the db_dump program will use the replica,
 reducing the load on your main DB server.
 
 ## Run server daemons and tasks on multiple hosts
-If you need more server capacity, you can move some of the server [daemons](ProjectDaemons) and [tasks](ProjectTasks) to separate hosts. (Start by moving the one that's doing the most work).
+If you need more server capacity,
+you can move some of the server [daemons](ProjectDaemons) and [[periodic tasks]] to separate hosts.
+(Start by moving the one that's doing the most work).
 
 When you move daemons and tasks to other hosts, those hosts must satisfy the following rules:
 

@@ -10,7 +10,7 @@ By default both mechanisms are enabled.
 
 ## Disabling account creation
 
-To disable all account creation, edit [config.xml](ProjectOptions) and add
+To disable all account creation, edit [config.xml](Project-options) and add
 ```xml
 <disable_account_creation>1</disable_account_creation>
 ```

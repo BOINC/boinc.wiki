@@ -7,12 +7,14 @@ In addition, if you use db_dump to export statistics,
 directories with names of the form **html/stats_2006_4_3_15_50_2** will build up,
 and you'll need to delete and possibly archive them. Most projects do this manually.
 
-Initially you can deal with log files by hand, but eventually you may want an automated solution. Log rotation typically must be done while the project is [stopped](StartTool).
+Initially you can deal with log files by hand,
+but eventually you may want an automated solution.
+Log rotation typically must be done while the project is [stopped](Project-control).
 
 ## Log Compression
-Here's a shell script (from Nicolas Alvarez) that tars and compresses log files
+Here's a shell script that tars and compresses log files
 (you'll still need to eventually deal with the compressed files).
-You can run this script as a periodic task in [[project configuration file]].
+You can run this script as a periodic task in the [[project configuration file]].
 
 ```/bin/bash
 cd ..

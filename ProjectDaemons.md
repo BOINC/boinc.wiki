@@ -32,8 +32,8 @@ Name of output file (in the `log_HOSTNAME` directory). Defaults to the program n
 Name of file used to store the process ID (in the `pid_HOSTNAME` directory). Defaults to the program name followed by '.pid'. If you're running multiple instances of a daemon on one host, you must specify this.
 
 Daemons are executed in a directory **tmp_hostname/** (not **bin/**).
-Daemons are started when you run the [bin/start](StartTool) script,
-and killed (by a SIGHUP signal) when you run [bin/stop](StartTool).
+Daemons are started when you run the [bin/start](Project-control) script,
+and killed (by a SIGHUP signal) when you run [bin/stop](Project-control).
 
 Typically, this mechanism is used to run [work handling daemons](BackendPrograms).
 Projects that use trickle-up messages will also need to have a [trickle-up handler](Trickle-messages).

@@ -76,7 +76,7 @@ To send trickle-down messages, include
 <msg_to_host/>
 ```
 
-in your [configuration](ProjectOptions#Clientcontrol) (config.xml) file.
+in your [configuration](Project-options#Clientcontrol) (config.xml) file.
 
 ## Purging trickle messages
 
@@ -89,7 +89,7 @@ If you use either type of trickle message, you should include
 </task>
 ```
 
-in your [configuration](ProjectOptions#Clientcontrol) (config.xml) file,
+in your [configuration](Project-options#Clientcontrol) (config.xml) file,
 to delete unneeded trickle-related records from your database.
 It you use multiple stages of trickle-up handling, use
 ```

@@ -47,11 +47,11 @@ The general procedure for using each scripts is:
 * Run the script in testing mode (see below) to ensure that the emails are as you intend.
 * Once testing is complete, run the script in production mode.
     Typically, the newsletter script is run from the command line.
-    The reminder script is typically run as a [periodic task](ProjectTasks), every 24 hours or so.
+    The reminder script is typically run as a [periodic task](periodic-tasks), every 24 hours or so.
 
 The newsletter and reminder scripts use the recent-average credit
 (expavg_credit) field in the user table.
-To make sure this value is accurate, run [update_stats](ProjectTasks)
+To make sure this value is accurate, run [update_stats](periodic-tasks)
 manually if you're not running it as a periodic task.
 
 ### Personalizing emails
@@ -347,7 +347,7 @@ lapsed_subject
 Subject line sent to lapsed users
 
 `remind.php` can be run as often as you like.
-We recommend running it every 24 hours, specifying it as a task in [config.xml](ProjectTasks).
+We recommend running it every 24 hours, specifying it as a task in [config.xml](periodic-tasks).
 When it sends email to a user,
 it stores the time in their database record,
 and won't send them another email for at least 30 days.

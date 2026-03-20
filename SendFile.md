@@ -44,4 +44,4 @@ A message is created for the host and added to the msg_to_host table.  This mess
 </workunit>
 ```
 
-For this to work, you need to include ```<msg_to_host/>``` in [config.xml](ProjectOptions#client-control).
+For this to work, you need to include ```<msg_to_host/>``` in [config.xml](Project-options#client-control).

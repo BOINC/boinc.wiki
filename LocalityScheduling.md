@@ -32,7 +32,7 @@ It dispatches jobs that use files resident on the client
 in preference to jobs that don't.
 
 The size of the job cache is specified in
-[the project config file](ProjectOptions#Job-cachescheduling).
+[the project config file](Project-options#Job-cachescheduling).
 It can be be set to 1000 or so on machines with large RAM.
 Thus LLS works best with applications that have no more than a few hundred active input files.
 

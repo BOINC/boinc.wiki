@@ -21,7 +21,7 @@ ln -s ../stats .
         </task>
     </tasks>
 ```
-in your [config.xml](ProjectTasks) file.
+in your [config.xml](Periodic-tasks) file.
 `db_dump` should be run every 24 hours.
 
 * Make sure the file `db_dump_spec.xml` is in your project's root directory.

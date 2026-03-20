@@ -1,4 +1,3 @@
-# Project configuration
 The following elements in the `<config>` section of your
 [[project configuration file]]
 control various aspects of your project.

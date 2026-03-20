@@ -75,7 +75,7 @@ Volunteers can express affinity or non-affinity with keywords.
 
 The [create_work script](Local-job-submission) lets you associate
 keywords with jobs.
-The BOINC scheduler can be [configured](ProjectOptions) to
+The BOINC scheduler can be [configured](Project-options) to
 take keyword preferences into account
 when assigning jobs to volunteers.
 

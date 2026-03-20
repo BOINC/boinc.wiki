@@ -46,7 +46,7 @@ For example, a project could serve as a [[virtual campus computing center]].
 * [[Creating a BOINC project]]
 * Cookbook video: [<img src=" https://github.com/BOINC/boinc/wiki/images/video-icon-8040.png" width=30px valign=bottom title="Watch video">](https://www.youtube.com/watch?v=mbAM-T09Tkk)
 
-Once your project is running, you'll need to deal with:
+Once your project is running, learn about:
 
 * [[Project operation and maintenance]]
 

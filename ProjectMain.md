@@ -79,13 +79,13 @@ most of it is for advanced features that you probably won't need.
 * [Setting up a BOINC server](ServerIntro)
   * [[The make_project script]]
 * [[project configuration file]]
-  * [Project options](ProjectOptions)
+  * [[Project options]]
   * [Daemons](ProjectDaemons)
-  * [Periodic tasks](ProjectTasks)
+  * [[Periodic tasks]]
 * [Adding applications/platforms](xadd)
 * [[Adding app versions]]
 * [[Administrative web interface]]
-* [Project control](StartTool)
+* [[Project control]]
 * [Security issues](SecurityIssues)
   * [Server security](ProjectSecurity)
   * [Encryption utility program](KeySetup)

@@ -43,7 +43,7 @@ htpasswd -cb ~/projects/cplan/html/ops/.htpasswd username password
 ```
 (if cron cannot run 'start', try using a helper script to set the `PATH` and `PYTHONPATH` environment variables)
 * Run [bin/xadd](xadd) and [bin/update_versions](Adding-app-versions) in the project's home directory.
-* Run [bin/start](StartTool).
+* Run [bin/start](Project-control).
 
 The script prints instructions for these steps.
 

@@ -95,14 +95,14 @@ Also - to force users who may not have previously consented to the terms of user
 ## Data Deletion
 GDPR provides a right to users to have their data deleted from the system.  See [Article 17 of the GDPR](https://gdpr-info.eu/art-17-gdpr).  This capability was implemented within BOINC in the design outlined [here](RightToErasure) in Server Release 1.0.
 
-BOINC projects can enable this feature by setting the field \<enable_delete_account/> with the [project config](ProjectOptions) file to one of the following options:
+BOINC projects can enable this feature by setting the field \<enable_delete_account/> with the [project config](Project-options) file to one of the following options:
 
 * 0 = Users are not given the option to delete their account (Default value)
 * 1 = User data is anonymized.  This means that user records and host records are left in the database but personal information is replaced with nonsense data.  Other user related records not required for processing are deleted.
 * 2 = All user data is deleted.  This means that all user related records are deleted from the database.
 * 3 = Project defined implementation.  Projects can implement a function in project.inc: project_delete_account($user) and this function will then be used when a user delete's their account.
 
-Projects should also enable the following tasks in their [project tasks](ProjectTasks) in their project config file in order to ensure proper processing:
+Projects should also enable the following tasks in their [[periodic tasks]] in their project config file in order to ensure proper processing:
 
 ```xml
     <task>
