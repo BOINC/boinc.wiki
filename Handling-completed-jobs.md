@@ -73,4 +73,6 @@ They can be specified in the app's XML 'input template'.
   * [[Assimilators in scripting languages]]
   * [[Assimilators in C]]
 
-* [APIs for job-processing programs](BackendUtilities)
+## Utility functions
+
+* [Utility functions for job-processing programs in C++](BackendUtilities)

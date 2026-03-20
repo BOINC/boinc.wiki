@@ -97,7 +97,7 @@ Grant credit proportional to (runtime * CPU FLOPS).
     
 `--credit_from_wu`
 
-Grant credits written in WU template.
+Grant credit specified in the input template.
 See [CreditAlt](CreditAlt) and [[Local job submission]].
 
 `--check_punitive`
