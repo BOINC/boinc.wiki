@@ -1,5 +1,3 @@
-## The script assimilator
-
 The assimilator **script_assimilator** lets you write assimilator logic
 in your language of choice (Python, Perl, PHP, bash, etc.).
 **script_assimilator** takes a command-line argument
@@ -33,8 +31,3 @@ where N is an integer encoding the reasons for the job's failure
 (see WU_ERROR_* in html/inc/common_defs.inc)
 
 The script must be put in your project's bin/ directory.
-
-## All-Python assimilator framework
-
-A framework for all-Python assimilators can be found in **sched/assimilator.py**.
-See the comments for instructions.

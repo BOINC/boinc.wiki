@@ -9,7 +9,7 @@ In all cases, output files have physical names like
 ```
 batch_2181__job_orb_id_499250_to_499299_0_r1933309611_0
 ```
-(`<wu_name>_<instance>_r<rand>_<seqno>`; the rand prevents spoofing)
+(This is `<wu_name>_<instance>_r<rand>_<seqno>`; the rand prevents spoofing)
 
 ... and are uploaded to the upload hierarchy.
 

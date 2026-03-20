@@ -1,14 +1,26 @@
-## The sample assimilator
+BOINC includes the following 'standard' assimilators:
 
-BOINC includes a sample assimilator, **sample_assimilator**.
-It does the following:
+## batch_collect_assimilator
 
-* For successful workunits, it writes the canonical instance's output files to the directory **PROJECT/sample_results/**.
-  If there is only one output file it is named WU_NAME.
-  If there are more than one they are named WU_NAME_0, WU_NAME_1, etc.
-  If there are no output files, an empty file WU_NAME_no_output_files is created.
-* If the workunit failed (e.g., too many errors) it appends a line to **sample_results/errors**
-  containing the workunit name and the error code.
+This is used with batch-oriented job submission.
+The output files for a given batch are moved
+from the upload hierarchy to a directory
+```
+../results/<batchid>/
+```
+with file names
+```
+<wu_name>__file_<logical_name>
+```
 
-The sample assimilator can be used as a placeholder while you are developing your application.
-In some cases you may be able to use it in production.
+If a job fails it writes error codes to a file
+```
+<wu_name>_error
+```
+
+## sample_dummy_assimilator
+
+Writes a log message but doesn't do anything with the output files.
+
+This can be used for batch-oriented apps that use
+the 'batch static' paradigm.

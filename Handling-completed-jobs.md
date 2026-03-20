@@ -68,7 +68,7 @@ They can be specified in the app's XML 'input template'.
 
 ## Assimilation
 
-* [Handling completed jobs (assimilation)](Assimilation-introduction)
+* [[Assimilation introduction]]
   * [[Standard assimilators]]
   * [[Assimilators in scripting languages]]
   * [[Assimilators in C]]
