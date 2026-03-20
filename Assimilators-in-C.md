@@ -1,6 +1,4 @@
-## Creating an assimilator in C++
-
-To create an assimilator, link the program **sched/assimilator.cpp** with a function of the form
+To create an assimilator in C++, link the program **sched/assimilator.cpp** with a function of the form
 ```c
 int assimilate_handler(
     WORKUNIT& wu, vector<RESULT>& results, RESULT& canonical_result
