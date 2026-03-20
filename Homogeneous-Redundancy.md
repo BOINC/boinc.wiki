@@ -1,30 +1,11 @@
-## Dealing with numerical discrepancies
-
-Most numerical applications produce different outcomes for a given workunit
-depending on the machine architecture, operating system, compiler, and compiler flags.
-For some applications these discrepancies produce only small differences in the final output,
- and results can be validated using a 'fuzzy comparison' function that allows for deviations of a few percent.
-
-Other applications are 'divergent' in the sense that small numerical differences
-lead to unpredictably large differences in the final output.
-For such applications it may be difficult to distinguish between results that are correct
-but differ because of numerical discrepancies, and results that are erroneous.
-The 'fuzzy comparison' approach does not work for such applications.
-
-## Eliminating discrepancies
-
-One approach is to eliminate numerical discrepancies.
-Some notes on how to do this for Fortran programs are given in a paper,
-[Massive Tracking on Heterogeneous Platforms](https://boinc.berkeley.edu/MOM1MP01.pdf) and in an earlier [text document](https://boinc.berkeley.edu/fortran_numerics.txt),
-both courtesy of Eric McIntosh from CERN.
-
-## Homogeneous redundancy
-
-BOINC provides a feature called **homogeneous redundancy** (HR) to handle divergent applications.
+BOINC provides a feature called **homogeneous redundancy** (HR)
+to do replication-based validation of unstable applications.
 HR divides hosts into 'numerical equivalence classes':
-two hosts are in the same class if they return identical results for your applications.
-The BOINC scheduler will send results for a given workunit only to hosts in the same class;
-this lets you use strict equality to compare redundant results.
+two hosts are in the same class if they return
+identical results for your applications.
+The BOINC scheduler will send results for a given workunit
+only to hosts in the same class;
+this lets you use strict equality to compare replicated results.
 
 You can enable HR for a project by including the line
 ```xml
@@ -32,7 +13,8 @@ You can enable HR for a project by including the line
 ```
 in the [[project configuration file]], where N is the "HR type" to use (see below).
 
-Alternatively, you can enable HR for a single application by setting the `homogeneous_redundancy` field
+Alternatively, you can enable HR for a single application
+by setting the `homogeneous_redundancy` field
 in its database record to the HR type for use with that application.
 
 An "HR type" is a host classification.

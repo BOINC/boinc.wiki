@@ -61,6 +61,11 @@ sleep this number of usecs after each examined file (Throttles I/O if there are 
 Removes files from the upload hierarchy that are older
 than any workunit.
 
+## census
+
+Compute the shares of different
+[[homogeneous redundancy]] classes.
+
 ## clean_cache.php
 
 Delete files from the web cache until free-space criteria are met.
