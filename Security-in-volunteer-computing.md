@@ -1,5 +1,3 @@
-# Security issues in volunteer computing
-
 Many types of attacks are possible in volunteer computing.
 * **Result falsification**. Attackers return incorrect results.
 * **Credit falsification**. Attackers return results claiming more CPU time than was actually used.

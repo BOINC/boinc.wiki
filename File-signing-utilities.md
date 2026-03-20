@@ -1,5 +1,3 @@
-# File signing utilities
-
 NOTE: the standard build will make versions with MySQL lib dependencies.
 If you need a version without this dependency, do
 ```
