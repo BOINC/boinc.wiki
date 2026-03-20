@@ -17,26 +17,23 @@ is turned off a lot, or stops running BOINC completely.
 
 BOINC has mechanisms that deal with these situations:
 
-* Retry: if an instance errors out or times out,
+* If an instance errors out or times out,
 BOINC automatically creates new instances (up to a limit).
-
-* Validation:
-erroneous results can be detected in various ways,
+* Erroneous results can be detected in various ways,
 for example by 'replication'
 (running instances on different hosts and seeing if they agree; see below).
 For a given job, a 'canonical instance' is selected as the correct output.
+A job may be flagged as an error,
+in which case there is no canonical result.
 
-* Assimilation:
 Once a canonical instance has been selected,
 its output files are processed,
 possibly with application-specific logic.
-
-A workunit may be flagged as an error,
-in which case there is no canonical result.
+This is called **assimilation**.
 
 ## Job parameters
 
-Jobs have parameters related to the above:
+Jobs have parameters related to the above mechanisms:
 
 * `min_quorum`: When replication is used, the
     minimum number of agreeing results; normally 2.
@@ -57,9 +54,9 @@ Jobs have parameters related to the above:
 These parameters are specified as part of job submission.
 They can be specified in the app's XML 'input template'.
 
-## Replication-based
+## Validation
+
 * [[Job replication]]
-  * [[JobReplication]] (??)
   * [[Homogeneous redundancy]]
   * [[Homogeneous App Version]]
   * [[Adaptive replication]]
@@ -77,7 +74,3 @@ They can be specified in the app's XML 'input template'.
   * [[Assimilators in C]]
 
 * [APIs for job-processing programs](BackendUtilities)
-* [The status of completed jobs](JobStatus)
-
-* [Batch auto-retire](Batch-auto-retire)
-

@@ -13,7 +13,7 @@ make
 ```
 To setup a new BOINC server, please follow the [guide](Computing-with-boinc).
 
-An existing BOINC server can be upgraded with the [upgrade tool](ToolUpgrade).
+An existing BOINC server can be upgraded with the [upgrade tool](upgrading-server-software).
 
 ## Version 1.6.1
 
@@ -44,7 +44,7 @@ and to notify job submitters by email.
 
 Bug fixes:
 
-* Fix a bug that cause DB updates to fail in [`upgrade`](ToolUpgrade).
+* Fix a bug that cause DB updates to fail in [`upgrade`](upgrading-server-software).
 
 ## version 1.4.3 (TBD)
 

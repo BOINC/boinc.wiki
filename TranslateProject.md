@@ -6,7 +6,7 @@ and a project-specific part (provided by the project).
 Translation files for the generic part are kept in
 **project_root/html/languages/translations**.
 These files are installed when you create the project,
-and updated when you use [upgrade](ToolUpgrade).
+and updated when you use [upgrade](upgrading-server-software).
 You can also copy them manually from **boinc/html/languages/translations**.
 
 Translation files for the project-specific part should be kept in

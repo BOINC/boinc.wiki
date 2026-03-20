@@ -12,7 +12,7 @@ to keep it healthy and growing:
 ## Upgrade server software
 
 Enhancements, bug fixes, and features are continuously being added to the BOINC server software.
-When there's a new release, we recommend that you [upgrade](ToolUpgrade).
+When there's a new release, we recommend that you [upgrade](upgrading-server-software).
 
 To facilitate this, avoid modifying BOINC code.
 There are lots of override mechanisms that let you make customizations

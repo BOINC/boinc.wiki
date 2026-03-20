@@ -53,7 +53,7 @@ Abort the given job.
 
 ## Configuring BOINC for single jobs
 
-Download the latest server code and [upgrade your project](ToolUpgrade).
+Download the latest server code and [upgrade your project](upgrading-server-software).
 The single-job mechanism uses the "wrapper" program
 from boinc/samples/wrapper.
 cd to your project's home directory and type

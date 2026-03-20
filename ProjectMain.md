@@ -145,7 +145,7 @@ most of it is for advanced features that you probably won't need.
 ## Maintaining a BOINC project
 
 * [Server trouble-shooting](Server-trouble-shooting)
-* [Upgrading a project's server software](ToolUpgrade)
+* [[Upgrading server software]]
   * [[Server release notes]]
 * [Increasing server capacity](MultiHost)
 * [Log rotation](LogRotate)
