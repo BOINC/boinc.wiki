@@ -61,19 +61,33 @@ Others are per-application and supplied by you.
 The XML entry for a daemon has the following elements:
 
 * `cmd`
-The command used to start the daemon. Must be a program in the project's `bin/` directory.
-* `host`
-Specifies the host on which the daemon should run. The default is the project's main host, as specified in config.xml.
-* `disabled`
-If set to 1, ignore this daemon. Note: \<disabled/> won't work; you must specify a number.
-* `silent_start`
-If set to 1, don't print a message at project startup about this daemon. Note: \<silent_start/> won't work; you must specify a number.
-* `output`
-Name of output file (in the `log_HOSTNAME` directory). Defaults to the program name followed by '.log'. If you're running multiple instances of a daemon on one host, you must specify this.
-* `pid_file`
-Name of file used to store the process ID (in the `pid_HOSTNAME` directory). Defaults to the program name followed by '.pid'. If you're running multiple instances of a daemon on one host, you must specify this.
 
-Daemons are executed in a directory **tmp_hostname/** (not **bin/**).
+The command used to start the daemon. Must be a program in the project's `bin/` directory.
+
+* `host`
+
+Specifies the host on which the daemon should run. The default is the project's main host, as specified in config.xml.
+
+* `disabled`
+
+If set to 1, ignore this daemon. Note: \<disabled/> won't work; you must specify a number.
+
+* `silent_start`
+
+If set to 1, don't print a message at project startup about this daemon. Note: \<silent_start/> won't work; you must specify a number.
+
+* `output`
+
+Name of output file (in the `log_HOSTNAME` directory). Defaults to the program name followed by '.log'. If you're running multiple instances of a daemon on one host, you must specify this.
+
+* `pid_file`
+
+Name of file used to store the process ID (in the `pid_HOSTNAME` directory).
+Defaults to the program name followed by `.pid`.
+If you're running multiple instances of a daemon on one host,
+you must specify this.
+
+Daemons are executed in a directory `tmp_hostname/` (not `bin/`).
 Daemons are started when you run the [bin/start](Project-control) script,
 and killed (by a SIGHUP signal) when you run [bin/stop](Project-control).
 
@@ -83,7 +97,7 @@ and killed (by a SIGHUP signal) when you run [bin/stop](Project-control).
 BOINC provides a number of such programs,
 performing a variety of functions:
 
-* BOINC-supplied [[Periodic tasks]]
+* The list of BOINC-supplied [[Periodic tasks]]
 
 and you can develop your own if needed.
 
