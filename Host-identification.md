@@ -1,6 +1,5 @@
-# How BOINC identifies computers
-
-We haven't found a universal hardware-level mechanism (CPU chip ID, MAC address)
+We haven't found a universal hardware-level mechanism
+(such as CPU chip ID or MAC address)
 for uniquely identifying computers.
 So we use two software mechanisms.
 
@@ -27,10 +26,9 @@ Leaderboard sites show statistics from multiple BOINC projects,
 and may want to show credit for hosts
 summed across all the projects in which they participate.
 
-Each host generates an **internal cross-project ID**,
-which is the MD5 of
+Each host generates an **internal cross-project ID**, which is the MD5 of
 
-* the MAC address
+* the MAC address (if available; else a random string)
 * the data dir path (for hosts that run multiple clients)
 
 The goal is that if you reinstall BOINC (with the same data dir)

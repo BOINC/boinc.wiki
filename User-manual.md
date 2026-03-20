@@ -51,7 +51,7 @@ To get started:
 * [Computation credit](Computation_credit)
 * [Publications by BOINC projects](https://boinc.berkeley.edu/pubs.php)
 * [Creating a skin for the BOINC Manager](Creating_a_skin_for_the_BOINC_Manager)
-* [Host identification and merging](Host_identification_and_merging)
+* [[Merging duplicate computer records]]
 * [Locating stolen computers](Locating_stolen_computers)
 * [Proxy servers](Proxy_servers) (why BOINC doesn't have them).
 * [Teams](Teams)
