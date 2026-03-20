@@ -17,12 +17,3 @@ First, run this periodic task:
 the submitter is sent an email asking them to retire it.
 * If a batch has been aborted for more than 14 days, it's retired.
 * If a batch has been completed at least 30 days, it's retired.
-
-Second, run `db_purge` with the ``--retired_wus`` option:
-```
-<daemon>
-    <cmd>db_purge --no_archive --retired_wus</cmd>
-</daemon>
-```
-
-This tells `db_purge` to purge only WUs from retired batches.

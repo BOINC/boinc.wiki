@@ -48,7 +48,7 @@
 * [FSM structure](ClientFsm)
 * [Main loop logic](ClientLogic)
 * [Host measurements](HostMeasurement)
-* [Host identification](HostId)
+* [[Host identification]]
 * [Memory management](MemoryManagement)
 * [GUI notices](Notifications)
 * [Client app configuration](ClientAppConfig)

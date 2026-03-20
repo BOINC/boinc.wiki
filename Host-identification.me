@@ -21,17 +21,28 @@ BOINC has mechanisms to
 These mechanisms are described
 [here](Host_identification_and_merging).
 
-## Cross-project host ID
+## Host cross-project ID (CPID)
 
 Leaderboard sites show statistics from multiple BOINC projects,
 and may want to show credit for hosts
 summed across all the projects in which they participate.
 
 Each host generates an **internal cross-project ID**,
-which is the MD5 of the concatenation of its
-domain name, IP address, free disk space, and a timestamp.
+which is the MD5 of
+
+* the MAC address
+* the data dir path (for hosts that run multiple clients)
+
+The goal is that if you reinstall BOINC (with the same data dir)
+you'll get the same CPID.
+
 This is reported to the projects that to which the host is attached.
 The projects convert it to an **external cross-project ID**
-by hashing it with the owner's email address
-(this is intended to prevent spoofing).
+by hashing it with the owner's email address.
 The external ID is exported in statistics files.
+
+The email addr hashing is intended to prevent a form of spoofing
+where user A learns the host CPID of user B's host,
+then hacks their client to report the same host CPID,
+and do some sort of misbehavior (like reporting huge CPU time),
+thus making it look like user B misbehaved.

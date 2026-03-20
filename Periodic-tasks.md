@@ -6,24 +6,27 @@ You can also write your own tasks.
 
 # Tasks for batch management
 
+The following tasks are relevant if you use
+[batch-based job submission](job-submission-and-control).
+
 ## submit_retire.php
 
-To avoid running out of disk space, batches must eventually be retired.
-This script does the following:
+To limit disk usage, batches should eventually be retired.
+This script ensures this as follows:
 
 * If a batch has been completed or aborted at least 7 days ago,
 the submitter is sent an email asking them to retire it.
 * If a batch has been aborted for more than 14 days, it's retired.
 * If a batch has been completed at least 30 days, it's retired.
 
-## delete_batches.php
-
-This deletes retired batches with no workunits.
-
 ## batch_accel.php
 
 This [accelerates batch completion](Batch-acceleration).
 You must run your feeder with the --batch_accel option.
+
+## delete_batches.php
+
+This deletes retired batches with no workunits.
 
 # Other tasks
 

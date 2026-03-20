@@ -39,15 +39,6 @@ and Github issues for specific bugs and feature requests.
 Some BOINC projects may also need technical help;
 contact them using the [boinc_projects](https://groups.google.com/a/ssl.berkeley.edu/g/boinc_projects) email list
 
-
-## Documentation
-
-Use the [boinc_doc](https://groups.google.com/group/boinc_doc) Google group.
-
-Review, update, improve, and extend the BOINC documentation.
-Although both user and project documentation are in Wiki form,
-they're not publicly editable because of problems with spammers.
-
 ## Translation
 
 Many parts of BOINC are translatable:
