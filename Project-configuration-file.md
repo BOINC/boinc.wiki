@@ -60,17 +60,17 @@ Others are per-application and supplied by you.
 
 The XML entry for a daemon has the following elements:
 
-### **cmd**
+* `cmd`
 The command used to start the daemon. Must be a program in the project's `bin/` directory.
-### **host**
+* `host`
 Specifies the host on which the daemon should run. The default is the project's main host, as specified in config.xml.
-### **disabled**
+* `disabled`
 If set to 1, ignore this daemon. Note: \<disabled/> won't work; you must specify a number.
-### **silent_start**
+* `silent_start`
 If set to 1, don't print a message at project startup about this daemon. Note: \<silent_start/> won't work; you must specify a number.
-### **output**
+* `output`
 Name of output file (in the `log_HOSTNAME` directory). Defaults to the program name followed by '.log'. If you're running multiple instances of a daemon on one host, you must specify this.
-### **pid_file**
+* `pid_file`
 Name of file used to store the process ID (in the `pid_HOSTNAME` directory). Defaults to the program name followed by '.pid'. If you're running multiple instances of a daemon on one host, you must specify this.
 
 Daemons are executed in a directory **tmp_hostname/** (not **bin/**).
