@@ -1,4 +1,4 @@
-The results of a job cannot be trusted, because:
+The output of a job instance may be incorrect because:
 
 * Some hosts have consistent or sporadic hardware problems,
 typically causing errors in floating-point computation.
