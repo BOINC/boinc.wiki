@@ -2,9 +2,11 @@
 
 The following scripts control a project:
 
-### bin/start
-Start the project: start all daemons,
-and remove the stop_sched and stop_daemon files (see below).
+### `bin/start`
+
+Start the project:
+* start daemons
+* remove the `stop_sched` and `stop_daemon` trigger files (see below).
 
 ### bin/stop
 Stop the project (create the stop_sched and stop_daemon files)
