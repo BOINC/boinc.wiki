@@ -44,3 +44,6 @@ where user A learns the host CPID of user B's host,
 then hacks their client to report the same host CPID,
 and do some sort of misbehavior (like reporting huge CPU time),
 thus making it look like user B misbehaved.
+
+This assumes that the user uses the same email addr on all projects;
+otherwise the host will have different external CPIDs.
