@@ -4,7 +4,7 @@ BOINC has two mechanisms for creating accounts:
 
 * RPC-based: The [create_account](WebRpc#create_account) RPC. This is used by BOINC Manager and by account managers.
 
-* Web-based: the user fills out a web form (join.php or create_account_form.php). This has the advantages that you can use ReCaptcha (to prevent mass account creation by spammers) and you can customize it however you want.
+* Web-based: the user fills out a web form (create_account_form.php). This has the advantages that you can use ReCaptcha (to prevent mass account creation by spammers) and you can customize it however you want.
 
 By default both mechanisms are enabled.
 

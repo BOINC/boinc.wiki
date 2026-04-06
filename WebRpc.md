@@ -541,37 +541,6 @@ https://boinc.berkeley.edu/test/result_status.php?ids=5575279
     </result>
 </results>
 ```
-## Get result list with pending credit
-DEPRECATED - BOINC NO LONGER HAS A NOTION OF PENDING CREDIT
-### URL
-project/pending.php
-### input
-### format
-Output formatting.
-'xml' is only supported value (deafult is HTML formatting)
-### authenticator
-Authentication string for user
-account to retrieve pending credit information about.
-See [create account RPC](#create_account) or [lookup account RPC](#lookup_account)
-### opaque_auth
-opaque authenticator, if present.
-
-### examples
-http://boinc.bakerlab.org/rosetta/pending.php?format=xml&authenticator=X
-### output
-```xml
-<pending_credit>
-    <result>
-        <resultid> N </resultid>
-        <workunitid> N </workunitid>
-        <claimed_credit> N </claimed_credit>
-        <received_time> N </received_time>
-    </result>
-    [...]
-    <total_claimed_credit> N </total_claimed_credit>
-</pending_credit>
-```
-
 ----
 ## Create team
 

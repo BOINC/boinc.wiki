@@ -181,26 +181,7 @@ Then run
 git lg
 ```
 
-inside the 'boinc' directory for a quick text-only history dump, which will look something like this:
-
-```
-* 403afa4 - (14 hours ago) client: work fetch policy tweak - David Anderson (HEAD, origin/master, origin/HEAD, master)
-* 28f7f95 - (17 hours ago) client: Default to /usr/bin when looking for VboxManage. - Rom Walton
-* b4f7e33 - (18 hours ago) client, Android: run CPU-intensive apps in background mode - David Anderson
-* b0504e9 - (24 hours ago) Mac: script builds boinc_zip library when building other BOINC libraries - Charlie Fenton
-* edc96a2 - (24 hours ago) Mac: update build scripts for OS 10.9 - Charlie Fenton
-* 0d04b84 - (24 hours ago) Mac: Update build script for wxWidgets 3.0.0 - Charlie Fenton
-* 04e8f00 - (30 hours ago) client, Win: when running GPU detect, use "boinc.exe" rather than "boinc" on cmdline. - David Anderson
-* be2f175 - (2 days ago) DOC: Add entries for MIPS and x86 for Android. - Rom Walton
-*   cc32c51 - (2 days ago) Merge branch 'master' of ssh://isaac.ssl.berkeley.edu/boinc-v2 - Rom Walton
-|\
-| * 6d78613 - (2 days ago) API: make boinc_api_fortran.cpp compile - David Anderson
-| * 36460bc - (2 days ago) Compile fixes for Ubuntu - David Anderson
-* | 8bb3af6 - (2 days ago) DOC: Update android client to 7.2.41. - Rom Walton
-|/
-* 9b041f7 - (2 days ago) VBOX: Fix case of virtualbox and vboxheadless for platforms that are case sensitive.  The code...
-* 9220ceb - (3 days ago) Admin web: deprecate problem_host.php, which sends a confusing email to user - David Anderson
-```
+inside the 'boinc' directory for a quick text-only history dump.
 
 #### Examples using tags and branches
 
