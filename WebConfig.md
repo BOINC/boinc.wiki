@@ -109,9 +109,13 @@ Turn off team-related features.
 Turn off profile-related features.
 
 ```DISABLE_FORUMS```:
-Turn off forums.
+Don't let users post or edit in the forums.
 Project admins can still post and edit news items;
 there's a link to this in the project admin page.
+
+```NEED_CREDIT_TO_POST_EXCEPT_HELP```
+(Boolean; default true).
+Posting outside Help categories requires nonzero total credit.
 
 ```DISABLE_BADGES```:
 Don't show badges.
