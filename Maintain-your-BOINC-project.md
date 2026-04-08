@@ -40,7 +40,7 @@ OpenCL is slower but works on most GPU types (NVIDIA, AMD, Intel, Apple).
 * Monitor and participate in your forums.  Appoint moderators if needed.
 * Develop web content.
 * Check for spam (user accounts, profiles, message boards).
-  Use [anti-spam mechanisms](ProtectionFromSpam) as needed.
+  Use [anti-spam mechanisms](Dealing-with-spam) as needed.
 
 ## Promote your project
 

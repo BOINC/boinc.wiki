@@ -45,7 +45,7 @@ it's generally easy to get volunteers to do this.
 
 ## Miscellaneous
 
-* [Dealing with spam](ProtectionFromSpam)
+* [[Dealing with spam]]
 * [Adding graphics to the manager's simple view](ProjectSkin)
 * [Blacklisting hosts](BlackList)
 * [Export credit data as XML](DbDump)

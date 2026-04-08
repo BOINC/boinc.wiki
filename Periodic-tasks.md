@@ -91,7 +91,7 @@ Recommended period: 1 day.
 
 ## delete_spammers.php
 
-[Detect and remove various types of spam](ProtectionFromSpam).
+[Detect and remove various types of spam](Dealing-with-spam).
 
 ## get_versions.php
 

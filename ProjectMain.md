@@ -157,7 +157,7 @@ most of it is for advanced features that you probably won't need.
 * [Customize web site content](WebConfig)
 * [Customize web site appearance with CSS](StyleSheets)
 * [Project-specific preferences](ProjectSpecificPrefs)
-* [Dealing with spam](ProtectionFromSpam)
+* [[Dealing with spam]]
 * [Creating and managing message boards](WebForum)
 * [Project news](ProjectNews)
 * [Web site translation](TranslateProject)

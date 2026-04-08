@@ -685,7 +685,7 @@ See also \<disable_account_creation> and \<disable_account_creation_rpc>.
 <akismet_key> 1234567890ab </akismet_key>
 ```
 If set, akismet.com is used to check post contents to protect forums from spam.
-See [Protecting message boards from spam](ProtectionFromSpam) for more information.
+See [[Dealing with spam]] for more information.
 
 ```xml
 <users_per_page>N</users_per_page>
@@ -698,7 +698,7 @@ Number of entries per page for top users/teams/hosts.  Default is 20.
 <recaptcha_private_key>X</recaptcha_private_key>
 ```
 Enable the use of Recaptcha for profile creation/editing;
-see [Protecting message boards from spam](ProtectionFromSpam) for more information.
+see [[Dealing with spam]] for more information.
 
 ```xml
 <profile_min_credit>X</profile_min_credit>

@@ -58,14 +58,14 @@ creating new accounts.
 
 #### Akismet
 BOINC message boards may be attacked by spammers.
-The anti-spam system from [akismet.com](http://www.akismet.com/) can be used to deal with this.
+The anti-spam system from [akismet.com](https://akismet.com/) can be used to deal with this.
 
 It is disabled by default; when enabled,
 every time a forum post is made a remote database at akismet.com is checked to see if the message is spam.
 If Akismet reports that the message is spam, it is blocked, notifying the user on screen.
 
 To use Akismet, you have to acquire a free API key (12 character alphanumeric string).
-You can get the key by registering for a [WordPress.com](http://www.wordpress.com/) user account.
+You can get the key by registering for a [WordPress.com](https://www.wordpress.com/) user account.
 The API key will be emailed to you after you register.
 
 *Note: If you are a commercial entity or if you are making more than $500 from your website,
