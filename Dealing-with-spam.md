@@ -1,5 +1,3 @@
-# Dealing with spam
-
 Spammers may attack your project's web site in various ways:
 
 * Creating spam profiles.
