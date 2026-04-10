@@ -1,5 +1,3 @@
-# Badges
-
 **Badges** are symbols of accomplishment by volunteers or teams -
 for example, how much computing they've contributed.
 Badges are shown as icons on project web sites.
