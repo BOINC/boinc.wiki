@@ -154,14 +154,14 @@ most of it is for advanced features that you probably won't need.
 
 ## Project web site
 
-* [Customize web site content](WebConfig)
+* [[Web configuration file]]
 * [Customize web site appearance with CSS](StyleSheets)
 * [Project-specific preferences](ProjectSpecificPrefs)
 * [[Dealing with spam]]
 * [Creating and managing message boards](WebForum)
 * [Project news](ProjectNews)
 * [Web site translation](TranslateProject)
-* [Badges](BadgeDoc)
+* [[Badges]]
 * [Server status page](ServerStatus)
 * [Profile screening](ProfileScreen)
 * [Proof of account ownership](ProofOfOwnership): Lets users prove they are the account owner to external sites)

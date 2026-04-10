@@ -31,7 +31,7 @@ The scripts requires that you use
 [PHPMailer](https://github.com/PHPMailer/PHPMailer),
 a PHP function for sending mail that is more full-featured than the one built into PHP.
 Download it, put it in `html/inc/phpmailer`,
-and set the `USE_PHPMAILER` variable in [your project.inc file](WebConfig).
+and set the `USE_PHPMAILER` variable in your [[web configuration file]].
 
 All of the tools let you send multipart HTML/text messages.
 We recommend that you use this feature - and HTML message

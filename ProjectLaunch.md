@@ -5,7 +5,7 @@ make sure you have completed the following steps:
 
 * Test your application(s) on as wide a range of platforms as possible.  Just because it runs on your Windows box doesn't mean it will run on all Windows; same for Linux.  Do [beta testing](BetaTest) if possible.
 * Set up [[code signing system]].
-* Set up your [web configuration file](WebConfig).
+* Set up your [[web configuration file]]
 * Create [message boards](WebForum) as appropriate for your project.
 
 To launch your project as a **public project**, do the following:

@@ -14,7 +14,7 @@ The download directory contains the following files:
 This gives the total number of teams, users, and hosts.
 It also includes the UNIX time when the files were last generated,
 a list of the project's applications,
-and the list of [badges](BadgeDoc) defined by the project.
+and the list of [[badges]] defined by the project.
 For example:
 ```xml
 <tables>

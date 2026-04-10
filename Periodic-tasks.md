@@ -59,7 +59,7 @@ sleep this number of usecs after each examined file (Throttles I/O if there are 
 
 ## badge_assign.php
 
-[Assign badges](BadgeDoc) based on credit percentiles.
+Assign [[badges]] based on credit percentiles.
 
 Removes files from the upload hierarchy that are older
 than any workunit.

@@ -1,5 +1,3 @@
-## Web configuration file
-
 The file `html/project/project.inc` serves as a configuration file for your web site.
 It exists in a separate directory (html/project) so that you can put all project-specific web files there
 (create symbolic links from `html/inc` and `html/user`).

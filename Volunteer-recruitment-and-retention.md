@@ -19,7 +19,7 @@ it's generally easy to get volunteers to do this.
 ## Project web site
 
 * [Goals](Project-web-site)
-* [Web configuration file](WebConfig)
+* [[Web configuration file]]
 * [Customize web site appearance with CSS](StyleSheets)
 * [Web site translation](TranslateProject)
 * [Server status page](ServerStatus)
@@ -29,7 +29,7 @@ it's generally easy to get volunteers to do this.
 * [Simplified registration/download](SimpleAttach)
 * [Project-specific preferences](ProjectSpecificPrefs)
 * [[User app selection]]
-* [Badges](BadgeDoc)
+* [[Badges]]
 * [Accepting donations through PayPal](PayPalDonations)
 * [Controlling account creation](AccountControl)
 * [Profile screening](ProfileScreen)

@@ -19,7 +19,7 @@ page_head("Title");
 page_tail();
 ?>
 ```
-* Customize page headers and footers (see [config file](WebConfig)).
+* Customize page headers and footers (see [[Web configuration file]]).
 
 * Give the web site a graphical identity (fonts, color scheme).
  Do this [using CSS stylesheets](StyleSheets).
