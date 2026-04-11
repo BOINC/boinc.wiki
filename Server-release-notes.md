@@ -15,6 +15,31 @@ To setup a new BOINC server, please follow the [guide](Computing-with-boinc).
 
 An existing BOINC server can be upgraded with the [upgrade tool](upgrading-server-software).
 
+## Version (TBD)
+
+* In the PHP code, parse the project config file (project.xml)
+with simplexml rather than our own ad-hoc parser.
+This may reveal XML syntax errors in the file.
+
+In your web config file (html/project/project.inc) you'll need to replace
+```
+$master_url = parse_config(get_config(), "<master_url>");
+```
+with
+```
+$master_url = project_config_val("master_url");
+```
+And in your main page (html/user/index.php) you'll need to replace
+```
+$config = get_config();
+$no_web_account_creation = parse_bool($config, "no_web_account_creation");
+$project_id = parse_config($config, "<project_id>");
+```
+with
+```
+$no_web_account_creation = project_config_bool("no_web_account_creation");
+$project_id = project_config_val("project_id");
+```
 ## Version 1.6.1
 
 New features:
