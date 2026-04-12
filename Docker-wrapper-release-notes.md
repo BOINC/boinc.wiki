@@ -7,6 +7,10 @@ https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F18
 
 ## Release notes
 
+### Version TBD
+
+* redirect stderr of Docker commands to stderr so we see errors
+
 ### Version 18
 
 * docker wrapper: fix CPU time accounting
