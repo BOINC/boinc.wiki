@@ -62,7 +62,7 @@ docker_wrapper [options] arg1 arg2 ...
 ```
 Options:
 
-`--verbose`: write Docker commands and output to stderr.
+`--verbose`: log all Docker commands to stderr (default: log only 1-time commands like start and stop).
 
 `--config <filename>`: config file name; default `job.toml`.
 
@@ -83,6 +83,14 @@ at the given mount point (an absolute path) in the container.
 use_gpu = true
 ```
 Allow GPU access from the container.
+
+```
+verbose = [0|1|2]
+```
+Set verbosity level for Docker commands.
+0 means don't log any.
+1 means log only start/stop
+2 means log all (including periodic commands: ps and stats).
 
 ```
 portmap = ["hostport:containerport", ...]
