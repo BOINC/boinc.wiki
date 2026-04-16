@@ -11,8 +11,6 @@ Download client software [here](https://boinc.berkeley.edu/download.php).
 - In command-line installs don't ask about setting screensaver
 - Fix the issue when update of Mac OS with BOINC installed ended with Recovery Mode
 
-### Windows
-
 ### Linux/MacOS/Windows
 - Fix credit accounting when using Science United
 - Make app_config.xml settings apply to BUDA jobs
