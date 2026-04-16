@@ -1,5 +1,22 @@
 Download client software [here](https://boinc.berkeley.edu/download.php).
 
+## Changes in 8.2.10
+
+### Linux
+- Add support for idle detection in a separate process: [Read details here](https://github.com/jamescowens/idle_detect/).
+- Add Fedora 44 and Ubuntu 26.04 packages
+
+### MacOS
+- Fix failure during fresh installation
+- In command-line installs don't ask about setting screensaver
+- Fix the issue when update of Mac OS with BOINC installed ended with Recovery Mode
+
+### Linux/MacOS/Windows
+- Fix credit accounting when using Science United
+- Make app_config.xml settings apply to BUDA jobs
+- Show GPU flops as TFLOPS/GFLOPS/MFLOPS depending on value
+- Fix bug: no work fetch if reset project with max_concurrent
+
 ## Changes in 8.2.9
 
 Win:
