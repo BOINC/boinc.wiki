@@ -1,13 +1,13 @@
 The Docker wrapper is used for [[Docker apps]].
 
-The current version is 18.
+The current version is 22.
 Executables for various platforms are here:
 
-https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F18
+https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F22
 
 ## Release notes
 
-### Version TBD
+### Version 22
 
 * by default, don't log periodic command (ps and stats). To log these, either use `--verbose` cmdline arg, or put `verbose = 2` in job.toml.
 * redirect stderr of Docker commands to stderr so we see errors
