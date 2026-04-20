@@ -1,5 +1,16 @@
 Download client software [here](https://boinc.berkeley.edu/download.php).
 
+## Changes in 8.2.11
+
+## Android
+- Improve battery level validation logic
+
+### MacOS
+- Fix the issue when update of Mac OS with BOINC installed ended with Recovery Mode
+
+### Linux/MacOS/Windows
+- Fix the issue when multiple running BOINC client instances removed running Docker tasks
+
 ## Changes in 8.2.10
 
 ### Linux
