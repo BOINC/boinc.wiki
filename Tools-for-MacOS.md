@@ -109,7 +109,6 @@ The postinstall script, postupgrade script, and this Postinstall.app  detect thi
 * Redirect the Postinstall.app log output to a file ''/tmp/BOINCInstallLog.txt''.
 * Suppress the 2 dialogs (asking whether to allow non-admin users to manage BOINC and whether to use the BOINC screensaver.)
 * test for the existence of a file ''/tmp/nonadminusersok.txt''; if the file exists, allow non-administrative users to run BOINC Manager.
-* test for the existence of a file ''/tmp/setboincsaver.txt''; if the  file exists, set BOINC as the screensaver for all BOINC users. 
 
 The BOINC installer package to be used for command line installs can be found embedded inside the GUI BOINC Installer application at:
     "..../BOINC Installer.app/Contents/Resources/BOINC.pkg"
