@@ -170,6 +170,8 @@ podman run -e CUDA_VISIBLE_DEVICES=0 -it --rm --device nvidia.com/gpu=all localh
 podman run -e CUDA_VISIBLE_DEVICES=1 -it --rm --device nvidia.com/gpu=all localhost/boinc_cuda /cuda/add_test
 ```
 
+## OpenCL
+
 ## Discussion
 
 Carl did the above starting with a Debian WSL distro.
@@ -193,4 +195,11 @@ if an NVIDIA GPU is present).
 
 # Linux
 
+## CUDA
+## OpenCL
+
 # MacOS
+
+## OpenCL
+
+## Metal
