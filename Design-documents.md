@@ -1,4 +1,5 @@
 ## Current development
+* [[Docker and GPUs]]
 * [[Linux idle detection]]
 * [[Multi-user feeder]]
 
