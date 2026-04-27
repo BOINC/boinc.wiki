@@ -881,7 +881,8 @@ Abort jobs and update projects when client exits.  Useful on grids where client 
 --allow_multiple_clients
 </dt>
 <dd>
-Allow multiple BOINC clients to run concurrently on a single host. If set, you must run each BOINC client in a separate BOINC data directory (if you run multiple clients in the same directory, this will not be detected, and mayhem will ensue).
+Allow multiple BOINC clients to run concurrently on a single host.
+If set, you must run each BOINC client in a separate BOINC data directory.
 </dd>
 </dl>
 

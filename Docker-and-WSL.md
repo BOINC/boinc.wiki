@@ -3,11 +3,11 @@
 ## Background
 
 ### Windows:
-A host can have several WSL images.  Each one:
+A host can have several WSL 'distros'.  Each one:
 * has a name
 * can use either WSL 1 or 2
 * contains a particular OS and version.
-* may or may not contain Docker and (if it contains Docker) Docker Compose.
+* may or may not contain Docker and/or Podman.
     Each of these has a version.
 
 If the user has installed Docker Desktop,
