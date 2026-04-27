@@ -1,5 +1,3 @@
-# Overview
-
 This is a planning document for supporting GPU computing
 in Docker/Podman with BOINC.
 The eventual goal is to support
@@ -172,4 +170,27 @@ podman run -e CUDA_VISIBLE_DEVICES=0 -it --rm --device nvidia.com/gpu=all localh
 podman run -e CUDA_VISIBLE_DEVICES=1 -it --rm --device nvidia.com/gpu=all localhost/boinc_cuda /cuda/add_test
 ```
 
+## Discussion
+
+Carl did the above starting with a Debian WSL distro.
+
+* Can we use Alpine (with its Musl libc)?
+* If not, is there a thin glibc distro we can use?
+
+There are a lot of steps, and this is only for CUDA.
+Should we do this configuration:
+
+* Ourselves, hardwired into boinc-buda-runner?
+(downside: it might get big, with stuff that
+a particular host would never use)
+
+* As commands from the BOINC client?
+(could tailor these based on GPUs present on host).
+
+* As a script included in boinc-buda-runner?
+(e.g. the client would run config_cuda in the distro
+if an NVIDIA GPU is present).
+
 # Linux
+
+# MacOS
