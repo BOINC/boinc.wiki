@@ -1,5 +1,8 @@
 Download client software [here](https://boinc.berkeley.edu/download.php).
 
+## Changes in 8.2.13
+- Fix the issue on Wayland-based OSs
+
 ## Changes in 8.2.12
 - Support Wayland-based OSs
 
