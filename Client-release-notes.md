@@ -2,31 +2,24 @@ Download client software [here](https://boinc.berkeley.edu/download.php).
 
 ## Changes in 8.2.11
 
-## Android
-- Improve battery level validation logic
-
-### MacOS
-- Fix the issue when update of Mac OS with BOINC installed ended with Recovery Mode
-
-### Linux/MacOS/Windows
-- Fix the issue when multiple running BOINC client instances removed running Docker tasks
-
-## Changes in 8.2.10
-
-### Linux
-- Add support for idle detection in a separate process: [Read details here](https://github.com/jamescowens/idle_detect/).
-- Add Fedora 44 and Ubuntu 26.04 packages
-
-### MacOS
-- Fix failure during fresh installation
-- In command-line installs don't ask about setting screensaver
-- Fix the issue when update of Mac OS with BOINC installed ended with Recovery Mode
-
 ### Linux/MacOS/Windows
 - Fix credit accounting when using Science United
 - Make app_config.xml settings apply to BUDA jobs
 - Show GPU flops as TFLOPS/GFLOPS/MFLOPS depending on value
 - Fix bug: no work fetch if reset project with max_concurrent
+- Fix bug: multiple running BOINC client instances removed running Docker tasks
+
+### MacOS
+- Fix bug: update of Mac OS with BOINC installed leads to Recovery Mode
+- Fix failure during fresh installation
+- In command-line installs don't ask about setting screensaver
+
+### Linux
+- Add support for idle detection in a separate process: [Read details here](https://github.com/jamescowens/idle_detect/).
+- Add Fedora 44 and Ubuntu 26.04 packages
+
+## Android
+- Improve battery level validation logic
 
 ## Changes in 8.2.9
 

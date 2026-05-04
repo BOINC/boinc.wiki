@@ -196,13 +196,26 @@ Pass this to the app with a ```--memory_size_mb X``` command-line arg.
 
 ## GPU apps
 
-Required:
+Each GPU has a 'type' string.
+For the original GPU vendors this is
+`nvidia`, `amd`, `intel`, or `apple_gpu`.
+For other GPUs it's the model name,
+e.g. `QUALCOMM Adreno (TM)`.
+
+A GPU plan class must specify a type.
+There are two ways of doing this:
 ```xml
 <gpu_type>X</gpu_type>
 ```
-the GPU type (generally ```nvidia```, ```amd```, ```intel```, or ```apple_gpu```)
+specifies a particular type.
 
-Optional:
+```
+<gpu_type_regex>...</gpu_type_regex>
+```
+Accept GPUs show type matches the regular expression,
+e.g. `/QUALCOMM.*/`.
+
+Optional elements:
 ```xml
 <cpu_frac>x</cpu_frac>
 ```

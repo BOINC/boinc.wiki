@@ -17,6 +17,13 @@ An existing BOINC server can be upgraded with the [upgrade tool](upgrading-serve
 
 ## Version (TBD)
 
+* Use utf8mb4 char set for all database tables.
+This means that e.g. people can use emojis in their message-board posts.
+
+* Add `<gpu_type_regex>` option in plan class XML spec.
+Lets you have OpenCL apps for Adreno or Mali integrated GPUs
+(or for specific models).
+
 * In the PHP code, parse the project config file (project.xml)
 with simplexml rather than our own ad-hoc parser.
 This may reveal XML syntax errors in the file.
