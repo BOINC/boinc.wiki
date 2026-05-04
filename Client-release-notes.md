@@ -1,5 +1,11 @@
 Download client software [here](https://boinc.berkeley.edu/download.php).
 
+## Changes in 8.2.13
+- Fix the issue on Wayland-based OSs
+
+## Changes in 8.2.12
+- Support Wayland-based OSs
+
 ## Changes in 8.2.11
 
 ### Linux/MacOS/Windows
@@ -329,20 +335,20 @@ Features implemented
 * Support ARMv6 devices
 
 ## Changes in 7.16.19
-Released 13 August 2021 
+Released 13 August 2021
 (Mac release only)
 
 * Same as 7.16.18, but with some strings translated for additional languages
 
 ## Changes in 7.16.18
-Released 6 July 2021 
+Released 6 July 2021
 (Mac release only)
 
 * Fix bug on M1 Macs where Mac Installer required Rosetta 2 to install BOINC
 * BOINC Installer offers to optionally install Rosetta 2 on M1 Macs if Rosetta 2 not yet installed
 
 ## Changes in 7.16.17
-Released 4 June 2021 
+Released 4 June 2021
 (Mac release only)
 
 * If Rosetta 2 is installed on Apple Silicon M1 Macs, report emulated Intel capabilities to project servers so they can send Intel project apps to M1 Macs for crunching
@@ -354,7 +360,7 @@ Released 4 June 2021
 * Fix work fetch after writing config files
 
 ## Changes in 7.16.14
-Released 1 December 2020 
+Released 1 December 2020
 (Mac release only)
 
 * Fix for screensaver in MacOS 11 (Big Sur)
@@ -463,7 +469,7 @@ Released 12 January 2018
 ## Version 7.8.4
 Released 10 November 2017
 (Mac only release)
-* Fix the calculation of GPU memory when running under OS 10.13 High Sierra. 
+* Fix the calculation of GPU memory when running under OS 10.13 High Sierra.
 
 ## Version 7.8.3
 Released 4 October 2017
@@ -482,11 +488,11 @@ Released 4 October 2017
 ## Version 7.8.2
 Released 28 Aug 2017
 
-* Added VirtualBox 5.1.26 for compatibility with Windows 10. 
+* Added VirtualBox 5.1.26 for compatibility with Windows 10.
 * Don't crash Manager if GUI RPC returns empty reply.
 * Mac installer & uninstaller changes.
-* Massive Mac API code cleanup for OS 10.12 
-* Newly translated localization files. 
+* Massive Mac API code cleanup for OS 10.12
+* Newly translated localization files.
 * Updated to OpenSSL 1.1.0, c-Ares 1.11.0 and LibCurl 7.50.1
 * Fix corruption of large downloads in docker/VirtualBox containers.
 * Fixed delay on Windows start-up due to overzealous anti-virus.
@@ -678,7 +684,7 @@ Released 21 November 2013
 Released 8 November 2013
 
 * New: OpenCL CPU support for Intel and AMD CPUs.
-* New: Add new AMD GPU descriptions. 
+* New: Add new AMD GPU descriptions.
 * New: Add new Windows version descriptions. (Windows Only)
 * Fix: Various changes to CPU and GPU scheduling and work-fetch.
 * Fix: Updated Translations
@@ -700,7 +706,7 @@ Released 8 August 2013
 Released 17 April 2013
 
 * New: OpenCL support for Intel GPUs
-* New: Add new AMD GPU descriptions. 
+* New: Add new AMD GPU descriptions.
 * New: Add new Windows version descriptions. (Windows Only)
 * New: Implement code-signing policies for BOINC on Mac OS X (required for 10.8)
 * Fix: Various changes to CPU and GPU scheduling and work-fetch.
@@ -733,7 +739,7 @@ Released 28 July 2011
 * Fix: Fix diagnostics error dialog poping up for the screensaver (Windows Only)
 * Fix: Fix diagnostics output for BOINC Manager (Windows Only)
 * Fix: Fix bug where menubar icon menu did not work after changing skin (Mac Only)
- 
+
 ## Version 6.12.27 - 6.12.33
 Released 14 June 2011
 
@@ -745,7 +751,7 @@ Released 14 June 2011
 * Fix: Reduce the number of times the new notice ballon is displayed
 * Fix: Do a better job of process clean-up
 * Fix: Startup and shutdown logic cleaned-up
- 
+
 ## Version 6.12.26
 Released 17 May 2011
 
@@ -779,7 +785,7 @@ Released 24 May 2010
 * New: Updated localization files
 * New: Added accessibility support for advanced view (Mac)
 * New: Added support for parsing username and password information from environment variables
-* New: Added ability to ignore specific GPU cards through the use of ignore device through the use of a configuration file option 
+* New: Added ability to ignore specific GPU cards through the use of ignore device through the use of a configuration file option
 * New: Added ability to suspend BOINC's use of GPUs when certain applications are run through the use of a configuration file option
 * New: Allow new screen saver options to be configured via the OS specific configuration screen
 * New: Snooze GPU option off of the system tray menu
@@ -1019,10 +1025,10 @@ Released 15 May 2009
 ## Version 6.6.20
 Released 9 Apr 2009
 
-* New client-side CPU & GPU scheduler 
-* New work-fetch policy for better management of CPU and GPU work queues 
-* Improved BOINC Manager network connectivity 
-* Consolidation of the grid/accessible advanced views.  
+* New client-side CPU & GPU scheduler
+* New work-fetch policy for better management of CPU and GPU work queues
+* Improved BOINC Manager network connectivity
+* Consolidation of the grid/accessible advanced views.
 
 ## Version 6.4.7
 Released 3 Mar 2009
@@ -1230,7 +1236,7 @@ Released 19 Sep 2008
 * SEA: Change references of boinc_cmd to boinccmd
 * SCR: Don't treat CPU throttling as BOINC being suspended. - Fixes #706
 * MGR: If the reminder frequency is 0, then don't show any reminder messages.
-* SCR / CLIENT: fix get_screensaver_tasks RPC so it does not exclude tasks suspended for CPU throttling. Fixes the screensaver problem for V6 graphics. Checked into boinc_core_release_6_2_15 tag. 
+* SCR / CLIENT: fix get_screensaver_tasks RPC so it does not exclude tasks suspended for CPU throttling. Fixes the screensaver problem for V6 graphics. Checked into boinc_core_release_6_2_15 tag.
 
 ## Version 6.2.14
 * WINSETUP: Don't execute the custom action that creates the !RebootPending.txt file in the program directory if a reboot isn't required.
@@ -1250,7 +1256,7 @@ Released 19 Sep 2008
 * WINSETUP: Use real quotes around the delete file command instead of tick marks, the Windows shell throws an error.
 * WINSETUP: Instead of calling the Windows API to determine the various special folders, use the MSI properties which match the 'choose folder' dialog. We can skip the step if doing a case insensitive compare. Plus it appears that MSI normalizes the paths for us.
 * MGR: Detect when a reboot is required for BOINC and display an error dialog if it is required.
-* WINSETUP: Revamp the various strings used. 
+* WINSETUP: Revamp the various strings used.
 
 ## Version 6.2.12
 * client: add "Suspending computation" messages for system idle and initial delay cases.
@@ -1262,7 +1268,7 @@ Released 19 Sep 2008
 ## Version 6.2.11
 * This version has a fix for the double migration problem that still happened on some systems, when updating from 6.2.9 to 6.2.10
 * Iâ€™m releasing another build to test with the migration skip functionality. Jord found an edge case where the migration skip functionality didnâ€™t work when migrating from 6.2.9 to 6.2.10. This bug only shows up during the upgrade from .9 to .10, and wouldnâ€™t show up again until .99 to .100. Instead of holding things up waiting for a bug fix and another round of testing, Iâ€™m releasing a .11 build so that the migration skip functionality can be tested between .10 and .11.
-* It turns out that the 64-bit installer was including the 32-bit C Runtime Library instead of the 64-bit C Runtime Library. Please re-download the 64-bit client and give it a whirl. 
+* It turns out that the 64-bit installer was including the 32-bit C Runtime Library instead of the 64-bit C Runtime Library. Please re-download the 64-bit client and give it a whirl.
 
 ## Version 6.2.10
 * MGR: Fixed tool-tip.
