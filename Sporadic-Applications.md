@@ -145,10 +145,9 @@ extern SPORADIC_CA_STATE boinc_sporadic_get_ca_state();
 
 ## Network communication
 
-Sporadic apps that do network communication should obey the
-[rules for accessing the network](NetworkApps).
-They should, for example, not communicate when
-user preferences forbid it.
+Sporadic apps that do network communication should obey the rules for
+[[apps that do network communication]].
+They should, for example, not communicate when user preferences forbid it.
 
 ## Wrapping sporadic apps
 

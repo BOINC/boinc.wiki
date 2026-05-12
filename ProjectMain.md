@@ -42,7 +42,7 @@ most of it is for advanced features that you probably won't need.
   * [Diagnostics](DiagnosticsApi)
   * [Trickle messages](TrickleApi)
   * [Intermediate upload](IntermediateUpload)
-  * [Apps that do network communication](NetworkApps)
+  * [[Apps that do network communication]]
   * [API for wrappers](OptionsApi)
 * Adding graphics
   * [Adding graphics to the manager's simple view](ProjectSkin)

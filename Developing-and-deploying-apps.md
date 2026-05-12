@@ -53,8 +53,8 @@ and link it with the BOINC runtime library.
 
 ## Specialized application types
 * [Non-CPU-intensive applications](NonCpuIntensive)
-* [Sporadic applications](Sporadic-Applications)
-* [Apps that do network communication](NetworkApps)
+* [[Sporadic applications]]
+* [[Apps that do network communication]]
 * [Intermediate upload](IntermediateUpload)
 * [[Trickle messages]]
 
