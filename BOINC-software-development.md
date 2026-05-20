@@ -1,4 +1,5 @@
 * [[Contributing code to BOINC]]
+* [[Contributing to BOINC with AI assistants]]
 * [[The BOINC development process]]
 * [[Coding style]]
 * [[Software and data architecture]]

@@ -2,6 +2,7 @@
 * [Scientists](Computing-with-boinc)
 * [Volunteers](Volunteer)
 * [BOINC developers](boinc-software-development)
+* [AI-assisted contributions](Contributing-to-BOINC-with-AI-assistants)
 * [Add-on developers](SoftwareAddon)
 * [BOINC admin](AdminTasks)
 * [Community](boinc-community)
