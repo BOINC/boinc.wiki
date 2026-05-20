@@ -1,5 +1,3 @@
-# Contributing to BOINC with AI assistants
-
 AI tools can help you write, review, summarize, and refactor code, but they do not change the normal BOINC contribution process.
 
 If you use an AI assistant while working on a BOINC change, you are still the contributor of record and you are responsible for everything in the pull request: code correctness, licensing, security, testing, documentation, and follow-up review comments.

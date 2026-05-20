@@ -1,101 +1,190 @@
 BOINC apps may need to do network communication,
-either sporadically or constantly; e.g.
+either sporadically or constantly.
+For example:
 
-* Docker apps (on startup) need to download images
-or install libraries over the net.
-* Apps (e.g. LHC@home) may need to download files from project servers.
-* Parallel distributed computing apps need to do
+* Docker apps, on startup, download Docker image files
+and install libraries (apt-get) over the network.
+* LHC@home apps download files from project servers.
+* Parallel distributed computing apps do
 constant peer-to-peer communication.
 
-Such network communication may be
-* impossible, because the host is disconnected
-* suspended, because user time-of-day preferences or
-'suspend network' GUI command.
+This doc discusses how BOINC makes such apps work
+in the volunteer computing environment, where
 
-BOINC provides mechanisms to handle these situations.
-In particular:
+* Hosts may sometimes be disconnected (no Wi-Fi, no Ethernet).
+* Network usage may be suspended due to user time-of-day preferences or
+the 'suspend network' GUI command.
 
-* If the host is disconnected, and some app needs to communicate,
-the user gets a 'please reconnect' notice.
-* If communication is suspended, and some app need to communicate,
-the user gets a 'please enable network' notice.
+## Network disconnection
 
-This document describes what apps need to do in order to support this.
+Apps must figure out when there's a disconnection.
+They might do this as follows:
 
-In the current implementation, a job that's waiting for
-the network is not suspended or exited.
-Hence processors may become idle during network outages.
-We could fix this, but it would be a bit complex
-(e.g. we'd need to avoid having an unbounded number of suspended jobs).
+* A network operations fails; e.g. a connect, transfer,
+or Docker command fails with an error message suggesting network failure.
+* The app then attempts a connection to an always-up server (e.g. Google).
+If this fails there's almost certainly a network disconnection;
+otherwise it's a problem with a non-BOINC server.
 
-## Honoring "don't use network" requests
+If there is a disconnection, the app should:
 
-An app can learn when communication is suspended
+* Call `boinc_waiting_for_network(true)`.
+This tells the client that the job is blocked by a network disconnection.
+The client can then show a notice telling the user this,
+and suggesting that they reconnect.
+The GUI shows the job status as 'waiting for network connection'
+
+* Periodically ping Google (maybe every 10 sec);
+if this succeeds, call `boinc_waiting_for_network(false)`
+and retry the network operation.
+
+## Network suspension
+
+An app can learn that communication is suspended
 by calling [boinc_get_status()](StatusApi)
 and checking for `BOINC_STATUS::network_suspended` in the result.
-It should do this prior to network communication,
-and periodically (e.g. 10 sec) during lengthy communication.
-In these cases, the app should call `boinc_need_network()`
-to tell the client that they need to communicate.
+If this is set, and it needs to communicate,
+it should call `boinc_waiting_for_network(true)`,
+wait until the suspension is over, then call
+`boinc_waiting_for_network(false)`,
 
-## Requesting network connection
+If the client gets a waiting-for-network message from an app
+that isn't already waiting,
+and the network is suspended,
+it notifies the user with a suggestion that they unsuspend the network
+or change their time-of-day prefs.
 
-If the app needs to do network communication
-and it appears that there is no network connection
-(e.g. `gethostbyname()` fails for a valid name) then:
+## App logic
 
-* Call `boinc_need_network()`. This will alert the user that a network connection is needed.
-* Periodically call `boinc_network_poll()` until it returns zero.
-* Do whatever communication is needed.
-* When done, call `boinc_network_done()`. This enables the hangup of a modem connection, if needed.
-
-```c
-void boinc_need_network();
-int boinc_network_poll();
-void boinc_network_done();
+An example of app logic for doing a short network operation;
+see `build_image()` in [docker_wrapper.cpp](https://github.com/BOINC/boinc/blob/master/samples/docker_wrapper/docker_wrapper.cpp).
+`network_connected()` returns true if google.com could be pinged.
+```
+bool connected = true
+while (1) {
+    boinc_get_status(&status)
+    if status.suspend_network:
+        boinc_waiting_for_network(true)
+        boinc_report_app_status(0,0,0)
+        boinc_sleep(10)
+        continue
+    if not connected:
+        if not network_connected()
+            sleep(10)
+            continue
+    try the operation
+    if it failed due to no network connection:
+        if network_connected()
+            return failure
+        connected = false
+        boinc_waiting_for_network(true)
+        boinc_report_app_status(0,0,0)
+        sleep(10)
+        continue
+    if it failed for another reason
+        return failure
+    boinc_waiting_for_network(false)
+    boinc_report_app_status(0,0,0)
+return success
 ```
 
-## Reporting network usage
+The logic for doing a long operation is analogous;
+the app must periodically check whether network access is suspended.
 
-If the app does significant network I/O, it should periodically call
-```c
-void boinc_network_usage(double sent, double received);
-```
-This reports the cumulative number of bytes sent and received
-in the current run of the program
-(not since the beginning of the job).
+Note: we ping Google every 10 sec,
+but only as long as we're disconnected.
+So (even if there are lots of hosts) we're not going to overload Google.
 
-This allows volunteers' "Transfer at more X MB per Y days"
-preferences to be enforced.
+## Notes
+
+* In the current implementation, jobs that are waiting for
+the network are not suspended or exited.
+This can cause device starvation:
+e.g. all the CPUs might be committed to blocked jobs,
+even though there are runnable jobs that don't use network.
+We could fix this, but it would be a bit complex;
+we'd need to avoid having an unbounded number of suspended jobs.
+
+* BOINC has a user preference for capping the amount network transfer
+in a given time period.
+The client tries to enforce this,
+by keeping track of file upload/download sizes
+and not starting transfers as needed.
+But we currently don't include network usage from apps in this.
+Doing so would be messy, and probably not worth it;
+AFAIK most ISP services, these days, are not capped.
 
 ## Getting proxy info
 
 If the host is using a proxy (HTTP or SOCKS5),
-the app must use that info in order to communicate.
-It can get it using [get_init_data()](StatusApi).
+the app can learn this using [get_init_data()](StatusApi).
+TODO: what should it do with this, e.g. in Docker commands?
 
-# Implementation
+## Implementation
+
+### messages
 
 Client->app: the heartbeat message includes
 
-* a `suspend_network` flag,
+* `suspend_network` flag:
 set if time-of-day or GUI network suspension.
-* a `network_available` flag
 
 App->client: the `app_progress` message includes a `want_network` flag.
-The client keeps track of what jobs have sent this.
+This means the app wants to communicate but can't,
+due either to suspension or disconnection.
+The `boinc_waiting_for_network(bool)` API call
+sets `want_network` to the given value.
 
 GUI->client: there is a `network_available()` GUI RPC.
-This is sent when the user clicks 'Retry pending transfers' in
-the Manager.
-When it receives this, the client (in addition to retrying
-file transfers) sends `network_available` status to jobs
-that want network.
+This is sent when the user clicks 'Retry pending transfers' in the Manager.
+Typically this means that the user has reconnected the network.
+When it receives this, the client retries file transfers.
+It doesn't forward it to apps; it's up to apps to poll.
 
-API library: maintains flags `want_network` and `have_network`
-(which actually just means that network is not suspended).
+### Client logic
 
-API calls:
-* `boinc_need_network()`: sets `want_network`, clears `have_network`.
-* `boinc_network_poll()`: returns not `have_network`.
-* `boinc_network_done()`: clears want_network.
+The client keeps track of
+
+* the last `want_network` status from each job.
+* a flag `network_notice_active` (initially false)
+
+When a job transitions `want_network` from false to true,
+and `network_notice_active` is false,
+post a notice (which one depends on whether network is suspended)
+and set `network_notice_active`.
+
+clear `network_notice_active` (and clear all network notices) when
+* a job transitions `want_network` from true to false,
+* an HTTP op succeeds
+
+## Testing
+
+On laptop:
+* In Powershell: `wsl -d boinc-buda-runner -u root`
+* `podman system prune -a` (forces a fetch of base image)
+* Build Win docker_wrapper w/ debugging output
+* Upload to isaac
+
+On isaac:
+
+* Deploy as new BUDA app version on test proj
+
+On laptop:
+
+* Build/run client, Manager
+* Suspend computing
+
+On test project web site:
+
+* Submit BUDA job
+
+On laptop:
+
+* Manager: update project (should fetch job)
+* turn off wifi
+* Manager: enable computing
+* Should post notice, show job status; check wrapper log
+* Turn on wifi
+* Should remove notice, run job
+
+Then: same thing except suspend network instead of turning off WiFi.
