@@ -7,7 +7,7 @@ The purpose of this page is to show the last version of BOINC available for ever
 | Supported | Version | Codename | Release date | End of vendor support | GLIBC version | Stable | Alpha | Nightly |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ❌ | 10 | buster | 6 July 2019 | ❌ June 2024 | 2.28 | [8.2.13](https://boinc.berkeley.edu/dl/linux/stable/buster/) | [8.2.13](https://boinc.berkeley.edu/dl/linux/alpha/buster/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/buster/) |
-| ❌ | 11 | bullseye | 14 August 2021 | ✔️ June 2026 | 2.31 | [8.2.13](https://boinc.berkeley.edu/dl/linux/stable/bullseye/) | [8.2.13](https://boinc.berkeley.edu/dl/linux/alpha/bullseye/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/bullseye/) |
+| ❌ | 11 | bullseye | 14 August 2021 | ✔️ August 2026 | 2.31 | [8.2.13](https://boinc.berkeley.edu/dl/linux/stable/bullseye/) | [8.2.13](https://boinc.berkeley.edu/dl/linux/alpha/bullseye/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/bullseye/) |
 | ✔️ | 12 | bookworm | 10 June 2023 | ✔️ June 2028 | 2.36 | [8.2.13](https://boinc.berkeley.edu/dl/linux/stable/bookworm/) | [8.2.13](https://boinc.berkeley.edu/dl/linux/alpha/bookworm/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/bookworm/) |
 | ✔️ | 13 | trixie | 9 August 2025 | ✔️ June 2030 | 2.41 | [8.2.13](https://boinc.berkeley.edu/dl/linux/stable/trixie/) | [8.2.13](https://boinc.berkeley.edu/dl/linux/alpha/trixie/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/trixie/) |
 
