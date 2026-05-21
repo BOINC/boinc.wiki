@@ -199,14 +199,16 @@ This uses a separate config file, **config_aux.xml**. The syntax is:
 			<jobs>N</jobs>
 			[ <per_proc/> ]
 				if set, limit is per processor
+		[ </gpu_limit> ]
 		[ <cpu_limit> ]
 		...
+		[ </cpu_limit> ]
 	</project>
 	<app>
 		<app_name>name</app_name>
-		[ <total_limit> ... ]
-		[ <cpu_limit> ... ]
-		[ <gpu_limit> ... ]
+		[ <total_limit> ... </total_limit>]
+		[ <cpu_limit> ... </cpu_limit>]
+		[ <gpu_limit> ... </gpu_limit>]
 	</app>
 	...
 </max_jobs_in_progress>
