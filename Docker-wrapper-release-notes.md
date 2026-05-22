@@ -1,11 +1,14 @@
 The Docker wrapper is used for [[Docker apps]].
 
-The current version is 21.
+The current version is 22.
 Executables for various platforms are here:
 
-https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F21
+https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F22
 
 ## Release notes
+
+### Version 22
+* support network access from apps
 
 ### Version 21
 
