@@ -861,7 +861,7 @@ The branded name of the client installer.  Default is **BOINC**.
 ```xml
 <network_test_url>URL</network_test_url>
 ```
-The URL to use when checking network connectivity; default is **http://www.google.com/**.
+The URL to use when checking network connectivity; default is `https://www.google.com/`.
 
 ## Command-line options
 The BOINC client has the following command-line options.

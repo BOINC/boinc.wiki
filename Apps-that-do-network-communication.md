@@ -58,7 +58,7 @@ or change their time-of-day prefs.
 
 An example of app logic for doing a short network operation;
 see `build_image()` in [docker_wrapper.cpp](https://github.com/BOINC/boinc/blob/master/samples/docker_wrapper/docker_wrapper.cpp).
-`network_connected()` returns true if google.com could be pinged.
+`network_connected()` returns true if berkeley.edu could be pinged.
 ```
 bool connected = true
 while (1) {

@@ -9,7 +9,14 @@ https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F22
 
 ### Version 22
 
-* by default, don't log periodic command (ps and stats). To log these, either use `--verbose` cmdline arg, or put `verbose = 2` in job.toml.
+* The 'build' command generally needs network access.
+Detect if the network is suspended (in Activities or time-of-day prefs)
+or if no network connection exists.
+Wait for these conditions to end, then retry the command.
+(Previously, the job would fail).
+ 
+* by default, don't log periodic commands (ps and stats).
+To log these put `verbose = 2` in job.toml.
 * redirect stderr of Docker commands to stderr so we see errors
 
 ### Version 18
