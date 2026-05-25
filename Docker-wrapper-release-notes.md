@@ -8,6 +8,9 @@ https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F22
 ## Release notes
 
 ### Version 22
+* support network access from apps
+
+### Version 21
 
 * The 'build' command generally needs network access.
 Detect if the network is suspended (in Activities or time-of-day prefs)
