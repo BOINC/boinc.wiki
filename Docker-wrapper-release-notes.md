@@ -8,9 +8,6 @@ https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F22
 ## Release notes
 
 ### Version 22
-* support network access from apps
-
-### Version 21
 
 * The 'build' command generally needs network access.
 Detect if the network is suspended (in Activities or time-of-day prefs)
@@ -20,6 +17,7 @@ Wait for these conditions to end, then retry the command.
  
 * by default, don't log periodic commands (ps and stats).
 To log these put `verbose = 2` in job.toml.
+
 * redirect stderr of Docker commands to stderr so we see errors
 
 ### Version 18
