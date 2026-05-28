@@ -161,15 +161,19 @@ podman run --rm -e CUDA_VISIBLE_DEVICES=0 --device nvidia.com/gpu=all --security
 
 ### Example Commands with Podman
 * pull a slim debian container to run in podman
+
 podman pull docker.io/library/debian:stable-slim
 
 * list podman images - you can see it's a small container image ie 80MB
+
 podman images
 
 * run nvidia command in the container (returns a line of GPUs installed, if any)
+
 podman run --rm --device nvidia.com/gpu=all --name boinc_cuda docker.io/library/debian:stable-slim nvidia-smi -L
 
 * run this container as a shell
+
 podman run -it --rm --device nvidia.com/gpu=all --security-opt=label=disable --name boinc_cuda docker.io/library/debian:stable-slim /bin/bash
 
 ### Development of CUDA applications (C++, Python, NVidia compiler nvcc)
@@ -196,7 +200,28 @@ cd build
 make -j$(nproc)
 ```
 
-If all builds well you can also "make install" to put the binaries in a central location.  You can then use "podman cp" to copy execs to a running podman container to see how they run NVidia apps.
+If all builds well you can also "make install" to put the binaries in a central location.  You can then use "podman cp" to copy execs to a running podman container to see how they run NVidia apps.  After "make install" they will be in cuda-samples/release (../release in relation to your build directory):
+
+cd ../release
+
+# start an interactive podman container shell in one wsl window:
+
+podman run -it --rm --device nvidia.com/gpu=all --security-opt=label=disable --name boinc_cuda docker.io/library/debian:stable-slim /bin/bash
+
+# copy to podman container
+
+podman cp vectorAdd boinc_cuda:/
+podman cp transpose boinc_cuda:/
+etc
+
+# go to the WSL window running the podman bash shell and try to run ie:
+/vectorAdd
+/transpose
+etc
+
+Note of course that once you close this container you lose all these programs, so you may want to save this running container as a new image to reuse later, ie via the "podman commit" command.
+
+# to do: Python CUDA apps & containers
 
 ## OpenCL
 
