@@ -159,18 +159,20 @@ This can also be set on the podman (or docker) command line:
 
 podman run --rm -e CUDA_VISIBLE_DEVICES=0 --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
 
-# pull a slim debian container to run in podman
+### Example Commands with Podman
+* pull a slim debian container to run in podman
 podman pull docker.io/library/debian:stable-slim
 
-# you can see it's a small container image ie 80MB
+* list podman images - you can see it's a small container image ie 80MB
 podman images
 
-# run nvidia command in the container (returns a line of GPUs installed, if any)
+* run nvidia command in the container (returns a line of GPUs installed, if any)
 podman run --rm --device nvidia.com/gpu=all --name boinc_cuda docker.io/library/debian:stable-slim nvidia-smi -L
 
-# run this container as a shell
+* run this container as a shell
 podman run -it --rm --device nvidia.com/gpu=all --security-opt=label=disable --name boinc_cuda docker.io/library/debian:stable-slim /bin/bash
 
+### Development of CUDA applications (C++, Python, NVidia compiler nvcc)
 For development purposes, you can install the NVidia and GNU compilers into your WSL instance (note this will blow up the install to 10-20 GB).
 
 https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=Debian&target_version=13
@@ -180,11 +182,21 @@ wget https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/cu
 sudo dpkg -i cuda-keyring_1.1-1_all.deb
 sudo apt-get update
 sudo apt-get -y install cuda-toolkit-13-3
+export PATH=$PATH:/usr/local/cuda-13.3/bin
 ```
+Build CUDA Samples:
+https://github.com/NVIDIA/cuda-samples/blob/master/README.md
 
 ```
-DELETE BELOW
+sudo apt install -y git cmake
+git clone https://github.com/NVIDIA/cuda-samples.git
+cd cuda-samples
+cmake -B build
+cd build
+make -j$(nproc)
+```
 
+If all builds well you can also "make install" to put the binaries in a central location.  You can then use "podman cp" to copy execs to a running podman container to see how they run NVidia apps.
 
 ## OpenCL
 
