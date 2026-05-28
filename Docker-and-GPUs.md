@@ -70,21 +70,23 @@ gzip debian13_slim.tar
 Now in Windows you can create a WSL Linux using this small Debian13 distro, ie in an administrator Windows PowerShell run:
 
 ```
+# to remove old wsl install:
+wsl --unregister debian_slim
 
 # NB: replace [username] with your Users\* directory
 wsl --import debian_slim C:\Users\[username]\AppData\Local\wsl\debian_slim ./debian13_slim.tar.gz
+
 # to launch this distro
 wsl -d debian_slim
 
 # we'll at least need sudo right away
-apt update ; apt install -y sudo
+apt update ; apt install -y sudo vim
 
 # probably sensible to add a boinc user once in the WSL shell eg:
 useradd boinc --shell /bin/bash
-su - boinc - or set default login as user boinc
 
-# probably add the boinc account to the /etc/sudoers file eg add a line after %sudo:
-boinc    ALL=(ALL:ALL) ALL
+# probably add the boinc account to the /etc/sudoers file eg add a line after %sudo ie vi /etc/sudoers
+useradd boinc --shell /bin/bash
 
 # you probably have to make a boinc home dir:
 mkdir /home/boinc
