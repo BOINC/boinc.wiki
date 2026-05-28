@@ -54,7 +54,45 @@ Instructions for building test app?
 
 ## CUDA
 
-Carl created a WSL distro as follows:
+Download the Debian 13 Slim tarball eg debian13_slim.tar.gz
+OR build it yourself from docker eg:
+
+https://hub.docker.com/layers/library/debian/13-slim/images/sha256-16299d0907c6383b73d648a0eb69a1c76b753b859e4998a490f8fe3cd909bebf
+
+```
+# get the Debian 13 slim image
+docker pull debian:13-slim
+
+# save to local file
+docker save -o debian13_slim.tar debian:13-slim
+gzip debian13_slim.tar
+```
+Now in Windows you can create a WSL Linux using this small Debian13 distro, ie in an administrator Windows PowerShell run:
+
+```
+
+# NB: replace [username] with your Users\* directory
+wsl --import debian_slim C:\Users\[username]\AppData\Local\wsl\debian_slim ./debian13_slim.tar.gz
+# to launch this distro
+wsl -d debian_slim
+
+# we'll at least need sudo right away
+apt update ; apt install -y sudo
+
+# probably sensible to add a boinc user once in the WSL shell eg:
+useradd boinc --shell /bin/bash
+su - boinc - or set default login as user boinc
+
+# probably add the boinc account to the /etc/sudoers file eg add a line after %sudo:
+boinc    ALL=(ALL:ALL) ALL
+
+# you probably have to make a boinc home dir:
+mkdir /home/boinc
+chown boinc:boinc /home/boinc
+
+```
+
+
 ```
 wsl.exe --install Debian
 ??? wsl run Debian?
