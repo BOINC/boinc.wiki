@@ -80,7 +80,7 @@ wsl --import debian_slim C:\Users\[username]\AppData\Local\wsl\debian_slim ./deb
 wsl -d debian_slim
 
 # we'll at least need sudo right away
-apt update ; apt install -y sudo vim
+apt update ; apt install -y sudo vim wget
 
 # probably sensible to add a boinc user once in the WSL shell eg:
 useradd boinc --shell /bin/bash
@@ -91,6 +91,12 @@ useradd boinc --shell /bin/bash
 # you probably have to make a boinc home dir:
 mkdir /home/boinc
 chown boinc:boinc /home/boinc
+
+# add this line after root entry in /etc/sudoers
+boinc   ALL=(ALL:ALL) ALL
+
+# set password for boinc account
+passwd boinc
 
 # do the rest from this new boinc account
 su - boinc
@@ -124,58 +130,16 @@ export NVIDIA_CONTAINER_TOOLKIT_VERSION=1.19.0-1
       libnvidia-container1=${NVIDIA_CONTAINER_TOOLKIT_VERSION}
 
 # important step is configuring WSL for the NVidia containers:
-nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
+sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
 
 # now install podman and run containers with CUDA GPU apps
 sudo apt install -y podman
 
-
-```
-
-```
-DELETE BELOW
-wsl.exe --install Debian
-??? wsl run Debian?
-sudo apt-get update
-sudo apt-get install podman
+# install nvidia container toolkit for this WSL installation
+# per https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html:
 sudo apt-get install -y nvidia-container-toolkit
-sudo apt-get podman (???)
-```
-Then, as described in https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html:
 
-```
-sudo apt-get update && sudo apt-get install -y --no-install-recommends \
-   ca-certificates \
-   curl \
-   gnupg2
 
-curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
-  && curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
-    sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
-    sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
-
-sudo apt-get update
-
-export NVIDIA_CONTAINER_TOOLKIT_VERSION=1.19.0-1
-  sudo apt-get install -y \
-      nvidia-container-toolkit=${NVIDIA_CONTAINER_TOOLKIT_VERSION} \
-      nvidia-container-toolkit-base=${NVIDIA_CONTAINER_TOOLKIT_VERSION} \
-      libnvidia-container-tools=${NVIDIA_CONTAINER_TOOLKIT_VERSION} \
-      libnvidia-container1=${NVIDIA_CONTAINER_TOOLKIT_VERSION}
-```
-NVidia suggests CDI (Container Device Interface) for podman:
-https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html
-
-check status in WSL:
-```
-sudo systemctl status nvidia-cdi-refresh.path
-```
-
-enable nvidia services in WSL:
-
-```
-sudo systemctl enable --now nvidia-cdi-refresh.path
-sudo systemctl enable --now nvidia-cdi-refresh.service
 ```
 
 podman example run command:
@@ -184,69 +148,43 @@ podman example run command:
 podman run --rm --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
 ```
 
-I needed to manually regenerate CDI in WSL:
+This will pull a small NVidia ready container, output should be a line listing your GPU information e.g.:
+
+_GPU 0: NVIDIA GeForce RTX 5060 Ti (UUID: GPU-0c5b2b4f-7b5e-0e50-b7b6-934235d41d3e)_
+
+You can specify a GPU to use in an environment variable CUDA_VISIBLE_DEVICES.  
+export CUDA_VISIBLE_DEVICES=0  (where 0 is the GPU # to run on)
+
+This can also be set on the podman (or docker) command line:
+
+podman run --rm -e CUDA_VISIBLE_DEVICES=0 --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
+
+# pull a slim debian container to run in podman
+podman pull docker.io/library/debian:stable-slim
+
+# you can see it's a small container image ie 80MB
+podman images
+
+# run nvidia command in the container (returns a line of GPUs installed, if any)
+podman run --rm --device nvidia.com/gpu=all --name boinc_cuda docker.io/library/debian:stable-slim nvidia-smi -L
+
+# run this container as a shell
+podman run -it --rm --device nvidia.com/gpu=all --security-opt=label=disable --name boinc_cuda docker.io/library/debian:stable-slim /bin/bash
+
+For development purposes, you can install the NVidia and GNU compilers into your WSL instance (note this will blow up the install to 10-20 GB).
+
+https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=Debian&target_version=13
 
 ```
-sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
-```
-
-this lists my GPU:
-
-```
-nvidia-smi -L
-outputs: GPU 0: NVIDIA GeForce RTX 5060 Ti (UUID: GPU-0c5b2b4f-7b5e-0e50-b7b6-934235d41d3e)
-
-podman run --rm --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
-outputs: GPU 0: NVIDIA GeForce RTX 5060 Ti (UUID: GPU-0c5b2b4f-7b5e-0e50-b7b6-934235d41d3e)
-```
-
-view CDI config file:
-```
-cat /etc/cdi/nvidia.yaml
-```
-
-can manually edit the CDI config file to reference a GPU name
-```
-sudo vi /etc/cdi/nvidia.yaml
+wget https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/cuda-keyring_1.1-1_all.deb
+sudo dpkg -i cuda-keyring_1.1-1_all.deb
+sudo apt-get update
+sudo apt-get -y install cuda-toolkit-13-3
 ```
 
 ```
-cdiVersion: 0.3.0
-kind: nvidia.com/gpu
-devices:
-    - name: gpu0
-      containerEdits:
-        deviceNodes:
-            - path: /dev/dxg
-              major: 10
-              minor: 125
-              fileMode: 438
-              permissions: rwm
+DELETE BELOW
 
-podman run --rm --device nvidia.com/gpu=gpu0 --security-opt=label=disable ubuntu nvidia-smi -L
-
-```
-so instead of "all" I put "gpu0".  But it seems to just be a dumb label,
-I put my name "carl" and as long as my podman run gpu=carl it worked fine
-
-using nvidia/cuda container in podman:
-
-```
-podman run -it --rm --device nvidia.com/gpu=gpu0 nvcr.io/nvidia/cuda:13.2.0-cudnn-runtime-ubuntu24.04 nvidia-smi -L
-```
-
-if go back to an /etc/cdi/nvidia.yaml with gpu=all set and run:
-```
-podman run -it --rm --device nvidia.com/gpu=gpu0 nvcr.io/nvidia/cuda:13.2.0-cudnn-runtime-ubuntu24.04 nvidia-smi
-```
-
-it seems then you get the GPU#0 ID and boinc or the application can set which GPU to run via environment variable: export CUDA_VISIBLE_DEVICES=0  (where 0 is the GPU # to run on)
-
-```
-podman run -e CUDA_VISIBLE_DEVICES=0 -it --rm --device nvidia.com/gpu=all localhost/boinc_cuda /cuda/add_test
-
-podman run -e CUDA_VISIBLE_DEVICES=1 -it --rm --device nvidia.com/gpu=all localhost/boinc_cuda /cuda/add_test
-```
 
 ## OpenCL
 
