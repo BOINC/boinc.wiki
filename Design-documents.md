@@ -1,7 +1,6 @@
 ## Current development
 * [[Docker and GPUs]]
 * [[Linux idle detection]]
-* [[Multi-user feeder]]
 
 ## Proposed development
 * [Supporting Windows hosts with > 64 cores](WinMulticore)
@@ -22,6 +21,7 @@
     * [The BOINC test drive](The-BOINC-test-drive)
 
 ## Completed development
+* [[Multi-user feeder]]
 * [[Batch acceleration]]
 * [Apple Metal Support](Apple-Metal-Support)
 * [Work fetch with max concurrent constraints](WorkFetchMaxConcurrent)
@@ -50,7 +50,7 @@
 * [Main loop logic](ClientLogic)
 * [Host measurements](HostMeasurement)
 * [[Host identification]]
-* [Memory management](MemoryManagement)
+* [[Memory management]]
 * [GUI notices](Notifications)
 * [Client app configuration](ClientAppConfig)
 
