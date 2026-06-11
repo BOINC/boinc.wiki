@@ -1,6 +1,6 @@
 ## Terminology
 
-In this context, words like 'app' have many possible meanings.
+Words like 'app' have many possible meanings.
 To avoid confusion we use these terms with specific meanings:
 
 * "BOINC app" and "BOINC app version": 
@@ -129,21 +129,38 @@ Image names must be lowercase.
 
 Unparsed cmdline args to `docker_wrapper` are passed into
 the container in an environment variable `ARGS`.
-To use this feature, include in your Dockerfile
-```
-ENV ARGS ""
-CMD <cmd> ${ARGS}
-```
-
 Programs in the container can then access the arguments via
 the environment variable `ARGS`.
-For example, if the main program is a bash script
-it could do
+For example, if the main program is a bash script, it could do
 ```
 ...
 ./program $ARGS infile outfile
 ```
 
+To include the args directly in the container's main command,
+include in your Dockerfile:
+```
+ENV ARGS ""
+CMD <cmd> ${ARGS}
+```
+
+## Proxy information
+
+If the science app does network communication,
+it will need to know the host's proxy information.
+This is passed into the container in the following environment variables:
+```
+HTTP_SERVER_NAME
+HTTP_SERVER_PORT
+HTTP_USER_NAME
+HTTP_USER_PASSWD
+SOCKS_SERVER_NAME
+SOCKS_SERVER_PORT
+SOCKS_USER_NAME
+SOCKS_USER_PASSWD
+SOCKS_REMOTE_DNS
+```
+Only those defined by the user (in their BOINC settings) are passed.
 
 ## Accessing input files
 
