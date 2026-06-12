@@ -147,20 +147,20 @@ CMD <cmd> ${ARGS}
 ## Proxy information
 
 Volunteers can specify HTTP proxies using the Manager's
-Options / Other options dialog,
+`Options / Other options` dialog,
 or in the [[Client configuration]] file.
 
-These are used in two ways.
-First, they are used to define standard environment variables
+`docker_wrapper` uses this info in two ways.
+First, it defines Unix-standard environment variables
 (`HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`) in the environment
 where Podman commands are run;
-thus Podman will use the proxy in fetching files.
+Podman will then use the proxy in fetching files.
 
-Second, these environment variables are passed into the
+Second, the environment variables are passed into the
 science app's container.
 If the app does network communication using
 standard tools like `wget`, these will use the proxy.
-If the app does network communication directly,
+If the app does network communication itself,
 it will need to parse the variables and use the proxy info.
 
 Examples of the variable syntax:
