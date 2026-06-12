@@ -146,21 +146,32 @@ CMD <cmd> ${ARGS}
 
 ## Proxy information
 
-If the science app does network communication,
-it will need to know the host's proxy information.
-This is passed into the container in the following environment variables:
+Volunteers can specify HTTP proxies using the Manager's
+Options / Other options dialog,
+or in the [[Client configuration]] file.
+
+These are used in two ways.
+First, they are used to define standard environment variables
+(`HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`) in the environment
+where Podman commands are run;
+thus Podman will use the proxy in fetching files.
+
+Second, these environment variables are passed into the
+science app's container.
+If the app does network communication using
+standard tools like `wget`, these will use the proxy.
+If the app does network communication directly,
+it will need to parse the variables and use the proxy info.
+
+Examples of the variable syntax:
+
 ```
-HTTP_SERVER_NAME
-HTTP_SERVER_PORT
-HTTP_USER_NAME
-HTTP_USER_PASSWD
-SOCKS_SERVER_NAME
-SOCKS_SERVER_PORT
-SOCKS_USER_NAME
-SOCKS_USER_PASSWD
-SOCKS_REMOTE_DNS
+HTTP_PROXY=hostname:port
+HTTPS_PROXY=hostname:port
+HTTP_PROXY=username:passwd@hostname:port
+HTTP_PROXY=socks5://hostname:port
+NO_PROXY=hostname1,hostname2
 ```
-Only those defined by the user (in their BOINC settings) are passed.
 
 ## Accessing input files
 
