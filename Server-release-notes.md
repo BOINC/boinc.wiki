@@ -47,6 +47,15 @@ with
 $no_web_account_creation = project_config_bool("no_web_account_creation");
 $project_id = project_config_val("project_id");
 ```
+
+## Version 1.6.2
+
+New features:
+
+* Require login for pages to reduce the links visible to robots, and thereby reduce the load on the web server.
+    *  Two new flags in html/project/project.inc, REQUIRE_LOGIN and REQUIRE_LOGIN_FORUM.
+    *  The flags default to true.
+
 ## Version 1.6.1
 
 New features:
