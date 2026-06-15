@@ -1,5 +1,31 @@
 Download client software [here](https://boinc.berkeley.edu/download.php).
 
+## Changes in 8.2.14
+
+### All Desktop
+
+- Don't fetch too much work for projects with zero resource share
+- If user has limited #CPUs, honor it
+- Fix scheduler bug that could cause idle devices
+- If can't build Docker image because disconnected, handle correctly
+
+### Linux
+
+- Avoid XScreenSaver probing on Wayland
+- Fix crash during client startup
+
+### MacOS
+
+- Fix installer failure when it is run from a short path
+- Always use the standard path for BOINC podman directory
+- Fix SSL certificates validation
+- Fix permissions if BOINC Data / BOINC podman dirs moved
+
+### Windows
+
+- If 'dont_use_wsl' is set in cc_config.xml, don't query for WSL
+- Add BOINC WSL Distro Installer to the main BOINC installer
+
 ## Changes in 8.2.13
 - Fix the issue on Wayland-based OSs
 
