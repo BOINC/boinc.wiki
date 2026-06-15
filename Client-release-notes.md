@@ -2,27 +2,18 @@ Download client software [here](https://boinc.berkeley.edu/download.php).
 
 ## Changes in 8.2.15
 
-<<<<<<< HEAD
+### All Desktop
+
+- If can't build Docker image because disconnected, handle correctly
 - Support network access from Podman apps
 - Pass HTTP proxy info to Podman and to Podman apps
 - Don't fetch too much work from projects with zero resource share
-- Honor CPU usage limit
+- Honor CPU usage limit pref
 - Fix bug that could cause idle devies
 
 ### Windows, Linux
 
 - Enforce swap space usage limit pref
-
-### MacOS
-
-- Fix installer failure when run from a short path
-=======
-### All Desktop
-
-- Don't fetch too much work for projects with zero resource share
-- If user has limited #CPUs, honor it
-- Fix scheduler bug that could cause idle devices
-- If can't build Docker image because disconnected, handle correctly
 
 ### Linux
 
@@ -38,23 +29,8 @@ Download client software [here](https://boinc.berkeley.edu/download.php).
 
 ### Windows
 
-- If 'dont_use_wsl' is set in cc_config.xml, don't query for WSL
 - Add BOINC WSL Distro Installer to the main BOINC installer
-
-## Changes in 8.2.13
->>>>>>> 6b0b2c6650afd3284e4a5164773f2b0209b91834
-- Fix the issue on Wayland-based OSs
-- Fix permissions if BOINC data / BOINC podman dirs moved
-
-### Windows
-
-- Add boinc-buda-runner installer to the Win installer
 - Don't query WSL if dont_use_wsl is set in config
-
-### Linux
-
-- Support Wayland
-- Don't do XScreenSaver query is using Wayland
 
 ## Changes in 8.2.11
 
