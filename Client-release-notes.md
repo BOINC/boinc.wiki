@@ -1,10 +1,32 @@
 Download client software [here](https://boinc.berkeley.edu/download.php).
 
-## Changes in 8.2.13
-- Fix the issue on Wayland-based OSs
+## Changes in 8.2.15
 
-## Changes in 8.2.12
-- Support Wayland-based OSs
+- Support network access from Podman apps
+- Pass HTTP proxy info to Podman and to Podman apps
+- Don't fetch too much work from projects with zero resource share
+- Honor CPU usage limit
+- Fix bug that could cause idle devies
+
+### Windows, Linux
+
+- Enforce swap space usage limit pref
+
+### MacOS
+
+- Fix installer failure when run from a short path
+- Fix the issue on Wayland-based OSs
+- Fix permissions if BOINC data / BOINC podman dirs moved
+
+### Windows
+
+- Add boinc-buda-runner installer to the Win installer
+- Don't query WSL if dont_use_wsl is set in config
+
+### Linux
+
+- Support Wayland
+- Don't do XScreenSaver query is using Wayland
 
 ## Changes in 8.2.11
 
