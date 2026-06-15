@@ -1,6 +1,6 @@
 Download client software [here](https://boinc.berkeley.edu/download.php).
 
-## Changes in 8.2.14
+## Changes in 8.2.15
 
 ### All Desktop
 
