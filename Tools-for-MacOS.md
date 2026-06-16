@@ -109,9 +109,13 @@ Enter the following in the Terminal application:
 sudo ln -fhs "{newDataPath}/BOINC Data" "/Library/Application Support/BOINC Data"
 ```
 Substituting your new path for `{newDataPath}`;
-for example: `"/Volumes/newDrive/myData"`.  
+for example: `"/Volumes/newDrive/myData"`.
 
-4) If you only want to move the BOINC Data, skip to step 5.
+If you wish, you can move the `/Library/Application Support/BOINC podman` directory using the same method.
+
+4) If you only want to move the `BOINC Data` and / or `BOINC podman` directories, skip to step 5.
+
+Note: as of BOINC 8.2.6, the installer puts the BOINCManager.app at `/Library/Application Support/BOINCManager.app`, with a symbolic link to it at `/Applications/BOINCManager.app`.
 
 Copy BOINCManager.app from `/Applications/BOINCManager.app`
 to the desired drive, and move the original into the trash.
@@ -157,6 +161,10 @@ where `{newDataPath}` is as above and `{path}`
 is the path to the Mac_SA_Secure.sh script.
 (As before, you can drag the Mac_SA_Secure.sh file from a Finder window
 onto the Terminal window instead of typing its path.)
+
+As of BOINC 8.2.15, if you did not move BOINC Manager.app, you can run the BOINC installer again instead of the MAC_SA_Secure.sh script.
+
+**IMPORTANT:** If you later run the BOINC installer (such as when a new version is available), it will put the BOINCManager.app in its default location again, so you will need to repeat this process to move the BOINC Manager.app. However, running the BOINC installer again will preserve your moves of the `BOINC Data` and `BOINC podman` directories.
 
 7) Relaunch BOINC.
 
