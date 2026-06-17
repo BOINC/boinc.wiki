@@ -87,9 +87,9 @@ These instructions are provided with no warranty; use them at your  own risk.
 Here are instructions for moving both the application and the data
 (you can move either or both):
 
-''Shortcut: instead of typing a path in the Terminal application,
+Shortcut: instead of typing a path in the Terminal application,
 you can drag a folder or file from a Finder window onto the Terminal window.
-**If you do this, omit the quotation marks around the path!** ''
+**If you do this, omit the quotation marks around the path!**
 
 1) Quit BOINC.
 
