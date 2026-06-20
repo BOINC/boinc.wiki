@@ -48,11 +48,11 @@ crypt_prog -cert_verify file signature_file certificate_dir ca_dir
 ```
 Verify a certificate-based signature for the given file.
 ```
-crypt_prog -convsig o2b/b2o input_file output_file
+crypt_prog -convsig [o2b|b2o] input_file output_file
 ```
 Convert a signature from OpenSSL form to/from BOINC form.
 ```
-crypt_prog -convkey o2b/b2o priv/pub input_file output_file
+crypt_prog -convkey [o2b|b2o] [priv|pub] input_file output_file
 ```
 Convert a key from OpenSSL form to/from BOINC form.
 

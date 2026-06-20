@@ -28,9 +28,9 @@ Keep the passphrase secure, and don't lose it.
 
 ## Using a separate code signing machine.
 
-The above can potentially be broken with a key sniffer.
-If you want to be extremely secure,
-you can do signing on a separate computer.
+The above can potentially be broken with a keystroke sniffer.
+If you want to be more secure,
+you can do signing on a separate computer:
 
 * Install [crypt_prog](file-signing-utilities) on the code signing machine.
 
