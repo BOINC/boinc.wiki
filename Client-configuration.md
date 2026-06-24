@@ -637,7 +637,11 @@ they are typically used for debugging.
 
 - `<gui_rpc_debug/>`
 
-    Show details of GUI RPC operations.
+    Show GUI RPC connections operations.
+
+- `<gui_rpc_msg_debug/>`
+
+    Show GUI RPC request and reply messages.
 
 - `<http_debug/>`
 
