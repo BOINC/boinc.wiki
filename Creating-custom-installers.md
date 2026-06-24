@@ -2,7 +2,7 @@ You can customize the BOINC installer in various ways, such as:
 
 * Set the installation options;
 * Include [Initialization files](Initialization_files) that cause the client to be attached to a given account on a project or account manager.
-* Include a [configuration file](Client_configuration#Configuration_file).
+* Include a [configuration file](Client-configuration#Configuration_file).
 * Include a [preferences override file](Global_prefs_override.xml).
 * Include [remote access control files](Controlling_BOINC_remotely).
 

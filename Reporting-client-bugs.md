@@ -90,7 +90,7 @@ Many of the logging flags produce large amounts of output, so you should
 (in both cases, it's better to err on the side of including too much).
 
 Some common problem types, and the suggested logging flags, are listed below.
-You should also check the [complete list of logging flags](Client_configuration#Logging_flags).
+You should also check the [complete list of logging flags](Client-configuration#Logging_flags).
 
 BOINC gets too much or too little work
 

@@ -27,6 +27,6 @@ It never hurts to check whether there is a more recent driver though.
 
 ### Things to be aware of
 * By default, your GPU will be used only when you are not using the computer; otherwise graphical updates become jerky. If you want to use the GPU all the time, you must change your [preferences](preferences).
-* You can [configure BOINC](Client_configuration#Options) to not use GPUs when particular applications are running.
-* You can [configure BOINC](Client_configuration#Options) to not use specific GPUs on a multi-GPU system.
+* You can [configure BOINC](Client-configuration#Options) to not use GPUs when particular applications are running.
+* You can [configure BOINC](Client-configuration#Options) to not use specific GPUs on a multi-GPU system.
 * If you have questions or problems related to GPUs, check the [BOINCFAQ](http://boincfaq.mundayweb.com/index.php?language=1&view=471).

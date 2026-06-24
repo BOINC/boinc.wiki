@@ -269,7 +269,7 @@ Simple View:  SHIFT + CTRL + V</pre>
 
 ## The Event Log window
 
-Shows status and error messages. You can [control what messages are shown](Client_configuration). Messages are also written to the file 'stdoutdae.txt'.
+Shows status and error messages. You can [control what messages are shown](Client-configuration). Messages are also written to the file 'stdoutdae.txt'.
 
 
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Event_Log.jpg" title="The BOINC Manager Event Log window.">

@@ -374,7 +374,7 @@ Tell the core client to quit
 --read_cc_config
 </dt>
 <dd>
-Reread the configuration files, to include any app_config.xml existing in the project folders. ([cc_config.xml](Client_configuration)).
+Reread the configuration files, to include any app_config.xml existing in the project folders. ([cc_config.xml](Client-configuration)).
 </dd>
 </dl>
 

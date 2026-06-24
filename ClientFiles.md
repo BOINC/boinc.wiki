@@ -1,7 +1,7 @@
 # BOINC client file structure
 
 The client runs in a **BOINC data directory**.
-It looks for [configuration files](Client_configuration)
+It looks for [configuration files](Client-configuration)
 and [initialization files](Initialization_files)
 in this directory.
 It creates the following files and directories:

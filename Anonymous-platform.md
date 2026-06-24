@@ -92,7 +92,7 @@ The elements include:
 
 **\<api_version>**: the BOINC version number of the API the app uses.
 
-**\<coproc>**: describes a coprocessor requirement.  The **type** element can refer to [a GPU type specified in cc_config.xml](Client_configuration#Options).
+**\<coproc>**: describes a coprocessor requirement.  The **type** element can refer to [a GPU type specified in cc_config.xml](Client-configuration#Options).
 
 **\<flops>**: the expected FLOPS of the application (for multi-thread and coprocessor apps).
 

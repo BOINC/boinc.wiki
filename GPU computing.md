@@ -68,7 +68,7 @@ Of course, you can attach to other projects too; BOINC will keep both your CPU a
 ###  Things to be aware of 
 
 * By default, your GPU will be used only when you're not using the computer. If you want to use the GPU all the time, you must change your [preferences](preferences).
-* You can [configure BOINC](Client_configuration#Options) to not use GPUs when particular applications are running.
-* You can [configure BOINC](Client_configuration#Options) to not use specific GPUs on a multi-GPU system
+* You can [configure BOINC](Client-configuration#Options) to not use GPUs when particular applications are running.
+* You can [configure BOINC](Client-configuration#Options) to not use specific GPUs on a multi-GPU system
 * NVIDIA applications on the Mac require NVIDIA driver version 3.0 and Mac OS X version 10.5.6 (Darwin version 9.6.0) or later. For information on downloading and installing CUDA, please see the ReadMe file included with the BOINC Installer for the Mac.
 * Some newer MacBooks have dual GPUs with automatic switching.  Be aware that using the NVIDIA or ATI/AMD GPU while running on batteries may cause faster battery drain; this of course is not an issue when running on AC power.
