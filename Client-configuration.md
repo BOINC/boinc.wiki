@@ -26,7 +26,7 @@ pick the one that's best for you.
 **Note**: square brackets in examples indicate optional parts.
 When using the example, don't include the square brackets.
 
-##  Configuration files
+# Configuration files
 
 There are several XML-format configuration files:
 `cc_config.xml`, `nvc_config.xml`,
@@ -46,7 +46,7 @@ Boolean options can be written either as
 ```
 (which means true).
 
-### General configuration
+## General configuration
 
 The `cc_config.xml` file has the format:
 ```xml
@@ -60,7 +60,7 @@ The `cc_config.xml` file has the format:
 </cc_config>
 ```
 
-#### Options
+### Options
 
 The `<options>` section contains settings that control the behavior of
 the BOINC client.
@@ -537,7 +537,7 @@ Accept only applications signed with X509 certificates.
 If enabled, launch [VirtualBox applications](VirtualBox) with an interactive console window.
 Otherwise, run them silently with VBoxHeadless.
 
-#### Logging flags
+### Logging flags
 
 The BOINC client writes "log messages" describing what it's doing.
 These are written to stdout, and to the BOINC Manager's "Event log".
@@ -715,7 +715,7 @@ they are typically used for debugging.
 
     Show work fetch policy decisions.
 
-### Project-level configuration
+## Project-level configuration
 
 You can specify scheduling parameters for specific applications
 or app versions.
@@ -823,7 +823,7 @@ If you remove `app_config.xml`, or change any of its entries,
 you must reset the project (or restart the client)
 in order to restore the proper values.
 
-###  Branded-client configuration
+##  Branded-client configuration
 
 The **nvc_config.xml** file contains up to four tags.
 This file is used mainly by ''branded'' clients to set special values used to determine and report whether there is a newer version available for download.
@@ -863,7 +863,7 @@ The branded name of the client installer.  Default is **BOINC**.
 ```
 The URL to use when checking network connectivity; default is `https://www.google.com/`.
 
-## Command-line options
+# Command-line options
 The BOINC client has the following command-line options.
 More detailed control, and the ability to interact with a running client, is provided by the [boinccmd tool](boinccmd-tool).
 
@@ -1067,7 +1067,7 @@ Show client version.
 </dl>
 
 
-####  Startup options
+##  Startup options
 
 The following options cause the client to perform an action on startup.
 NOTE: these will fail if there's already a client running on this host.
@@ -1110,7 +1110,7 @@ Contact a project's server to obtain new preferences. This will also report comp
 </dl>
 
 
-#### Debugging options
+## Debugging options
 The following command-line options are for debugging:
 
 <dl><dt>
@@ -1177,7 +1177,7 @@ report the first 64KB (rather than last 64KB) of job stderr to server.
 </dl>
 
 
-##  Environment variables 
+#  Environment variables 
 
 - `HTTP_PROXY`
 
