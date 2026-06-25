@@ -8,16 +8,16 @@ integrated: Intel, Apple Silicon, ARM Mali, Qualcomm Adreno);
 * multiple OSs: Windows (with WSL), Linux, MacOS.
 
 A BOINC project scientist wanting to do Docker/GPU
-computing would need to supply
-(for Intel and/or ARM):
+computing would need to supply (for Intel and/or ARM):
 
 1. A Dockerfile specifying a base image and possibly some libraries.
 1. An executable that runs in the container.
 They'd build this on Linux, possibly in a container;
 we call this the 'build environment'.
 
-The scientist would then create BUDA variants for each processor/GPU combination,
-with plan classes like 'docker_nvidia_opencl'.
+The scientist would then create BUDA variants
+for each processor/GPU combination,
+with plan classes like `docker_nvidia_opencl`.
 
 If the scientist uses OpenCL, they could create a 'generic app' that
 can use any GPU that supports OpenCL, and maybe multicore CPU as well.
@@ -28,10 +28,7 @@ create versions for each GPU type.
 We need to
 
 1. Create cookbooks showing project how to do the above.
-1. figure out what changes are needed in the client and docker_wrapper.
-
-And we also need to define the 'execution environment':
-
+1. Figure out what's needed in the client and docker_wrapper.
 1. for Windows, what does
 our WSL distro (boinc-buda-runner) need to contain?
 1. for Linux/MacOS, what libraries (if any)
@@ -103,8 +100,9 @@ su - boinc
 
 ```
 
-Windows needs it's native drivers for NVidia of course, but containers launched
-from WSL also need the NVidia Container Toolkit to pass through CUDA instructions
+Windows needs it's native drivers for NVidia of course,
+but containers launched from WSL
+also need the NVidia Container Toolkit to pass through CUDA instructions
 to the underlying operating system (so no NVidia drivers needed in WSL)
 
 In the running WSL, eg wsl -d debian_slim, install NVidia Container Toolkit and podman  https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
@@ -138,8 +136,6 @@ sudo apt install -y podman
 # install nvidia container toolkit for this WSL installation
 # per https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html:
 sudo apt-get install -y nvidia-container-toolkit
-
-
 ```
 
 podman example run command:
@@ -148,36 +144,53 @@ podman example run command:
 podman run --rm --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
 ```
 
-This will pull a small NVidia ready container, output should be a line listing your GPU information e.g.:
-
+This will pull a small NVidia ready container,
+output should be a line listing your GPU information e.g.:
+```
 _GPU 0: NVIDIA GeForce RTX 5060 Ti (UUID: GPU-0c5b2b4f-7b5e-0e50-b7b6-934235d41d3e)_
-
+```
 You can specify a GPU to use in an environment variable CUDA_VISIBLE_DEVICES.  
-export CUDA_VISIBLE_DEVICES=0  (where 0 is the GPU # to run on)
+```
+export CUDA_VISIBLE_DEVICES=0
+```
+(where 0 is the GPU # to run on)
 
 This can also be set on the podman (or docker) command line:
 
+```
 podman run --rm -e CUDA_VISIBLE_DEVICES=0 --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
+```
 
 ### Example Commands with Podman
-* pull a slim debian container to run in podman
 
+* pull a slim debian container to run in podman
+```
 podman pull docker.io/library/debian:stable-slim
+```
 
 * list podman images - you can see it's a small container image ie 80MB
 
+```
 podman images
+```
 
 * run nvidia command in the container (returns a line of GPUs installed, if any)
 
+```
 podman run --rm --device nvidia.com/gpu=all --name boinc_cuda docker.io/library/debian:stable-slim nvidia-smi -L
+```
 
 * run this container as a shell
 
+```
 podman run -it --rm --device nvidia.com/gpu=all --security-opt=label=disable --name boinc_cuda docker.io/library/debian:stable-slim /bin/bash
+```
 
 ### Development of CUDA applications (C++, Python, NVidia compiler nvcc)
-For development purposes, you can install the NVidia and GNU compilers into your WSL instance (note this will blow up the install to 10-20 GB).
+
+For development purposes,
+you can install the NVidia and GNU compilers into your WSL instance
+(note this will blow up the install to 10-20 GB).
 
 https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=Debian&target_version=13
 
@@ -200,7 +213,12 @@ cd build
 make -j$(nproc)
 ```
 
-If all builds well you can also "make install" to put the binaries in a central location.  You can then use "podman cp" to copy execs to a running podman container to see how they run NVidia apps.  After "make install" they will be in cuda-samples/release (../release in relation to your build directory):
+If all builds well you can also "make install"
+to put the binaries in a central location.
+You can then use "podman cp" to copy execs to a running podman container
+to see how they run NVidia apps.
+After "make install" they will be in cuda-samples/release
+(../release in relation to your build directory):
 
 cd ../release
 
@@ -215,15 +233,88 @@ podman cp transpose boinc_cuda:/
 etc
 
 # go to the WSL window running the podman bash shell and try to run ie:
-/vectorAdd
-/transpose
+
+./vectorAdd
+./transpose
 etc
 
-Note of course that once you close this container you lose all these programs, so you may want to save this running container as a new image to reuse later, ie via the "podman commit" command.
+Note of course that once you close this container you lose all these programs,
+so you may want to save this running container
+as a new image to reuse later, ie via the "podman commit" command.
 
 # to do: Python CUDA apps & containers
 
-## OpenCL
+## Win/OpenCL/NVIDIA
+
+See
+https://www.google.com/search?q=accessing+an+NVIDIA+GPU+using+opencl+from+a+podman+container+in+WSL
+
+Host: needs to have standard NVIDIA drivers.
+
+In the WSL distro:
+```
+curl -fsSL https://github.io | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-ctk.gpg
+curl -s -L https://github.io | \
+    sed 's@deb https://@deb [signed-by=/usr/share/keyrings/nvidia-ctk.gpg] https://@g' | \
+    sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
+sudo apt-get update
+sudo apt-get install -y nvidia-container-toolkit-base
+```
+Install Container Device Interface (CDI):
+```
+sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
+```
+Check:
+```
+nvidia-ctk cdi list
+```
+
+To run the container (docker_wrapper):
+```
+podman run -it --rm \
+  --device nvidia.com/gpu=all \
+  --security-opt label=disable \
+  ubuntu:24.04 \
+  bash
+```
+
+To test (in container):
+```
+apt-get update && apt-get install -y clinfo
+clinfo
+```
+
+## Win/OpenCL/ATI
+
+See https://www.google.com/search?q=accessing+an+ATI+GPU+using+opencl+from+a+podman+container+in+WSL
+
+Install AMD software for WSL on the Win host (not the WSL distro):
+https://www.amd.com/en/resources/support-articles/release-notes/RN-RAD-WIN-24-10-21-01-WSL-2.html
+
+Shut down WSL
+```
+wsl --shutdown
+```
+In the WSL distro:
+```
+sudo usermod -aG video $USER
+sudo usermod -aG render $USER
+```
+Restart WSL distro.
+
+To run container:
+```
+podman run --rm -it \
+  --device /dev/kfd \
+  --device /dev/dri \
+  --group-add keep-groups \
+  rocm/dev-ubuntu-22.04:latest clinfo
+```
+To verify: run `clinfo` in container.
+
+Video on using PyTorch in docker:
+https://www.youtube.com/watch?v=RVT1iLShkJs
+
 
 ## Discussion
 
@@ -245,6 +336,8 @@ a particular host would never use)
 * As a script included in boinc-buda-runner?
 (e.g. the client would run config_cuda in the distro
 if an NVIDIA GPU is present).
+
+* In the boinc-buda-runner installer?
 
 # Linux
 
