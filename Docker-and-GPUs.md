@@ -220,6 +220,7 @@ to see how they run NVidia apps.
 After "make install" they will be in cuda-samples/release
 (../release in relation to your build directory):
 
+```
 cd ../release
 
 # start an interactive podman container shell in one wsl window:
@@ -237,12 +238,15 @@ etc
 ./vectorAdd
 ./transpose
 etc
+```
 
 Note of course that once you close this container you lose all these programs,
 so you may want to save this running container
 as a new image to reuse later, ie via the "podman commit" command.
 
-# to do: Python CUDA apps & containers
+### Python CUDA apps & containers
+
+TODO
 
 ## Win/OpenCL/NVIDIA
 
