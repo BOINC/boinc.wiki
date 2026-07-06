@@ -320,7 +320,7 @@ https://www.youtube.com/watch?v=RVT1iLShkJs
 
 ## When to configure the WSL distro?
 
-When should be configure boinc-buda-runner?
+When should GPU libraries be installed in boinc-buda-runner?
 Possibilities:
 
 1. Pre-install everything, for all GPU types.
@@ -342,11 +342,13 @@ This would detect the GPUs (how?)
 and install the appropriate support.
     * pro: delays are during installation
 
-## Conveying GPU info to the client
+Our current plan is to use 4.
+
+## Conveying GPU info from WSL to the client
 
 The client needs to know which GPU/toolkit combinations
 are usable in the WSL distro.
-This may differ from the GPU usability in the Win system
+This may differ from the GPU usability in the host Win system
 (e.g. because library installation in the WSL distro
 failed for some reason).
 
@@ -361,7 +363,7 @@ with the following format:
 {
         "name": "intel_gpu",
         "has_opencl": true
-},
+}
 ]
 ```
 `name` is `NVIDIA`, `AMD`, `intel_gpu`, or `apple_gpu`.
