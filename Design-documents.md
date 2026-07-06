@@ -14,8 +14,11 @@
 
 ## Proposed development (unlikely)
 * [VirtualBox shared directories](Virtualbox-Shared-Directories)
-* [Command-line job submission](Command-line-job-submission)
 * [Support for OpenID](OpenId)
+
+The following are superceded by BUDA:
+
+* [Command-line job submission](Command-line-job-submission)
 * [Scientist interface](Scientist-interface).  This is based on and replaces:
     * [The BOINC out of box experience](The-BOINC-out-of-box-experience)
     * [The BOINC test drive](The-BOINC-test-drive)

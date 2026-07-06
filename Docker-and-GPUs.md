@@ -27,170 +27,23 @@ create versions for each GPU type.
 
 We need to
 
-1. Create cookbooks showing project how to do the above.
-1. Figure out what's needed in the client and docker_wrapper.
-1. for Windows, what does
-our WSL distro (boinc-buda-runner) need to contain?
+1. Create cookbooks showing projects how to do the above.
+1. Figure out what's needed in the client, BOINC WSL distro, and docker_wrapper.
 1. for Linux/MacOS, what libraries (if any)
 does the volunteer need to install?
 
-# Build enviroment
+# Building Linux GPU apps
 
-In a Debian container:
-```
-apt-get install wget
-wget https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/cuda-keyring_1.1-1_all.deb
-sudo dpkg -i cuda-keyring_1.1-1_all.deb
-sudo apt-get update
-sudo apt-get -y install cuda-toolkit-13-2
-```
+Instructions for building Linux GPU apps.
+You can do this on a Linux system, a container, or a WSL distro.
 
-Instructions for building test app?
+On Windows, for testing purposes, you might want to build the apps
+in the target WSL distro (boinc-buda-runner).
+That lets you test them without involving BOINC or moving files around.
 
-# Execution environment: Windows
+## NVIDIA/CUDA
 
-## CUDA
-
-Download the Debian 13 Slim tarball eg debian13_slim.tar.gz
-OR build it yourself from docker eg:
-
-https://hub.docker.com/layers/library/debian/13-slim/images/sha256-16299d0907c6383b73d648a0eb69a1c76b753b859e4998a490f8fe3cd909bebf
-
-```
-# get the Debian 13 slim image
-docker pull debian:13-slim
-
-# save to local file
-docker save -o debian13_slim.tar debian:13-slim
-gzip debian13_slim.tar
-```
-Now in Windows you can create a WSL Linux using this small Debian13 distro, ie in an administrator Windows PowerShell run:
-
-```
-# to remove old wsl install:
-wsl --unregister debian_slim
-
-# NB: replace [username] with your Users\* directory
-wsl --import debian_slim C:\Users\[username]\AppData\Local\wsl\debian_slim ./debian13_slim.tar.gz
-
-# to launch this distro
-wsl -d debian_slim
-
-# we'll at least need sudo right away
-apt update ; apt install -y sudo vim wget
-
-# probably sensible to add a boinc user once in the WSL shell eg:
-useradd boinc --shell /bin/bash
-
-# probably add the boinc account to the /etc/sudoers file eg add a line after %sudo ie vi /etc/sudoers
-useradd boinc --shell /bin/bash
-
-# you probably have to make a boinc home dir:
-mkdir /home/boinc
-chown boinc:boinc /home/boinc
-
-# add this line after root entry in /etc/sudoers
-boinc   ALL=(ALL:ALL) ALL
-
-# set password for boinc account
-passwd boinc
-
-# do the rest from this new boinc account
-su - boinc
-
-```
-
-Windows needs it's native drivers for NVidia of course,
-but containers launched from WSL
-also need the NVidia Container Toolkit to pass through CUDA instructions
-to the underlying operating system (so no NVidia drivers needed in WSL)
-
-In the running WSL, eg wsl -d debian_slim, install NVidia Container Toolkit and podman  https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
-
-```
-sudo apt-get update && sudo apt-get install -y --no-install-recommends \
-   ca-certificates \
-   curl \
-   gnupg2
-
-curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
-  && curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
-    sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
-    sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
-
-sudo apt-get update
-
-export NVIDIA_CONTAINER_TOOLKIT_VERSION=1.19.0-1
-  sudo apt-get install -y \
-      nvidia-container-toolkit=${NVIDIA_CONTAINER_TOOLKIT_VERSION} \
-      nvidia-container-toolkit-base=${NVIDIA_CONTAINER_TOOLKIT_VERSION} \
-      libnvidia-container-tools=${NVIDIA_CONTAINER_TOOLKIT_VERSION} \
-      libnvidia-container1=${NVIDIA_CONTAINER_TOOLKIT_VERSION}
-
-# important step is configuring WSL for the NVidia containers:
-sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
-
-# now install podman and run containers with CUDA GPU apps
-sudo apt install -y podman
-
-# install nvidia container toolkit for this WSL installation
-# per https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html:
-sudo apt-get install -y nvidia-container-toolkit
-```
-
-podman example run command:
-
-```
-podman run --rm --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
-```
-
-This will pull a small NVidia ready container,
-output should be a line listing your GPU information e.g.:
-```
-_GPU 0: NVIDIA GeForce RTX 5060 Ti (UUID: GPU-0c5b2b4f-7b5e-0e50-b7b6-934235d41d3e)_
-```
-You can specify a GPU to use in an environment variable CUDA_VISIBLE_DEVICES.  
-```
-export CUDA_VISIBLE_DEVICES=0
-```
-(where 0 is the GPU # to run on)
-
-This can also be set on the podman (or docker) command line:
-
-```
-podman run --rm -e CUDA_VISIBLE_DEVICES=0 --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
-```
-
-### Example Commands with Podman
-
-* pull a slim debian container to run in podman
-```
-podman pull docker.io/library/debian:stable-slim
-```
-
-* list podman images - you can see it's a small container image ie 80MB
-
-```
-podman images
-```
-
-* run nvidia command in the container (returns a line of GPUs installed, if any)
-
-```
-podman run --rm --device nvidia.com/gpu=all --name boinc_cuda docker.io/library/debian:stable-slim nvidia-smi -L
-```
-
-* run this container as a shell
-
-```
-podman run -it --rm --device nvidia.com/gpu=all --security-opt=label=disable --name boinc_cuda docker.io/library/debian:stable-slim /bin/bash
-```
-
-### Development of CUDA applications (C++, Python, NVidia compiler nvcc)
-
-For development purposes,
-you can install the NVidia and GNU compilers into your WSL instance
-(note this will blow up the install to 10-20 GB).
+Install the NVIDIA and GNU compilers:
 
 https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=Debian&target_version=13
 
@@ -216,7 +69,7 @@ make -j$(nproc)
 If all builds well you can also "make install"
 to put the binaries in a central location.
 You can then use "podman cp" to copy execs to a running podman container
-to see how they run NVidia apps.
+to see how they run NVIDIA apps.
 After "make install" they will be in cuda-samples/release
 (../release in relation to your build directory):
 
@@ -242,11 +95,156 @@ etc
 
 Note of course that once you close this container you lose all these programs,
 so you may want to save this running container
-as a new image to reuse later, ie via the "podman commit" command.
+as a new image to reuse later,  via the "podman commit" command.
 
-### Python CUDA apps & containers
+## Python CUDA apps & containers
 
 TODO
+
+# Executing GPU apps: Windows
+
+The following are steps to be done
+in the BOINC WSL distro (boinc-buda-runner)
+to enable it to run GPU apps in Podman.
+
+## CUDA
+
+Download the Debian 13 Slim tarball, e.g. debian13_slim.tar.gz
+OR build it yourself from docker, e.g.:
+
+https://hub.docker.com/layers/library/debian/13-slim/images/sha256-16299d0907c6383b73d648a0eb69a1c76b753b859e4998a490f8fe3cd909bebf
+
+```
+# get the Debian 13 slim image
+docker pull debian:13-slim
+
+# save to local file
+docker save -o debian13_slim.tar debian:13-slim
+gzip debian13_slim.tar
+```
+Now in Windows you can create a WSL Linux using this small Debian13 distro;
+in an administrator Windows PowerShell run:
+
+```
+# to remove old wsl install:
+wsl --unregister debian_slim
+
+# NB: replace [username] with your Users\* directory
+wsl --import debian_slim C:\Users\[username]\AppData\Local\wsl\debian_slim ./debian13_slim.tar.gz
+
+# to launch this distro
+wsl -d debian_slim
+
+# we'll at least need sudo right away
+apt update ; apt install -y sudo vim wget
+
+# probably sensible to add a boinc user once in the WSL shell, e.g.:
+useradd boinc --shell /bin/bash
+
+# probably add the boinc account to the /etc/sudoers file,
+# i.e. add a line after %sudo, i.e. vi /etc/sudoers
+useradd boinc --shell /bin/bash
+
+# you probably have to make a boinc home dir:
+mkdir /home/boinc
+chown boinc:boinc /home/boinc
+
+# add this line after root entry in /etc/sudoers
+boinc   ALL=(ALL:ALL) ALL
+
+# set password for boinc account
+passwd boinc
+
+# do the rest from this new boinc account
+su - boinc
+
+```
+
+Windows needs its native drivers for NVIDIA of course,
+but containers launched from WSL
+also need the NVIDIA Container Toolkit to pass through CUDA instructions
+to the underlying operating system (so no NVIDIA drivers needed in WSL)
+
+In the running WSL, e.g. wsl -d debian_slim, install NVIDIA Container Toolkit and podman  https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
+
+```
+sudo apt-get update && sudo apt-get install -y --no-install-recommends \
+   ca-certificates \
+   curl \
+   gnupg2
+
+curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
+  && curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
+    sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
+    sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
+
+sudo apt-get update
+
+export NVIDIA_CONTAINER_TOOLKIT_VERSION=1.19.0-1
+  sudo apt-get install -y \
+      nvidia-container-toolkit=${NVIDIA_CONTAINER_TOOLKIT_VERSION} \
+      nvidia-container-toolkit-base=${NVIDIA_CONTAINER_TOOLKIT_VERSION} \
+      libnvidia-container-tools=${NVIDIA_CONTAINER_TOOLKIT_VERSION} \
+      libnvidia-container1=${NVIDIA_CONTAINER_TOOLKIT_VERSION}
+
+# important step is configuring WSL for the NVIDIA containers:
+sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml
+
+# now install podman and run containers with CUDA GPU apps
+sudo apt install -y podman
+
+# install nvidia container toolkit for this WSL installation
+# per https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html:
+sudo apt-get install -y nvidia-container-toolkit
+```
+
+podman example run command:
+
+```
+podman run --rm --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
+```
+
+This will pull a small NVIDIA ready container,
+output should be a line listing your GPU information e.g.:
+```
+_GPU 0: NVIDIA GeForce RTX 5060 Ti (UUID: GPU-0c5b2b4f-7b5e-0e50-b7b6-934235d41d3e)_
+```
+You can specify a GPU to use in an environment variable CUDA_VISIBLE_DEVICES.  
+```
+export CUDA_VISIBLE_DEVICES=0
+```
+(where 0 is the GPU # to run on)
+
+This can also be set on the podman (or docker) command line:
+
+```
+podman run --rm -e CUDA_VISIBLE_DEVICES=0 --device nvidia.com/gpu=all --security-opt=label=disable ubuntu nvidia-smi -L
+```
+
+### Example Commands with Podman
+
+* pull a slim debian container to run in podman
+```
+podman pull docker.io/library/debian:stable-slim
+```
+
+* list podman images - you can see it's a small container image, ~80MB
+
+```
+podman images
+```
+
+* run nvidia command in the container (returns a line of GPUs installed, if any)
+
+```
+podman run --rm --device nvidia.com/gpu=all --name boinc_cuda docker.io/library/debian:stable-slim nvidia-smi -L
+```
+
+* run this container as a shell
+
+```
+podman run -it --rm --device nvidia.com/gpu=all --security-opt=label=disable --name boinc_cuda docker.io/library/debian:stable-slim /bin/bash
+```
 
 ## Win/OpenCL/NVIDIA
 
@@ -320,28 +318,57 @@ Video on using PyTorch in docker:
 https://www.youtube.com/watch?v=RVT1iLShkJs
 
 
-## Discussion
+## When to configure the WSL distro?
 
-Carl did the above starting with a Debian WSL distro.
+When should be configure boinc-buda-runner?
+Possibilities:
 
-* Can we use Alpine (with its Musl libc)?
-* If not, is there a thin glibc distro we can use?
+1. Pre-install everything, for all GPU types.
+    * con: it would contain stuff for GPUs the host doesn't have
 
-There are a lot of steps, and this is only for CUDA.
-Should we do this configuration:
+1. As WSL commands from the BOINC client
+(based on GPUs present on host).
+    * con: versioning issues
+    * con: need to do asynch; complexity
+    * pro: works if user adds GPU
 
-* Ourselves, hardwired into boinc-buda-runner?
-(downside: it might get big, with stuff that
-a particular host would never use)
+1. As a script included in boinc-buda-runner.
+E.g. the client would run config_cuda in the distro
+if an NVIDIA GPU is present.
+    * pros, cons: similar to above
 
-* As commands from the BOINC client?
-(could tailor these based on GPUs present on host).
+1. In the boinc-buda-runner installer.
+This would detect the GPUs (how?)
+and install the appropriate support.
+    * pro: delays are during installation
 
-* As a script included in boinc-buda-runner?
-(e.g. the client would run config_cuda in the distro
-if an NVIDIA GPU is present).
+## Conveying GPU info to the client
 
-* In the boinc-buda-runner installer?
+The client needs to know which GPU/toolkit combinations
+are usable in the WSL distro.
+This may differ from the GPU usability in the Win system
+(e.g. because library installation in the WSL distro
+failed for some reason).
+
+For this purpose, the WSL distro contains a file `gpus.json`
+with the following format:
+```json
+[
+{
+        "name": "nvidia",
+        "has_cuda": true
+},
+{
+        "name": "intel_gpu",
+        "has_opencl": true
+},
+]
+```
+`name` is `NVIDIA`, `AMD`, `intel_gpu`, or `apple_gpu`.
+For other OpenCL GPUs, it's the vendor and model name,
+e.g. `Qualcomm Adreno`.
+It can also be `CPU`, indicating that the CPU
+can be accessed via OpenCL.
 
 # Linux
 
