@@ -289,3 +289,9 @@ science app versions or new science apps without server login access.
 But it also has some limitations.
 
 See [more on the universal Docker model](Docker-universal-app.md)
+
+## Fraction done
+
+A BOINC Docker app can indicate its fraction done (0..1)
+by writing it to a file `fraction_done`.
+The wrapper will read this and convey it to the client.
