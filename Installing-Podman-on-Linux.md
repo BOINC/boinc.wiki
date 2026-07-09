@@ -21,7 +21,7 @@ If BOINC is not installed from the official package listed
 you must give permission to run Podman to the user
 that is running the BOINC client:
 ```
-sudo usermod --add-subuids 100000-165535 --add-subgids 100000-165535 PUT_USERNAME_HERE
+sudo usermod --add-subuids 100000-165535 --add-subgids 100000-165535 $(whoami)
 ```
 
 If you have problems, please create a

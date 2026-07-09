@@ -13,14 +13,14 @@ Alternately, fetch the <code>boinc-client</code> and <code>boinc-manager</code> 
 
 Optional: if you want to have Linux auto-start boinc-client daemon at boot time, enter **\<code>/sbin/chkconfig boinc-client on</code>** (in Fedora 16), or **\<code>systemctl enable boinc-client.service</code>** (in Fedora 17). (See [Stop or start BOINC daemon after boot](Stop_or_start_BOINC_daemon_after_boot) page for helpful commands for managing the daemon)
 
-##  Installation on Fedora 37 
+##  Installation on Fedora 37
 
 1.  Install Fedora 37
 1.  sudo yum install boinc-client boinc-manager
 1.  sudo systemctl enable boinc-client
 1.  sudo systemctl start boinc-client
 1.  sudo systemctl status boinc-client and ensure successfully started
-1.  sudo usermod -aG boinc jco
+1.  sudo usermod -aG boinc $(whoami)
 1.  RESTART. For Fedora 37 login/logout NOT sufficient.
 1.  check member of boinc group with groups. Should see <user> wheel boinc
 1.  sudo chmod -R g+rw /var/lib/boinc
@@ -50,7 +50,7 @@ If you do only the basic installation as described above, BOINC manager will not
 
 If you don't want to put the password every time you run the BOINC manager, you can either:
 
-###  Use the recommended procedure 
+###  Use the recommended procedure
 
 Boinc (the user named <code>boinc</code>) owns <code>/var/lib/boinc/</code> and all the files and directories in it, so you will not be able to edit those files easily from your regular user account. The steps below add your username to the <code>boinc</code> group and adjust some permissions so that BOINC manager will automatically connect to BOINC client whenever you start the manager from your regular Linux user account. Also, you will be able to edit files in the BOINC directory without becoming <code>root</code>. As you type in each command below, substitute your Linux username wherever you see <code><font color="red">username</font></code>. Enter the following commands in a terminal, as <code>root</code>:
 
@@ -61,7 +61,7 @@ Boinc (the user named <code>boinc</code>) owns <code>/var/lib/boinc/</code> and 
 
 Finally, **logout and login again** so that your new group membership takes effect.
 
-###  Disable the password (not recommended) 
+###  Disable the password (not recommended)
 
 To make the GUI passwordless, do **\<code>echo > /var/lib/boinc/gui_rpc_auth.cfg</code>** (which replaces the contents of the file with a newline) and then restart boinc-client (with e.g. in F16: **\<code>/sbin/service boinc-client restart</code>**, in F17: **\<code>systemctl restart boinc-client.service</code>**).
 

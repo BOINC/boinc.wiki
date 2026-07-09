@@ -29,7 +29,7 @@ To enable NVIDIA AMD support:
 
 Add your account to the BOINC group:
 
-`sudo usermod -aG boinc your_username_here`
+`sudo usermod -aG boinc $(whoami)`
 
 Restart the machine.
 
