@@ -173,9 +173,11 @@ If set, don't run [VirtualBox](VirtualBox) jobs.
 Does not cancel already downloaded jobs.
 ---
 ```xml
+<dont_use_podman>0|1</dont_use_podman>
 <dont_use_docker>0|1</dont_use_docker>
 ```
-If set, don't fetch or run Docker jobs.
+These are equivalent.
+If set, don't fetch or run Podman jobs.
 
 ---
 ```xml
