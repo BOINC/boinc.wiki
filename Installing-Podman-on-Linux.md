@@ -1,7 +1,11 @@
-BOINC recommends Podman, an open-source replacement for Docker.
+Podman is software that allows BOINC applications to run in 'containers'.
+This allows them to customize their environment,
+and ensures that they can't access or affect anything else on your computer.
 
-If you're running Linux in a virtual machine (e.g. a cloud node)
-Docker/Podman won't work.
+If you run BOINC, we recommend installing Podman.
+
+Note: if you're running BOINC in a virtual machine (e.g. a cloud node)
+Podman won't work; don't install it.
 
 To install Podman on Debian/Ubuntu:
 ```
@@ -9,7 +13,7 @@ sudo apt update
 sudo apt install podman
 sudo usermod --add-subuids 100000-165535 --add-subgids 100000-165535 boinc
 ```
-On Red Hat:
+To install Podman on Red Hat:
 ```
 sudo yum update
 sudo yum install podman

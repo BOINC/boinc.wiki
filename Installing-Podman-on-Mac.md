@@ -1,5 +1,9 @@
-BOINC uses Podman, an open-source replacement for Docker.
-To install Podman on Mac OS:
+Podman is software that allows Linux programs to run on your Mac.
+They run in "containers" so they cannot access or affect anything
+else on your computer.
+If you run BOINC, we recommend installing Podman.
+
+To install Podman on MacOS:
 
 * Go to https://github.com/containers/podman/releases.
 * Scroll down until you see a version that says 'Latest' (not 'Pre-release').

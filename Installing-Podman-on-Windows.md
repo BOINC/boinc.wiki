@@ -1,13 +1,18 @@
-## Install or update the BOINC WSL distro
+Podman is software that allows Linux programs to run on your Windows computer.
+They run in "containers" so they cannot access or affect anything
+else on your computer.
 
-1. Download latest release from https://github.com/BOINC/boinc-buda-runner-wsl-installer/releases
+If you run BOINC, we recommend installing Podman.
+To do so:
+
+1. Download the latest release from https://github.com/BOINC/boinc-buda-runner-wsl-installer/releases
 2. Navigate to the directory where you downloaded the release
 3. Double-click on the `boinc-buda-runner-wsl-installer.exe` file
 4. Follow the instructions in the installer
 
 That's it!  You're done.
 
-In case of problems:
+## In case of problems
 
 * Create an issue [here](https://github.com/BOINC/boinc-buda-runner-wsl-installer/issues)
 * After the installer finishes, click the 'Open Log' button.
