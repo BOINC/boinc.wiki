@@ -5,11 +5,13 @@ Docker/Podman won't work.
 
 To install Podman on Debian/Ubuntu:
 ```
+sudo apt update
 sudo apt install podman
 sudo usermod --add-subuids 100000-165535 --add-subgids 100000-165535 boinc
 ```
 On Red Hat:
 ```
+sudo yum update
 sudo yum install podman
 sudo usermod --add-subuids 100000-165535 --add-subgids 100000-165535 boinc
 ```

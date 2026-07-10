@@ -171,6 +171,11 @@ If set, exempt non-CPU-intensive tasks from suspension in most cases.
 ```
 If set, don't run [VirtualBox](VirtualBox) jobs.
 Does not cancel already downloaded jobs.
+---
+```xml
+<dont_use_docker>0|1</dont_use_docker>
+```
+If set, don't fetch or run Docker jobs.
 
 ---
 ```xml
