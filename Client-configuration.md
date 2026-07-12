@@ -169,8 +169,10 @@ If set, exempt non-CPU-intensive tasks from suspension in most cases.
 ```xml
 <dont_use_vbox>0|1</dont_use_vbox>
 ```
+
 If set, don't run [VirtualBox](VirtualBox) jobs.
 Does not cancel already downloaded jobs.
+
 ---
 ```xml
 <dont_use_podman>0|1</dont_use_podman>
