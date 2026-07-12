@@ -177,7 +177,7 @@ Does not cancel already downloaded jobs.
 <dont_use_docker>0|1</dont_use_docker>
 ```
 These are equivalent.
-If set, don't fetch or run Podman jobs.
+If either is set, don't fetch or run Podman/Docker jobs.
 
 ---
 ```xml
