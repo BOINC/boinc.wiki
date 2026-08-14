@@ -47,7 +47,7 @@ to let other users submit jobs.
 
 ## Web configuration
 
-In your project's `html/project/remote_projects.inc`, add
+In your project's `html/project/remote_apps.inc`, add
 ```
 <?php
 
