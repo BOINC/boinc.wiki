@@ -32,6 +32,19 @@ put it in the corresponding directory.
 ```
 where the filename is that of the Docker wrapper for that platform.
 
+## Grant access
+
+In your project root dir, type
+'''
+bin/manage_privileges grant ID all
+```
+where `ID` is the ID of your BOINC account.
+This lets you submit BUDA jobs.
+
+You can then use the 'User job submission privileges' page
+(linked on the Admin web page)
+to let other users submit jobs.
+
 ## Web configuration
 
 In your project's `html/project/remote_projects.inc`, add
