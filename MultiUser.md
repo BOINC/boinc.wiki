@@ -43,13 +43,12 @@ The global privileges include
   If this flag is set, the user can submit jobs to any application,
   included those added in the future.
 * **manage_all_apps**.
-  If this flag is set, the user
-* has **manage** privileges (see below) for all apps,
-    including those added in the future.
-* can grant and revoke the privileges of any user,
+  If this flag is set, the user has **manage** privileges (see below)
+  for all apps, including those added in the future.
+* the ability to grant and revoke the privileges of any user,
     except **manage** privileges.
-* can create and deprecate apps
-* can set user quotas (see below)
+* the ability to create and deprecate apps
+* the ability to set user quotas (see below)
 
 The per-app privileges include
 * the ability to submit jobs to the app
@@ -57,10 +56,11 @@ The per-app privileges include
   * create and deprecate versions of the app
   * grant and revoke per-app permissions for this app
     (except **manage** permissions).
-* abort any job of this app
-* view the output files of any job of this app
+* the ability to abort any job of this app
+* the ability to view the output files of any job of this app
 
-Management privileges are controlled using a script (**bin/manage_privileges**) on the server;
+Management privileges are controlled using a script
+(**bin/manage_privileges**) on the server;
 they can be granted and revoked only by project admins.
 
 Other permissions are controlled via the manage_project.php page on the project web site.
