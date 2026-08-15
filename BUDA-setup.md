@@ -20,7 +20,7 @@ For each platform:
 * Download the current version of the Docker wrapper;
 put it in the corresponding directory.
 
-* Create a file `version.inc` containing e.g.
+* Create a file `version.xml` containing e.g.
 ```
 <version>
     <file>
