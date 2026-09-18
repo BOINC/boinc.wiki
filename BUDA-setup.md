@@ -37,7 +37,7 @@ When a new version of `docker_wrapper` is released,
 download the executables and repeat the above process to
 create a new BUDA app version (e.g. `1.1`).
 
-## Grant access
+## Access control
 
 In your project root dir, type
 ```
