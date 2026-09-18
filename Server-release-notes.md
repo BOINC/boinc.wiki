@@ -64,7 +64,7 @@ New features:
 Linux apps (Intel or ARM) in Docker containers.
 This is integrated with [client](Client-release-notes) and [docker_wrapper](Docker-wrapper-release-notes) changes.
     * [Web-based job submission](BUDA-job-submission) for BUDA apps.
-    * [Access control](BUDA-access-control) for BUDA.
+    * [Access control](BUDA-setup) for BUDA.
     * Scheduler-level support for GPU apps in containers.
 
 * Web-based monitoring of job batches.

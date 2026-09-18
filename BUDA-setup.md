@@ -32,6 +32,11 @@ put it in the corresponding directory.
 ```
 where the filename is that of the Docker wrapper for that platform.
 
+Make sure you're subscribed to the `boinc_projects` email list.
+When a new version of `docker_wrapper` is released,
+download the executables and repeat the above process to
+create a new BUDA app version (e.g. `1.1`).
+
 ## Grant access
 
 In your project root dir, type
@@ -39,11 +44,19 @@ In your project root dir, type
 bin/manage_privileges grant ID all
 ```
 where `ID` is the ID of your BOINC account.
-This lets you submit BUDA jobs.
+This lets you administer and submit jobs to all apps, including BUDA.
 
-You can then use the 'User job submission privileges' page
-(linked on the Admin web page)
-to let other users submit jobs.
+You can then use the page under `Job submission / Manage permissions`
+to give other users permissions to administer or submit jobs to BUDA.
+
+A user U with 'administer' permissions for BUDA
+can create a BUDA science app.
+Only U can create, edit and delete variants of the science app.
+
+Initially, only U can submit jobs to the science app.
+But - using the 'Edit app info' form - they can give other users
+the ability to submit jobs to the science app.
+These users must have BUDA submit permissions.
 
 ## Web configuration
 
