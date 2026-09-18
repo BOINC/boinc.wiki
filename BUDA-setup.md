@@ -35,7 +35,7 @@ where the filename is that of the Docker wrapper for that platform.
 ## Grant access
 
 In your project root dir, type
-'''
+```
 bin/manage_privileges grant ID all
 ```
 where `ID` is the ID of your BOINC account.
