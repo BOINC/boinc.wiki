@@ -289,6 +289,12 @@ You can verify which DLLs your application is linked against using
 If your executable contains DLL names prefixed with 'amd', use this option.
 These flags are usually not needed for OpenCL apps.
 
+```
+<min_amd_simd_width>
+```
+Min SIMD width.
+Old cards (GCN) have 16, new cards (RDNA) have 32.
+
 ```xml
 <min_cal_target>N</min_cal_target>
 ```
