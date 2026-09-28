@@ -198,7 +198,7 @@ Pass this to the app with a ```--memory_size_mb X``` command-line arg.
 
 Each GPU has a 'type' string.
 For the original GPU vendors this is
-`nvidia`, `amd`, `intel`, or `apple_gpu`.
+`nvidia`, `amd`, `intel`, or `apple`.
 For other GPUs it's the model name,
 e.g. `QUALCOMM Adreno (TM)`.
 
@@ -254,8 +254,7 @@ maximum display driver version
 ```xml
 <gpu_utilization_tag>x</gpu_utilization_tag>
 ```
-you can use a project-specific preferences to let users
-scale the # of GPUs used.
+you can use a project-specific preferences to let users specify GPU usage.
 This is the tag name.
 ```xml
 <without_opencl>0|1</without_opencl>
@@ -384,13 +383,9 @@ maximum OpenCL driver revision
 
 ## Apple Silicon GPUs with Metal ##
 ```xml
-<metal/>
-```
-Requires Metal libraries.
-```xml
 <min_metal_support>n</min_metal_support>
 ```
-Minimum Metal version.
+Minimum Metal version, specified as int (major version only)
 
 ## VirtualBox apps
 
