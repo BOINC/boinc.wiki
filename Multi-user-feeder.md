@@ -1,12 +1,27 @@
-The current feeder (sched/feeder.cpp) has various options, e.g. to divide computing equally among apps,
+The original feeder (sched/feeder.cpp) has various options,
+e.g. to divide computing equally among apps,
 or to accelerate batch completion by enumerating high-priority jobs first.
 But it has no provision for dividing computing among multiple users (job submitters).
 The new feeder (sched/feeder_user.php) provides this function.
 
-## Allocation
+To use it, put in your `config.xml`
+```xml
+<daemon>
+    <cmd>feeder_user -d 3 </cmd>
+</daemon>
+```
+Other options:
+```
+--purge_stale N
+```
+Remove entries from job array if they've been there at least N seconds;
+they may be unsendable.
+
+## Allocation policy
 
 Each user has a 'resource share' (arbitrary units).
-The user's job stream has a 'usage'.
+The user's job stream has a 'usage':
+an estimate of the computing done recently by the user.
 When we send a job we increment this by 1/share.
 We pick job from the user with the lowest usage.
 
@@ -24,8 +39,7 @@ What if there's a user C, initially with no jobs.
 If we've been going for a while, A and B will have high usages.
 If user C submits lots of jobs, we'd pick ONLY jobs from C for a long time.
 
-Solution: let N = ~1000.
-N is the max # of jobs a newly active user will get
+Solution: let N = ~500 be the max # of jobs a newly active user will get
 before entering round-robin w/ other users.
 
 Let X be the largest share, and let Y be 1000/X.
