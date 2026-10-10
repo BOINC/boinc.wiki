@@ -88,6 +88,10 @@ old (and now deprecated) mysql_* MySQL interface.
 ```NO_COMPUTING```:
 If set to true, this project doesn't do computing; remove web content accordingly.
 
+```NO_VALIDATE```:
+The project doesn't use validation.
+If a job has completed, the result is considered valid.
+
 ```USER_HOME```:
 Filename of user home page; default is "home.php".
 
