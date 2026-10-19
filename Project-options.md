@@ -15,6 +15,12 @@ This is also affected by the parameters you pass to the [feeder](daemons#feeder)
 ### General
 
 ```xml
+<admin_userids>id1 id2</admin_userids>
+```
+IDs of users who are allowed to start and stop the project
+via controls on the project status page.
+
+```xml
 <ban_cpu>regexp</ban_cpu>
 ```
 Any host for which p_vendor\<tab>p_model matches the given regular expression will not be sent jobs.
@@ -66,7 +72,8 @@ the client will report the rest of the results in the next RPC.
 <multiple_clients_per_host>0|1</multiple_clients_per_host>
 ```
 Set this if some of your hosts run multiple BOINC clients simultaneously
-(this is the case on projects that use Condor and/or grid resources, which require each client to use only 1 CPU).
+(this is the case on projects that use Condor and/or grid resources,
+which require each client to use only 1 CPU).
 If set, the scheduler will skip a check that tries to locate the host based on its IP address.
 
 ```xml

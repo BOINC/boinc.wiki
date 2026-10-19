@@ -15,13 +15,14 @@ batch_2181__job_orb_id_499250_to_499299_0_r1933309611_0
 
 ## Stream paradigm
 
-* The assimilator leaves output files in the upload hierarchy
-* The transitioner sets FILE_DELETE_READY
-* The file_deleter deletes files
+* The assimilator leaves output files in the upload hierarchy.
+* The transitioner sets FILE_DELETE_READY.
+* The file_deleter deletes files.
 
 ## Batch-collect paradigm
 
-So called because we collect the output files of a batch in a single place.
+So called because we collect the output files of a batch
+in a dedicated directory.
 
 The two assimilators
 * `tools/batch_collect_assimilate.py` (script-based)
@@ -39,21 +40,23 @@ batch_2177__job_orb_id_449550_to_449599__file_output.json
 ... which are designed to be comprehensible to the user
 (no MD5 or random stuff).
 
-* the assimilator triggers transition of the WU
-* the transitioner sets WU and result FILE_DELETE_READY
-* the file deleter deletes input files and output files of extra instances;
+* The assimilator triggers transition of the WU.
+* The transitioner sets WU and result FILE_DELETE_READY.
+* The file deleter deletes input files and output files of extra instances;
 it doesn't find output files of the canonical result.
 
 This is used in BUDA and (on BOINC Central) in the web-based Autodock interface.
 
-Use `get_output3.php` (RPC or web) for downloading output files or tars.
+Use `get_output3.php` (RPC or web) for downloading either
+
+* A specific output file of a specific job instance, or
+* A .zip or .tar of the output files of all the canonical instances of a batch.
 
 Note: when downloading the (potentially huge) output of a batch,
-this uses tar and pipes the output directly into the output stream;
-the download starts immediately and no disk space is used.
+the tar option pipes the output directly into the output stream;
+the download starts immediately, and no disk space is used.
 
 ## Batch-static paradigm
 
 Assimilators leave output files in the upload hierarchy.
 Use `get_output2.php` (RPC or web) for downloading output files or zips.
-
