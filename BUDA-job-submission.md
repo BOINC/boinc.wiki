@@ -1,79 +1,14 @@
-This document describes how to run Docker jobs
-in a BOINC project that supports BUDA.
-It assumes that you have job-submission access on the project.
+BUDA job submission is done through the project's web site.
+In the following, we'll assume that
 
-BUDA job submission is done entirely through
-the web interface of the project's web site.
+* You have an account with job submission permissions.
+* You're logged into your account on a browser.
+* You've created a [science app and a variant](BUDA apps).
 
-## BUDA science apps and variants
+# Batch files
 
-BUDA applications are called 'science apps'.
-Each has a name, like 'worker' or 'autodock',
-and can have 'variants' that
-use different types of computer hardware.
-The name of a variant is `cpu` if it uses a single CPU.
-Otherwise it's the name of a [plan class](AppPlan).
-There might be variants for 1 CPU, for N CPUs, and for various GPU types.
-
-## User file sandbox
-
-The BUDA tools use the [[User file sandbox]]
-for uploading files to the BOINC server.
-To access it, go to `Computing / File sandbox` in the menu bar.
-
-## Managing science apps and variants.
-
-Select `Job Submission / Manage apps` in the menu bar.
-Click `Manage BUDA apps and variants`.
-This shows a list of existing science apps and their variants.
-To create an app, click `Add science app`.
-Fill out the form and click `OK`.
-
-## Adding a variant
-
-Under an existing app, click `App details`.
-Click `Add variant`.
-This leads to a form where you select:
-
-* A plan class name (leave it blank for 1-CPU variants)
-* a Dockerfile (from your file sandbox).
-* A set of 'app files'.  This includes:
-    * a main program to run in the container
-    * other app files if needed
-
-The Dockerfile should use a work directory `app/`.
-For example:
-```
-FROM debian
-WORKDIR /app
-CMD ./main_2.sh
-```
-This specifies an image based on the latest Debian (from Docker Hub)
-and a main program (in this case a shell script) `main_2.sh`.
-This file (and the executables it runs)
-are included in the set of app files.
-
-Note: when the container runs,
-the app files and input files will be
-in the working directory.
-The Dockerfile should not use `COPY` to put them there.
-
-If you need to pass command-line arguments into the container,
-the Dockerfile should contain e.g.
-```
-ENV ARGS ""
-CMD ./main2.sh ${ARGS}
-```
-
-The arguments are available in the container
-in the environment variable `ARGS`.
-You can access them from a C program using `getenv()`,
-or from a shell script as `$ARGS`.
-
-## Batch files
-
-You submit BUDA jobs in 'batches':
-a single job, or hundreds, or thousands.
+You submit BUDA jobs in 'batches',
+which can a single job, or thousands of jobs.
 The jobs in a batch have different input files,
 different command-line arguments, or both.
 
@@ -108,7 +43,7 @@ jobname2/
 ...
 ```
 The file names in the shared directory and in each job directory must match
-the variant's list of input file names.
+the science app's list of input file names.
 Each job must have all the input files.
 
 To create the .zip file, cd into the batch directory and type
@@ -116,7 +51,7 @@ To create the .zip file, cd into the batch directory and type
 zip -r batch.zip .
 ```
 
-## Submitting jobs
+# Submitting jobs
 
 You can submit jobs to a BUDA app as follows:
 
@@ -141,7 +76,7 @@ This will include all Docker commands and their output
 in the stderr output of each job.
 This is useful for debugging problems with your Dockerfile.
 
-## Monitoring a batch
+# Monitoring a batch
 
 After submitting a batch of jobs,
 you're taken to a web page for the batch.
@@ -152,6 +87,8 @@ Reload the page to update this information.
 You can click on a job to see its status
 (and if it failed, the stderr output).
 You can view or download its input files.
+
+# Retrieving output files
 
 On the batch page, you can click to download a zip file
 of the output files of all completed jobs.
@@ -164,6 +101,8 @@ where
 * `batchid` is the (integer) ID of the batch;
 * `jobname` is the job name (the directory name from the batch file);
 * `filename` is the name of the output file as written by the app.
+
+# Retiring batches
 
 When you're done with the batch, you can 'retire' it.
 This removes its input and output files from the server.

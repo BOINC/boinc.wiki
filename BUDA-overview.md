@@ -9,7 +9,7 @@ The applications can access GPUs.
 * Submit batches of jobs (with different input files and/or command lines)
 to these applications.
 The jobs will run on volunteer computers
-(mostly Windows and Mac PCs).
+(Windows, Linux, and Mac).
 * Monitor jobs and download their output files.
 
 Everything is done through a web interface.
@@ -18,12 +18,15 @@ The scientists:
 * don't need login access to the project's BOINC server
 * don't need to involve the administrators of the BOINC project.
 
-If you're a scientist using a BUDA-enabled BOINC project,
-read about [[BUDA job submission]].
+If you're a scientist using a BUDA-enabled BOINC project, read about
+
+* [[BUDA apps]]
+* [[BUDA job submission]]
+
 If you don't have a BOINC project, check out
 [BOINC Central](https://boinc.berkeley.edu/central)
 
 If you administer a BOINC project and want to BUDA-enable it,
 read about [[BUDA setup]].
 
-To learn how it works, read [[BUDA implementation]].
+To learn how BUDA works, read [[BUDA implementation]].

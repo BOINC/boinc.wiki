@@ -1,25 +1,22 @@
-The easiest way to run Docker apps on BOINC is [BUDA](BUDA-overview).
+This document shows how to create Docker applications the original way,
+in which there is one BOINC app per science app,
+and users need to create new BOINC app versions each time their science app changes.
+This means users must have login access to the BOINC server,
+and must learn BOINC's command-line tools.
 
-BUDA has the advantage that scientists can deploy Docker apps
-and submit batches of jobs to them
+We recommend that you NOT do this,
+and use [BUDA](BUDA-overview) instead.
+BUDA lets users deploy Docker apps and submit batches of jobs to them
 entirely through a web interface.
 They don't have to log in the BOINC server,
 or know anything about BOINC.
 
-BUDA has two limitations:
-* jobs must be submitted to a particular 'variant' (CPU or GPU).
-* Input and applications files are copied to the slot directory,
+BUDA (currently) has a minor limitation:
+input and applications files are copied to the slot directory,
 rather than linked.
 This imposes overhead if the files are large.
+If this is a deal-breaker, keep reading.
 
-If either of these is a deal-breaker,
-you can create Docker apps in the standard way,
-in which there is one BOINC app per science app.
-You need to create new BOINC app versions each time your science app changes.
-This means your science app developers must have login access to
-the BOINC server, and must learn BOINC's command-line tools.
-
-This cookbook shows how to do this.
 We're going to make a Docker app for Windows;
 the Linux and Mac OS cases are similar.
 For background, please read about [how Docker apps work](Docker-apps).
@@ -33,8 +30,7 @@ On Windows this requires that
 * The host has the 'BOINC WSL distro' installed from the Windows Store
 (or has another WSL distro with either Docker or Podman installed).
 
-Our "science executable" is
-an x64/Intel program that runs inside a Docker container.
+Our "science executable" is an x64/Intel program that runs inside a Docker container.
 This program is called `worker`;
 it converts a file to upper case and optionally uses some CPU time.
 ```
