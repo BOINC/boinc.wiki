@@ -82,6 +82,5 @@ Here are some steps:
 
 * [Contact us](Contact-BOINC) to get your project listed on the BOINC web site
 and on Science United.
-Contact BAM! go get listed there
 .
-* [[Volunteer recruitment and retention]]
+* [[Volunteer recruitment and retention]].
