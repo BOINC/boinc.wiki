@@ -17,6 +17,31 @@ An existing BOINC server can be upgraded with the [upgrade tool](upgrading-serve
 
 ## Version 1.6.3
 
+* Scheduler: fix SQL injection and buffer overrun vulnerabilities.
+
+* Web:
+    * fix SQL injection, XSS, and CSRF vulnerabilities
+    * in script for downloading output files, accept auth in either URL or cookie
+    * if admin, show project start/stop button in server status page
+    * allow project to show extra info on result detail page
+    * if NO_VALIDATE is set, don't show validation state
+    * if we don't know CPU type, show both x64 and ARM options for download button.
+    * fix issues from new versions of PHP (8.x) and MySQL (15.x)
+    * Minimum PHP version is now 7.3.
+
+* Require OpenSSL 3.0+; update crypt programs accordingly
+
+* Web, DB, transitioner, validator, scheduler:
+speed up display of large batches by maintaining jobs counts in batch record.
+
+* Unix build: fix --enable-debug
+
+* Plan classes
+    * Add item to distinguish old (GCN) from new (RDNA) AMD GPUs
+    * Add `apple_gpu_1` to XML: Apple GPU with Metal version at least 1
+
+* Allow running CLI scripts (e.g. `update`) when `stop_web` is present
+
 * Use utf8mb4 char set for all database tables.
 This means that e.g. people can use emojis in their message-board posts.
 
