@@ -1,4 +1,5 @@
 ## Current development
+* [[Road map as of Nov 2026]]
 * [[Docker and GPUs]]
 * [[Linux idle detection]]
 
