@@ -17,6 +17,8 @@ An existing BOINC server can be upgraded with the [upgrade tool](upgrading-serve
 
 ## Version 1.6.3
 
+(10 Nov 2026)
+
 * Scheduler: fix SQL injection and buffer overrun vulnerabilities.
 
 * Web:
@@ -74,6 +76,8 @@ $project_id = project_config_val("project_id");
 ```
 
 ## Version 1.6.2
+
+(12 Jun 2026)
 
 New features:
 
