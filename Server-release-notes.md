@@ -11,11 +11,11 @@ The code can then be built as described [here](Building-boinc-on-unix).
 ./configure --disable-client --disable-manager
 make
 ```
-To setup a new BOINC server, please follow the [guide](Computing-with-boinc).
+To set up a new BOINC server, please follow the [guide](Computing-with-boinc).
 
 An existing BOINC server can be upgraded with the [upgrade tool](upgrading-server-software).
 
-## Version (TBD)
+## Version 1.6.3
 
 * Use utf8mb4 char set for all database tables.
 This means that e.g. people can use emojis in their message-board posts.
@@ -87,7 +87,7 @@ Bug fixes:
 
 * Fix a bug that cause DB updates to fail in [`upgrade`](upgrading-server-software).
 
-## version 1.4.3 (TBD)
+## version 1.4.3
 
 * Support Apple GPUs
 * Add 'strict memory bound' project config flag
