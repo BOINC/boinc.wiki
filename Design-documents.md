@@ -1,4 +1,5 @@
 ## Current development
+* [[Sticky files in BUDA]]
 * [[Road map as of Nov 2026]]
 * [[Docker and GPUs]]
 * [[Linux idle detection]]
