@@ -3,7 +3,7 @@ several related paradigm shifts.
 We used all of these in BOINC Central, and in BUDA.
 They can be used ala carte as well, by other BOINC projects.
 
-## Job submitters ('users') don't log into the server.
+## Job submitters ('users') don't log into the server
 
 This has several dimensions:
 
@@ -30,7 +30,7 @@ When the user is done with a batch, they can 'retire' it,
 after which its files are removed from the server.
 This simplifies things, internally and externally.
 
-## Files are not immutable.
+## Files are not immutable
 
 Internally they're still immutable,
 but from the user's perspective they're not.
@@ -49,7 +49,7 @@ or that uses a GPU.
 You can use the plan class mechanism for deciding
 which hosts a variant can run on.
 
-## De-emphasize replication-based result validation.
+## De-emphasize replication-based result validation
 
 This was always a can of worms, because of numerical differences
 between processors.
@@ -64,7 +64,7 @@ but BUDA doesn't use them.
 My view is that if a project wants to do replication-based validation,
 they can do it externally to BOINC.
 
-## De-emphasize credit.
+## De-emphasize credit
 
 The idea that credit ~ FLOPs was a can of worms.
 Science United instead shows volunteers the amount of CPU time and GPU time.
