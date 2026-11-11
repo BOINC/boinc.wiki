@@ -1,6 +1,6 @@
 BOINC development in the past few years has reflected
 several related paradigm shifts.
-We used all of these in BOINC Central, and in BUDA.
+We used all of these in BOINC Central, and in [BUDA](BUDA-overview).
 They can be used ala carte as well, by other BOINC projects.
 
 ## Job submitters ('users') don't log into the server
