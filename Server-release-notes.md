@@ -3,7 +3,7 @@ To download a given release:
 ```
 git clone https://github.com/BOINC/boinc.git
 cd boinc
-git checkout tags/server_release/1.6/1.6.1 -b server_release/1.6.1
+git checkout tags/server_release/1.6/1.6.3 -b server_release/1.6.3
 ```
 The code can then be built as described [here](Building-boinc-on-unix). 
 ```
