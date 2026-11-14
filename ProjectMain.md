@@ -5,7 +5,7 @@ most of it is for advanced features that you probably won't need.
 ## BOINC concepts and features
 * Computing model
   * [Basic concepts](BasicConcepts)
-  * [Platforms](BoincPlatforms)
+  * [Platforms](Boinc-platforms)
   * [Applications and versions](AppVersion)
   * [Jobs](JobIn)
   * [Jobs and data](DataFlow)

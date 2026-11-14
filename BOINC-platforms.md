@@ -31,14 +31,27 @@ There are two ways to arrange this:
  and branches to the appropriate code.
 
 
+## Currently supported platforms
+
+| <!-- --> | <!-- --> |
+| --- | --- |
+|  **__Name__**              |  **__Description__** |
+|**windows_x86_64**          | Microsoft Windows running on an AMD x86_64 or Intel EM64T CPU |
+|**windows_arm64**          | Microsoft Windows running on ARM 64-bit |
+|**x86_64-pc-linux-gnu**     | Linux running on an AMD x86_64 or Intel EM64T CPU |
+|**arm-unknown-linux-gnueabihf**     | Linux running on ARM, hardware FP |
+|**arm-unknown-linux-gnueabisf**     | Linux running on ARM, software FP |
+|**x86_64-apple-darwin**     | Mac OS 10.5+ running on an Intel 64-bit CPU |
+|**arm64-apple-darwin**    | Mac OS running on ARM |
+|**aarch64-android-linux-gnu**  | Android running on ARM 64-bit arm64-v8a |
+
+# Historical platforms
+
 | <!-- --> | <!-- --> |
 | --- | --- |
 |  **__Name__**              |  **__Description__** |
 |**windows_intelx86**        | Microsoft Windows (98 or later) running on an Intel x86-compatible CPU |
-|**windows_x86_64**          | Microsoft Windows running on an AMD x86_64 or Intel EM64T CPU |
-|**windows_arm64**          | Microsoft Windows running on ARM 64-bit |
 |**i686-pc-linux-gnu**       | Linux running on an Intel x86-compatible CPU |
-|**x86_64-pc-linux-gnu**     | Linux running on an AMD x86_64 or Intel EM64T CPU |
 |**x86_64_phi-pc-linux-gnu** | Linux running on a Xeon Phi |
 |**powerpc-linux-gnu**       | Linux running on a 32-bit PowerPC processor |
 |**ppc64-linux-gnu**         | Linux running on a 64-bit PowerPC processor |
@@ -46,13 +59,9 @@ There are two ways to arrange this:
 |**ia64-linux-gnu**          | Linux running on IA64 (Itanium) |
 |**sparc-sun-linux-gnu**     | Linux running on SPARC |
 |**sparc64-sun-linux-gnu**   | Linux running on SPARC 64-bit |
-|**arm-unknown-linux-gnueabihf**     | Linux running on ARM, hardware FP |
-|**arm-unknown-linux-gnueabisf**     | Linux running on ARM, software FP |
 |**aarch64-unknown-linux-gnu**     | Linux running on 64-bit ARM |
 |**powerpc-apple-darwin**    | Mac OS X 10.3 or later running on Motorola PowerPC |
 |**i686-apple-darwin**       | Mac OS 10.4+ running on an Intel CPU |
-|**x86_64-apple-darwin**     | Mac OS 10.5+ running on an Intel 64-bit CPU |
-|**arm64-apple-darwin**    | Mac OS running on ARM |
 |**sparc-sun-solaris2.7**    | Solaris 2.7 running on a SPARC-compatible CPU |
 |**sparc-sun-solaris**       | Solaris 2.8+ running on a SPARC-compatible CPU |
 |**sparc64-sun-solaris**     | Solaris 2.8+ running on a SPARC 64-bit CPU |
@@ -70,7 +79,6 @@ There are two ways to arrange this:
 |**i586-pc-haiku**           | Haiku on an Intel x86-compatible CPU |
 |**powerpc64-ps3-linux-gnu** | Sony Playstation 3 (Cell processor) running Linux |
 |**arm-android-linux-gnu**   | Android running on ARM armeabi-v7a |
-|**aarch64-android-linux-gnu**  | Android running on ARM 64-bit arm64-v8a |
 |**x86-android-linux-gnu**   | Android running on Intel x86 compatible |
 |**x86_64-android-linux-gnu**  | Android running on Intel x64 compatible |
 |**mips-android-linux-gnu**  | Android running on MIPS (Big Endian) |
