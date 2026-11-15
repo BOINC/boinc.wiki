@@ -30,6 +30,8 @@ The purpose of this page is to show the last version of BOINC available for ever
 | ❌ | 42 | April 15 2025 | ❌ May 2026 | 2.41 | [8.2.13](https://boinc.berkeley.edu/dl/linux/stable/fc42/) | [8.2.13](https://boinc.berkeley.edu/dl/linux/alpha/fc42/) | - |
 | ✔️ | 43 | October 28 2025 | ✔️ December 2026 | 2.42 | [8.2.13](https://boinc.berkeley.edu/dl/linux/stable/fc43/) | [8.2.15](https://boinc.berkeley.edu/dl/linux/alpha/fc43/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/fc43/) |
 | ✔️ | 44 | April 14 2026 | ✔️ May 2027 | 2.43 | [8.2.13](https://boinc.berkeley.edu/dl/linux/stable/fc44/) | [8.2.15](https://boinc.berkeley.edu/dl/linux/alpha/fc44/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/fc44/) |
+| ✔️ | 45 | November 03 2026 | ✔️ December 2027 | 2.44 | [-](https://boinc.berkeley.edu/dl/linux/stable/fc45/) | [-](https://boinc.berkeley.edu/dl/linux/alpha/fc45/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/fc45/) |
+
 
 <h2><img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/OpenSUSE_Logo.svg" height="20">     openSUSE</h2>
 
@@ -39,3 +41,4 @@ The purpose of this page is to show the last version of BOINC available for ever
 | ❌ | 15.5 | June 07 2023 | ❌ December 2024 | 2.37 | [8.2.13](https://boinc.berkeley.edu/dl/linux/stable/suse15_5/) | [8.2.13](https://boinc.berkeley.edu/dl/linux/alpha/suse15_5/) | - |
 | ❌ | 15.6 | June 12 2024 | ❌ December 2025 | 2.37 | [8.2.13](https://boinc.berkeley.edu/dl/linux/stable/suse15_6/) | [8.2.13](https://boinc.berkeley.edu/dl/linux/alpha/suse15_6/) | - |
 | ✔️ | 16.0 | October 1 2025 | ✔️ December 2026 | 2.40 | [8.2.13](https://boinc.berkeley.edu/dl/linux/stable/suse16_0/) | [8.2.15](https://boinc.berkeley.edu/dl/linux/alpha/suse16_0/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/suse16_0/) |
+| ✔️ | 16.1 | November 1 2026 | ✔️ October 2028 | 2.40 | [-](https://boinc.berkeley.edu/dl/linux/stable/suse16_1/) | [-](https://boinc.berkeley.edu/dl/linux/alpha/suse16_1/) | [8.3.0](https://boinc.berkeley.edu/dl/linux/nightly/suse16_1/) |
