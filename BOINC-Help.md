@@ -26,7 +26,7 @@ are allowed to communicate.
 BOINC may cause your computer to run hot.
 You can reduce this by limiting the percentage of time that BOINC
 is allowed to compute.
-This is one of many [preferences](Preferences) that you can control.
+This is one of many [[computing preferences]] that you can control.
 
 ## How can I get BOINC to use my NVIDIA or ATI GPU?
 

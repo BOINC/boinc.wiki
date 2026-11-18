@@ -1,27 +1,4 @@
-*  [Computing preferences](#computing-preferences)
-    * [Setting prefs with the BOINC Manager](#setting-prefs-with-the-boinc-manager)
-    * [Setting prefs at a project web site](#setting-prefs-at-a-project-web-site)
-    * [Setting prefs with an account manager](#setting-prefs-with-an-account-manaer)
-    * [Setting prefs on Android](#setting-prefs-on-android)
-    * [Setting prefs in XML](#setting-prefs-in-xml)
-* [Project preferences](#project-preferences)
-* [Location-specific preferences](#location-specific-preferences)
-* [List of computing preferences](#list-of-computing-preferences)
-    * [Computing](#computing)
-    * [Disk and memory](#disk-and-memory)
-    * [Network](#network)
-    * [Daily schedules](#daily-schedules)
-* [List of project preferences](#list-of-project-preferences)
-
-BOINC lets you specify "preferences" for how your computer is used.
-These are divided into two groups:
-
-* ''Computing preferences'', which apply to all projects.
-* ''Project preferences'', which apply to a single project.
-
-## Computing preferences
-
-These determine when and how BOINC uses your computer;
+These preferences determine when and how BOINC uses your computer;
 for example, whether BOINC should compute while you're using the computer.
 They apply to all projects.
 A list of preferences is given [below](#list).
@@ -63,7 +40,8 @@ doesn't offer day-of-week settings.
 
 ### Setting prefs with an account manager
 
-Some [Account managers](Account_managers), such as BAM!, allow you to set computing preferences.
+Some [Account managers](Account_managers), such as Science United,
+allow you to set computing preferences.
 If you do this, these preferences are used rather than those from project web sites.
 
 ### Setting prefs on Android
@@ -76,28 +54,7 @@ project and account manager prefs are not used.
 
 If you need total control and don't mind XML,
 you can set computing preferences [by creating an XML document](PreferencesXml)
-on the computer.
-
-## Project preferences
-
-These only apply to the project you set them at.
-''Example: should BOINC use GPUs when computing for this project?'' 
-
-To edit project preferences, log in to the project web site.
-Go to your Account page and click on the link next to "Preferences for this project".
-(Note: the wording and links may be different on some projects.)
-
-This will show you the Project Preferences page
-
-<img src="https://github.com/BOINC/boinc/wiki/images/Project_prefs.jpg" width="800px" title="Project preferences">
-
-
-If you want to change anything, click **Edit preferences** at the bottom of the page
-
-&nbsp;&nbsp;&nbsp; When you change your preferences on the web, the changes won't take effect immediately on your computer; they'll take effect the next time your computer connects to the project's server.
-
-&nbsp;&nbsp;&nbsp;: If you want this to happen immediately, bring up the BOINC Manager on your computer, select the project, and click ''Update''.
-&nbsp;&nbsp;&nbsp;: If you're running BOINC on several computers, preference changes will eventually propagate to all of them.
+on your computer.
 
 ## Location-specific preferences
 
@@ -123,8 +80,8 @@ The default location is part of your project preferences.
 
 ## List of computing preferences
 
-The complete list of computing preferences.
-The Manager Advanced view and [XML config file](https://boinc.berkeley.edu/trac/wiki/PrefsImpl) support all the prefs.
+The complete list of computing preferences follows.
+The Manager Advanced view and [XML config file](PreferenceXML) support all the prefs.
 Project web sites support all except daily schedules.
 The Manager Simple view and Android support a simple subset.
 
@@ -175,22 +132,3 @@ The preferences are divided into four groups:
 ### Daily schedules
 
 * Specify day and time ranges when BOINC can compute and transfer files.
-
-## List of project preferences
-
-Project preferences include:
-
-* **Resource share**: The amount of computing resources (CPU time, disk space) allocated to a project is proportional to this number. The default is 100.
-**Note**: this is not a percentage. If a computer has 2 projects added, each with resource share 100, each project will get half the resources.  If a project is given a resource share of 0 it will not receive any resources unless other projects are unable to provide tasks. Using the value 0 is known as 'setting a backup project': you are advised always to leave at least one project with a non-zero resource share, otherwise the backup project system cannot function normally.
-
-* **Use CPU**: Run jobs that use only the CPU.
-* **Use ATI GPU**: Run jobs that use ATI GPUs.
-* **Use Nvidia GPU**: Run jobs that use NvidiaGPUs.
-* **Use Intel GPU**: Run jobs that use Intel GPUs.
-
-* **Is it OK for {project name} and your team (if any) to email you?**: Whether the project should send you newsletters, or notifications from the forums by email.
-* **Should {project name} show your computers on its web site?**: Whether the project should show information about your computers (their CPU and OS type, benchmark ratings etc.; not their names or IP addresses) on its web site.
-* **Default computer location**: The location assigned to computers that attach to this account.
-* **Project-specific preferences**: Defined by the project; e.g., to specify color schemes for the graphics.
-* **Run only the selected applications**: Choose which applications you want to run.  **Note**: Not all projects give this option.
-* **If no work for selected applications is available, accept work from other applications?**: When there is no work for an application as chosen in the previous preference, can the project else send you work for another application that does have work?

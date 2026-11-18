@@ -1,6 +1,6 @@
 ## Preferences override file
 
-[Preferences](Preferences) and host venue are maintained on a project server,
+[[Computing preferences]] and host venue are maintained on a project server,
 edited via a web interface, and downloaded from the server.
 You can also set preferences locally (on a particular computer)
 in BOINC's Advanced View by clicking Advanced -> Preferences. 

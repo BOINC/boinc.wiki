@@ -32,23 +32,22 @@ The simple view dialog lets you control only a subset of preferences:
 The Advanced view dialog lets you control all the computing prefs.
 It has 4 tabs:
 
-* Control [computing preferences](Preferences#Computing).
+* Control [[computing preferences]].
 
 
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Computing_tab.jpg" width="300px" title="Advanced View local preferences, processor usage tab.">
 
 
-* Control [network preferences](Preferences#Network).
+* Control [network preferences](Computing-preferences#Network).
 
 
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Network_tab.jpg" width="300px" title="Advanced View local preferences, network usage tab.">
 
 
-* Control [disk and memory preferences](Preferences#Memory).
+* Control [disk and memory preferences](Computing-preferences#Memory).
 
 
 <img src="https://github.com/BOINC/boinc/wiki/images/7.6.Disk_and_Memory_tab.jpg" width="300px" title="Advanced View local preferences, Disk and memory usage tab.">
-
 
 * Control scheduling of computing and communication.
 

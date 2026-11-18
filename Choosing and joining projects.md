@@ -48,7 +48,7 @@ To participate in a BOINC project:
 
 You can repeat this process to join additional projects.
 By default the projects get equal shares of your computing power.
-You can change this by [adjusting project resource shares](Preferences#Project_preferences).
+You can change this by [adjusting project resource shares](Project-preferences).
 
 If you run BOINC on multiple computers,
 you can add the project (with the same account) on all of them.
