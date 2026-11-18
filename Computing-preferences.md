@@ -1,7 +1,7 @@
 These preferences determine when and how BOINC uses your computer;
 for example, whether BOINC should compute while you're using the computer.
 They apply to all projects.
-A list of preferences is given [below](#list).
+A list of preferences is given [below](#list-of-computing-preferences).
 
 You can set computing preferences in several ways:
 
@@ -81,7 +81,7 @@ The default location is part of your project preferences.
 ## List of computing preferences
 
 The complete list of computing preferences follows.
-The Manager Advanced view and [XML config file](PreferenceXML) support all the prefs.
+The Manager Advanced view and [XML config file](PreferencesXML) support all the prefs.
 Project web sites support all except daily schedules.
 The Manager Simple view and Android support a simple subset.
 
