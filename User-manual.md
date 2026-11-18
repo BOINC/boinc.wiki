@@ -23,8 +23,9 @@ To get started:
   * [[Simple view]]
   * [[Advanced view]]
 * [The BOINC screensaver](BOINC_screensaver)
-* [Account managers](Account_managers)
-* [Preferences](Preferences)
+* [[Account managers]]
+* [[Computing preferences]]
+* [[Project preferences]]
 * [Troubleshooting](Troubleshooting)
 * [Help](BOINC-Help)
 
