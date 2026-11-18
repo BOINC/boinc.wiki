@@ -87,48 +87,49 @@ The Manager Simple view and Android support a simple subset.
 
 The preferences are divided into four groups:
 
-### Computing
+### When computer is in use
 
-* **Usage limits**
-  * **Use at most N % of the CPUs**: Keeps some CPUs free for other applications. Example: 75% means use 6 cores on an 8-core CPU.  Rounds down to the nearest integer.
-  * **Use at most N % CPU time**: Suspend/resume computing every few seconds to reduce CPU temperature and energy usage. Example: 75% means compute for 3 seconds, wait for 1 second, and repeat. 
-* **When to suspend**
-  * **Suspend when computer is on battery**: Check this to suspend computing when running on battery power.
-  * **Suspend when computer is in use**: Check this to suspend computing and file transfers when you're using the computer.
-  * **Suspend GPU computing when computer is in use**: Check this to suspend GPU computing when you're using the computer.
-  * **'In use' means mouse/keyboard input in last N minutes**: This determines when the computer is considered 'in use'.
-  * **Suspend when non-BOINC CPU usage is above N %**: Suspend computing when your computer is busy running other programs.
-  * **Compute only between HH:MM and HH:MM**: Specify time-of-day range.
-  * **Suspend when no mouse or keyboard input in last X minutes**: use this if you want (for example) to compute for an hour when the computer is idle, then stop computing so the system can enter a low-power state or sleep.
-* **Other**
-  * **Store at least N days of work**: Store at least enough tasks to keep the computer busy for this long.
-  * **Store up to an additional N days of work**: Store additional tasks above the minimum level. Determines how much work is requested when contacting a project.
-  * **Switch between tasks every N minutes**: If you run several projects, BOINC may switch between them this often.
-  * **Request tasks to checkpoint at most every N seconds**: This controls how often tasks save their state to disk, so they can be restarted later. 
+* **'In use' means mouse/keyboard input in last N minutes**: This determines when the computer is considered 'in use'.
+* **Suspend all computing** (yes/no).  Includes network file transfers.
+* **Suspend GPU computing** (yes/no)
+* **Use at most N % of the CPUs**: Keeps some CPUs free for other applications. Example: 75% means use 6 cores on an 8-core CPU.  Rounds down to the nearest integer.
+* **Use at most N % CPU time**: Suspend/resume computing every few seconds to reduce CPU temperature and energy usage. Example: 75% means compute for 3 seconds, wait for 1 second, and repeat. 
+* **Suspend when non-BOINC CPU usage is above N %**: Suspend computing when your computer is busy running other programs.
+* **Use at most N %** of memory: Limit the memory used by BOINC when you're using the computer.
+
+### When computer is not in use
+* **Use at most N % of the CPUs**: see above.
+* **Use at most N % CPU time**: see above.
+* **Suspend when non-BOINC CPU usage is above N %**: see above.
+* **Use at most N %** of memory: see above.
+* **Suspend when no mouse or keyboard input in last X minutes**: use this if you want (for example) to compute for an hour when the computer is idle, then stop computing so the system can enter a low-power state or sleep.
+
+### General
+* **Suspend when computer is on battery**: Check this to suspend computing when running on battery power.
+* **Switch between tasks every N minutes**: If you run several projects, BOINC may switch between them this often.
+* **Request tasks to checkpoint at most every N seconds**: This controls how often tasks save their state to disk, so they can be restarted later. 
+* **Leave non-GPU tasks in memory while suspended**: If checked, suspended tasks stay in memory, and resume with no work lost. If unchecked, suspended tasks are removed from memory, and resume from their last checkpoint.
+* **Store at least N days of work**: Store at least enough tasks to keep the computer busy for this long.
+* **Store up to an additional N days of work**: Store additional tasks above the minimum level. Determines how much work is requested when contacting a project.
+* **Compute only between HH:MM and HH:MM**: Specify time-of-day range.
 
 ### Disk and memory
 
 * **Use no more than N GB**: Limit the total amount of disk space used by BOINC.
 * **Leave at least N GB free**: Limit disk usage to leave this much free space on the volume where BOINC stores data.
 * **Use no more than N% of total**: Limit the percentage of disk space used by BOINC on the volume where BOINC stores data.
-* **When computer is in use, use at most N %**: Limit the memory used by BOINC when you're using the computer.
-* **When computer is not in use, use at most N%**: Limit the memory used by BOINC when you're not using the computer.
-* **Leave non-GPU tasks in memory while suspended**: If checked, suspended tasks stay in memory, and resume with no work lost. If unchecked, suspended tasks are removed from memory, and resume from their last checkpoint.
 * **Page/swap file: use at most N %**: Limit the swap space (page file) used by BOINC.
 
 ### Network
 
-* **Usage limits**
-  * **Limit download rate to N KB/second**: Limit the download rate of file transfers.
-  * **Limit upload rate to N KB/second**: Limit the upload rate of file transfers.
-  * **Limit usage to X MB every Y days**: Example: BOINC should transfer at most 2000 MB of data every 30 days.
-* **When to suspend**
-  * Specify a range of times during which BOINC can transfer files.
-* **Other**
-  * **Skip data verification for image files**: Check this ONLY if your Internet provider modifies image files (UMTS does this, for example). Skipping verification reduces the security of BOINC.
-  * **Confirm before connecting to Internet**: Useful only if you have a modem, ISDN or VPN connection. 
-  * **Disconnect when done**: Useful only if you have a modem, ISDN or VPN connection.
+* **Limit download rate to N KB/second**: Limit the download rate of file transfers.
+* **Limit upload rate to N KB/second**: Limit the upload rate of file transfers.
+* **Limit usage to X MB every Y days**: Example: BOINC should transfer at most 2000 MB of data every 30 days.
+* Specify a range of times during which BOINC can transfer files.
+* **Skip data verification for image files**: Check this ONLY if your Internet provider modifies image files (UMTS does this, for example). Skipping verification reduces the security of BOINC.
+* **Confirm before connecting to Internet**: Useful only if you have a modem, ISDN or VPN connection. 
+* **Disconnect when done**: Useful only if you have a modem, ISDN or VPN connection.
 
 ### Daily schedules
 
-* Specify day and time ranges when BOINC can compute and transfer files.
+* Specify day-of-week and time ranges when BOINC can compute and transfer files.
