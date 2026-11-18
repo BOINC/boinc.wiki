@@ -85,7 +85,7 @@ The Manager Advanced view and [XML config file](PreferencesXML) support all the 
 Project web sites support all except daily schedules.
 The Manager Simple view and Android support a simple subset.
 
-The preferences are divided into four groups:
+The preferences are divided into several groups:
 
 ### When computer is in use
 
