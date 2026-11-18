@@ -56,28 +56,6 @@ If you need total control and don't mind XML,
 you can set computing preferences [by creating an XML document](PreferencesXml)
 on your computer.
 
-## Location-specific preferences
-
-The BOINC preferences system lets you create separate sets of preferences for different
-"locations": home, work, and school.
-Computers can be assigned to any of these locations,
-and the associated preferences are used for it.
-If a computer is not assigned a location, it uses the "default" preference set.
-
-To view or set computer locations:
-
-* Go to the project's web site, go to your Account page, and click 'Computers on this account: View'.
-* Click on the "Details" link of a computer.
-* At the bottom of the page there's a drop-down menu that lets you see or change the location.
-* The default location is '---' or 'default'.
-
-A change to a computer's location will take effect only when that computer contacts the server;
-you can make this happen immediately using the BOINC Manager's Update command.
-
-Your account has a 'default location' (home, work, or school).
-New computers attaching to your account will be given the default location.
-The default location is part of your project preferences.
-
 ## List of computing preferences
 
 The complete list of computing preferences follows.
@@ -133,3 +111,25 @@ The preferences are divided into several groups:
 ### Daily schedules
 
 * Specify day-of-week and time ranges when BOINC can compute and transfer files.
+
+## Location-specific preferences
+
+You can create separate sets of preferences for different computer
+"locations": home, work, and school.
+Computers can be assigned to any of these locations,
+and the associated preferences are used for it.
+If a computer is not assigned a location, it uses the "default" preference set.
+
+To view or set computer locations:
+
+* Go to the project's web site, go to your Account page, and click 'Computers on this account: View'.
+* Click on the "Details" link of a computer.
+* At the bottom of the page there's a drop-down menu that lets you see or change the location.
+* The default location is '---' or 'default'.
+
+A change to a computer's location will take effect only when that computer contacts the server;
+you can make this happen immediately using the BOINC Manager's Update command.
+
+Your account has a 'default location' (home, work, or school).
+New computers attaching to your account will be given the default location.
+The default location is part of your [[project preferences]].
