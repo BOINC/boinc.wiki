@@ -46,10 +46,14 @@ The file names in the shared directory and in each job directory must match
 the science app's list of input file names.
 Each job must have all the input files.
 
-To create the .zip file, cd into the batch directory and type
+Unix: to create the .zip file, cd into the batch directory and type
 ```
 zip -r batch.zip .
 ```
+
+Windows: right-click in an Explorer window.
+Select New / Compressed (zipped) Folder.
+Drag the directories into this folder.
 
 # Submitting jobs
 
