@@ -46,8 +46,9 @@ and store in a same-named file in
 
 **Note**:  files are uploaded via a PHP script.
 PHP's default max file upload size is 2MB.
-To increase this, edit /etc/php.ini, and change, e.g.
+To increase this, edit `/etc/php/<version>/apache2/php.ini`, and change, e.g.
 ```
-upload_max_filesize = 64M
-post_max_size = 64M
+upload_max_filesize = 1024M
+...
+post_max_size = 1024M
 ```
