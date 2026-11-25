@@ -59,7 +59,7 @@ Drag the directories into this folder.
 
 You can submit jobs to a BUDA app as follows:
 
-* Prepare a batch file and upload it to your file sandbox.
+* Prepare a batch file and upload it to your [[user file sandbox]].
 
 * Select `Job submission / Submit jobs`.
 
