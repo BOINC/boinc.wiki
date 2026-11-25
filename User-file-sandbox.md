@@ -1,20 +1,31 @@
-When using web-based job submission, input files can be large,
-and it would be inconvenient to upload these files each time jobs are submitted.
-Instead, users can maintain a set of files on the project server;
+In BOINC's web-based job submission systems,
+such as [BUDA](BUDA-overview),
+users maintain a set of files on the project server;
 this is called the user's "file sandbox".
 
-Using a web interface (sandbox.php), users can
+Using a web interface, you can
 
-* upload files to their sandbox
-* view the files in their sandbox, including size and MD5.
+* upload files to your sandbox
+* view the files in the sandbox, including size and MD5.
 * download files from the sandbox
 * delete files from the sandbox
 
-Unlike most files in BOINC, sandbox files are not immutable.
+Sandbox files are not immutable.
 You can delete a file,
 then upload a different file with the same name.
 
-## Using sandbox files in job submission
+## Tags
+
+You can create a list of textual "tags",
+and assign them to files.
+For example, you might create tags for
+
+* The type of file: Dockerfile, executable, batch file, and so on.
+* The name of the subproject the file is associated with.
+
+The sandbox web interface lets you filter files by tags.
+
+## Implementation notes
 
 Web-based job submission systems written in PHP
 can use a set of utility functions in `html/inc/sandbox.inc`
@@ -23,9 +34,7 @@ to enumerate sandbox files, get their paths, and stage them.
 When copying a sandbox file, these systems should rename them
 with a descriptive and unique names (e.g. include the file's MD5 in the name).
 
-## Implementation
-
-The files are stored in a "sandbox directory"
+Tiles are stored in a "sandbox directory"
 ```
 <project>/sandbox/<user-id>/
 ```
