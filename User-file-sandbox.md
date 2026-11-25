@@ -28,27 +28,27 @@ The sandbox web interface lets you filter files by tags.
 
 ## Implementation notes
 
-Web-based job submission systems written in PHP
-can use a set of utility functions in `html/inc/sandbox.inc`
-to enumerate sandbox files, get their paths, and stage them.
-
-When copying a sandbox file, these systems should rename them
-with a descriptive and unique names (e.g. include the file's MD5 in the name).
-
-Tiles are stored in a "sandbox directory"
+Files are stored in a "sandbox directory"
 ```
 <project>/sandbox/<user-id>/
 ```
 When a file is uploaded, its MD5 and size are computed
-and store in a same-named file in
+and stored in a same-named file in
 ```
 <project>/sandbox/<user-id>/.md5/
 ```
 
-**Note**:  files are uploaded via a PHP script.
+Files are uploaded via a PHP script.
 PHP's default max file upload size is 2MB.
 To increase this, edit /etc/php.ini, and change, e.g.
 ```
 upload_max_filesize = 64M
 post_max_size = 64M
 ```
+
+Web-based job submission systems written in PHP
+can use a set of utility functions in `html/inc/sandbox.inc`
+to enumerate sandbox files, get their paths, and stage them.
+
+When copying a sandbox file, these systems should rename them
+with a descriptive and unique names (e.g. include the file's MD5 in the name).
