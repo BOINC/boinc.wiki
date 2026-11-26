@@ -16,14 +16,18 @@ The API for these programs is [here](API-for-graphics-apps).
 ## Initialization
 
 Initialization must be done before calling other BOINC functions.
-For sequential (single-threaded) apps, call
+For simple (single-threaded, CPU-only) apps, call
 ```c
 boinc_init();
 ```
 
+For non-simple apps, use `boinc_init_options()` as described below.
+In either case, call the function only once.
+
 ### Parallel apps
 
-If your app uses multiple threads or processes for parallelism, initialize using
+If your app uses multiple threads or processes for parallelism,
+initialize using
 ```c
 BOINC_OPTIONS options;
 
