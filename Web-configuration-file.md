@@ -106,6 +106,10 @@ If defined, show country flags in forums.  Steps:
 `DISABLE_TEAMS`:
 Turn off team-related features.
 
+`TEAM_FOUNDER_MIN_CREDIT`:
+Min recent average credit to request foundership of a team.
+Default is 1.
+
 ## Forums (message boards)
 
 `DISABLE_FORUMS`:

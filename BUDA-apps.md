@@ -101,8 +101,7 @@ If not, go to `Job submission / Manage batches and apps`.
 Click `Manage BUDA apps and variants`.
 Click `App details` for your app.
 
-On the science app page.
-click `Add variant`.
+On the science app page, click `Add variant`.
 This leads to a form where you select:
 
 * The processor type (Intel or ARM)
@@ -117,4 +116,47 @@ fill out the form, and click OK.
 # Submitting jobs
 
 Once you've created a BUDA science app and variant,
-you can [submit jobs](BUDA job submissions) to it.
+you can [submit jobs](BUDA-job-submission) to it.
+
+# Linked input files
+
+On volunteer computers, a project's files are stored in
+a 'project directory'.
+Each job runs in its own 'slot directory'.
+By default, input files are copied from the project directory
+to the slot directory before the job is run.
+
+This creates problems if jobs have large (multi-GB) input files:
+
+* Copying the files takes CPU time and disk bandwidth.
+The computer slows down, and the BOINC client becomes unresponsive.
+* It wastes disk space because there are multiple copies of the file.
+
+Both problems are exacerbated if multiple
+concurrent jobs use the same input file.
+
+To address this issue, BOINC allows input files to be 'linked'.
+A linked input file is not copied to the slot directory,
+Instead, the slot directory contains a 'link file',
+and XML document containing the path of the file in the project directory.
+Example:
+```xml
+<soft_link>../../projects/proj_url/infile</soft_link>
+```
+This is a roll-your-own version of Unix 'symbolic links'
+(these did not exist on Windows when BOINC was developed).
+
+It's up to the application to resolve these links:
+to read the link file and get the path to the actual input file.
+You can do this by having the variant's main program be a
+shell script like this:
+```
+#! /bin/bash
+
+resolve () {
+    sed 's/<soft_link>..\/..\/projects\/[^\/]*\//\/project\//; s/<\/soft_link>//' $1 | tr -d '\r\n'
+}
+
+./main_prog $(resolve in) out
+```
+where `in` is the logical name of the lined input file.
