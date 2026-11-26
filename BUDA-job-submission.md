@@ -8,7 +8,7 @@ In the following, we'll assume that
 # Batch files
 
 You submit BUDA jobs in 'batches',
-which can a single job, or thousands of jobs.
+which can consist of a single job or thousands of jobs.
 The jobs in a batch have different input files,
 different command-line arguments, or both.
 
@@ -54,6 +54,48 @@ zip -r batch.zip .
 Windows: right-click in an Explorer window.
 Select New / Compressed (zipped) Folder.
 Drag the directories into this folder.
+
+# Input files: advanced features
+
+By default, input files are contained in the batch file.
+When the batch is submitted, the files are extracted
+and stored on the server.
+They're sent to volunteer computers as jobs are dispatched.
+After the jobs are finished, they're deleted from the client.
+When the batch is retired, they're deleted from the server.
+
+This protocol doesn't work well in some cases:
+for example, if there's a very large input file that's used
+by jobs in multiple batches.
+Once it's been downloaded by a client,
+it should remain there until no further batches will use it.
+
+To handle cases such as this, the batch file can include
+'input file descriptors' in place of input files.
+These are [TOML](https://toml.io/en/) files
+with names of the form `<infile>.toml`.
+The contents of the file can include:
+```toml
+sandbox_name = "name"
+sticky = true
+url = "https://a.b.c/name"
+```
+`sandbox_name` is the name of the file in your
+[[user file sandbox]] (you must put a copy of it there).
+
+`sticky`, if true, says that the file should remain resident
+on clients after jobs using it are completed.
+BUDA keeps track of sticky files,
+and provides a web interface allowing users
+to keep track of the sticky files they've created,
+and 'release' them when they have no plans to use them again.
+Sticky files are deleted from clients after they're released.
+
+`url` specifies a URL from which the file should be downloaded
+by clients - typically a CDN (content distribution network).
+This reduces server bandwidth requirements.
+It's up to the user to make sure the file is accessible
+at that URL, and that it exactly matches the file in the user's sandbox.
 
 # Submitting jobs
 
