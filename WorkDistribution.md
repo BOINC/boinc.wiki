@@ -30,4 +30,4 @@ filtering them by the above criteria, sending them to the host,
 and continuing until requested duration X is reached.
 
 For projects that have very large input files, each of which is used by many workunits,
-BOINC offers an alternative work distribution policy called [locality scheduling](LocalityScheduling).
+BOINC offers an alternative work distribution policy called [[locality scheduling]].

@@ -108,7 +108,10 @@ proposed design
         job dispatch (if use locality scheduling)
             job score:
                 increment by X*(file size) for each sticky file the client has
+                    Include files in WUs we're about to send
                 increment by Y*(time in shared mem)
+                    favor WUs that have been in shmem a while
+                    (e.g. because they have new sticky files)
                 make X and Y configurable
             enable this with <locality_db/> in config.xml
 

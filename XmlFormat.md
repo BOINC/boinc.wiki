@@ -64,7 +64,7 @@ If present for an input (workunit) file, indicates that the file should not be r
 
 If present for an output (result) file, indicates that the file should not be removed from the data server's upload directory, even when the corresponding workunit is completed and assimilated. Use with caution - this may cause your upload directory to overflow.
 ### report_on_rpc
-Include a description of this file in scheduler RPC requests, so that the scheduler may send appropriate work using [locality scheduling](LocalityScheduling).
+Include a description of this file in scheduler RPC requests, so that the scheduler may send appropriate work using [[locality scheduling]].
 ### gzip_when_done
 Used for output files only. When the file is complete, the core client compresses it using gzip. Note: the file name does not change (i.e. '.gz' is not appended).
 

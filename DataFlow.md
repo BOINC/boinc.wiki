@@ -44,5 +44,4 @@ Suppose you have an application that has large input files,
 and many jobs use the same input file.
 In that case, once a file has been downloaded to a client,
 you'd like to issue it jobs that use that file if possible.
-To support this, BOINC offers a mechanism called
-[locality scheduling](LocalityScheduling).
+To support this, BOINC offers a mechanism called [[locality scheduling]].

@@ -11,7 +11,7 @@ most of it is for advanced features that you probably won't need.
   * [Jobs and data](DataFlow)
   * [Redundancy and errors](JobReplication)
   * [Work distribution](WorkDistribution)
-  * [Locality scheduling](LocalityScheduling)
+  * [[Locality scheduling]]
   * [[Trickle messages]]
 * Data management
   * [Files and file references](BoincFiles)

@@ -326,25 +326,6 @@ increase the priority of duplicates caused by timeout (not error) by that amount
 NOTE: this mechanism can be used to preferentially send ANY job, not just retries, to fast/reliable hosts.
 To do so, set the workunit's priority to **reliable_on_priority** or greater.
 
-### Locality scheduling
-```xml
-<locality_scheduling/>
-```
-When possible, send work that uses the same files that the host already has.
-This is intended for projects which have large data files, where many different workunits use the same data file.
-In this case, to reduce download demands on the server, it may be advantageous to retain the data files on the hosts,
-and send them work for the files that they already have.
-See [Locality Scheduling](LocalityScheduling).
-
-```xml
-<locality_scheduling_wait_period> N </locality_scheduling_wait_period>
-```
-This element only has an effect when used in conjunction with the previous locality scheduling element.
-It tells the scheduler to use 'trigger files' to inform the project that more work is needed for specific files.
-The period is the number of seconds which the scheduler will wait to see if the project can create additional work.
-Together with project-specific daemons or scripts this can be used for 'just-in-time' workunit creation.
-See [Locality Scheduling](LocalityScheduling).
-
 ### Job retransmission
 ```xml
 <resend_lost_results> 0|1 </resend_lost_results>
