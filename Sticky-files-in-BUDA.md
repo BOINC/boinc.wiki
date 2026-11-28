@@ -105,7 +105,7 @@ proposed design
             get list of sticky files on server
             tell client to delete files not on list
             enable this with <sticky_db/> in config.xml
-        job dispatch (if use locality scheduling)
+        job dispatch (locality scheduling)
             job score:
                 increment by X*(file size) for each sticky file the client has
                     Include files in WUs we're about to send
@@ -114,6 +114,9 @@ proposed design
                     (e.g. because they have new sticky files)
                 make X and Y configurable
             enable this with <locality_db/> in config.xml
+            Issue:
+                apps can have sticky files and not need locality scheduling
+                The above gives these apps priority; need to fix
 
     Notes
         If we're going to use the file sandbox to stores 1000s of files,
