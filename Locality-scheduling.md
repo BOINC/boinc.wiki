@@ -1,15 +1,14 @@
-# Locality scheduling
-
 *Locality scheduling* is intended for applications for which
 
 * Jobs have large input files.
 * Each input file is used by many jobs.
 
-The goal of locality scheduling is to minimize the amount of data transfer to hosts
+The goal of locality scheduling is to minimize
+the amount of data transfer to hosts
 by preferentially sending jobs to hosts that
 already have some or all of the input files required by those jobs.
 
-To use locality scheduling you must declare the large input files as
+To use locality scheduling, you must declare the large input files as
 [sticky](Job-templates) (so they're not deleted on the client)
 and [no_delete](Job-templates) (so they're not deleted on the server).
 
