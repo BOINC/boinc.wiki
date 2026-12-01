@@ -7,6 +7,16 @@ https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F23
 
 ## Release notes
 
+### Version 24
+
+Always mount the slot directory at `/app`,
+and mount the project directory (read-only) at `/project`.
+Remove these from config file.
+Enable GPUs if app_init_data.xml says so.
+Also remove `mounts` from the config file.
+
+The config file is now intended only for debugging by BOINC.
+
 ### Version 23
 
 * pass HTTP and SOCKS proxy info to container in env vars

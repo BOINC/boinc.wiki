@@ -70,14 +70,10 @@ Options:
 
 `--sporadic`: the application is [sporadic](Sporadic-Applications).
 
-The Docker wrapper reads an optional config file, default `job.toml`.
+The Docker wrapper reads an optional config file.
 This file, which is in [TOML](https://toml.io/en/) format,
 can contain the following items:
 
-```
-project_dir_mount = "/project"
-```
-Mounts the job's project directory
 at the given mount point (an absolute path) in the container.
 ```
 use_gpu = true
@@ -186,7 +182,7 @@ The BOINC client will copy the file to the slot directory
 (with its logical name)
 and the science executable can access it directly.
 
-### Indirect access
+### Linked files
 
 If your science app has large input files (100 MB+)
 you can avoid the space and time overhead of copying
@@ -194,17 +190,11 @@ them to the slot directory
 by accessing the file in the project directory.
 
 To do this, don't mark the file as ```<copy_file/>```.
-The client will create a "link file" in the slot directory.
+The client will then create a "link file" in the slot directory.
 The link file is an XML document that points to
 the file in the project directory; for example
 ```xml
 <soft_link>../../projects/proj_url/infile</soft_link>
-```
-
-Mount the project directory in the container
-by adding this to ```job.toml```:
-```
-project_dir_mount = "/project"
 ```
 
 Your executables (in the container) must
@@ -258,7 +248,6 @@ The BOINC app version for a platform contains
 
 * Dockerfile
 * docker_wrapper (compiled for that platform)
-* job.toml
 * science executables
 
 and each workunit contains
@@ -281,7 +270,6 @@ Each workunit includes
 
 * Dockerfile
 * science executables
-* job.toml (config file for `docker_wrapper`)
 * input files
 
 This model facilitates interfaces where job submitters can deploy new

@@ -86,10 +86,9 @@ by running the CLI program (using ```popen()```).
 It issues commands to list images, build an image,
 and start a container, and monitor the container.
 
-```docker_wrapper``` mounts the slot directory at the container's WORKDIR.
+```docker_wrapper``` mounts the slot directory at `/app` in the container
 
-```docker_wrapper``` optionally mounts the project directory in the container,
-if specified in the job config file, ```job.toml```.
+```docker_wrapper``` mounts the project directory at `/project` in the container
 
 ## Windows
 

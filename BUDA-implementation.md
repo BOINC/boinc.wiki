@@ -27,7 +27,6 @@ Each science app variant is a collection of files:
 
 User-supplied files:
 * A Dockerfile
-* a config file, `job.toml`
 * A main program or script
 * Other files
 
