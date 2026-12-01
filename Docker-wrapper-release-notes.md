@@ -1,9 +1,9 @@
 The Docker wrapper is used for [[Docker apps]].
 
-The current version is [23](https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F23).
+The current version is [24](https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F24).
 Executables for various platforms are here:
 
-https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F23
+https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F24
 
 ## Release notes
 
@@ -12,8 +12,8 @@ https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F23
 Always mount the slot directory at `/app`,
 and mount the project directory (read-only) at `/project`.
 Remove these from config file.
-Enable GPUs if app_init_data.xml says so.
 Also remove `mounts` from the config file.
+Enable GPUs if app_init_data.xml says so.
 
 The config file is now intended only for debugging by BOINC.
 
