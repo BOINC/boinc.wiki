@@ -7,6 +7,7 @@ If you're interested in running your own site or participating in the developmen
 
 * [Team OcUK stats](http://www.teamocuk.co.uk/)
 * [BOINCstats](https://boincstats.com/) by Willy de Zutter
+* [Aster](https://aster.athena.org.tr/)
 
 ## Info on BOINC projects
 
