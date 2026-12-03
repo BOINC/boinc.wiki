@@ -1,4 +1,14 @@
-## Projects
+## Credit statistics
+
+The following web sites show statistics for one or more BOINC projects.
+These sites use XML-format data exported by BOINC projects,
+as described [here](CreditStats).
+If you're interested in running your own site or participating in the development efforts, please contact the people listed below.
+
+* [Team OcUK stats](http://www.teamocuk.co.uk/)
+* [BOINCstats](https://boincstats.com/) by Willy de Zutter
+
+## Info on BOINC projects
 
 * [WUProp@Home](https://wuprop.statseb.fr/results/delai.py) The hardware and software requirements of BOINC projects.
 * [Grafana project dashboards](https://grafana.kiska.pw/d/boinc/boinc?orgId=1) Graphs of project stats such as number of unsent and in-progress jobs.
@@ -15,16 +25,6 @@
 * [BOINC subreddit](https://www.reddit.com/r/BOINC)
 * [BOINC group on LinkedIn](https://www.linkedin.com/groups/678497/profile)
 * [BOINC on Facebook](https://www.facebook.com/pages/Berkeley-Open-Infrastructure-for-Network-Computing/111781192172429)
-
-## Credit statistics
-
-The following web sites show statistics for one or more BOINC projects.
-These sites use XML-format data exported by BOINC projects,
-as described [here](CreditStats).
-If you're interested in running your own site or participating in the development efforts, please contact the people listed below.
-
-* [Team OcUK stats](http://www.teamocuk.co.uk/)
-* [BOINCstats](https://boincstats.com/) by Willy de Zutter
 
 
 ## Signature images
