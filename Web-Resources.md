@@ -5,7 +5,6 @@ These sites use XML-format data exported by BOINC projects,
 as described [here](CreditStats).
 If you're interested in running your own site or participating in the development efforts, please [[contact BOINC]].
 
-* [Team OcUK stats](http://www.teamocuk.co.uk/)
 * [BOINCstats](https://boincstats.com/) by Willy de Zutter
 * [Aster](https://aster.athena.org.tr/)
 
