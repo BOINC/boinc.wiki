@@ -32,7 +32,7 @@ Download client software [here](https://boinc.berkeley.edu/download.php).
 - Add BOINC WSL Distro Installer to the main BOINC installer
 - Don't query WSL if dont_use_wsl is set in config
 
-## Changes in 8.2.11
+## Changes in 8.2.11 (30 Apr 2026)
 
 ### Linux/MacOS/Windows
 - Fix credit accounting when using Science United
@@ -53,7 +53,7 @@ Download client software [here](https://boinc.berkeley.edu/download.php).
 ## Android
 - Improve battery level validation logic
 
-## Changes in 8.2.9
+## Changes in 8.2.9 (25 Mar 2026)
 
 Win:
 - Measure and show WSL disk usage; include in prefs calculation.
@@ -76,7 +76,7 @@ Win/Mac/Linux:
 - Show resuming-computation message even if throttled.
 - Fix wrong suspend reason messages in Manager.
 
-## Changes in 8.2.8
+## Changes in 8.2.8 (24 Jan 2026)
 
 Win/Mac/Linux:
 
