@@ -18,7 +18,8 @@ by setting the corresponding constant to true in your html/project/project.inc:
   your graphics app can parse this and changes it colors accordingly).
 * GFX_CPU_PREFS: the user can limit the % of CPU used by the graphics app.
 
-To create your own project-specific preferences, edit this file (and keep it under version control somewhere).
+To create your own project-specific preferences,
+edit this file (and keep it under version control somewhere).
 The functions you must supply are:
 
 * `project_specific_prefs_default()`
