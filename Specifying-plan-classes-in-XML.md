@@ -213,7 +213,7 @@ specifies a particular type.
 <gpu_type_regex>...</gpu_type_regex>
 ```
 Accept GPUs show type matches the regular expression,
-e.g. `/QUALCOMM.*/`.
+e.g. `Ardeno.*`.
 
 Optional elements:
 ```xml
@@ -386,6 +386,12 @@ maximum OpenCL driver revision
 <min_metal_support>n</min_metal_support>
 ```
 Minimum Metal version, specified as int (major version only)
+
+## OpenCL GPUs ##
+```
+<double_precision_fp/>
+```
+Require double-precision floating-point support.
 
 ## VirtualBox apps
 

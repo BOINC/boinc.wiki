@@ -1,5 +1,3 @@
-# RPCs for remote job submission
-
 BOINC provides an API for remotely submitting, monitoring,
 and controlling jobs on a BOINC server.
 The API lets you submit **batches** of jobs,

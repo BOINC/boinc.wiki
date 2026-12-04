@@ -4,7 +4,10 @@ THIS IS DEPRECATED.
 There's a simpler way to do this.
 Have the user log in to the project.
 Then have the external system (via Javascript in one of its pages)
-go to home.php in the project, and check the result.
+go to home.php in the project, and check the result e.g. for a login link.
+
+
+---------
 
 There are a number of external systems which require a standardized proof of BOINC account ownership verification; this BOINC server extension provides this proof using existing public key cryptography within OpenSSL.
 
