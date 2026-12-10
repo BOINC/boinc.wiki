@@ -1,28 +1,29 @@
 The Docker wrapper is used for [[Docker apps]].
 
-The current version is [24](https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F24).
+The current version is [25](https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F25).
 Executables for various platforms are here:
 
-https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F24
+https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F25
 
 ## Release notes
 
 ### Version 26
 
-Add a boolean option `use_fuse` to the config file.
+* Add a boolean option `use_fuse` to the config file.
 Enables the use of FUSE (Filesystem in Userspace) in the container.
 
 ### Version 25
 
-Fix bug that cause container restart if using CPU throttling.
+* Fix bug that cause container restart if using CPU throttling.
+* If pause commands fails, don't error out.
 
-### Version 24 (30 Nov 2026)
+### Version 24
 
-Always mount the slot directory at `/app`,
+* Always mount the slot directory at `/app`,
 and mount the project directory (read-only) at `/project`.
 Remove these from config file.
-Also remove `mounts` from the config file.
-Enable GPUs if app_init_data.xml says so.
+* Remove `mounts` from the config file.
+* Enable GPUs if app_init_data.xml says so.
 
 ### Version 23
 
