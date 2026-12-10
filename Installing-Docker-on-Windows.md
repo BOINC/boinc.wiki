@@ -1,5 +1,8 @@
-NOTE: instructions for updating the BOINC WSL distro are
+Instructions for updating the BOINC WSL distro are
 [here](https://github.com/BOINC/boinc/wiki/Updating-the-BOINC-WSL-distro).
+
+If you installed BOINC with 'Secure' mode,
+it won't be able to use Docker.
 
 ## Windows 10: enable WSL
 

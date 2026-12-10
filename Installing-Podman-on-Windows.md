@@ -2,7 +2,9 @@ Podman is software that allows Linux programs to run on your Windows computer.
 They run in "containers" so they cannot access or affect anything
 else on your computer.
 
-If you run BOINC, we recommend installing Podman.
+If you installed BOINC with 'Secure' mode,
+it won't be able to use Podman.
+Otherwise, we recommend installing Podman.
 To do so:
 
 1. Download the latest release from https://github.com/BOINC/boinc-buda-runner-wsl-installer/releases
