@@ -7,15 +7,22 @@ https://github.com/BOINC/boinc/releases/tag/dockerwrapper%2F24
 
 ## Release notes
 
-### Version 24
+### Version 26
+
+Add a boolean option `use_fuse` to the config file.
+Enables the use of FUSE (Filesystem in Userspace) in the container.
+
+### Version 25
+
+Fix bug that cause container restart if using CPU throttling.
+
+### Version 24 (30 Nov 2026)
 
 Always mount the slot directory at `/app`,
 and mount the project directory (read-only) at `/project`.
 Remove these from config file.
 Also remove `mounts` from the config file.
 Enable GPUs if app_init_data.xml says so.
-
-The config file is now intended only for debugging by BOINC.
 
 ### Version 23
 

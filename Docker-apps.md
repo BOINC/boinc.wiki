@@ -81,6 +81,11 @@ use_gpu = true
 Allow GPU access from the container.
 
 ```
+use_fuse = true
+```
+Enable FUSE (Filesystem in Userspace) in the container.
+
+```
 verbose = [0|1|2]
 ```
 Set verbosity level for Docker commands.
@@ -95,13 +100,6 @@ Map the given container port to the given host port.
 The strings are used as Docker `-p` arguments,
 so they can contain IP addresses and protocols as well,
 e.g. `8080:80/udp`.
-
-```
-mount = ["hostpath:containerpath", ...]
-```
-Mount the given host directory at the given mount point in the container.
-The strings are used as Docker `-v` arguments.
-If they end with `:ro`, the mount is read-only.
 
 ```
 web_graphics_guest_port = N
