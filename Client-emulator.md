@@ -24,7 +24,8 @@ You can use BCE in either of two ways:
 
 ## Input files
 
-BCE takes various input files:
+BCE takes various input files;
+if you're running a BOINC client, these already exist:
 
 * `client_state.xml` (required)
 
