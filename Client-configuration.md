@@ -838,47 +838,45 @@ in order to restore the proper values.
 
 ##  Branded-client configuration
 
-The **nvc_config.xml** file contains up to four tags.
-This file is used mainly by ''branded'' clients to set special values used to determine and report whether there is a newer version available for download.
+The `nvc_config.xml` file contains various URLs used by the client,
+e.g. to check for new client versions.
+This is typically used by ''branded'' client versions.
 
-''Branded'' clients are custom builds of BOINC, usually distributed by [Account_managers](Account_managers) or projects.
-''Branded'' builds usually also have an associated custom skin (see [Creating_a_skin_for_the_BOINC_Manager](Creating_a_skin_for_the_BOINC_Manager).)
-
-The  **nvc_config.xml** file has the following format:
+`nvc_config.xml` has the following format:
 ```xml
 <nvc_config>
     [ ... ]
 </nvc_config>
 ```
-Changes to this file take effect only when you restart the BOINC client.
-
-It can contain one or more of the following settings.
-(Prior to BOINC version 7.14, these tags (except <client_new_version_name>) were included in the ''options'' section of the **cc_config.xml** file.)
+It can contain the following elements.
 
 ```xml
 <client_download_url>URL</client_download_url>
 ```
-The URL the user should visit to download the new client.
+The URL the user should visit to download a new client.
 Default is **http://boinc.berkeley.edu/download_all.php**.
 
 ```xml
 <client_version_check_url>URL</client_version_check_url>
 ```
-The URL to go to for XML list of client version.
+The URL to go to for the XML list of client versions.
 Default is **http://boinc.berkeley.edu/download_all.php?xml=1**.
 ```xml
 <client_new_version_name>NAME</client_new_version_name>
 ```
-The branded name of the client installer.  Default is **BOINC**.
+The ''brand name'' of the client installer.  Default is **BOINC**.
 
 ```xml
 <network_test_url>URL</network_test_url>
 ```
-The URL to use when checking network connectivity; default is `https://www.google.com/`.
+The URL to use when checking network connectivity;
+default is `https://berkeley.edu/`.
+
+Changes to this file take effect only when you restart the BOINC client.
 
 # Command-line options
+
 The BOINC client has the following command-line options.
-More detailed control, and the ability to interact with a running client, is provided by the [boinccmd tool](boinccmd-tool).
 
 <dl><dt>
 
