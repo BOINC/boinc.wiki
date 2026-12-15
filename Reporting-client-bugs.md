@@ -47,7 +47,7 @@ The most common client problems involve
 * **task scheduling**: deciding what tasks to run at a given point.
 
 The best way to report these types problems is to reproduce them using the
-[BOINC Client Emulator](ClientSim).
+[[Client emulator]].
 Access it [here](https://boinc.berkeley.edu/sim_web.php),
 then send us a link to the result.
 This will allow us to debug the problem on our own computers,

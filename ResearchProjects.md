@@ -9,7 +9,7 @@ is [here](ConferenceList).
 
 The following software tools may be useful:
 
-* The [BOINC client emulator](ClientSim)
+* The [[Client emulator]]
    models a single client attached to one or more projects.
    It's useful for studying client scheduling policies.
 * The [EmBOINC](http://gcl.cis.udel.edu/projects/emboinc/index.php) BOINC server emulator
